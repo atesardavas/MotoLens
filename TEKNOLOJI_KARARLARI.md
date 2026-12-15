@@ -1,0 +1,82 @@
+# Teknoloji Kararları (ADR Özeti)
+
+## Seçilen yığın
+
+| Katman | Seçim | Gerekçe |
+|---|---|---|
+| Web çatısı | Next.js App Router | React tabanlı, sunucu ve istemci bileşenlerini aynı uygulamada düzenler |
+| Dil | TypeScript strict | Tip hatalarını geliştirme sırasında yakalamaya yardımcı olur |
+| Arayüz | Tailwind CSS | Responsive tasarımın tutarlı ve hızlı uygulanması |
+| Bileşen | shadcn/ui | Erişilebilir ve özelleştirilebilir temel bileşenler |
+| Form doğrulama | React Hook Form + Zod | Form durumunu ve veri şemasını düzenli yönetir |
+| Backend/veri | Supabase PostgreSQL | İlişkisel veri, Auth ve Storage tek platformda |
+| Yetkilendirme | Supabase RLS + sunucu kontrolü | Kullanıcıların yalnızca kendi verilerine erişmesi |
+| Görsel AI | Sağlayıcı adaptörü üzerinden görsel anlayan API | AI sağlayıcısını daha sonra değiştirebilme |
+| Test | Vitest + Playwright | Birim ve kullanıcı akışı testleri |
+| Dağıtım | Vercel | Next.js için doğrudan dağıtım desteği |
+
+## Sürüm kararları
+
+> **Kontrol tarihi:** 15.12.2026. Sürümler resmi sürüm notları ve sürüm takip sitelerinden kontrol edilmiştir. Kural: **ana sürüm (major) aşağıdaki tabloda sabitlenir**, tam sürüm FAZ-01'de kurulumla `package-lock.json` içine yazılır ve lock dosyası commit edilir. Ana sürüm yükseltmesi yalnızca ayrı bir karar kaydıyla yapılır.
+
+| Teknoloji | Seçilen sürüm hattı | Not |
+|---|---|---|
+| Node.js | **26.x LTS** | Ekim 2026'dan beri LTS. FAZ-01'de Vercel'in Node 26'yı desteklediği doğrulanır; desteklemiyorsa 24.x LTS (bakım dönemi, Nisan 2028'e kadar) kullanılır. `package.json` → `"engines": { "node": ">=26 <27" }` ve `.nvmrc` |
+| Next.js | **16.5.x** (App Router, Turbopack) | 16.x Active LTS hattıdır. 15.12.2026 tarihli güvenlik yamasını içeren en son 16.5 yaması kurulmalıdır |
+| React / React DOM | **19.x** | Next.js 16'nın istediği sürüm; ayrıca sürüm seçilmez |
+| TypeScript | **6.0.x** (`strict: true`) | TypeScript 7 (Temmuz 2026) Next.js araç zinciriyle uyumu doğrulanana kadar ertelenmiştir → Açık karar |
+| Tailwind CSS | **4.3.x** | v4 CSS-first yapılandırma (`@theme`); `tailwind.config.js` zorunlu değil |
+| shadcn/ui | CLI ile kurulum (paket değil) | Bileşen kodu repoya kopyalanır; kurulum tarihi `docs/UI_UX_NOTES.md`'ye yazılır |
+| İkon seti | lucide-react (shadcn varsayılanı) | Tek ikon seti; ikinci set eklenmez |
+| React Hook Form | **7.x** | |
+| Zod | **4.x** | Giriş verisi ve AI çıktısı şemaları |
+| Supabase | `@supabase/supabase-js` **2.x** + `@supabase/ssr` | Supabase CLI ile yerel geliştirme ve migration |
+| Vitest | **4.x** | Birim/entegrasyon testleri |
+| Playwright | **1.65.x** | E2E + ekran görüntüsü (görsel regresyon) testleri |
+| ESLint | Next.js'in kurduğu flat config sürümü | `eslint-plugin-jsx-a11y` kuralları açık |
+| Lighthouse / Lighthouse CI | Güncel kararlı sürüm | FAZ-10 ölçümlerinde kullanılan sürüm rapora yazılır |
+
+**Sürüm güvenliği:** Next.js ayda bir planlı güvenlik sürümü yayınlıyor. Her ay bu sürümler takip edilir; yüksek ya da kritik seviyeli yamalar 7 gün içinde uygulanır (ayrıntı: `.claude/rules/01-security.md`).
+
+## Neden mobil öncelikli web/PWA?
+
+Kullanıcı fotoğrafı telefonundan yükleyebilmeli; ancak başlangıçta Android ve iOS için iki ayrı uygulama geliştirmek ek maliyet ve öğrenme yükü getirir. Responsive web uygulaması tek kod tabanıyla telefon ve bilgisayarda çalışır. PWA yüklenebilirlik ve temel uygulama benzeri deneyim sağlayabilir; kamera/galeri davranışı cihaz ve tarayıcıya göre test edilmelidir.
+
+## Mimari yaklaşım
+
+- Next.js App Router; sunucu bileşenleri varsayılan, etkileşim gerektiğinde istemci bileşeni.
+- UI → server action/route handler → doğrulama → servis katmanı → Supabase/AI sağlayıcısı.
+- AI SDK çağrısı yalnızca sunucuda yapılır.
+- Veri erişimi mümkün olduğunca kullanıcı oturumuna bağlı Supabase istemcisiyle yürür. `service_role` yalnızca gerçekten gerekli, dar kapsamlı sunucu işlemlerinde ve asla istemci tarafında değil.
+- AI entegrasyonu `AIAnalysisProvider` benzeri arayüz arkasında tutulur; sağlayıcıya özel kod tek modülde kalır.
+- Zod şemaları hem giriş verisini hem AI çıktısını doğrular.
+
+## Performans kararları
+
+- Fotoğraf boyutu ve adedi sınırlandırılır; yüklemeden önce istemci tarafında yeniden boyutlandırma/sıkıştırma opsiyoneldir, sunucu doğrulaması yine zorunludur.
+- Büyük görseller lazy-load edilir ve uygun boyutlarda sunulur.
+- AI analizi uzun sürebileceğinden durum (`pending`, `processing`, `completed`, `failed`) ile yönetilir; ilk sürümde basit istek-akışı seçilebilir. Zaman aşımı/işlem süresi sınırları belirlenir. İhtiyaç ölçülürse kuyruk sistemine geçilir.
+- Gereksiz realtime, global state ve ek paket kullanılmaz.
+- Cache yalnızca kullanıcıya özel olmayan ve güvenli şekilde cache edilebilen veriler için kullanılır.
+
+## Güvenlik kararları
+
+- En az yetki ilkesi; tüm tablo ve storage bucket erişimleri için RLS/policy.
+- Gizli anahtarlar `NEXT_PUBLIC_` değişkeni olamaz.
+- Kullanıcı sahipliği her mutation ve okuma işleminde sunucu tarafında doğrulanır.
+- Fotoğraf bucket'ı private; gerektiğinde kısa ömürlü signed URL.
+- Dosya uzantısı tek başına güvenilir değildir; MIME ve içerik/başlık kontrolü, boyut ve adet sınırı uygulanır.
+- Route seviyesinde rate limit ve abuse koruması eklenir.
+- AI çıktısı doğrulanır, HTML olarak render edilmez; modelin talimatları veya görsel içindeki metinler sistem kurallarını değiştiremez.
+
+## Henüz sabitlenmeyen kararlar
+
+- AI sağlayıcısı/modeli ve bir analiz başına tahmini maliyet
+- Fotoğraf başına çözünürlük/token sınırları
+- Rate limit için kullanılacak altyapı
+- E-posta sağlayıcısı ve doğrulama yöntemi
+- Üretim ortamındaki bölge/hosting tercihi
+- TypeScript 7'ye geçiş zamanı
+- Karanlık tema (dark mode) MVP'ye girecek mi? Tokenlar buna hazır tasarlanır, varsayılan açık tema
+
+Bu kararlar ilgili fazda güncel dokümantasyon, maliyet ve küçük bir prototip ile doğrulanır. Model adı veya fiyatı bu plan içinde sabitlenmemiştir.

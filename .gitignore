@@ -1,0 +1,44 @@
+# --- Gizli bilgiler (ASLA commit edilmez — 01-security.md) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+supabase/.temp/
+supabase/.branches/
+
+# --- Bağımlılıklar ---
+node_modules/
+.pnp
+.pnp.*
+
+# --- Next.js / build çıktıları ---
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# --- Test çıktıları ---
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+
+# --- Vercel ---
+.vercel/
+
+# --- Claude Code kişisel ayarları (paylaşılan kurallar commit edilir) ---
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- Sistem / editör ---
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+.idea/
