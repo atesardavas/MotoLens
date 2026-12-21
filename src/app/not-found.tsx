@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { buttonVariants } from "@/components/ui/button";
+
 export const metadata: Metadata = { title: "Sayfa bulunamadı" };
 
 export default function NotFound() {
@@ -10,10 +12,7 @@ export default function NotFound() {
       <p>
         Bu adreste bir sayfa yok. Bağlantı eski veya yanlış yazılmış olabilir.
       </p>
-      <Link
-        href="/"
-        className="bg-primary text-primary-foreground inline-flex min-h-11 items-center rounded-md px-4 font-medium"
-      >
+      <Link href="/" className={buttonVariants()}>
         Ana sayfaya dön
       </Link>
     </main>

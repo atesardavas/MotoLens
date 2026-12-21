@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 
+import { Button, buttonVariants } from "@/components/ui/button";
+
 type ErrorPageProps = { error: unknown; retry: () => void };
 
 // Hata ayrıntısı bilinçli olarak gösterilmez; iç bilgi sızdırabilir.
@@ -13,14 +15,8 @@ export default function ErrorPage({ retry }: ErrorPageProps) {
         Beklenmeyen bir sorun oluştu. Tekrar deneyebilir veya ana sayfaya
         dönebilirsin.
       </p>
-      <button
-        type="button"
-        onClick={() => retry()}
-        className="bg-primary text-primary-foreground inline-flex min-h-11 cursor-pointer items-center rounded-md px-4 font-medium"
-      >
-        Tekrar dene
-      </button>
-      <Link href="/" className="inline-flex min-h-11 items-center underline">
+      <Button onClick={() => retry()}>Tekrar dene</Button>
+      <Link href="/" className={buttonVariants({ variant: "ghost" })}>
         Ana sayfaya dön
       </Link>
     </main>
