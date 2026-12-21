@@ -34,14 +34,15 @@ Motolens, kullanıcıya motosiklet ilanı hakkında yapılandırılmış bir ön
 
 **Dahil:**
 - Türkçe arayüz; mobil öncelikli responsive web deneyimi
-- E-posta ile kayıt/giriş ve çıkış
+- E-posta ile kayıt/giriş, çıkış ve şifre sıfırlama
 - Kullanıcı profili ve kendi verileri
 - Motosiklet/scooter bilgisi oluşturma, düzenleme, silme
 - Her analiz için başlangıçta en fazla 6 fotoğraf (limit yapılandırılabilir)
-- JPEG, PNG ve WebP dosya kabulü; dosya başına başlangıç limiti 8 MB
+- JPEG, PNG ve WebP dosya kabulü; kullanıcının seçtiği dosya başına başlangıç limiti 8 MB (tarayıcı küçültür, sunucu en fazla 4 MB kabul eder)
 - AI raporunda yalnızca fotoğrafta gözlemlenebilen unsurlar
 - Risk seviyesi: düşük / orta / yüksek / yetersiz kanıt
 - Analiz geçmişi, hata durumları ve silme
+- Hesap silme (kayıtlar ve fotoğraflarla birlikte)
 - Açık uyarı: AI raporu ekspertiz değildir
 
 **MVP dışında:**
@@ -75,6 +76,8 @@ Rapor her bulgu için mümkünse şunları içermelidir: bulgu başlığı, göz
 - İlk platform PWA özellikli web uygulaması.
 - AI sağlayıcısı değiştirilebilir servis adaptörüyle bağlanacaktır. Model adı ve maliyet/kalite karşılaştırması FAZ-07 başında doğrulanacaktır.
 - Fotoğraf ve kişisel veri saklama süreleri yayın öncesinde netleştirilecek; silme davranışı tasarlanacaktır.
+- Fotoğraflarda plaka, yüz veya adres olabilir ve fotoğraflar yurt dışındaki bir AI servisine gidebilir. Geliştirmede yalnızca kendi veya izinli fotoğraflar kullanılır; gerçek kullanıcıdan önce KVKK için uzman görüşü alınır.
+- Güncel açık kararların tam listesi: `docs/ACIK_KARARLAR.md`.
 
 ## 9. Ürün ilkeleri
 

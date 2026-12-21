@@ -28,7 +28,7 @@
 - `id`: UUID, primary key
 - `owner_id`: UUID, kullanıcı kimliği
 - `motorcycle_id`: UUID, `motorcycles.id` foreign key
-- `status`: enum (`pending`, `processing`, `completed`, `failed`)
+- `status`: enum (`draft`, `pending`, `processing`, `completed`, `failed`); varsayılan `draft`. Geçişler: `docs/MIMARI_OZET.md` → Bölüm 4
 - `provider`: text, nullable
 - `model`: text, nullable
 - `result`: JSONB, nullable; yalnızca doğrulanmış AI çıktı şeması
@@ -50,14 +50,19 @@
 - Bir kullanıcının çok sayıda motosiklet kaydı olabilir.
 - Bir motosikletin zaman içinde birden çok analizi olabilir.
 - Bir analizde izin verilen sayıda fotoğraf bulunur.
-- Her kayıt ve dosya sahibi için `owner_id` tutulması erişim politikalarını ve sahiplik kontrollerini kolaylaştırır.
+- Her kayıt ve dosya sahibi için `owner_id` tutulması erişim politikalarını ve sahiplik kontrollerini kolaylaştırır. Sütun adı her tabloda `owner_id`'dir; `user_id` kullanılmaz.
+- Bileşik foreign key (iki sütunlu bağ) sahiplik tutarlılığını veritabanında garanti eder:
+  - `analyses(motorcycle_id, owner_id)` → `motorcycles(id, owner_id)`
+  - `analysis_images(analysis_id, owner_id)` → `analyses(id, owner_id)`
+  - Bunun için `motorcycles` ve `analyses` tablolarında `unique (id, owner_id)` bulunur.
 
 ## RLS ilkeleri
 
-- Kullanıcı yalnızca `auth.uid() = owner_id` olan satırları okuyabilir, ekleyebilir, güncelleyebilir ve silebilir.
+- `motorcycles`: kullanıcı yalnızca `auth.uid() = owner_id` olan satırları okuyabilir, ekleyebilir, güncelleyebilir ve silebilir.
+- `analyses` ve `analysis_images`: kullanıcı kendi satırlarını **yalnızca okuyabilir**. Ekleme, güncelleme ve silme sunucuda yapılır; `anon` ve `authenticated` rollerinden bu yetkiler kaldırılır (K-01).
 - `profiles` için kullanıcı yalnızca kendi profilini okuyup güncelleyebilir.
-- `analysis_images` için erişim, ilgili analizin sahibine bağlı olmalıdır; yalnızca satırdaki `owner_id` alanına güvenmek yerine ilişki/sahiplik tutarlılığı da kontrol edilmelidir.
-- Storage object path, kullanıcı kimliği ile başlar; bucket private olur ve policy path ile oturum sahibini ilişkilendirir.
+- Policy ifadesi basit kalır (`auth.uid() = owner_id`). Fotoğraf–analiz ve analiz–motosiklet sahipliğinin tutarlılığını bileşik foreign key korur.
+- Storage object path, kullanıcı kimliği ile başlar; bucket private olur ve policy path ile oturum sahibini ilişkilendirir. Kullanıcıya yalnızca okuma policy'si yazılır; yükleme ve silme sunucudan yapılır.
 - Admin/service işlemleri gerekiyorsa kapsamı dar tutulur ve istemciye açılmaz.
 
 ## İndeksler
@@ -69,4 +74,8 @@
 
 ## Veri yaşam döngüsü
 
-Kullanıcı hesabını veya analizini sildiğinde ilişkili fotoğraf nesnelerinin de silinmesi gerekir. DB cascade ile storage dosya silme aynı mekanizma değildir; güvenilir sunucu işlemi/cleanup yaklaşımı tasarlanmalıdır. Silme başarısızlıkları gözlemlenebilir ve tekrar denenebilir olmalıdır.
+Kullanıcı hesabını veya analizini sildiğinde ilişkili fotoğraf nesnelerinin de silinmesi gerekir. DB cascade ile storage dosya silme aynı mekanizma değildir; güvenilir sunucu işlemi/cleanup yaklaşımı tasarlanmalıdır. Silme başarısızlıkları gözlemlenebilir ve tekrar denenebilir olmalıdır. Sıra: önce Storage API ile dosyalar, sonra DB kaydı veya hesap (K-04).
+
+## FAZ-03'ten önce karar bekleyenler
+
+Rate limit sayacı (A-08), idempotency anahtarı (A-09), AI maliyeti alanları (A-10), önizleme yolu (A-11) ve motosiklet silinince bağlı kayıtlar (A-12). Ayrıntı: `docs/ACIK_KARARLAR.md`. Bu alanlar onaylanmadan şemaya eklenmez.

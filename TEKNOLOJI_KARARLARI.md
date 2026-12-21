@@ -1,5 +1,7 @@
 # Teknoloji Kararları (ADR Özeti)
 
+Kararların nedenleri: `docs/KARAR_KAYITLARI.md`. Açık kararlar: `docs/ACIK_KARARLAR.md`.
+
 ## Seçilen yığın
 
 | Katman | Seçim | Gerekçe |
@@ -30,10 +32,10 @@
 | İkon seti | lucide-react (shadcn varsayılanı) | Tek ikon seti; ikinci set eklenmez |
 | React Hook Form | **7.x** | |
 | Zod | **4.x** | Giriş verisi ve AI çıktısı şemaları |
-| Supabase | `@supabase/supabase-js` **2.x** + `@supabase/ssr` | Supabase CLI ile yerel geliştirme ve migration |
+| Supabase | `@supabase/supabase-js` **2.x** + `@supabase/ssr` | Supabase CLI ile yerel geliştirme ve migration. Yeni publishable/secret anahtarlar kullanılır; eski `anon`/`service_role` anahtarları kullanılmaz |
 | Vitest | **4.x** | Birim/entegrasyon testleri |
 | Playwright | **1.65.x** | E2E + ekran görüntüsü (görsel regresyon) testleri |
-| ESLint | Next.js'in kurduğu flat config sürümü | `eslint-plugin-jsx-a11y` kuralları açık |
+| ESLint | **9.x** (flat config) | `eslint-plugin-jsx-a11y` 6.10.2 ESLint 10'u desteklemiyor. ESLint 9'un resmi desteği 06.08.2026'da bitti → `docs/ACIK_KARARLAR.md` A-21 |
 | Lighthouse / Lighthouse CI | Güncel kararlı sürüm | FAZ-10 ölçümlerinde kullanılan sürüm rapora yazılır |
 
 **Sürüm güvenliği:** Next.js ayda bir planlı güvenlik sürümü yayınlıyor. Her ay bu sürümler takip edilir; yüksek ya da kritik seviyeli yamalar 7 gün içinde uygulanır (ayrıntı: `.claude/rules/01-security.md`).
@@ -47,15 +49,15 @@ Kullanıcı fotoğrafı telefonundan yükleyebilmeli; ancak başlangıçta Andro
 - Next.js App Router; sunucu bileşenleri varsayılan, etkileşim gerektiğinde istemci bileşeni.
 - UI → server action/route handler → doğrulama → servis katmanı → Supabase/AI sağlayıcısı.
 - AI SDK çağrısı yalnızca sunucuda yapılır.
-- Veri erişimi mümkün olduğunca kullanıcı oturumuna bağlı Supabase istemcisiyle yürür. `service_role` yalnızca gerçekten gerekli, dar kapsamlı sunucu işlemlerinde ve asla istemci tarafında değil.
+- Okuma, kullanıcı oturumuna bağlı Supabase istemcisiyle ve RLS altında yürür. `analyses`, `analysis_images` ve Storage yazımları yalnızca sunucuda, oturum ve sahiplik kontrolünden sonra secret anahtarla yapılır (K-01). Secret anahtar asla istemci tarafında kullanılmaz.
 - AI entegrasyonu `AIAnalysisProvider` benzeri arayüz arkasında tutulur; sağlayıcıya özel kod tek modülde kalır.
 - Zod şemaları hem giriş verisini hem AI çıktısını doğrular.
 
 ## Performans kararları
 
-- Fotoğraf boyutu ve adedi sınırlandırılır; yüklemeden önce istemci tarafında yeniden boyutlandırma/sıkıştırma opsiyoneldir, sunucu doğrulaması yine zorunludur.
+- Fotoğraf boyutu ve adedi sınırlandırılır; yüklemeden önce istemci tarafında uzun kenar ≤ 2048 px'e küçültme **zorunludur**, sunucu doğrulaması da zorunludur. Fotoğraflar tek tek route handler'a gönderilir; sunucu sınırı dosya başına 4 MB'tır (K-02).
 - Büyük görseller lazy-load edilir ve uygun boyutlarda sunulur.
-- AI analizi uzun sürebileceğinden durum (`pending`, `processing`, `completed`, `failed`) ile yönetilir; ilk sürümde basit istek-akışı seçilebilir. Zaman aşımı/işlem süresi sınırları belirlenir. İhtiyaç ölçülürse kuyruk sistemine geçilir.
+- AI analizi uzun sürebileceğinden durum (`draft`, `pending`, `processing`, `completed`, `failed`) ile yönetilir. MVP'de iş Next.js `after()` ile çalışır; süresi geçen kayıt `failed` sayılır ve "Tekrar dene" sunulur (K-03). İhtiyaç ölçülürse kuyruk sistemine geçilir.
 - Gereksiz realtime, global state ve ek paket kullanılmaz.
 - Cache yalnızca kullanıcıya özel olmayan ve güvenli şekilde cache edilebilen veriler için kullanılır.
 
@@ -70,6 +72,8 @@ Kullanıcı fotoğrafı telefonundan yükleyebilmeli; ancak başlangıçta Andro
 - AI çıktısı doğrulanır, HTML olarak render edilmez; modelin talimatları veya görsel içindeki metinler sistem kurallarını değiştiremez.
 
 ## Henüz sabitlenmeyen kararlar
+
+Tam ve güncel liste `docs/ACIK_KARARLAR.md` dosyasındadır. Teknolojiyle ilgili olanlar:
 
 - AI sağlayıcısı/modeli ve bir analiz başına tahmini maliyet
 - Fotoğraf başına çözünürlük/token sınırları

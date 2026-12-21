@@ -35,7 +35,7 @@ Ayrıntı: `docs/DORT_TEMEL_ILKE.md` → Bölüm 4. Hedef kullanıcı teknik bil
 - Fotoğraf seçiminde `accept="image/jpeg,image/png,image/webp"` kullan; kamera ve galeri gerçek cihazda denensin.
 
 ## Fotoğraf yükleme ve AI bekleme
-- Yükleme öncesi desteklenen formatlar, boyut sınırı, en fazla fotoğraf sayısı ve gizlilik açıklaması (“Fotoğraflarınız yalnızca size görünür, konum bilgisi silinir”) gösterilsin.
+- Yükleme öncesi desteklenen formatlar, boyut sınırı, en fazla fotoğraf sayısı ve gizlilik açıklaması (“Fotoğraflarınızı diğer kullanıcılar göremez, konum bilgisi silinir. Analiz için yurt dışında olabilecek bir yapay zekâ servisine gönderilir; plaka, yüz veya adres görünmemesine dikkat edin”) gösterilsin.
 - Dosya başına ilerleme, iptal, hata ve yeniden deneme durumu olsun.
 - AI analizinde tahmini süre ve adımlar gösterilsin; kullanıcı sayfadan ayrılabilsin, sonuç geçmişte görünsün.
 

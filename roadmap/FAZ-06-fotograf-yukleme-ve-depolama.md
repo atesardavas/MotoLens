@@ -9,10 +9,12 @@ Bu fazın amacı: fotoğraf yükleme ve depolama adımını kontrollü ve test e
 
 ## Yapılacaklar
 - [ ] Yeni analiz için en fazla 6 görsel seçimini uygula; sınırlar merkezi konfigürasyonda olsun.
-- [ ] JPEG, PNG, WebP kabul et; dosya başına 8 MB başlangıç sınırını uygula.
+- [ ] JPEG, PNG, WebP kabul et; tarayıcıda seçilen kaynak dosya ≤ 8 MB, sunucuya gelen küçültülmüş dosya ≤ 4 MB (K-02).
+- [ ] Fotoğrafları route handler'a tek tek gönder; Server Action kullanma.
 - [ ] Uzantıya güvenme; MIME ve dosya imzasını sunucuda kontrol et.
 - [ ] Dosya adını sunucu tarafında UUID ile üret; kullanıcı dosya adını path olarak kullanma.
 - [ ] Private bucket'a kullanıcı/analiz path yapısıyla yükle.
+- [ ] Yükleme ve fotoğraf silmeyi yalnızca `draft` durumundaki analizde kabul et.
 - [ ] Yükleme sırasında ilerleme, iptal, hata ve yeniden deneme durumlarını göster.
 - [ ] Silme işlemi DB kaydı ve Storage nesnesini tutarlı temizlesin.
 
@@ -31,18 +33,18 @@ Bu fazın amacı: fotoğraf yükleme ve depolama adımını kontrollü ve test e
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
 
 ### (i) Güvenlik
-- [ ] **Ana odak.** Sunucuda adet (≤ 6), boyut (≤ 8 MB), MIME ve dosya imzası kontrolü.
+- [ ] **Ana odak.** Sunucuda adet (≤ 6), boyut (≤ 4 MB), MIME ve dosya imzası kontrolü.
 - [ ] Görsel yeniden kodlansın ve **EXIF/GPS metadata silinsin**; dosya adı UUID.
 - [ ] Private bucket, ≤ 10 dk signed URL; başka kullanıcının dosyasını alma/silme negatif testi.
 - [ ] Kısmi başarısızlıkta DB ve Storage tutarlı kalsın (yetim dosya bırakma).
 
 ### (ii) Performans ve Hız
-- [ ] **Ana odak.** Yükleme öncesi istemci tarafında uzun kenar ≤ 2048 px'e küçültme.
-- [ ] Önizlemeler küçük boyutlu; tam boyut yalnızca gerektiğinde.
+- [ ] **Ana odak.** Yükleme öncesi istemci tarafında uzun kenar ≤ 2048 px'e küçültme (zorunlu).
+- [ ] Önizlemeler sunucuda üretilen küçük kopya olsun ve `unoptimized` gösterilsin; tam boyut yalnızca gerektiğinde.
 - [ ] Birden fazla dosya paralel ama sınırlı eşzamanlılıkla (örn. 2–3) yüklensin.
 
 ### (iii) Kullanıcı Deneyimi (UX)
-- [ ] **Ana odak.** Yükleme öncesi format, boyut, adet ve gizlilik açıklaması gösterilsin.
+- [ ] **Ana odak.** Yükleme öncesi format, boyut, adet ve gizlilik açıklaması gösterilsin; fotoğrafın AI servisine gönderileceği ve plaka/yüz/adres uyarısı yer alsın (K-05).
 - [ ] Dosya başına ilerleme, iptal, hata ve yeniden deneme; bir dosyanın hatası diğerlerini durdurmasın.
 - [ ] Mobilde kamera ve galeri seçimi gerçek cihazda denensin.
 

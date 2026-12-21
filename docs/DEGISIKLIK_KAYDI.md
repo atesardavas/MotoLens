@@ -1,5 +1,20 @@
 # Değişiklik Kaydı
 
+## 1.3 — 21.12.2026 · FAZ-00: proje analizi ve mimari
+- **Yeni:** `FAZ-DURUMU.md`, `docs/MIMARI_OZET.md`, `docs/TEHDIT_MODELI.md`, `docs/EKRANLAR_VE_AKISLAR.md`, `docs/KARAR_KAYITLARI.md`, `docs/ACIK_KARARLAR.md`, `docs/OKUL_SARTLARI.md`.
+- Kullanıcının onayladığı kararlar (K-01 – K-06) veri modeline, teknoloji kararlarına, kurallara ve faz dosyalarına işlendi.
+- Şifre sıfırlama FAZ-04'e, hesap silme FAZ-09'a eklendi.
+- Çelişkiler giderildi: `owner_id`, zorunlu küçültme, 4 MB sunucu sınırı, `draft` durumu, JS bütçesi ölçümü, `unoptimized` özel görseller, HttpOnly çerez ayarı, bileşik foreign key, ESLint 9, yeni Supabase anahtarları, `preload`.
+- Yükleme ekranındaki gizlilik metni düzeltildi: fotoğrafın AI servisine gönderildiği artık söyleniyor.
+
+### FAZ-00 denetim düzeltmesi (21.12.2026)
+- `main` birleştirildi; `PROJE_MAKALESI.md` (PR 1) yükleme sınırları, MVP listesi, gizlilik ve silme davranışı bakımından kararlara uyduruldu.
+- RLS anlatımı düzeltildi: `analyses`, `analysis_images` ve Storage yazımında RLS'in atlandığı ve yerine gelen korumalar yazıldı (K-01).
+- Onaylar kayda geçti: K-06, K-01'in Storage kapsamı, T-1 – T-5, hesap silerken şifre. Deneme yayını, test araçları ve CI, K-07 ile FAZ-01'e eklendi.
+- A-01 (5 Ocak 2027), A-04 ve A-05 kapandı. A-25 (e-posta doğrulama yöntemi), A-26 (küçültme sonrası 4 MB aşımı) ve A-27 (FAZ-12 teslime girecek mi) açıldı.
+- FAZ-09'a takılan kayıtların `failed` gösterilmesi eklendi; idempotency kuralı A-09 ile uyumlu yazıldı; FAZ-11 e-posta ayarı A-17'ye bağlandı.
+- README'ye şifre sıfırlama, hesap silme ve `PROJE_MAKALESI.md` eklendi.
+
 ## 1.2 — 15.12.2026 · Cursor'dan Claude Code'a geçiş
 - GitHub için `.gitignore` ve `.claude/rules/08-git-workflow.md` (faz dalları, commit mesaj biçimi, sır güvenliği) eklendi.
 - Projede artık Cursor kullanılmıyor; planlama, kodlama, test ve denetim **Claude Code** ile yapılıyor.

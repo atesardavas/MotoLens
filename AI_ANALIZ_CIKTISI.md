@@ -36,6 +36,8 @@ Bu dosya AI sağlayıcısından beklenen uygulama içi JSON sözleşmesini tanı
 }
 ```
 
+> **Açık kararlar:** `category` değerleri, `photo_index` başlangıcı (0/1) ve "motosiklet değil" durumu (A-14); `disclaimer` metninin AI yerine uygulamada sabit olması (A-15). Örnekteki değerler bu kararlar verilene kadar kesin değildir. Liste: `docs/ACIK_KARARLAR.md`.
+
 ## Doğrulama kuralları
 
 - `overall_risk`: `low | medium | high | insufficient_evidence`

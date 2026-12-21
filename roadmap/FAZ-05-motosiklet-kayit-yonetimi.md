@@ -30,7 +30,7 @@ Bu fazın amacı: motosiklet kayıt yönetimi adımını kontrollü ve test edil
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
 
 ### (i) Güvenlik
-- [ ] **Ana odak.** Oluşturma/düzenleme/silme işlemlerinde `user_id` her zaman oturumdan alınsın; istemciden gelen ID'ye güvenilmesin.
+- [ ] **Ana odak.** Oluşturma/düzenleme/silme işlemlerinde `owner_id` her zaman oturumdan alınsın; istemciden gelen ID'ye güvenilmesin.
 - [ ] Zod şeması: yıl, km, fiyat için alt/üst sınır; metin alanlarında uzunluk sınırı.
 - [ ] Negatif test: başka kullanıcının kayıt ID'siyle düzenleme/silme denemesi reddedilsin.
 - [ ] İlan URL'si sunucudan ziyaret edilmesin (SSRF/scraping yok).

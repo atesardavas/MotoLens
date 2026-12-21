@@ -51,7 +51,7 @@ Arayüz, kullanıcının fotoğraf eklemesine, analiz sürecinin durumunu takip 
 
 ### 5.2. Veri doğrulama ve fotoğraf yükleme
 
-Kullanıcı her analiz için başlangıçta en fazla altı fotoğraf yükleyebilir. Kabul edilen dosya biçimleri JPEG, PNG ve WebP; dosya başına başlangıç boyut sınırı 8 MB olarak belirlenmiştir. Bu sınırlar yapılandırılabilir başlangıç değerleridir.
+Kullanıcı her analiz için başlangıçta en fazla altı fotoğraf yükleyebilir. Kabul edilen dosya biçimleri JPEG, PNG ve WebP'dir. Kullanıcının seçtiği kaynak dosya en fazla 8 MB olabilir. Tarayıcı fotoğrafı yüklemeden önce küçültür; sunucu dosya başına en fazla 4 MB kabul eder. Bu sınırlar yapılandırılabilir başlangıç değerleridir.
 
 Yüklenen dosyalar sunucu tarafında tür ve boyut gibi kurallara göre doğrulanır. Uygun olmayan dosyalar analiz sürecine alınmaz ve kullanıcıya anlaşılır bir hata mesajı gösterilir. Fotoğraflar güvenli biçimde saklanır ve analiz isteğiyle ilişkilendirilir. Kullanıcıların yalnızca kendi kayıtlarına ve fotoğraflarına erişebilmesi temel erişim gereksinimidir.
 
@@ -85,14 +85,15 @@ Risk seviyesi düşük, orta, yüksek veya yetersiz kanıt olarak ifade edilebil
 **MVP kapsamında planlanan özellikler:**
 
 - Türkçe, mobil öncelikli ve responsive web arayüzü.
-- E-posta ile kayıt, giriş ve çıkış.
+- E-posta ile kayıt, giriş, çıkış ve şifre sıfırlama.
 - Kullanıcı profili ve kullanıcının kendi verilerini yönetebilmesi.
 - Motosiklet/scooter kaydı oluşturma, düzenleme ve silme.
 - Her analiz için başlangıçta en fazla altı fotoğraf yükleme.
-- JPEG, PNG ve WebP dosyalarının, dosya başına başlangıçta 8 MB sınırıyla kabul edilmesi.
+- JPEG, PNG ve WebP dosyalarının kabul edilmesi: kaynak dosya en fazla 8 MB, tarayıcıda küçültüldükten sonra sunucuya gelen dosya en fazla 4 MB.
 - Fotoğrafta gözlemlenebilen bulgulara dayalı AI raporu.
 - Düşük, orta, yüksek ve yetersiz kanıt risk seviyeleri.
 - Analiz geçmişi, hata durumlarının gösterilmesi ve kayıt silme.
+- Hesabın, bağlı kayıtlar ve fotoğraflarla birlikte silinmesi.
 - AI raporunun ekspertiz olmadığına ilişkin açık bilgilendirme.
 
 **İlk sürümün kapsamı dışında tutulanlar:**
@@ -122,6 +123,8 @@ Bu kazanımlar projenin hedefleridir; gerçek kullanım verileri ve test sonuçl
 
 MotoLens'te kullanıcı verilerinin varsayılan olarak özel olması temel ilkedir. Kullanıcı yalnızca kendi motosiklet kayıtlarına, fotoğraflarına ve raporlarına erişebilmelidir. Sunucu tarafında doğrulama yapılması, erişim kontrollerinin uygulanması, dosya yükleme sınırlarının denetlenmesi ve kullanıcıya kendi verilerini silme olanağı verilmesi bu yaklaşımın parçalarıdır.
 
+İlan fotoğraflarında plaka, yüz veya adres gibi kişisel bilgiler bulunabilir ve fotoğraflar analiz için yurt dışındaki bir AI servisine gidebilir. Bu durum kullanıcıya yüklemeden önce açıkça bildirilir. Geliştirme sürecinde yalnızca projeyi geliştirenin kendi fotoğrafları veya izinli fotoğraflar kullanılır. Gerçek kullanıcı kabul edilmeden önce Kişisel Verilerin Korunması Kanunu (KVKK) için uzman görüşü alınır.
+
 AI raporlarının sınırları da güvenli ve sorumlu kullanımın bir parçasıdır. Fotoğraftan kilometre doğrulanamaz; kilometre ve yıl bilgileri kullanıcının girdiği beyan olarak ele alınır. Motor içi aşınma, kompresyon, fren performansı, ABS, elektronik sistemler, şasi doğruluğu veya aracın genel mekanik güvenliği yalnızca fotoğraflardan kesin olarak belirlenemez. Bu konular raporda doğrulanmış sonuç gibi sunulmamalıdır.
 
 Bu nedenle MotoLens raporu ekspertiz raporu değildir ve profesyonel fiziksel incelemenin yerine geçmez. Kullanıcıya yalnızca fotoğraflarda görülebilen bulgular ve ayrıca kontrol edilmesi gereken noktalar hakkında destek sunar.
@@ -144,7 +147,7 @@ Bu maddeler geliştirme ve test sürecinde doğrulanması gereken kabul hedefler
 
 Projenin ilk pazarı Türkiye, ilk dili Türkçe ve ilk platformu PWA özellikli web uygulaması olarak belirlenmiştir. Fiyat para birimi varsayılan olarak TRY düşünülebilir; ancak fiyat bilgisi AI analizinin doğruluğunu belirleyen bir veri olarak kullanılmaz. Çoklu dil desteği sonraki sürümlerde ele alınabilecek bir konudur.
 
-AI sağlayıcısının değiştirilebilir bir servis adaptörü üzerinden bağlanması planlanmaktadır. Kullanılacak model ve maliyet/kalite dengesi ilgili geliştirme aşamasında araştırılıp doğrulanacaktır. Fotoğraf ve kişisel verilerin saklama süreleri ile silme davranışı ise uygulama yayınlanmadan önce kesinleştirilmesi gereken kararlardır.
+AI sağlayıcısının değiştirilebilir bir servis adaptörü üzerinden bağlanması planlanmaktadır. Kullanılacak model ve maliyet/kalite dengesi ilgili geliştirme aşamasında araştırılıp doğrulanacaktır. Silme davranışı belirlenmiştir: kullanıcı bir analizi veya hesabını sildiğinde önce fotoğraf dosyaları, ardından ilgili kayıtlar veya hesap silinir. Fotoğraflar silinemezse kayıt ya da hesap da silinmez ve kullanıcı işlemi yeniden deneyebilir. Hesap silmeden önce şifre yeniden istenir. Fotoğraf ve kişisel verilerin saklama süreleri ise uygulama yayınlanmadan önce kesinleştirilmesi gereken açık bir karardır.
 
 ## 11. Sonuç
 

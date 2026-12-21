@@ -25,6 +25,17 @@ Bu eşikler Google'ın Core Web Vitals rehberindeki “iyi” değerleridir. Yen
 - AI analizinin sağlayıcı yanıt süresi sayfa yükleme metriğine karıştırılmaz. Analiz başlatma, bekleme ve tamamlanma süreleri ayrı ölçülür.
 - Büyük görseller uygun boyutta sunulur; sayfalama/liste limiti uygulanır; gereksiz istemci JavaScript'i ve bağımlılıklar azaltılır.
 
+### İlk yükleme JS ölçümü (≤ 170 KB, gzip)
+
+Next.js 16, `next build` çıktısından `First Load JS` bilgisini kaldırdı. Bu yüzden değer tarayıcının gerçekten indirdiği dosyalardan ölçülür:
+
+1. `npm run build` ve `npm run start` ile üretim derlemesi açılır (geliştirme sunucusunda ölçülmez).
+2. Sayfa, önbellek boşken Lighthouse mobil profiliyle açılır.
+3. Lighthouse JSON raporundaki `network-requests` listesinde türü `Script` olan isteklerin `transferSize` değerleri toplanır.
+4. Sonuç bayt/1024 ile KB'ye çevrilir. Route, commit, tarih ve araç sürümüyle yazılır.
+
+Hızlı kontrol için Chrome DevTools → Network → JS filtresi, "Disable cache" açıkken aynı toplamı gösterir. Lighthouse sürümünde bu alan yoksa DevTools değeri kullanılır ve bu durum yazılır. Yöntem FAZ-01'de ilk kez denenecektir.
+
 ## UI/UX hedefleri
 
 - Mobil öncelikli tasarım; 360 px genişlikte yatay kaydırma olmaması.
@@ -33,7 +44,7 @@ Bu eşikler Google'ın Core Web Vitals rehberindeki “iyi” değerleridir. Yen
 - Her veri akışında loading, empty, error, success ve disabled durumları.
 - Risk düzeyleri yalnızca renkle anlatılmaz; metin ve/veya ikonla da belirtilir.
 - Metin ve arka plan kontrastı, semantik yapı ve klavye erişimi WCAG 2.2 AA doğrultusunda kontrol edilir.
-- Fotoğraf yüklemede desteklenen formatlar, dosya boyutu ve gizlilik bilgisi kullanıcıya önceden gösterilir.
+- Fotoğraf yüklemede desteklenen formatlar, dosya boyutu ve gizlilik bilgisi (AI servisine gönderim dahil) kullanıcıya önceden gösterilir.
 - AI raporunda bulgu, kanıt fotoğrafı, güven düzeyi ve “fotoğraftan değerlendirilemez” ayrımı açıkça görünür.
 
 ## Raporlama şablonu

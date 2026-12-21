@@ -1,0 +1,128 @@
+# Karar Kayıtları
+
+Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse eski kayıt silinmez; altına tarihli bir güncelleme yazılır. Henüz verilmemiş kararlar `docs/ACIK_KARARLAR.md` dosyasındadır.
+
+**Karar tarihi:** 21.12.2026 (FAZ-00). Kullanıcı şunları açıkça onayladı: K-01 – K-05 (FAZ-00 başlangıç mesajı); K-06, K-01'in Storage'ı da kapsaması, T-1 – T-5, hesap silerken şifrenin yeniden istenmesi ve K-07 (FAZ-00 denetim düzeltmesi mesajı).
+
+---
+
+## K-01 — Analiz kayıtları kullanıcıya salt okunur
+
+**Karar:** Kullanıcı `analyses` ve `analysis_images` tablolarında yalnızca kendi satırlarını **okuyabilir**. Ekleme, güncelleme ve silme yalnızca sunucuda, oturum ve sahiplik kontrolünden sonra yapılır. Storage için de aynısı geçerlidir: kullanıcı kendi dosyasını okuyabilir, doğrudan yazamaz ve silemez.
+
+**Neden:** Supabase'in publishable (herkese açık) anahtarı gizli değildir. Kullanıcı bu anahtar ve kendi oturumuyla veritabanına uygulamayı atlayarak istek gönderebilir. Güncelleme izni olsaydı kendi raporuna sahte bir AI sonucu yazabilir ya da dosya kontrollerinden geçmemiş bir dosyayı Storage'a koyabilirdi.
+
+**Nasıl:**
+- RLS (Row Level Security: satır düzeyinde erişim kuralı) ile yalnızca `select` policy yazılır. Ayrıca `anon` ve `authenticated` rollerinden `insert`, `update`, `delete` yetkileri kaldırılır.
+- Yazma işlemleri, Supabase secret anahtarını kullanan tek bir `server-only` modülden geçer.
+
+**Bedeli:** Secret anahtar RLS'i atlar. Yani bu tablolarda **yazma** sırasında RLS ikinci savunma katmanı değildir. Yerine şunlar gelir: serviste zorunlu sahiplik kontrolü, bileşik foreign key (K-06) ve her yazma işlemi için negatif test.
+
+**Uygulanacağı faz:** 03 (policy), 06 ve 07 (yazma servisleri), 09 (silme).
+
+## K-02 — Fotoğraf yükleme yolu ve sınırları
+
+**Karar:**
+1. Fotoğraf tarayıcıda uzun kenarı ≤ 2048 px olacak şekilde küçültülür. Bu adım **zorunludur**.
+2. Fotoğraflar bir route handler'a (sunucudaki API adresi) **tek tek** gönderilir. Server Action kullanılmaz.
+3. Sunucu, dosya başına en fazla **4 MB** (4.194.304 bayt) kabul eder.
+
+| Sınır | Değer | Nerede | Amacı |
+|---|---:|---|---|
+| Kullanıcının seçtiği kaynak dosya | ≤ 8 MB | Tarayıcı | Yalnızca UX; güvenlik kontrolü sayılmaz |
+| Sunucuya gelen, küçültülmüş dosya | ≤ 4 MB | Sunucu | Asıl güvenlik sınırı |
+| Fotoğraf adedi | ≤ 6 | Tarayıcı ve sunucu | Maliyet ve kötüye kullanım |
+
+**Neden:** Vercel fonksiyonu varsayılan olarak 4,5 MB'tan büyük isteği `413` hatasıyla reddeder. Server Action'ın varsayılan sınırı 1 MB'tır. Sunucuda 8 MB kabul etme planı yerel ortamda çalışır, yayında çalışmazdı.
+
+**Not:** Vercel 20 MiB'a kadar isteği "Public Beta" olarak sunuyor; ek ayar ve 4 GB bellekli fonksiyon istiyor. Beta olduğu için MVP bu özelliğe dayanmaz.
+
+**Uygulanacağı faz:** 06.
+
+## K-03 — AI işi MVP'de `after()` ile çalışır
+
+**Karar:** Analiz isteği hemen yanıt döner. AI çağrısı Next.js `after()` ile, yanıt gönderildikten sonra aynı fonksiyonda sürer. Kuyruk sistemi MVP sonrasına kalır.
+
+**Risk:** Next.js belgesi `after()` için "best-effort" der: iş yeniden denenmez, süre dolarsa veya sunucu durursa kesilir. Bu durumda kayıt sonsuza kadar `processing` kalabilir.
+
+**Telafi:** Süresi geçen `processing` kaydı `failed` sayılır ve kullanıcıya "Tekrar dene" sunulur. Ayrıntı: `docs/MIMARI_OZET.md` → Bölüm 4.
+
+**Uygulanacağı faz:** 07 (durum mantığı), 09 (geçmişte gösterim).
+
+## K-04 — Şifre sıfırlama ve hesap silme MVP'ye girdi
+
+**Karar:** Şifre sıfırlama FAZ-04'e, hesap silme (DB + Storage) FAZ-09'a eklendi.
+
+**Neden:** Şifresini unutan kullanıcı hesabına dönemezdi. Hesap silme, `PROJE_BILGISI.md`'deki "kullanıcı verisini silebilir" ilkesinin ve KVKK hazırlığının gereğidir.
+
+**Hesap silme sırası:** Önce kullanıcıdan şifresi yeniden istenir; yanlışsa hiçbir şey silinmez. Sonra Storage dosyaları Storage API ile silinir, ardından Auth kullanıcısı silinir ve DB kayıtları cascade (zincirleme silme) ile temizlenir. Dosyalar silinemezse hesap silinmez; kullanıcı yeniden deneyebilir. Supabase, Storage'da dosyası olan kullanıcının silinemeyebileceğini belirtiyor.
+
+## K-05 — Fotoğraf gizliliği ve yurt dışına aktarım
+
+**Karar:**
+- FAZ-07'de yalnızca kullanıcının **kendi** veya **izinli** fotoğrafları kullanılır. İlan sitelerinden izinsiz fotoğraf alınmaz.
+- Fotoğraflarda plaka, yüz veya adres olabilir ve fotoğraflar yurt dışındaki bir AI servisine gidebilir. Bu bilgi yüklemeden önce kullanıcıya açıkça yazılır.
+- Gerçek kullanıcı kabul edilmeden önce KVKK (Kişisel Verilerin Korunması Kanunu) için uzman görüşü alınır.
+
+**Uygulanacağı faz:** 06 (yükleme ekranı metni), 07 (sağlayıcı seçimi ve test fotoğrafları), 11 (uzman görüşü).
+
+## K-06 — Belgelerdeki çelişkilerin çözümü
+
+| Konu | Eski durum | Karar |
+|---|---|---|
+| Sahip sütunu | `owner_id` ve `user_id` karışık | Her yerde `owner_id` |
+| Küçültme | Bir belgede opsiyonel, diğerinde zorunlu | Zorunlu (K-02) |
+| JS bütçesi ölçümü | `next build` çıktısı | Next.js 16 bu bilgiyi kaldırdı. Yeni yöntem: `docs/PERFORMANS_VE_UX_HEDEFLERI.md` → "İlk yükleme JS ölçümü" |
+| Özel fotoğraf gösterimi | `next/image` optimizasyonu | `unoptimized` + sunucuda üretilen küçük önizleme. Optimize edilen kopya varsayılan 4 saat önbellekte kalırdı; signed URL ise en fazla 10 dakika yaşar |
+| Oturum çerezi | Kural `HttpOnly` istiyor, `@supabase/ssr` varsayılanı `httpOnly: false` | `cookieOptions` ile `httpOnly: true` ve üretimde `secure: true` ayarlanır |
+| Sahiplik tutarlılığı | "Policy basit olsun" ile "ilişki de kontrol edilsin" | Policy basit kalır. İlişkiyi bileşik foreign key (iki sütunlu bağ) korur: `(analysis_id, owner_id)` ve `(motorcycle_id, owner_id)` |
+| Analiz durumu | Fotoğraf yüklenirken geçerli durum yok | `draft` (taslak) eklendi |
+| ESLint | Sürüm sabit değil | **9.x**. `eslint-plugin-jsx-a11y` 6.10.2 en fazla ESLint 9'u destekliyor. Risk: `docs/ACIK_KARARLAR.md` → A-21 |
+| Supabase anahtarları | `anon` / `service_role` | Publishable (`sb_publishable_…`) / secret (`sb_secret_…`) |
+| LCP görseli | `priority` | `preload` (Next.js 16'da `priority` eskidi) |
+
+## K-07 — Deneme yayını, test araçları ve CI FAZ-01'de
+
+**Karar:**
+- Vercel'e ilk deneme yayını FAZ-01'in sonunda yapılır (A-04). Üretim yayını FAZ-11'de kalır.
+- Vitest ve Playwright kurulumu ile CI (her push'ta GitHub'ın kontrolleri otomatik çalıştırması) FAZ-01'e eklenir (A-05).
+
+**Neden:** Yayın sorunları erken görülür. FAZ-02 Playwright ekran görüntüsü, FAZ-03 erişim testi ister; kurulum daha önce hiçbir fazda yazmıyordu.
+
+**Sınır:** Deneme yayınında gizli anahtar, gerçek kullanıcı verisi ve gerçek kullanıcı bulunmaz (K-05).
+
+---
+
+## Bu kararlardan türeyen ayrıntılar
+
+Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.
+
+| No | Ayrıntı | Dayanağı |
+|---|---|---|
+| T-1 | 8 MB, kaynak dosya sınırı olarak kaldı. Sunucuya ulaşan dosya 4 MB ile sınırlı | K-02'de netleştirilmesi istendi |
+| T-2 | Yalnızca `processing` değil, takılı kalan `pending` kaydı da `failed` sayılır | `after()` hiç başlamazsa kayıt `pending` kalır (K-03) |
+| T-3 | MVP'de tarayıcıda Supabase istemcisi kullanılmaz; veriye sunucudan erişilir | `HttpOnly` çerezi tarayıcıdaki JavaScript okuyamaz (K-06) |
+| T-4 | "Fotoğraflarınız yalnızca size görünür" metni değiştirildi; AI servisine gönderildiği eklendi | K-05: eski metin yanıltıcı olurdu |
+| T-5 | Fotoğraf ekleme ve silme yalnızca `draft` durumunda yapılır | Analiz edilen fotoğraflar rapordan sonra değişmemeli |
+
+## Doğrulama kaynakları (21.12.2026)
+
+**Doğrudan incelenen resmi paketler** (geçici klasörde okundu, projeye kurulmadı):
+
+| Bilgi | Kaynak |
+|---|---|
+| `First Load JS` kaldırıldı, `priority` eskidi, görsel önbelleği 4 saat, `after()` best-effort, Server Action sınırı 1 MB | `next@16.5.3` paketinin içindeki resmi belgeler (`dist/docs`) |
+| Varsayılan `httpOnly: false` | `@supabase/ssr@0.12.7` → `dist/main/utils/constants.js` |
+| jsx-a11y en fazla ESLint 9; `eslint-config-next` TypeScript `<6.1.0` istiyor | npm kayıtlarındaki `peerDependencies` |
+
+**Arama ile doğrulananlar.** Bu ortamın ağ izni `supabase.com`, `vercel.com` ve `eslint.org` sayfalarını doğrudan açmaya yetmedi. Bilgiler bu resmi sitelerin arama sonuçlarından alındı; ilgili fazda sayfa açılarak yeniden kontrol edilmelidir.
+
+| Bilgi | Kaynak |
+|---|---|
+| Eski Supabase anahtarları 2027 başında kaldırılıyor, kesin gün yok; yeni projelerde `anon`/`service_role` sunulmuyor | https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys |
+| Vercel istek sınırı 4,5 MB (20 MiB beta); Hobby planında en fazla 300 sn | https://vercel.com/docs/functions/limitations |
+| Node.js 26 Vercel'de varsayılan sürüm | https://vercel.com/docs/functions/runtimes/node-js/node-js-versions |
+| ESLint 9 desteği 06.08.2026'da bitti | https://eslint.org/version-support/ |
+| Supabase'in hazır e-posta servisi saatte 2 mesaj ve yalnızca ekip adresleri | https://supabase.com/docs/guides/auth/auth-smtp |
+| Dosyalar Storage API ile silinmeli | https://supabase.com/docs/guides/storage/management/delete-objects |
+| `*.vercel.app` adreslerinde otomatik sertifika | https://vercel.com/docs/security/encryption |
