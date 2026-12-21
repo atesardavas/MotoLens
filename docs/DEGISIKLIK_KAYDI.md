@@ -1,5 +1,12 @@
 # Değişiklik Kaydı
 
+## 1.5 — 21.12.2026 · FAZ-02: UI/UX ve tasarım sistemi
+- Tasarım tokenları, Barlow yazı ailesi, logo ve motosiklet çizimi eklendi; `docs/UI_UX_NOTES.md` yeniden yazıldı.
+- Temel bileşenler, menüler ve ekran iskeletleri (ana sayfa, giriş, kayıt, panel, analizler, yeni analiz, durum, rapor, profil) eklendi. Veri `src/mocks/` içindedir ve ekranda mock olarak yazar.
+- `global-error.tsx`, kontrast testi, ekran durumu testleri ve `npm run test:visual` eklendi.
+- `@base-ui/react` kaldırıldı; JS 151–156 KB, font 77,8 KB ölçüldü.
+- A-30 (form paketi) ve A-31 (şifre uzunluğu) açıldı.
+
 ## 1.4 — 21.12.2026 · FAZ-01: proje kurulumu ve temel altyapı
 - Next.js, TypeScript strict, Tailwind ve shadcn/ui kuruldu; sürümler `TEKNOLOJI_KARARLARI.md`'ye yazıldı.
 - Güvenlik başlıkları, hata ve bulunamadı sayfaları, Vitest/Playwright testleri ve GitHub Actions eklendi.

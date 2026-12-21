@@ -70,3 +70,26 @@ Her ölçüm raporunda şu bilgiler bulunmalıdır: tarih, commit/sürüm, test 
 - JS'in dağılımı: shadcn/ui eklenmeden önce aynı sayfa 147,7 KB idi (`62a83b1`). Fark (yaklaşık 10,5 KB) hata sayfasındaki ortak `Button` ve sınıf birleştirme kodudur; `error.tsx` her sayfayla birlikte iner.
 - Bütçeye kalan pay yaklaşık 12 KB'dır → `docs/ACIK_KARARLAR.md` A-29.
 - Font dosyaları (`latin` + `latin-ext`, değişken ağırlık) toplam 131,5 KB'dır. Font seçimi kesinleşirken FAZ-02'de yeniden bakılmalıdır.
+
+### FAZ-02 ölçümü — `/`, `/giris`, rapor ekranı
+
+- **Tarih / commit:** 21.12.2026 / Lighthouse `b6e6a7e`; JS toplamı ayrıca `ca253bf` ile yeniden ölçüldü
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, mobil, 4 kat yavaş işlemci, "simulate" ağ, yerel üretim derlemesi)
+
+| Route | Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Font | Accessibility |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `/` | 1 | 97 | 0,77 sn | 0 | 195 ms | 151,0 KB | 77,8 KB | 100 |
+| `/` | 2 | 98 | 0,76 sn | 0 | 157 ms | 151,0 KB | 77,8 KB | 100 |
+| `/` | 3 | 98 | 0,76 sn | 0 | 173 ms | 151,0 KB | 77,8 KB | 100 |
+| `/giris` | 1 | 99 | 0,76 sn | 0 | 121 ms | 156,0 KB | 77,8 KB | 100 |
+| `/giris` | 2 | 96 | 0,76 sn | 0 | 210 ms | 156,0 KB | 77,8 KB | 100 |
+| `/giris` | 3 | 96 | 0,76 sn | 0 | 230 ms | 156,0 KB | 77,8 KB | 100 |
+| `/analizler/ornek-rapor` | 1 | 99 | 0,76 sn | 0 | 127 ms | 151,3 KB | 77,8 KB | 100 |
+| `/analizler/ornek-rapor` | 2 | 98 | 0,77 sn | 0 | 165 ms | 151,3 KB | 77,8 KB | 100 |
+| `/analizler/ornek-rapor` | 3 | 98 | 0,80 sn | 0 | 165 ms | 151,3 KB | 77,8 KB | 100 |
+
+**Bütün sayfaların JS toplamı** (`ca253bf`; Lighthouse değil, Playwright ile boş önbellekte ağdan): `/` 151,1 · `/panel`, `/analizler`, durum ve rapor 151,5 · `/analizler/yeni` 154,3 · `/profil` 154,5 · 404 sayfası 155,4 · `/giris`, `/kayit` 156,2 KB. Hepsi 170 KB sınırının altında; en dar pay 13,8 KB.
+
+- **Darboğaz ve düzeltme:** İlk sürümde sayfalar 162–166 KB idi. Sınıf birleştirme paketi (`cn`), hata sayfasındaki buton yüzünden her sayfayla iniyordu. Buton onu artık çağırmıyor; yaklaşık 11 KB düştü. Font 131,5 KB'tan 77,8 KB'a indi (Inter yerine Barlow, üç dosya ağırlığı).
+- `global-error.tsx` eklemenin maliyeti yaklaşık 0,1 KB ölçüldü.
+- Bunlar laboratuvar değerleridir. INP ölçülmedi. Sayfalarda gerçek fotoğraf ve veritabanı sorgusu yok; FAZ-08 ve FAZ-10'da yeniden ölçülmeli.

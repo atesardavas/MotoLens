@@ -182,6 +182,7 @@ Tarayıcıda http://localhost:3000 açılır. Durdurmak için terminalde `Ctrl +
 | `npm run typecheck` | TypeScript tip kontrolü |
 | `npm test` | Birim testleri (Vitest) |
 | `npm run test:e2e` | Derler ve gerçek tarayıcıda dener (Playwright) |
+| `npm run test:visual` | Ana ekranların 360 / 768 / 1280 px görüntüsünü `tests/visual/ekranlar/` içine kaydeder |
 | `npm run build` / `npm run start` | Yayın sürümünü derler / açar |
 
 Playwright'ı bilgisayarında ilk kez çalıştırmadan önce tarayıcısını bir kez kur:
@@ -197,9 +198,8 @@ Aynı kontroller her push ve Pull Request'te GitHub Actions'ta kendiliğinden ç
 | Paket | Neden? | Tarayıcıya iner mi? |
 |---|---|---|
 | `next`, `react`, `react-dom` | Uygulamanın çatısı | Evet (yaklaşık 148 KB, gzip) |
-| `@base-ui/react` | shadcn/ui bileşenlerinin erişilebilir temeli | Yalnızca kullanılan parça |
-| `class-variance-authority`, `cn` | shadcn/ui'da varyant ve sınıf birleştirme; `cn` shadcn'in resmi paketi | Evet (Base UI parçasıyla birlikte yaklaşık 10,5 KB) |
-| `lucide-react` | Kararlaştırılan tek ikon seti; henüz ikon kullanılmıyor | Şu an hayır |
+| `class-variance-authority`, `cn` | shadcn/ui'da varyant ve sınıf birleştirme; `cn` shadcn'in resmi paketi | `class-variance-authority` evet; `cn` yalnızca sunucuda (tarayıcıya inseydi yaklaşık 11 KB) |
+| `lucide-react` | Kararlaştırılan tek ikon seti | Yalnızca istemci bileşenindeki ikonlar; diğerleri hazır SVG olarak gelir |
 | `server-only` | Sunucu kodunun tarayıcıya sızmasını derlemede engeller | Hayır |
 | `tailwindcss`, `@tailwindcss/turbopack`, `tw-animate-css`, `shadcn` | Stil üretimi; `shadcn` ortak CSS'i ve bileşen ekleme aracını sağlar | Yalnızca üretilen CSS |
 | `typescript`, `@types/*` | Tip kontrolü | Hayır |
