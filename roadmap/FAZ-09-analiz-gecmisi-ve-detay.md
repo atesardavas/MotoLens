@@ -13,6 +13,7 @@ Bu fazın amacı: analiz geçmişi ve detay adımını kontrollü ve test edileb
 - [ ] Rapor detayına erişim ekle.
 - [ ] Başarısız analizler için durum ve tekrar deneme akışı sun.
 - [ ] Kullanıcının analizini silmesini ve ilişkili fotoğrafların temizlenmesini sağla.
+- [ ] Hesap silmeyi ekle: önce Storage fotoğrafları, sonra hesap ve bağlı DB kayıtları (K-04).
 - [ ] Boş geçmiş, yükleniyor ve hata durumlarını ele al.
 
 ## Üretilecek çıktılar
@@ -23,8 +24,9 @@ Bu fazın amacı: analiz geçmişi ve detay adımını kontrollü ve test edileb
 ## Kabul kriterleri
 - [ ] Kullanıcı yalnızca kendi analizlerini listeler ve açar.
 - [ ] Silinen analiz yeniden görüntülenemez; ilişkili dosyalar da temizlenir.
+- [ ] Hesap silindiğinde kullanıcının DB kayıtları ve Storage dosyaları kalmaz; dosya silinemezse hesap silinmez ve tekrar denenebilir.
 - [ ] Büyük geçmişte sorgu sayfalama/limit kullanır.
-- [ ] Pending/processing/failed durumları kullanıcıya anlaşılırdır.
+- [ ] Draft/pending/processing/failed durumları kullanıcıya anlaşılırdır.
 
 ## 4 Temel İlke Kontrolü (bu faza özel)
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
@@ -32,6 +34,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 ### (i) Güvenlik
 - [ ] **Ana odak.** Kullanıcı yalnızca kendi analizlerini listeler/açar/siler (negatif test).
 - [ ] Silme: DB kaydı + Storage nesneleri birlikte; hata durumunda telafi ve tekrar deneme; silinen veri tekrar görünmez.
+- [ ] Hesap silme yalnızca oturum sahibinin kendi hesabında çalışır; şifre yeniden istenir (negatif test).
 
 ### (ii) Performans ve Hız
 - [ ] **Ana odak.** Geçmiş listesi sayfalı (≤ 20), yalnızca gereken sütunlar, `created_at` indeksli.

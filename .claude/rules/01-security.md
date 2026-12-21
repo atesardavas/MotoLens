@@ -9,12 +9,13 @@ Ayrıntı ve gerekçe: `docs/DORT_TEMEL_ILKE.md` → Bölüm 2. Bu dosyadaki hi�
 - UI'da butonu saklamak yetkilendirme değildir. Sahiplik hem servis katmanında hem Supabase RLS'te kontrol edilir (derinlemesine savunma).
 - İstemciden gelen `userId` / `ownerId` değerine güvenme; kullanıcı kimliğini her zaman sunucudaki oturumdan al.
 - Kullanıcı verisi tablolarında RLS varsayılan açık olmalı; policy olmadan tabloyu uygulamaya açma.
+- `analyses`, `analysis_images` ve Storage kullanıcıya **salt okunur**. Yazma ve silme yalnızca sunucuda, oturum ve sahiplik kontrolünden sonra yapılır. Bu yol RLS'i atladığı için her yazma işlemine negatif test zorunludur (`docs/KARAR_KAYITLARI.md` K-01).
 - Giriş/kayıt hata mesajları e-postanın kayıtlı olup olmadığını ele vermemeli (hesap tespiti/enumeration).
 - Giriş sonrası yönlendirme (`?next=`) yalnızca uygulama içi göreli yolları kabul etsin (açık yönlendirme / open redirect engeli).
-- Oturum çerezleri Supabase SSR yardımcılarıyla `HttpOnly`, `Secure`, `SameSite=Lax` olarak yönetilir; token'ı `localStorage`'a yazma.
+- Oturum çerezleri Supabase SSR yardımcılarıyla `HttpOnly`, `Secure`, `SameSite=Lax` olarak yönetilir (`@supabase/ssr` varsayılanı `httpOnly: false`; `cookieOptions` ile açıkça ayarla); token'ı `localStorage`'a yazma.
 
 ## Sır yönetimi
-- Gizli anahtarları, erişim tokenlarını ve `service_role` key'i asla istemci koduna, `NEXT_PUBLIC_*` değişkenine, commit'e veya loga koyma.
+- Gizli anahtarları, erişim tokenlarını ve Supabase secret anahtarını (eski adıyla `service_role`) asla istemci koduna, `NEXT_PUBLIC_*` değişkenine, commit'e veya loga koyma.
 - Sır kullanan modüllerin başına `import "server-only"` ekle.
 - `.env.local` ve benzerleri `.gitignore` içinde olmalı; `.env.example` yalnızca değişken adlarını içerir.
 - Build sonrası istemci paketinde sır taraması yap (anahtar ön ekleri için `grep`).
@@ -25,7 +26,7 @@ Ayrıntı ve gerekçe: `docs/DORT_TEMEL_ILKE.md` → Bölüm 2. Bu dosyadaki hi�
 - İlan URL'sini sunucudan ziyaret etme (SSRF ve scraping riski).
 
 ## Dosya yükleme
-- Adet (≤ 6), boyut (≤ 8 MB), MIME **ve dosya imzası (magic bytes)** kontrolü yap; uzantıya tek başına güvenme.
+- Sunucuda adet (≤ 6), boyut (≤ 4 MB; tarayıcıda seçilen kaynak ≤ 8 MB), MIME **ve dosya imzası (magic bytes)** kontrolü yap; uzantıya tek başına güvenme.
 - Görseli yeniden kodla ve **EXIF/GPS dahil tüm metadata'yı sil** (konum gizliliği).
 - Dosya adı sunucuda UUID olarak üretilir; storage path `userId/analysisId/uuid.ext` biçimindedir ama erişim path'e değil policy'ye dayanır.
 - Bucket private; signed URL süresi ≤ 10 dakika. Kalıcı public URL kullanma.

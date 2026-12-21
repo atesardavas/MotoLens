@@ -31,8 +31,8 @@ Sıra bir ilkenin “daha az önemli” olduğu anlamına gelmez. Bir fazın kap
 ### Zorunlu ilkeler
 1. **Kimlik ve sahiplik:** Her server action/route handler bir genel API uç noktası (public endpoint) gibi ele alınır. Her istekte oturum, Zod doğrulaması ve kayıt sahipliği kontrol edilir. Arayüzde butonu gizlemek yetkilendirme sayılmaz.
 2. **Derinlemesine savunma:** Sahiplik hem servis katmanında hem Supabase RLS politikalarında kontrol edilir. Birinin atlanması diğerinin yakalamasıyla telafi edilir.
-3. **Sırlar:** `service_role`, AI API anahtarı ve benzerleri yalnızca server-only modüllerdedir. `NEXT_PUBLIC_` ön eki taşımaz, commit edilmez, loglanmaz.
-4. **Dosya güvenliği:** Adet ≤ 6, boyut ≤ 8 MB, MIME türü ve dosya imzası (magic bytes) kontrol edilir. Görsel yeniden kodlanır (re-encode). **EXIF/GPS konum verisi silinir.** Dosya adı UUID olur. Bucket private, signed URL süresi ≤ 10 dakikadır.
+3. **Sırlar:** Supabase secret anahtarı, AI API anahtarı ve benzerleri yalnızca server-only modüllerdedir. `NEXT_PUBLIC_` ön eki taşımaz, commit edilmez, loglanmaz.
+4. **Dosya güvenliği:** Adet ≤ 6, sunucuya gelen dosya ≤ 4 MB (kullanıcının seçtiği kaynak ≤ 8 MB, tarayıcıda küçültülür), MIME türü ve dosya imzası (magic bytes) kontrol edilir. Görsel yeniden kodlanır (re-encode). **EXIF/GPS konum verisi silinir.** Dosya adı UUID olur. Bucket private, signed URL süresi ≤ 10 dakikadır.
 5. **AI güvenliği:** Fotoğraftaki yazılar dahil hiçbir içerik sistem talimatını değiştiremez (prompt injection). Çıktı Zod ile doğrulanır, HTML olarak render edilmez. Analiz kullanıcı başına sınırlıdır (rate limit ve maliyet sınırı).
 6. **Web güvenliği:** CSP, HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` ve `frame-ancestors 'none'` başlıkları kullanılır. Giriş sonrası yönlendirmede açık yönlendirme (open redirect) engellenir. Hata mesajları bir e-postanın kayıtlı olup olmadığını ele vermez.
 7. **Bağımlılıklar:** Lock dosyası commit edilir. `npm audit` çalıştırılır. Next.js'in aylık güvenlik sürümleri takip edilir.
@@ -58,17 +58,17 @@ Sıra bir ilkenin “daha az önemli” olduğu anlamına gelmez. Bir fazın kap
 | INP | ≤ 200 ms | Saha verisi varsa; yoksa TBT ayrıca raporlanır |
 | CLS | ≤ 0,1 | Lighthouse |
 | Lighthouse Performance (AI dışı sayfalar, mobil) | ≥ 85 | Proje içi hedef |
-| Route başına ilk yükleme JS (gzip) | ≤ 170 KB | `next build` çıktısı; aşılırsa gerekçe yazılır |
+| Route başına ilk yükleme JS (gzip) | ≤ 170 KB | Üretim derlemesinde ağdan inen JS toplamı (yöntem: `docs/PERFORMANS_VE_UX_HEDEFLERI.md`); aşılırsa gerekçe yazılır |
 | Liste sayfası DB sorgusu | ≤ 3 sorgu, en fazla 20 kayıt | Kod incelemesi / log |
-| Yüklemeden önce görsel boyutu | Uzun kenar ≤ 2048 px | İstemci tarafında küçültme + sunucu doğrulaması |
+| Yüklemeden önce görsel boyutu | Uzun kenar ≤ 2048 px | İstemci tarafında zorunlu küçültme + sunucu doğrulaması (≤ 4 MB) |
 | Analiz başlatma yanıtı | ≤ 1 sn (AI süresi hariç) | Sunucu zamanlaması |
 
 ### Zorunlu ilkeler
 1. Varsayılan olarak **sunucu bileşeni** kullanılır; `use client` yalnızca etkileşim gereken en küçük bileşende yer alır.
 2. **Şelale (waterfall) sorgu** yazılmaz: Bağımsız veriler `Promise.all` ile paralel çekilir. Sadece gerekli sütunlar seçilir. Sık filtrelenen sütunlarda indeks bulunur.
-3. Görseller `next/image` ile, doğru `sizes` değeriyle sunulur. LCP görseline `priority` verilir, diğerleri lazy yüklenir. Fontlar `next/font` ile yüklenir.
+3. Görseller `next/image` ile, doğru `sizes` değeriyle sunulur. LCP görseline `preload` verilir, diğerleri lazy yüklenir. Özel kullanıcı fotoğrafları `unoptimized` ve sunucuda üretilen küçük önizlemeyle gösterilir. Fontlar `next/font` ile yüklenir.
 4. Ağır bileşenler (rapor görseli büyütme vb.) `dynamic import` ile bölünür. Üçüncü taraf script eklenmez.
-5. **AI uzun işlemi:** Durum `pending → processing → completed/failed` olarak tutulur. İstemci akıllı aralıkla (artan bekleme, en fazla ~10 sn) durum sorgular. Sağlayıcı çağrısında timeout ve maliyet sınırı vardır.
+5. **AI uzun işlemi:** Durum `draft → pending → processing → completed/failed` olarak tutulur. İstemci akıllı aralıkla (artan bekleme, en fazla ~10 sn) durum sorgular. Sağlayıcı çağrısında timeout ve maliyet sınırı vardır.
 6. **Cache:** Yalnızca kullanıcıya özel olmayan veriler cache'lenir. Kullanıcı verisi public cache'e düşmez (güvenlik önce gelir).
 7. Ölçülmeden “optimize edildi” yazılmaz. Her ölçümde tarih, commit, cihaz ve ağ profili kaydedilir.
 

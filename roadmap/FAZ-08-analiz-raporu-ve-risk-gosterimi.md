@@ -46,7 +46,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 ### (iv) Front-End Tasarım Kalitesi
 - [ ] **Ana odak.** Risk rozetleri `risk-*` tokenlarıyla, ikon + metin etiketiyle.
 - [ ] Mobilde kart/accordion, masaüstünde iki sütunlu (bulgular + fotoğraflar) düzen.
-- [ ] Bilgi hiyerarşisi: özet en üstte, ayrıntı aşağıda; tek birincil eylem (örn. “Kontrol listesini kaydet”).
+- [ ] Bilgi hiyerarşisi: özet en üstte, ayrıntı aşağıda; tek birincil eylem (“Kontrol listesine git”; “Kontrol listesini kaydet” açık karardır, A-07).
 - [ ] Ekran görüntüleri (360/768/1280) güncellensin.
 
 **Gizlilik:** Gerçek kullanıcı verisi, parola, API anahtarı veya gizli token'ı kodda, logda veya örnek dosyada tutma.

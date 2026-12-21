@@ -39,12 +39,12 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 
 ### (ii) Performans ve Hız
 - [ ] Sürümleri `TEKNOLOJI_KARARLARI.md` → Sürüm kararları tablosuna göre kur; `engines` ve `.nvmrc` ekle.
-- [ ] `next build` çıktısındaki başlangıç sayfası ilk yükleme JS değerini kaydet (referans ölçüm).
+- [ ] Başlangıç sayfasının ilk yükleme JS değerini `docs/PERFORMANS_VE_UX_HEDEFLERI.md` yöntemiyle ölç ve kaydet (referans ölçüm).
 - [ ] Gereksiz paket ekleme; eklenen her paketin gerekçesini README'ye yaz.
 
 ### (iii) Kullanıcı Deneyimi (UX)
 - [ ] Hata (`error.tsx`) ve bulunamadı (`not-found.tsx`) sayfaları sade Türkçe mesaj ve ana sayfaya dönüş bağlantısı içersin.
-- [ ] `eslint-plugin-jsx-a11y` kurallarını etkinleştir.
+- [ ] ESLint'i 9.x sürümünde tut; `eslint-plugin-jsx-a11y` kurallarını etkinleştir.
 
 ### (iv) Front-End Tasarım Kalitesi
 - [ ] `<html lang="tr">` ayarla; `next/font` ile Türkçe karakter destekli fontu (`latin-ext`) yükle.

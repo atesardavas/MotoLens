@@ -14,6 +14,7 @@ Bu fazın amacı: yapay zekâ analiz servisi adımını kontrollü ve test edile
 - [ ] Analiz oluşturma endpointinde oturum, sahiplik, dosya ve rate limit kontrolü yap.
 - [ ] Prompt: yalnızca görünür bulgular; mekanik kesin hüküm yok; belirsizlik açık.
 - [ ] AI JSON çıktısını `AI_ANALIZ_CIKTISI.md` şeması ile doğrula.
+- [ ] AI işini `after()` ile çalıştır; süresi geçen `pending`/`processing` kaydını `failed` say (K-03, `docs/MIMARI_OZET.md` → Bölüm 4).
 - [ ] Timeout, sağlayıcı hatası, geçersiz JSON ve tekrar deneme davranışını tanımla.
 - [ ] İstek başına fotoğraf sayısı/token/maliyet sınırı koy.
 
@@ -38,6 +39,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 - [ ] Prompt injection: fotoğraftaki yazılar ve kullanıcı notları veri olarak gönderilir; sistem promptu ayrı.
 - [ ] AI çıktısı Zod ile doğrulanır; geçersizse `completed` yazılmaz.
 - [ ] Kullanıcı başına rate limit, istek başına fotoğraf/token sınırı ve günlük maliyet sınırı.
+- [ ] Yalnızca kendi veya izinli fotoğraflar kullanılsın; sağlayıcının veri saklama ve yurt dışı aktarım koşulları yazılsın (K-05).
 - [ ] Negatif testler: başka kullanıcının analizini başlatma, bozuk JSON, sınır dışı değer.
 
 ### (ii) Performans ve Hız

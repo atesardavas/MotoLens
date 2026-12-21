@@ -9,6 +9,7 @@ Bu fazın amacı: kimlik doğrulama ve profil adımını kontrollü ve test edil
 
 ## Yapılacaklar
 - [ ] Supabase Auth e-posta kayıt/giriş/çıkış akışını kur.
+- [ ] Şifre sıfırlama akışını kur: istek, e-posta bağlantısı, yeni şifre (K-04).
 - [ ] Oturumun sunucu tarafında doğru okunmasını sağla.
 - [ ] Korunan route ve yetkisiz kullanıcı yönlendirmesini ekle.
 - [ ] Profil görüntüleme ve güvenli güncelleme formu ekle.
@@ -22,6 +23,7 @@ Bu fazın amacı: kimlik doğrulama ve profil adımını kontrollü ve test edil
 
 ## Kabul kriterleri
 - [ ] Kullanıcı hesap oluşturabilir, giriş ve çıkış yapabilir.
+- [ ] Şifresini unutan kullanıcı bağlantıyla yeni şifre belirleyip giriş yapabilir; kullanılmış veya süresi dolmuş bağlantı reddedilir.
 - [ ] Giriş yapmamış kişi korunan sayfaya erişemez.
 - [ ] Bir kullanıcı başka profilin verisini okuyamaz/değiştiremez.
 - [ ] Hatalı giriş ve ağ hataları kullanıcıya anlaşılır gösterilir.
@@ -30,10 +32,10 @@ Bu fazın amacı: kimlik doğrulama ve profil adımını kontrollü ve test edil
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
 
 ### (i) Güvenlik
-- [ ] **Ana odak.** Oturum sunucuda Supabase SSR yardımcılarıyla okunsun; çerezler HttpOnly/Secure.
+- [ ] **Ana odak.** Oturum sunucuda Supabase SSR yardımcılarıyla okunsun; çerezler HttpOnly/Secure (`@supabase/ssr` varsayılanı `httpOnly: false`; `cookieOptions` ile ayarla ve test et).
 - [ ] Korunan route'lar hem middleware/proxy hem server tarafında kontrol edilsin.
-- [ ] Giriş hatası e-postanın varlığını ele vermesin; `?next=` yönlendirmesi yalnızca uygulama içi yollar.
-- [ ] Giriş/kayıt için rate limit; parola kurallarını Supabase Auth ayarlarından yönet.
+- [ ] Giriş, kayıt ve şifre sıfırlama mesajları e-postanın varlığını ele vermesin; `?next=` yönlendirmesi yalnızca uygulama içi yollar.
+- [ ] Giriş/kayıt/şifre sıfırlama için rate limit; parola kurallarını Supabase Auth ayarlarından yönet.
 - [ ] Negatif testler: oturumsuz erişim, başka profili güncelleme, açık yönlendirme denemesi.
 
 ### (ii) Performans ve Hız

@@ -10,36 +10,37 @@ Bu fazın amacı: veritabanı ve güvenlik temeli adımını kontrollü ve test 
 ## Yapılacaklar
 - [ ] Supabase projesini yerel ortamla bağlamak için gereken yapılandırmayı kur.
 - [ ] `profiles`, `motorcycles`, `analyses`, `analysis_images` tablolarını migration ile oluştur.
-- [ ] Foreign key, check constraint ve gerekli indeksleri ekle.
-- [ ] Tüm kullanıcı verisi tabloları için RLS aç ve owner policy yaz.
+- [ ] Foreign key (sahiplik için bileşik foreign key dahil), check constraint ve gerekli indeksleri ekle.
+- [ ] Tüm kullanıcı verisi tabloları için RLS aç ve owner policy yaz; `analyses` ve `analysis_images` kullanıcıya salt okunur (K-01).
 - [ ] Private Storage bucket ve sahiplik temelli erişim politikalarını tasarla.
 - [ ] `.env.example` içine yalnızca değişken adlarını ekle.
 - [ ] Migration ve policy değişikliklerini dokümante et.
 
 ## Üretilecek çıktılar
 - Sıralı SQL migration dosyaları
-- Supabase client/server yardımcıları
+- Supabase sunucu istemcisi yardımcıları (kullanıcı oturumlu ve yönetici ayrı modüllerde)
 - RLS ve Storage policy açıklaması
 
 ## Kabul kriterleri
 - [ ] RLS tüm kullanıcıya özel tablolarda etkindir.
 - [ ] İki farklı kullanıcıyla çapraz erişim testleri başarısız (erişim reddedilir).
 - [ ] Storage bucket private durumdadır.
-- [ ] Service role key istemci bundle veya public env içinde yoktur.
+- [ ] Supabase secret anahtarı istemci bundle veya public env içinde yoktur.
 - [ ] Yeni ortam migration dosyalarıyla kurulabilir.
 
 ## 4 Temel İlke Kontrolü (bu faza özel)
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
 
 ### (i) Güvenlik
-- [ ] **Bu fazın ana odağı.** Tüm kullanıcı tablolarında RLS açık; `select/insert/update/delete` için ayrı owner policy.
-- [ ] Storage bucket private; storage policy kullanıcıyı `auth.uid()` ile eşleştirsin.
+- [ ] **Bu fazın ana odağı.** Tüm kullanıcı tablolarında RLS açık. `motorcycles` için `select/insert/update/delete` ayrı owner policy; `profiles` için `select/update`; `analyses` ve `analysis_images` için yalnızca `select`.
+- [ ] Negatif test: kullanıcı publishable anahtar ve kendi oturumuyla **kendi** analizini ekleyemez, değiştiremez, silemez.
+- [ ] Storage bucket private; storage policy kullanıcıyı `auth.uid()` ile eşleştirsin ve yalnızca okuma versin; doğrudan yükleme ve silme reddedilsin.
 - [ ] İki test kullanıcısıyla çapraz erişim testleri (okuma, güncelleme, silme, dosya alma) reddedilsin.
-- [ ] `service_role` yalnızca server-only modülde; istemci bundle'ında yok.
+- [ ] Supabase secret anahtarı yalnızca server-only modülde; istemci bundle'ında yok.
 
 ### (ii) Performans ve Hız
-- [ ] `user_id`, `created_at`, `status` gibi sık filtrelenen sütunlarda indeks oluştur.
-- [ ] RLS policy ifadelerini basit tut (`auth.uid() = user_id`); policy içinde ağır alt sorgu kullanma.
+- [ ] `owner_id`, `created_at`, `status` gibi sık filtrelenen sütunlarda indeks oluştur.
+- [ ] RLS policy ifadelerini basit tut (`auth.uid() = owner_id`); policy içinde ağır alt sorgu kullanma. İlişki tutarlılığını bileşik foreign key korusun.
 
 ### (iii) Kullanıcı Deneyimi (UX)
 - [ ] Bu fazda kullanıcıya görünen ekran yok; yalnızca DB hata kodlarını kullanıcı dostu mesajlara çevirecek eşleme tablosunu hazırla.

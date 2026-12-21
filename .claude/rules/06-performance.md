@@ -7,7 +7,7 @@ Ayrıntı ve ölçülebilir bütçeler: `docs/DORT_TEMEL_ILKE.md` → Bölüm 3 
 ## Bütçeler (aşılırsa gerekçe ve aksiyon yaz)
 - Mobil LCP ≤ 2,5 sn · CLS ≤ 0,1 · INP ≤ 200 ms (saha verisi yoksa TBT ayrıca raporlanır)
 - AI dışı sayfalarda mobil Lighthouse Performance ≥ 85
-- Route başına ilk yükleme JS ≤ 170 KB (gzip) — `next build` çıktısından kontrol
+- Route başına ilk yükleme JS ≤ 170 KB (gzip) — üretim derlemesinde ağdan ölçülür (yöntem: `docs/PERFORMANS_VE_UX_HEDEFLERI.md`)
 - Liste sayfası: en fazla 3 DB sorgusu, sayfa başına en fazla 20 kayıt
 
 ## Render stratejisi
@@ -20,12 +20,13 @@ Ayrıntı ve ölçülebilir bütçeler: `docs/DORT_TEMEL_ILKE.md` → Bölüm 3 
 - Bağımsız sorguları `Promise.all` ile paralel çalıştır; şelale (waterfall) sorgu yazma.
 - `select('*')` kullanma; yalnızca gereken sütunları seç.
 - N+1 sorgu yapma; ilişkili veriyi tek sorguda join/embed ile al.
-- Sık filtrelenen/sıralanan sütunlarda (`user_id`, `created_at`, `status`) indeks olmalı.
+- Sık filtrelenen/sıralanan sütunlarda (`owner_id`, `created_at`, `status`) indeks olmalı.
 - Listelerde sayfalama veya limit zorunlu.
 
 ## Görsel ve font
-- Görseller `next/image` ile, doğru `sizes` değeri ve sabit en-boy oranıyla (CLS önlemi). LCP görseline `priority`, diğerlerine lazy loading.
-- Kullanıcı fotoğrafları yüklemeden önce istemci tarafında uzun kenar ≤ 2048 px'e küçültülür (sunucu doğrulaması yine zorunlu). Liste ve rapor ekranında küçük önizleme kullan; tam boyut yalnızca büyütmede.
+- Görseller `next/image` ile, doğru `sizes` değeri ve sabit en-boy oranıyla (CLS önlemi). LCP görseline `preload` (Next.js 16'da `priority` eskidi), diğerlerine lazy loading.
+- Özel kullanıcı fotoğraflarında `unoptimized` + sunucuda üretilen küçük önizleme kullan. `next/image` optimizasyonu özel görseli signed URL süresinden uzun önbellekte tutar.
+- Kullanıcı fotoğrafları yüklemeden önce istemci tarafında uzun kenar ≤ 2048 px'e küçültülür (zorunlu; sunucu doğrulaması da zorunlu). Liste ve rapor ekranında küçük önizleme kullan; tam boyut yalnızca büyütmede.
 - Fontlar `next/font` ile; yalnızca gerekli ağırlıklar ve `latin-ext` alt kümesi (Türkçe karakterler). En fazla 2 aile.
 
 ## Bağımlılık ve paket boyutu
@@ -35,7 +36,7 @@ Ayrıntı ve ölçülebilir bütçeler: `docs/DORT_TEMEL_ILKE.md` → Bölüm 3 
 - Gereksiz global state, realtime abonelik ve polling ekleme.
 
 ## AI ve uzun işlemler
-- AI analizi isteği kullanıcıyı bekletmeden durum kaydı oluşturur: `pending → processing → completed | failed`.
+- AI analizi isteği kullanıcıyı bekletmeden durum kaydı oluşturur: `draft → pending → processing → completed | failed`.
 - İstemci durum sorgusunu artan aralıkla yapar (örn. 2 sn → en fazla 10 sn) ve sayfa görünmezken durdurur.
 - Sağlayıcı çağrısında timeout, sınırlı retry (artan bekleme) ve idempotency anahtarı kullan; aynı analiz iki kez ücretlendirilmesin.
 - AI süresini sayfa yükleme metriğine karıştırma; ayrı ölç.
