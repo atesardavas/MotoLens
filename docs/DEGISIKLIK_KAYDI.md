@@ -5,6 +5,7 @@
 - Güvenlik başlıkları, hata ve bulunamadı sayfaları, Vitest/Playwright testleri ve GitHub Actions eklendi.
 - README'ye kurulum adımları (6.1) ve paket gerekçeleri (6.2) eklendi. **Yeni:** `docs/UI_UX_NOTES.md`.
 - İlk performans ölçümü kaydedildi. A-28 (CSP `'unsafe-inline'`) ve A-29 (JS bütçesi) açıldı.
+- Vercel deneme yayını yapıldı: https://motolens-gilt.vercel.app
 
 ## 1.3 — 21.12.2026 · FAZ-00: proje analizi ve mimari
 - **Yeni:** `FAZ-DURUMU.md`, `docs/MIMARI_OZET.md`, `docs/TEHDIT_MODELI.md`, `docs/EKRANLAR_VE_AKISLAR.md`, `docs/KARAR_KAYITLARI.md`, `docs/ACIK_KARARLAR.md`, `docs/OKUL_SARTLARI.md`.

@@ -1,6 +1,6 @@
 # FAZ-01 — Proje kurulumu ve temel altyapı
 
-**Durum:** Denetimde (Vercel deneme yayını bekliyor; uygulama 21.12.2026)  
+**Durum:** Denetimde (uygulama 21.12.2026)  
 **Ön koşul:** FAZ-00  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -16,7 +16,7 @@ Bu fazın amacı: proje kurulumu ve temel altyapı adımını kontrollü ve test
 - [x] Temel layout, hata sayfası ve not-found sayfasını ekle. → Kanıt: `src/app/layout.tsx`, `error.tsx`, `not-found.tsx`
 - [x] Vitest ve Playwright'ı kur; her biri için çalışan en az bir gerçek test ve `package.json` script'i ekle (K-07). → Kanıt: `tests/unit/` (6 test), `tests/e2e/` (3 test × 2 ekran boyutu)
 - [x] CI kur: GitHub Actions her push ve Pull Request'te `lint`, `typecheck`, test ve `build` çalıştırsın (K-07). → Kanıt: `.github/workflows/ci.yml`; ilk çalışma: https://github.com/atesardavas/MotoLens/actions/runs/50913856710
-- [ ] Fazın sonunda Vercel'e deneme yayını yap (K-07). Vercel hesabını ve GitHub bağlantısını kullanıcı açar.
+- [x] Fazın sonunda Vercel'e deneme yayını yap (K-07). Vercel hesabını ve GitHub bağlantısını kullanıcı açar. → Kanıt: https://motolens-gilt.vercel.app, kaynak commit `1002b4e`. GitHub otomatik yayın bağlantısı henüz yok (Açık riskler)
 
 ## Üretilecek çıktılar
 - Çalışan başlangıç Next.js projesi
@@ -31,7 +31,7 @@ Bu fazın amacı: proje kurulumu ve temel altyapı adımını kontrollü ve test
 - [x] `npm run lint`, `npm run typecheck` ve `npm run build` başarılıdır. → Kanıt: yerelde ve CI'da geçti
 - [x] Git deposuna `.env.local`, anahtar veya kişisel veri eklenmez. → Kanıt: `git ls-files` taraması; `.env*` olarak yalnızca `.env.example` var
 - [x] Vitest ve Playwright testleri yerelde ve CI'da başarılıdır. → Kanıt: yerelde 6 + 6 geçti; CI yeşil
-- [ ] Deneme yayını `https://` ile açılır.
+- [x] Deneme yayını `https://` ile açılır. → Kanıt: 21.12.2026, `/` 200 ve `/yok` 404 (Vercel aracıyla okundu)
 - [x] Boş başlangıç sayfası mobil ve masaüstünde açılır. → Kanıt: Playwright `mobil-360` ve `masaustu-1280`
 - [x] Uygulama kaynakları `src/` altında tutulur; `.claude/rules/` içindeki `paths` eşleşmeleri doğrulanır. → Kanıt: `paths` desenleri dosyalarla karşılaştırıldı; 03, 05 ve 07 eşleşiyor. 04'ün hedef klasörlerinde henüz `.ts` dosyası yok, FAZ-03'te eşleşecek (A-06 açık)
 
@@ -42,7 +42,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 - [x] `.env.local` git'e girmesin; `.env.example` yalnızca değişken adları içersin. → Kanıt: `.gitignore`, `.env.example`
 - [x] `next.config` içinde güvenlik başlıklarını (CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy, frame-ancestors) kur. → Kanıt: `src/lib/security-headers.ts`, birim ve E2E testleri. CSP'de `'unsafe-inline'` var → A-28
 - [x] `server-only` paketini ekle; sır kullanacak modüller için klasör yapısını (`src/lib/server/`) hazırla. → Kanıt: `src/lib/server/README.md`; geçici kopyada istemciden çağrılınca `npm run build` hata verdi
-- [ ] Deneme yayınında ve CI'da gizli anahtar veya gerçek kullanıcı verisi bulunmasın.
+- [x] Deneme yayınında ve CI'da gizli anahtar veya gerçek kullanıcı verisi bulunmasın. → Kanıt: Vercel projesinde ortam değişkeni yok; `ci.yml` secret kullanmıyor
 - [x] `npm audit` çalıştır ve sonucu raporla; lock dosyasını commit et. → Kanıt: 21.12.2026: `found 0 vulnerabilities`
 
 ### (ii) Performans ve Hız
@@ -84,15 +84,20 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Tamamlanma tarihi: Denetimden sonra yazılacak (uygulama oturumu: 21.12.2026)
 - Dal: `claude/charming-maxwell-4bbw8i` (oturum ortamının zorunlu dalı; `faz-01` yerine)
 - Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 6/6, Playwright 6/6; `npm audit` 0 bulgu.
-- Deneme yayını: **Yapılmadı.** Vercel hesabını kullanıcı açacak; adres doğrulanınca ilgili maddeler işaretlenir.
+- Deneme yayını: https://motolens-gilt.vercel.app (21.12.2026, commit `1002b4e`, Node.js 26.15.1, Next.js 16.5.3).
+  - Yöntem: Vercel GitHub uygulaması kurulu olmadığı için yayın Git bağlantısıyla değil, Vercel API'siyle başlatıldı; derleme bu herkese açık depodan sabit commit'i indirdi.
+  - Vercel ilk yayını kendiliğinden "production" hedefine koydu. Bu yine deneme yayınıdır; üretim yayını FAZ-11'dedir (K-07).
+  - Güvenlik başlıkları `/` ve `/yok` yanıtlarında görüldü.
 - Claude denetimi: Bekliyor
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
-  - Güvenlik: kısmen — başlıklar, `server-only`, sır taraması ve negatif testler tamam; CSP `'unsafe-inline'` içeriyor (A-28), deneme yayını henüz kontrol edilmedi.
+  - Güvenlik: kısmen — başlıklar, `server-only`, sır taraması ve negatif testler tamam; deneme yayınında başlıklar doğrulandı; CSP `'unsafe-inline'` içeriyor (A-28).
   - Performans: karşılandı — LCP 0,8 sn, CLS 0, JS 158,2 KB (sınır 170 KB). Pay az (A-29).
   - UX: karşılandı — Türkçe hata ve 404 sayfaları, klavye testi, 360 px'te taşma yok, 44 px buton.
   - Tasarım: karşılandı — token iskeleti, `lang="tr"`, `latin-ext` font. Değerler geçici; FAZ-02'de kesinleşir.
 - İlke çatışması ve seçilen çözüm: Güvenlik–Performans. Sıkı CSP (nonce) her sayfanın her istekte üretilmesini gerektirir. FAZ-01'de kullanıcı verisi ve girdisi olmadığı için başlıklar faz dosyasının istediği gibi `next.config` içinde kuruldu; nonce A-28 ile FAZ-04 öncesine bırakıldı.
 - Açık riskler:
+  - Vercel–GitHub bağlantısı yok: yeni commit'ler kendiliğinden yayınlanmaz. Kullanıcı Vercel GitHub uygulamasını kurunca bağlanır.
+  - Yayın adresinin girişsiz açıldığı bu ortamdan denenemedi (ağ izni yok); kullanıcı tarayıcıda kontrol etmeli.
   - CSP `'unsafe-inline'` (A-28). SRI ayarı da denendi, satır içi script'leri kurtarmadı.
   - JS bütçesinde yaklaşık 12 KB pay kaldı (A-29).
   - ESLint 9'un resmi desteği bitti (A-21).
