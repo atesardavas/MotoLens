@@ -40,7 +40,7 @@ const steps = [
 export default function HomePage() {
   return (
     <>
-      <div className="surface-primary">
+      <div className="surface-hero">
         <div className="max-w-page mx-auto grid gap-8 px-4 py-10 md:px-6 md:py-14 xl:grid-cols-12 xl:items-center xl:gap-12">
           <div className="grid justify-items-start gap-5 xl:col-span-5">
             <PageTitle className="text-display">
@@ -53,7 +53,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/kayit"
-              className="bg-primary-foreground text-primary hover:bg-primary-muted inline-flex min-h-12 items-center rounded-md px-6 text-lg font-semibold transition-colors motion-reduce:transition-none"
+              className="bg-hero-foreground text-hero hover:bg-hero-muted inline-flex min-h-12 items-center rounded-md px-6 text-lg font-semibold transition-colors motion-reduce:transition-none"
             >
               Hesap oluştur
             </Link>
@@ -63,7 +63,7 @@ export default function HomePage() {
             <MotorcycleDrawing className="h-auto w-full" />
             <div className="grid gap-6 md:grid-cols-2">
               <section>
-                <h2 className="mb-2 border-b-2 pb-2 text-lg">
+                <h2 className="border-hero-muted mb-2 border-b-2 pb-2 text-lg">
                   Fotoğrafta bakılanlar
                 </h2>
                 <ol className="grid gap-1">
@@ -76,7 +76,7 @@ export default function HomePage() {
                 </ol>
               </section>
               <section>
-                <h2 className="mb-2 border-b-2 border-dashed pb-2 text-lg">
+                <h2 className="border-hero-muted mb-2 border-b-2 border-dashed pb-2 text-lg">
                   Fotoğraftan anlaşılmayanlar
                 </h2>
                 <ul className="grid gap-1">

@@ -6,16 +6,24 @@ const css = readFileSync(
   new URL("../../src/app/globals.css", import.meta.url),
   "utf8",
 );
-const tokens = new Map(
-  Array.from(
-    css.matchAll(/--([\w-]+): oklch\(([\d.]+) ([\d.]+) ([\d.]+)\);/g),
-    ([, name, l, c, h]) => [name, [Number(l), Number(c), Number(h)] as const],
-  ),
-);
+const [lightCss, darkCss] = css.split("@media (prefers-color-scheme: dark) {");
+
+type Theme = Map<string, readonly [number, number, number]>;
+
+function readTokens(source: string): Theme {
+  return new Map(
+    Array.from(
+      source.matchAll(/--([\w-]+): oklch\(([\d.]+) ([\d.]+) ([\d.]+)\);/g),
+      ([, name, l, c, h]) => [name, [Number(l), Number(c), Number(h)] as const],
+    ),
+  );
+}
+
+const themes = { açık: readTokens(lightCss), koyu: readTokens(darkCss) };
 
 /** oklch → doğrusal sRGB → WCAG bağıl parlaklık */
-function luminance(name: string): number {
-  const token = tokens.get(name);
+function luminance(theme: Theme, name: string): number {
+  const token = theme.get(name);
   if (!token) throw new Error(`Token yok: ${name}`);
   const [lightness, chroma, hue] = token;
   const a = chroma * Math.cos((hue * Math.PI) / 180);
@@ -30,10 +38,11 @@ function luminance(name: string): number {
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
-function contrast(first: string, second: string): number {
-  const [light, dark] = [luminance(first), luminance(second)].sort(
-    (x, y) => y - x,
-  );
+function contrast(theme: Theme, first: string, second: string): number {
+  const [light, dark] = [
+    luminance(theme, first),
+    luminance(theme, second),
+  ].sort((x, y) => y - x);
   return (light + 0.05) / (dark + 0.05);
 }
 
@@ -51,7 +60,8 @@ const textPairs = [
   ["primary", "background"],
   ["primary", "card"],
   ["primary", "muted"],
-  ["primary", "primary-muted"],
+  ["hero", "hero-foreground"],
+  ["hero", "hero-muted"],
   ["primary-foreground", "primary"],
   ["primary-foreground", "primary-hover"],
   ["primary-foreground", "danger"],
@@ -73,20 +83,28 @@ const componentPairs = [
   ["ring", "background"],
   ["ring", "card"],
   ["ring", "muted"],
-  ["primary-muted", "primary"],
+  ["hero-foreground", "hero"],
 ] as const;
 
-describe("renk tokenlarının kontrastı", () => {
+describe.each(Object.entries(themes))("%s tema kontrastı", (_, theme) => {
   it.each(textPairs)("metin: %s / %s en az 4,5:1", (text, surface) => {
-    expect(contrast(text, surface)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(theme, text, surface)).toBeGreaterThanOrEqual(4.5);
   });
 
   it.each(componentPairs)("bileşen: %s / %s en az 3:1", (part, surface) => {
-    expect(contrast(part, surface)).toBeGreaterThanOrEqual(3);
+    expect(contrast(theme, part, surface)).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("tema tokenları", () => {
+  it("koyu tema, açık temadaki her rengi yeniden tanımlar", () => {
+    expect([...themes.koyu.keys()].sort()).toEqual(
+      [...themes.açık.keys()].sort(),
+    );
   });
 
   it("hesap yöntemi bilinen uç değeri verir ve yetersiz çifti yakalar", () => {
-    expect(contrast("card", "foreground")).toBeGreaterThan(12);
-    expect(contrast("border", "card")).toBeLessThan(3);
+    expect(contrast(themes.açık, "card", "foreground")).toBeGreaterThan(12);
+    expect(contrast(themes.açık, "border", "card")).toBeLessThan(3);
   });
 });

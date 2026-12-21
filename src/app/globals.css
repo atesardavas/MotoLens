@@ -2,15 +2,18 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Koyu tema yalnızca .dark sınıfıyla açılır; cihaz ayarı onu kendiliğinden açmaz (A-23). */
-@custom-variant dark (&:is(.dark *));
+/* Koyu tema cihazın ayarını izler (K-08); uygulama içinde ayrı bir düğme yoktur. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 /*
  * Motolens tasarım tokenları. Anlamları, kullanım yerleri ve kontrast değerleri:
  * docs/UI_UX_NOTES.md. Kontrastlar tests/unit/design-tokens.test.ts ile denetlenir.
- * Koyu tema eklenirse yalnızca bu değişkenler .dark altında yeniden tanımlanır.
+ * Her renk iki kez tanımlanır: açık tema burada, koyu tema hemen altında.
  */
 :root {
+  /* Kaydırma çubuğu ve form öğeleri gibi tarayıcı parçaları da temaya uyar. */
+  color-scheme: light dark;
+
   /* Nötrler: petrol tonuna çok hafif kaçan soğuk griler */
   --background: oklch(0.972 0.005 210);
   --foreground: oklch(0.25 0.03 220);
@@ -25,8 +28,15 @@
   --primary: oklch(0.4 0.075 216);
   --primary-hover: oklch(0.33 0.064 218);
   --primary-foreground: oklch(0.985 0.005 210);
-  --primary-muted: oklch(0.85 0.035 212);
   --ring: oklch(0.52 0.13 232);
+
+  /* Ana sayfanın petrol alanı: iki temada da koyu zemin, açık çizgi */
+  --hero: oklch(0.4 0.075 216);
+  --hero-foreground: oklch(0.985 0.005 210);
+  --hero-muted: oklch(0.85 0.035 212);
+
+  /* İletişim kutusunun arkasını karartan katman */
+  --overlay: oklch(0.15 0.02 220);
 
   /* Anlamsal renkler: koyu ton metin/ikon, "soft" ton zemin */
   --success: oklch(0.44 0.095 155);
@@ -48,6 +58,50 @@
   --risk-high-soft: oklch(0.955 0.024 25);
   --risk-unknown: oklch(0.42 0.026 220);
   --risk-unknown-soft: oklch(0.935 0.009 210);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.2 0.018 220);
+    --foreground: oklch(0.94 0.008 210);
+    --card: oklch(0.245 0.021 220);
+    --card-foreground: oklch(0.94 0.008 210);
+    --muted: oklch(0.3 0.023 220);
+    --muted-foreground: oklch(0.77 0.018 215);
+    --border: oklch(0.38 0.024 220);
+    --input: oklch(0.62 0.026 218);
+
+    /* Koyu zeminde ana renk açılır, üstündeki yazı koyulaşır. */
+    --primary: oklch(0.81 0.085 210);
+    --primary-hover: oklch(0.88 0.06 210);
+    --primary-foreground: oklch(0.2 0.03 220);
+    --ring: oklch(0.8 0.11 225);
+
+    --hero: oklch(0.31 0.056 217);
+    --hero-foreground: oklch(0.97 0.006 210);
+    --hero-muted: oklch(0.78 0.045 212);
+
+    --overlay: oklch(0.1 0.012 220);
+
+    --success: oklch(0.83 0.11 155);
+    --success-soft: oklch(0.29 0.045 158);
+    --warning: oklch(0.85 0.11 82);
+    --warning-soft: oklch(0.3 0.045 75);
+    --danger: oklch(0.79 0.11 24);
+    --danger-hover: oklch(0.86 0.075 24);
+    --danger-soft: oklch(0.29 0.06 24);
+    --info: oklch(0.82 0.08 240);
+    --info-soft: oklch(0.29 0.05 243);
+
+    --risk-low: oklch(0.83 0.09 172);
+    --risk-low-soft: oklch(0.29 0.04 175);
+    --risk-medium: oklch(0.85 0.11 82);
+    --risk-medium-soft: oklch(0.3 0.045 75);
+    --risk-high: oklch(0.79 0.11 24);
+    --risk-high-soft: oklch(0.29 0.06 24);
+    --risk-unknown: oklch(0.83 0.018 215);
+    --risk-unknown-soft: oklch(0.3 0.023 220);
+  }
 }
 
 /* "initial": Tailwind'in hazır paleti kapanır; yalnızca aşağıdaki tokenlar kullanılabilir. */
@@ -108,7 +162,10 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
-  --color-primary-muted: var(--primary-muted);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
+  --color-overlay: var(--overlay);
   --color-ring: var(--ring);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
@@ -130,10 +187,10 @@
 }
 
 /* Petrol zeminli alan. Koyu zeminde focus çizgisi açık renge döner. */
-@utility surface-primary {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  --ring: var(--primary-foreground);
+@utility surface-hero {
+  background-color: var(--hero);
+  color: var(--hero-foreground);
+  --ring: var(--hero-foreground);
 }
 
 @layer base {

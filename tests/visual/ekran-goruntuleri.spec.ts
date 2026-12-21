@@ -19,10 +19,11 @@ for (const { name, path } of screens) {
     await page.goto(path, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     // Pencere sayfa boyuna uzatılır; sabit alt menü görüntünün ortasında kalmaz.
+    const width = page.viewportSize()?.width ?? 0;
     const height = await page.evaluate(
       () => document.documentElement.scrollHeight,
     );
-    await page.setViewportSize({ width: Number(project.name), height });
+    await page.setViewportSize({ width, height });
     await page.screenshot({
       path: `tests/visual/ekranlar/${name}-${project.name}.png`,
       fullPage: true,

@@ -15,7 +15,7 @@ function Pin({
         cx={x}
         cy={y}
         r="21"
-        fill="var(--primary-foreground)"
+        fill="var(--hero-foreground)"
         stroke="none"
       />
       <text
@@ -23,7 +23,7 @@ function Pin({
         y={y + 9}
         textAnchor="middle"
         fontSize="26"
-        fill="var(--primary)"
+        fill="var(--hero)"
         stroke="none"
         className="font-sans font-semibold"
       >
@@ -51,7 +51,7 @@ export function MotorcycleDrawing({ className }: { className: string }) {
       className={className}
     >
       {/* Zemin */}
-      <path d="M20 382h620" strokeWidth="2" className="text-primary-muted" />
+      <path d="M20 382h620" strokeWidth="2" className="text-hero-muted" />
 
       {/* Jant ve lastikler */}
       {[142, 516].map((cx) => (
@@ -104,7 +104,7 @@ export function MotorcycleDrawing({ className }: { className: string }) {
       <path d="M370 318h-98l-26 10v14l26 6h98c14 0 14-30 0-30Z" />
 
       {/* Fotoğraftan anlaşılmayanlar: kesik çizgi */}
-      <g strokeDasharray="3 9" className="text-primary-muted">
+      <g strokeDasharray="3 9" className="text-hero-muted">
         <path d="M438 134 286 232l-12 34M438 134l-26 74" />
         <path d="M322 222h40v28h-40zM342 250v22" />
         <circle cx="342" cy="280" r="9" />

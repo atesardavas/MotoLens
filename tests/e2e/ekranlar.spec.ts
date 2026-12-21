@@ -182,6 +182,26 @@ test("geçersiz durum değeri sayfaya yazılmaz, varsayılan ekran açılır", a
   await expect(page.getByText("alert(1)")).toHaveCount(0);
 });
 
+test.describe("karanlık tema", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("cihaz ayarını izler", async ({ page }) => {
+    const pageBrightness = () =>
+      page.evaluate(() => {
+        const canvas = document.createElement("canvas").getContext("2d");
+        if (!canvas) throw new Error("canvas yok");
+        canvas.fillStyle = getComputedStyle(document.body).backgroundColor;
+        canvas.fillRect(0, 0, 1, 1);
+        return canvas.getImageData(0, 0, 1, 1).data[0];
+      });
+
+    await page.goto("/panel");
+    expect(await pageBrightness()).toBeLessThan(60);
+    await page.emulateMedia({ colorScheme: "light" });
+    expect(await pageBrightness()).toBeGreaterThan(220);
+  });
+});
+
 test.describe("JavaScript yüklenmeden", () => {
   test.use({ javaScriptEnabled: false });
 

@@ -42,7 +42,7 @@ export function ConfirmDialog({
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        className="bg-card text-card-foreground shadow-overlay backdrop:bg-foreground/50 m-auto w-11/12 max-w-form rounded-lg p-6"
+        className="bg-card text-card-foreground shadow-overlay backdrop:bg-overlay/60 m-auto w-11/12 max-w-form rounded-lg p-6"
       >
         <div className="grid gap-4">
           <h2 id={titleId} className="text-xl">
