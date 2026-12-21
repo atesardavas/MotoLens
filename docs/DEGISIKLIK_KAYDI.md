@@ -1,5 +1,12 @@
 # Değişiklik Kaydı
 
+## 1.3 — 21.12.2026 · FAZ-00: proje analizi ve mimari
+- **Yeni:** `FAZ-DURUMU.md`, `docs/MIMARI_OZET.md`, `docs/TEHDIT_MODELI.md`, `docs/EKRANLAR_VE_AKISLAR.md`, `docs/KARAR_KAYITLARI.md`, `docs/ACIK_KARARLAR.md`, `docs/OKUL_SARTLARI.md`.
+- Kullanıcının onayladığı kararlar (K-01 – K-06) veri modeline, teknoloji kararlarına, kurallara ve faz dosyalarına işlendi.
+- Şifre sıfırlama FAZ-04'e, hesap silme FAZ-09'a eklendi.
+- Çelişkiler giderildi: `owner_id`, zorunlu küçültme, 4 MB sunucu sınırı, `draft` durumu, JS bütçesi ölçümü, `unoptimized` özel görseller, HttpOnly çerez ayarı, bileşik foreign key, ESLint 9, yeni Supabase anahtarları, `preload`.
+- Yükleme ekranındaki gizlilik metni düzeltildi: fotoğrafın AI servisine gönderildiği artık söyleniyor.
+
 ## 1.2 — 15.12.2026 · Cursor'dan Claude Code'a geçiş
 - GitHub için `.gitignore` ve `.claude/rules/08-git-workflow.md` (faz dalları, commit mesaj biçimi, sır güvenliği) eklendi.
 - Projede artık Cursor kullanılmıyor; planlama, kodlama, test ve denetim **Claude Code** ile yapılıyor.

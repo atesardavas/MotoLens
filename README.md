@@ -2,7 +2,7 @@
 
 > **Ödev türü:** Yazılım projesi yol haritası ve geliştirme kuralları  
 > **Proje:** Motolens — motosiklet ve scooter satın alma karar destek platformu  
-> **Belge sürümü:** 1.2 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 15.12.2026 (Cursor'dan Claude Code'a geçildi; 4 temel ilke ve sürüm kararları eklendi)  
+> **Belge sürümü:** 1.3 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 21.12.2026 (FAZ-00: mimari özeti, tehdit modeli, akışlar ve karar kayıtları eklendi)  
 > **Durum:** Planlama paketi; çalışan uygulama kaynak kodu değildir.  
 > **GitHub:** https://github.com/atesardavas/motolens
 
@@ -17,6 +17,7 @@ Motolens/
 ├── CLAUDE.md
 ├── PROJE_BILGISI.md
 ├── ROADMAP.md
+├── FAZ-DURUMU.md                        (fazların güncel durumu)
 ├── TEKNOLOJI_KARARLARI.md
 ├── VERI_MODELI_TASLAGI.md
 ├── AI_ANALIZ_CIKTISI.md
@@ -53,6 +54,13 @@ Motolens/
 │   └── YENI-SOHBET-BASLANGIC.md
 └── docs/
     ├── DORT_TEMEL_ILKE.md               (4 temel ilke — ana belge)
+    ├── MIMARI_OZET.md                   (parçalar, durum modeli)
+    ├── TEHDIT_MODELI.md                 (tehditler, erişim tabloları)
+    ├── EKRANLAR_VE_AKISLAR.md           (route listesi, kullanıcı akışları)
+    ├── KARAR_KAYITLARI.md               (kabul edilen kararlar)
+    ├── ACIK_KARARLAR.md                 (bekleyen kararlar)
+    ├── OKUL_SARTLARI.md                 (D, E, F kanıt planı)
+    ├── DEGISIKLIK_KAYDI.md
     ├── KABUL-VE-TEST-STANDARTLARI.md
     ├── KAYNAKLAR-VE-REFERANSLAR.md
     ├── MUSTERI_IHTIYACLARI_VE_VARSAYIMLAR.md
@@ -141,7 +149,7 @@ Performans yalnızca “hızlı olsun” şeklinde bırakılmamıştır. Core We
 
 ## 8. Güvenlikte vazgeçilmez kurallar
 
-- AI sağlayıcı anahtarı ve Supabase `service_role` anahtarı tarayıcıya konulmaz.
+- AI sağlayıcı anahtarı ve Supabase secret anahtarı tarayıcıya konulmaz.
 - Kullanıcı sahipliği yalnızca arayüzde değil, her sunucu işleminde ve Supabase RLS politikalarında doğrulanır.
 - Fotoğraflar özel bucket'ta tutulur; herkese açık kalıcı URL kullanılmaz.
 - Dosya türü, boyutu, sayısı ve gerçek dosya içeriği kontrol edilir.

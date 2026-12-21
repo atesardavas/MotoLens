@@ -10,12 +10,12 @@ Bu dosya fazların sırasını ve bağımlılıklarını gösteren ana dizindir.
 | 01 | `roadmap/FAZ-01-proje-kurulumu-ve-temel-altyapi.md` | Next.js projesi ve geliştirme araçları | 00 |
 | 02 | `roadmap/FAZ-02-ui-ux-ve-tasarim-sistemi.md` | Responsive tasarım sistemi ve ekran iskeletleri | 01 |
 | 03 | `roadmap/FAZ-03-veritabani-ve-guvenlik-temeli.md` | Supabase, şema, RLS ve Storage temeli | 01 |
-| 04 | `roadmap/FAZ-04-kimlik-dogrulama-ve-profil.md` | Kayıt, giriş ve profil | 02, 03 |
+| 04 | `roadmap/FAZ-04-kimlik-dogrulama-ve-profil.md` | Kayıt, giriş, şifre sıfırlama ve profil | 02, 03 |
 | 05 | `roadmap/FAZ-05-motosiklet-kayit-yonetimi.md` | Araç kaydı CRUD akışı | 04 |
 | 06 | `roadmap/FAZ-06-fotograf-yukleme-ve-depolama.md` | Güvenli fotoğraf yükleme | 03, 05 |
 | 07 | `roadmap/FAZ-07-yapay-zeka-analiz-servisi.md` | AI sağlayıcı adaptörü ve güvenli analiz | 06 |
 | 08 | `roadmap/FAZ-08-analiz-raporu-ve-risk-gosterimi.md` | Rapor ekranı ve belirsizlik açıklaması | 07 |
-| 09 | `roadmap/FAZ-09-analiz-gecmisi-ve-detay.md` | Geçmiş, detay ve silme | 08 |
+| 09 | `roadmap/FAZ-09-analiz-gecmisi-ve-detay.md` | Geçmiş, detay, analiz ve hesap silme | 08 |
 | 10 | `roadmap/FAZ-10-test-performans-ve-guvenlik-denetimi.md` | Test, güvenlik ve performans sertleştirme | 04–09 |
 | 11 | `roadmap/FAZ-11-yayinlama-ve-pwa.md` | Üretim dağıtımı ve PWA | 10 |
 | 12 | `roadmap/FAZ-12-karsilastirma-topluluk-ve-piyasa.md` | Gelişmiş ürün özellikleri | 11 |
@@ -53,10 +53,12 @@ Bir faz ancak aşağıdakiler tamamlandığında kapatılır:
 - Her faz için yeni bir Claude Code oturumu aç (Final Proje Dosyası D-a şartı). Denetim için de ayrı, temiz bir oturum aç.
 - Sohbete tüm projeyi tekrar anlatmak yerine `PROJE_BILGISI.md`, `ROADMAP.md`, ilgili faz ve gerekli değişen dosya/diff özetini ver.
 - Claude Code'a yalnızca aktif faz dosyasını uygulat; `CLAUDE.md` ve `.claude/rules/` içindeki kurallar otomatik yüklenir. Her sohbette bütün faz dosyalarını yeniden yükleme.
-- Uzun konuşma geçmişini yeni sohbete taşımak yerine `FAZ-DURUMU.md` benzeri kısa bir durum özeti kullan (ilk fazda bu dosyayı oluştur).
+- Uzun konuşma geçmişini yeni sohbete taşımak yerine `FAZ-DURUMU.md` dosyasındaki kısa durum özetini kullan ve oturum sonunda güncelle.
 - Büyük dosyaları sohbet içine gereksiz yere kopyalama; dosya yolunu belirt ve yalnızca ilgili parçayı paylaş.
 - Bir fazda mimari karar değişirse bunu dokümana işle; aynı kararı her sohbette yeniden tartışma.
 
 ## İlerleme kaydı
 
-Başlangıç durumu: **FAZ-00 bekliyor**. Her faz sonunda bu tabloya durum eklenebilir: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`.
+Güncel durum `FAZ-DURUMU.md` dosyasında tutulur: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`.
+
+Okul şartlarının (D, E, F) hangi fazda karşılanacağı: `docs/OKUL_SARTLARI.md`. Bekleyen kararlar: `docs/ACIK_KARARLAR.md`.
