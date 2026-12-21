@@ -1,6 +1,6 @@
 # FAZ-00 — Proje analizi ve mimari
 
-**Durum:** Denetimde (uygulama bitti, denetim ayrı oturumda yapılacak)  
+**Durum:** Denetimde (düzeltmeler yapıldı, yeniden denetim ayrı oturumda)  
 **Ön koşul:** Yok  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -10,7 +10,7 @@ Bu fazın amacı: proje analizi ve mimari adımını kontrollü ve test edilebil
 ## Yapılacaklar
 - [x] Ürün kapsamını `PROJE_BILGISI.md` ile tutarlı hale getir. → Kanıt: `PROJE_BILGISI.md` Bölüm 5 ve 8, `docs/MIMARI_OZET.md` Bölüm 1
 - [x] MVP kullanıcı akışını ve ekran listesini çıkar. → Kanıt: `docs/EKRANLAR_VE_AKISLAR.md` Bölüm 1–2
-- [x] Next.js / Supabase / AI adaptörü mimarisini doğrula; gerekirse karar kaydı aç. → Kanıt: `docs/MIMARI_OZET.md` Bölüm 2–3, `docs/KARAR_KAYITLARI.md` K-01–K-06
+- [x] Next.js / Supabase / AI adaptörü mimarisini doğrula; gerekirse karar kaydı aç. → Kanıt: `docs/MIMARI_OZET.md` Bölüm 2–3, `docs/KARAR_KAYITLARI.md` K-01–K-07
 - [x] Veri modeli taslağını, erişim sınırlarını ve temel tehditleri gözden geçir. → Kanıt: `VERI_MODELI_TASLAGI.md`, `docs/TEHDIT_MODELI.md`
 - [x] Belirsiz kararları “açık karar” olarak kaydet; uydurma gereksinim ekleme. → Kanıt: `docs/ACIK_KARARLAR.md`
 
@@ -72,7 +72,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Tamamlanma tarihi: Denetimden sonra yazılacak (uygulama oturumu: 21.12.2026)
 - Dal: `claude/vigilant-hawking-qazmt8` (oturum ortamının zorunlu dalı; `faz-00` yerine)
 - Test sonucu: Uygulama kodu olmadığı için `lint`, `typecheck`, `test` ve `build` çalıştırılmadı. Yalnızca belge tutarlılık taramaları yapıldı.
-- Claude denetimi: Bekliyor. Yukarıdaki işaretler uygulama oturumunun beyanıdır; ayrı oturumda doğrulanacak.
+- Claude denetimi: İlk denetimin düzeltmeleri 21.12.2026'da yapıldı (ayrıntı: `docs/DEGISIKLIK_KAYDI.md`); yeniden denetim bekliyor. Yukarıdaki işaretler uygulama oturumunun beyanıdır; ayrı oturumda doğrulanacak.
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: karşılandı (belge düzeyinde) — `docs/TEHDIT_MODELI.md`. Negatif testler ilgili fazlarda.
   - Performans: karşılandı (belge düzeyinde) — `docs/MIMARI_OZET.md` Bölüm 4 ve 7. Ölçüm yok; ölçülecek uygulama yok.

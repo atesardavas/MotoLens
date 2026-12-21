@@ -14,11 +14,11 @@ Final Proje Dosyası aşamaları sırayla ve eksiksiz değerlendirir. Bu tablo h
 | **F** Alan adı yönlendirilmiş | 11 | Canlı adres. `*.vercel.app` yeterli mi? **Açık karar (A-03), hocaya sorulacak** |
 | **F** Tüm fonksiyonlarla erişilebilir | 11 | Canlıda kayıttan silmeye kadar smoke testi (temel akış denemesi), mobil ve masaüstü |
 
-## A ve B aşamasındaki eksikler
+## A ve B aşamasındaki belgeler
 
-| Eksik | Aşama | Durum |
+| Belge | Aşama | Durum |
 |---|---|---|
-| README künyesi (kapak bilgileri) | A | Depoda yok. Kapak sayfasındaki bilgilerle birebir aynı olmalı; bilgiyi kullanıcı verecek |
-| `PROJE_MAKALESI.md` | B | Depoda yok. Problem tanımı, çözüm mimarisi, hedef kitle ve kazanımlar |
+| README künyesi (kapak bilgileri) | A | **Eksik**, bilinçli olarak ertelendi. Kapak sayfasındaki bilgilerle birebir aynı olmalı; bilgiyi kullanıcı verecek |
+| `PROJE_MAKALESI.md` | B | main'e eklendi (PR 1: https://github.com/atesardavas/motolens/pull/1). FAZ-00 denetim düzeltmesinde kararlarla uyumlu hale getirildi |
 
-Bu iki eksik FAZ-00'da bilerek yazılmadı. Aşamalar sırayla değerlendirildiği için teslimden önce tamamlanmalıdır; hangi oturumda yapılacağına kullanıcı karar verir.
+Aşamalar sırayla değerlendirildiği için README künyesi teslimden (5 Ocak 2027) önce tamamlanmalıdır; hangi oturumda yapılacağına kullanıcı karar verir.
