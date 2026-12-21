@@ -1,0 +1,74 @@
+# Tehdit Modeli ve Erişim Tablosu
+
+Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?" sorularının kısa yanıtıdır. Buradaki önlemler **plandır**; ilgili fazda test edilince kanıtlanmış olur.
+
+## 1. Korunan varlıklar
+
+| Varlık | Neden değerli? |
+|---|---|
+| Fotoğraflar | Plaka, yüz, adres veya konum içerebilir |
+| Analiz raporu | Kullanıcıya özeldir; sahtesi başkasını yanıltabilir |
+| Profil ve hesap | E-posta, oturum, kişisel kayıtlar |
+| Gizli anahtarlar | Supabase secret anahtarı tüm veriye, AI anahtarı paraya erişir |
+| AI bütçesi | Kötüye kullanım doğrudan ücret doğurur |
+
+## 2. Tehditler ve önlemler
+
+| No | Tehdit | Önlem | Kanıtlanacağı faz ve test |
+|---|---|---|---|
+| T-01 | **Çapraz erişim:** A kullanıcısı B'nin kayıt kimliğini dener | Servis katmanında sahiplik + RLS; kayıt yokmuş gibi yanıt | 03, 05, 09: iki kullanıcılı test |
+| T-02 | **Sahte rapor:** Kullanıcı publishable anahtarla kendi raporunu değiştirir | `analyses` ve `analysis_images` salt okunur (K-01) | 03: sahibi bile `update` yapamaz |
+| T-03 | **Başkasının analizine fotoğraf bağlama** | Bileşik foreign key + servis kontrolü | 03: uyuşmayan `owner_id` reddedilir |
+| T-04 | **Kontrolsüz dosya:** Storage'a doğrudan yazma | Kullanıcıya Storage yazma/silme izni yok (K-01) | 03, 06: doğrudan yükleme reddedilir |
+| T-05 | **Kötü niyetli dosya:** sahte uzantı, çok büyük piksel, bozuk görsel | MIME + dosya imzası + piksel sınırı + yeniden kodlama; adet kontrolü eşzamanlı isteklerde de geçerli | 06: sahte MIME, sınır aşımı |
+| T-06 | **Konum sızıntısı:** fotoğraftaki GPS bilgisi | EXIF/GPS silinir | 06: çıktıda metadata yok |
+| T-07 | **Sır sızıntısı:** anahtar tarayıcıya, loga veya git'e düşer | `server-only`, `NEXT_PUBLIC_` yasağı, `.gitignore`, build taraması | 01, 03, 07, 10: tarama |
+| T-08 | **Prompt injection:** fotoğraftaki yazı veya not AI'a talimat verir | Sabit talimat ayrı, kullanıcı içeriği veri; çıktı Zod'dan geçer; düz metin gösterilir | 07, 08: talimat içeren fotoğraf/not |
+| T-09 | **Maliyet kötüye kullanımı:** çok sayıda analiz veya çift tıklama | Rate limit, günlük sınır, tekil başlatma (atomik durum) | 07: sınır aşımı, eşzamanlı iki istek |
+| T-10 | **Yanıltıcı rapor:** AI kesin hüküm verir | Şema, sabit sınır metinleri, "değerlendirilemez" bölümü | 07, 08: kalite denemesi |
+| T-11 | **Hesap tespiti:** giriş, kayıt veya şifre sıfırlama mesajı e-postanın kayıtlı olduğunu söyler | Her durumda aynı mesaj | 04: iki durumda aynı yanıt |
+| T-12 | **Açık yönlendirme:** `?next=` ile başka siteye gönderme | Yalnızca uygulama içi göreli yol | 04: dış adres denemesi |
+| T-13 | **Oturum çalınması** | `HttpOnly`, `Secure`, `SameSite=Lax`; CSP | 04, 10: çerez ve başlık kontrolü |
+| T-14 | **Yarım silme:** kayıt gider, fotoğraf kalır | Önce Storage, sonra DB; hatada tekrar deneme | 06, 09: Storage hatası senaryosu |
+| T-15 | **Önbellekten sızıntı:** özel fotoğraf veya rapor cache'te kalır | `unoptimized`, public cache yok, service worker özel veri tutmaz | 08, 11: yanıt başlıkları |
+| T-16 | **Yurt dışına aktarım:** fotoğraf AI servisine gider | Yüklemeden önce açık bilgi, izinli fotoğraf, uzman görüşü (K-05) | 06, 07, 11 |
+| T-17 | **İlan bağlantısı kötüye kullanımı** (SSRF: sunucuya istenmeyen adres açtırma) | Bağlantı sunucudan hiç açılmaz; yalnızca `http/https` kabul edilir | 05: `javascript:` ve iç adres denemesi |
+
+**Kalan riskler:**
+- `analyses` yazımlarında RLS ikinci katman değildir (K-01). Bir serviste sahiplik kontrolü unutulursa açık oluşur. Bu yüzden her yazma işlemine negatif test zorunludur.
+- Motosiklet silme yolu henüz kapalı değildir (A-12). FAZ-03 öncesinde karara bağlanmalıdır.
+- Plaka ve yüz otomatik gizlenmez. Kullanıcı yalnızca uyarılır.
+
+## 3. Erişim tablosu — sayfalar ve işlemler
+
+"Sahibi" = oturumu açık **ve** kaydın sahibi. Herhangi biri sağlanmazsa istek reddedilir. MVP'de yönetici paneli yoktur.
+
+| Sayfa / işlem | Oturumsuz | Oturumlu, sahibi değil | Sahibi |
+|---|:-:|:-:|:-:|
+| Ana sayfa, gizlilik sayfası | ✓ | ✓ | ✓ |
+| Kayıt, giriş, şifremi unuttum | ✓ | Panele yönlenir | Panele yönlenir |
+| E-posta bağlantısı (`/auth/confirm`) | ✓ geçerli tek kullanımlık bağlantıyla | ✓ aynı koşulla | ✓ aynı koşulla |
+| Yeni şifre belirleme | ✗ | – | ✓ kendi hesabı, sıfırlama bağlantısından sonra |
+| Panel, motosiklet listesi, geçmiş | Girişe yönlenir | Yalnızca kendi kayıtları | ✓ |
+| Motosiklet ayrıntı / düzenle / sil | Girişe yönlenir | ✗ "Bulunamadı" | ✓ |
+| Yeni analiz oluşturma | Girişe yönlenir | ✗ başkasının motosikletiyle | ✓ |
+| Fotoğraf yükleme / silme | ✗ 401 | ✗ 404 | ✓ yalnızca `draft` |
+| Analizi başlatma / tekrar deneme | ✗ 401 | ✗ 404 | ✓ rate limit içinde |
+| Durum sorgusu | ✗ 401 | ✗ 404 | ✓ |
+| Rapor ve fotoğraf görüntüleme | Girişe yönlenir | ✗ "Bulunamadı" | ✓ |
+| Analiz silme | ✗ 401 | ✗ 404 | ✓ |
+| Profil ve hesap silme | Girişe yönlenir | ✗ | ✓ yalnızca kendi hesabı |
+
+Başkasının kaydı için "yetkin yok" yerine "bulunamadı" denir. Böylece kaydın var olduğu bilgisi verilmez.
+
+## 4. Erişim tablosu — veri
+
+Kullanıcının kendi oturumuyla veritabanına **doğrudan** yapabilecekleri. Tüm satırlarda koşul `auth.uid() = owner_id` (`profiles` için `id`). Oturumsuz erişim hiçbirinde yoktur.
+
+| Veri | Okuma | Ekleme | Güncelleme | Silme |
+|---|:-:|:-:|:-:|:-:|
+| `profiles` | ✓ | Sunucu/DB | ✓ | Hesap silme ile, sunucu |
+| `motorcycles` | ✓ | ✓ | ✓ | ✓ (A-12 açık) |
+| `analyses` | ✓ | Sunucu | Sunucu | Sunucu |
+| `analysis_images` | ✓ | Sunucu | Sunucu | Sunucu |
+| Storage fotoğrafları | ✓ | Sunucu | Sunucu | Sunucu |
