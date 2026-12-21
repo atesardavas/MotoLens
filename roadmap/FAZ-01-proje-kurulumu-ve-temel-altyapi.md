@@ -1,6 +1,6 @@
 # FAZ-01 — Proje kurulumu ve temel altyapı
 
-**Durum:** Bekliyor  
+**Durum:** Denetimde (Vercel deneme yayını bekliyor; uygulama 21.12.2026)  
 **Ön koşul:** FAZ-00  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -8,14 +8,14 @@
 Bu fazın amacı: proje kurulumu ve temel altyapı adımını kontrollü ve test edilebilir şekilde tamamlamak.
 
 ## Yapılacaklar
-- [ ] `TEKNOLOJI_KARARLARI.md` → Sürüm kararları tablosundaki sürümleri kur; Node.js LTS sürümünün Next.js ve Vercel tarafından desteklendiğini doğrula.
-- [ ] Next.js App Router + TypeScript strict projesini `src/` dizinini kullanarak oluştur (`src/app`, `src/components`, `src/lib`).
-- [ ] Tailwind CSS ve shadcn/ui kurulumunu tamamla.
-- [ ] ESLint, formatlama ve `typecheck`, `lint`, `build` scriptlerini hazırla.
-- [ ] `.env.example` oluştur; gerçek sırları ekleme.
-- [ ] Temel layout, hata sayfası ve not-found sayfasını ekle.
-- [ ] Vitest ve Playwright'ı kur; her biri için çalışan en az bir gerçek test ve `package.json` script'i ekle (K-07).
-- [ ] CI kur: GitHub Actions her push ve Pull Request'te `lint`, `typecheck`, test ve `build` çalıştırsın (K-07).
+- [x] `TEKNOLOJI_KARARLARI.md` → Sürüm kararları tablosundaki sürümleri kur; Node.js LTS sürümünün Next.js ve Vercel tarafından desteklendiğini doğrula. → Kanıt: `package.json`, `package-lock.json`, `TEKNOLOJI_KARARLARI.md` → FAZ-01 sürüm notu
+- [x] Next.js App Router + TypeScript strict projesini `src/` dizinini kullanarak oluştur (`src/app`, `src/components`, `src/lib`). → Kanıt: `src/`, `tsconfig.json` (`strict: true`)
+- [x] Tailwind CSS ve shadcn/ui kurulumunu tamamla. → Kanıt: `src/app/globals.css`, `components.json`, `docs/UI_UX_NOTES.md`
+- [x] ESLint, formatlama ve `typecheck`, `lint`, `build` scriptlerini hazırla. → Kanıt: `eslint.config.mjs`, `.prettierrc.json`, `package.json`
+- [x] `.env.example` oluştur; gerçek sırları ekleme. → Kanıt: `.env.example` (değerler boş)
+- [x] Temel layout, hata sayfası ve not-found sayfasını ekle. → Kanıt: `src/app/layout.tsx`, `error.tsx`, `not-found.tsx`
+- [x] Vitest ve Playwright'ı kur; her biri için çalışan en az bir gerçek test ve `package.json` script'i ekle (K-07). → Kanıt: `tests/unit/` (6 test), `tests/e2e/` (3 test × 2 ekran boyutu)
+- [x] CI kur: GitHub Actions her push ve Pull Request'te `lint`, `typecheck`, test ve `build` çalıştırsın (K-07). → Kanıt: `.github/workflows/ci.yml`; ilk çalışma: https://github.com/atesardavas/MotoLens/actions/runs/50913856710
 - [ ] Fazın sonunda Vercel'e deneme yayını yap (K-07). Vercel hesabını ve GitHub bağlantısını kullanıcı açar.
 
 ## Üretilecek çıktılar
@@ -27,36 +27,36 @@ Bu fazın amacı: proje kurulumu ve temel altyapı adımını kontrollü ve test
 - Deneme yayını adresi
 
 ## Kabul kriterleri
-- [ ] Temiz kurulumdan sonra geliştirme sunucusu açılır.
-- [ ] `npm run lint`, `npm run typecheck` ve `npm run build` başarılıdır.
-- [ ] Git deposuna `.env.local`, anahtar veya kişisel veri eklenmez.
-- [ ] Vitest ve Playwright testleri yerelde ve CI'da başarılıdır.
+- [x] Temiz kurulumdan sonra geliştirme sunucusu açılır. → Kanıt: ayrı temiz kopyada `npm ci` + `npm run dev` → `/` 200, konsol hatası yok
+- [x] `npm run lint`, `npm run typecheck` ve `npm run build` başarılıdır. → Kanıt: yerelde ve CI'da geçti
+- [x] Git deposuna `.env.local`, anahtar veya kişisel veri eklenmez. → Kanıt: `git ls-files` taraması; `.env*` olarak yalnızca `.env.example` var
+- [x] Vitest ve Playwright testleri yerelde ve CI'da başarılıdır. → Kanıt: yerelde 6 + 6 geçti; CI yeşil
 - [ ] Deneme yayını `https://` ile açılır.
-- [ ] Boş başlangıç sayfası mobil ve masaüstünde açılır.
-- [ ] Uygulama kaynakları `src/` altında tutulur; `.claude/rules/` içindeki `paths` eşleşmeleri doğrulanır.
+- [x] Boş başlangıç sayfası mobil ve masaüstünde açılır. → Kanıt: Playwright `mobil-360` ve `masaustu-1280`
+- [x] Uygulama kaynakları `src/` altında tutulur; `.claude/rules/` içindeki `paths` eşleşmeleri doğrulanır. → Kanıt: `paths` desenleri dosyalarla karşılaştırıldı; 03, 05 ve 07 eşleşiyor. 04'ün hedef klasörlerinde henüz `.ts` dosyası yok, FAZ-03'te eşleşecek (A-06 açık)
 
 ## 4 Temel İlke Kontrolü (bu faza özel)
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
 
 ### (i) Güvenlik
-- [ ] `.env.local` git'e girmesin; `.env.example` yalnızca değişken adları içersin.
-- [ ] `next.config` içinde güvenlik başlıklarını (CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy, frame-ancestors) kur.
-- [ ] `server-only` paketini ekle; sır kullanacak modüller için klasör yapısını (`src/lib/server/`) hazırla.
+- [x] `.env.local` git'e girmesin; `.env.example` yalnızca değişken adları içersin. → Kanıt: `.gitignore`, `.env.example`
+- [x] `next.config` içinde güvenlik başlıklarını (CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy, frame-ancestors) kur. → Kanıt: `src/lib/security-headers.ts`, birim ve E2E testleri. CSP'de `'unsafe-inline'` var → A-28
+- [x] `server-only` paketini ekle; sır kullanacak modüller için klasör yapısını (`src/lib/server/`) hazırla. → Kanıt: `src/lib/server/README.md`; geçici kopyada istemciden çağrılınca `npm run build` hata verdi
 - [ ] Deneme yayınında ve CI'da gizli anahtar veya gerçek kullanıcı verisi bulunmasın.
-- [ ] `npm audit` çalıştır ve sonucu raporla; lock dosyasını commit et.
+- [x] `npm audit` çalıştır ve sonucu raporla; lock dosyasını commit et. → Kanıt: 21.12.2026: `found 0 vulnerabilities`
 
 ### (ii) Performans ve Hız
-- [ ] Sürümleri `TEKNOLOJI_KARARLARI.md` → Sürüm kararları tablosuna göre kur; `engines` ve `.nvmrc` ekle.
-- [ ] Başlangıç sayfasının ilk yükleme JS değerini `docs/PERFORMANS_VE_UX_HEDEFLERI.md` yöntemiyle ölç ve kaydet (referans ölçüm).
-- [ ] Gereksiz paket ekleme; eklenen her paketin gerekçesini README'ye yaz.
+- [x] Sürümleri `TEKNOLOJI_KARARLARI.md` → Sürüm kararları tablosuna göre kur; `engines` ve `.nvmrc` ekle. → Kanıt: `package.json`, `.nvmrc`
+- [x] Başlangıç sayfasının ilk yükleme JS değerini `docs/PERFORMANS_VE_UX_HEDEFLERI.md` yöntemiyle ölç ve kaydet (referans ölçüm). → Kanıt: 158,2 KB → `docs/PERFORMANS_VE_UX_HEDEFLERI.md` → Ölçüm kayıtları
+- [x] Gereksiz paket ekleme; eklenen her paketin gerekçesini README'ye yaz. → Kanıt: `README.md` Bölüm 6.2
 
 ### (iii) Kullanıcı Deneyimi (UX)
-- [ ] Hata (`error.tsx`) ve bulunamadı (`not-found.tsx`) sayfaları sade Türkçe mesaj ve ana sayfaya dönüş bağlantısı içersin.
-- [ ] ESLint'i 9.x sürümünde tut; `eslint-plugin-jsx-a11y` kurallarını etkinleştir.
+- [x] Hata (`error.tsx`) ve bulunamadı (`not-found.tsx`) sayfaları sade Türkçe mesaj ve ana sayfaya dönüş bağlantısı içersin. → Kanıt: birim ve E2E testleri; bilerek hata atan geçici sayfada "Tekrar dene" denendi
+- [x] ESLint'i 9.x sürümünde tut; `eslint-plugin-jsx-a11y` kurallarını etkinleştir. → Kanıt: ESLint 9.39.5, `eslint.config.mjs`
 
 ### (iv) Front-End Tasarım Kalitesi
-- [ ] `<html lang="tr">` ayarla; `next/font` ile Türkçe karakter destekli fontu (`latin-ext`) yükle.
-- [ ] Tailwind v4 `@theme` iskeletini oluştur (token değerleri FAZ-02'de doldurulacak).
+- [x] `<html lang="tr">` ayarla; `next/font` ile Türkçe karakter destekli fontu (`latin-ext`) yükle. → Kanıt: `src/app/layout.tsx`, E2E testi
+- [x] Tailwind v4 `@theme` iskeletini oluştur (token değerleri FAZ-02'de doldurulacak). → Kanıt: `src/app/globals.css`
 
 **Gizlilik:** Gerçek kullanıcı verisi, parola, API anahtarı veya gizli token'ı kodda, logda veya örnek dosyada tutma.
 
@@ -81,9 +81,19 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: 
-- Test sonucu: 
+- Tamamlanma tarihi: Denetimden sonra yazılacak (uygulama oturumu: 21.12.2026)
+- Dal: `claude/charming-maxwell-4bbw8i` (oturum ortamının zorunlu dalı; `faz-01` yerine)
+- Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 6/6, Playwright 6/6; `npm audit` 0 bulgu.
+- Deneme yayını: **Yapılmadı.** Vercel hesabını kullanıcı açacak; adres doğrulanınca ilgili maddeler işaretlenir.
 - Claude denetimi: Bekliyor
-- 4 ilke raporu (Güvenlik / Performans / UX / Tasarım): 
-- İlke çatışması ve seçilen çözüm: 
+- 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
+  - Güvenlik: kısmen — başlıklar, `server-only`, sır taraması ve negatif testler tamam; CSP `'unsafe-inline'` içeriyor (A-28), deneme yayını henüz kontrol edilmedi.
+  - Performans: karşılandı — LCP 0,8 sn, CLS 0, JS 158,2 KB (sınır 170 KB). Pay az (A-29).
+  - UX: karşılandı — Türkçe hata ve 404 sayfaları, klavye testi, 360 px'te taşma yok, 44 px buton.
+  - Tasarım: karşılandı — token iskeleti, `lang="tr"`, `latin-ext` font. Değerler geçici; FAZ-02'de kesinleşir.
+- İlke çatışması ve seçilen çözüm: Güvenlik–Performans. Sıkı CSP (nonce) her sayfanın her istekte üretilmesini gerektirir. FAZ-01'de kullanıcı verisi ve girdisi olmadığı için başlıklar faz dosyasının istediği gibi `next.config` içinde kuruldu; nonce A-28 ile FAZ-04 öncesine bırakıldı.
 - Açık riskler:
+  - CSP `'unsafe-inline'` (A-28). SRI ayarı da denendi, satır içi script'leri kurtarmadı.
+  - JS bütçesinde yaklaşık 12 KB pay kaldı (A-29).
+  - ESLint 9'un resmi desteği bitti (A-21).
+  - Kök düzenin (`layout.tsx`) kendisi hata verirse Next.js'in İngilizce varsayılan sayfası görünür; `global-error.tsx` FAZ-02'de değerlendirilmeli.
