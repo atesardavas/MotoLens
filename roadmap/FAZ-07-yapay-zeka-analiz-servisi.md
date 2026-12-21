@@ -44,7 +44,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 
 ### (ii) Performans ve Hız
 - [ ] **Ana odak.** Analiz isteği hemen durum kaydı döndürsün (≤ 1 sn); AI işlemi kullanıcıyı bekletmesin.
-- [ ] Sağlayıcı çağrısında timeout, sınırlı retry (artan bekleme) ve idempotency anahtarı.
+- [ ] Sağlayıcı çağrısında timeout ve sınırlı retry (artan bekleme); çift başlatmayı önleyen atomik durum geçişi (zorunlu). Ek idempotency anahtarı A-09 kararına göre.
 - [ ] AI yanıt süresi ayrı ölçülüp kaydedilsin; sayfa metriklerine karıştırılmasın.
 
 ### (iii) Kullanıcı Deneyimi (UX)

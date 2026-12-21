@@ -38,7 +38,7 @@ Ayrıntı ve ölçülebilir bütçeler: `docs/DORT_TEMEL_ILKE.md` → Bölüm 3 
 ## AI ve uzun işlemler
 - AI analizi isteği kullanıcıyı bekletmeden durum kaydı oluşturur: `draft → pending → processing → completed | failed`.
 - İstemci durum sorgusunu artan aralıkla yapar (örn. 2 sn → en fazla 10 sn) ve sayfa görünmezken durdurur.
-- Sağlayıcı çağrısında timeout, sınırlı retry (artan bekleme) ve idempotency anahtarı kullan; aynı analiz iki kez ücretlendirilmesin.
+- Sağlayıcı çağrısında timeout ve sınırlı retry (artan bekleme) kullan. Aynı analiz iki kez başlatılmasın: atomik durum geçişi zorunludur (`docs/MIMARI_OZET.md` → Bölüm 4). Ek idempotency anahtarı A-09 kararına bağlıdır.
 - AI süresini sayfa yükleme metriğine karıştırma; ayrı ölç.
 
 ## Cache

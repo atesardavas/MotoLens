@@ -13,7 +13,8 @@ Bu fazın amacı: analiz geçmişi ve detay adımını kontrollü ve test edileb
 - [ ] Rapor detayına erişim ekle.
 - [ ] Başarısız analizler için durum ve tekrar deneme akışı sun.
 - [ ] Kullanıcının analizini silmesini ve ilişkili fotoğrafların temizlenmesini sağla.
-- [ ] Hesap silmeyi ekle: önce Storage fotoğrafları, sonra hesap ve bağlı DB kayıtları (K-04).
+- [ ] Süresi geçen `pending`/`processing` kaydını geçmişte ve detayda `failed` göster, "Tekrar dene" sun (K-03, `docs/MIMARI_OZET.md` → Bölüm 4).
+- [ ] Hesap silmeyi ekle: şifreyi yeniden iste, önce Storage fotoğrafları, sonra hesap ve bağlı DB kayıtları (K-04).
 - [ ] Boş geçmiş, yükleniyor ve hata durumlarını ele al.
 
 ## Üretilecek çıktılar
@@ -42,7 +43,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 - [ ] Processing durumundaki kayıtlar için akıllı aralıklı durum sorgusu; sayfa görünmezken durdurulsun.
 
 ### (iii) Kullanıcı Deneyimi (UX)
-- [ ] **Ana odak.** Pending/processing/failed durumları anlaşılır metin ve ikonla.
+- [ ] **Ana odak.** Draft/pending/processing/failed durumları anlaşılır metin ve ikonla.
 - [ ] Boş geçmiş ekranı “Yeni analiz başlat” eylemi sunsun.
 - [ ] Silme onayı neyin (rapor + fotoğraflar) kalıcı silineceğini açıkça yazsın.
 

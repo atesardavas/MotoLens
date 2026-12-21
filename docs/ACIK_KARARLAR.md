@@ -27,7 +27,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 | No | Konu | Öneri | En geç |
 |---|---|---|---|
 | A-08 | Rate limit (istek sayısı sınırı) sayacı nerede tutulsun? | Ek servis yerine Postgres tablosu | FAZ-03 öncesi |
-| A-09 | `analyses` tablosuna idempotency anahtarı (aynı isteğin iki kez işlenmesini önleyen kimlik) eklensin mi? | Önce atomik durum geçişi yeterli mi bakılsın (`docs/MIMARI_OZET.md` → Bölüm 4) | FAZ-03 öncesi |
+| A-09 | Atomik durum geçişine **ek olarak** `analyses` tablosuna idempotency anahtarı (aynı isteğin iki kez işlenmesini önleyen kimlik) eklensin mi? Zorunlu olan atomik geçiştir; açık olan yalnızca ek anahtardır | Önce atomik geçişin yetip yetmediğine bakılsın (`docs/MIMARI_OZET.md` → Bölüm 4) | FAZ-03 öncesi |
 | A-10 | AI maliyeti ve token sayısı kaydedilsin mi? | Evet; günlük sınır başka türlü hesaplanamaz | FAZ-03 öncesi |
 | A-11 | Küçük önizlemenin yolu ayrı sütunda mı tutulsun, ana dosya adından mı türetilsin? | Ayrı sütun (`preview_path`) | FAZ-03 öncesi |
 | A-12 | Motosiklet silinince bağlı analizler ve Storage fotoğrafları ne olsun? | `on delete restrict` + sunucuda sıralı silme | FAZ-03 öncesi |
