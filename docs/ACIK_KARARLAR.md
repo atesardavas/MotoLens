@@ -2,7 +2,7 @@
 
 Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdür; kullanıcı onaylamadan uygulanmaz. Karar verilince madde `docs/KARAR_KAYITLARI.md` dosyasına taşınır ve burada "Kapandı → K-XX" yazılır.
 
-**Son güncelleme:** 21.12.2026 (FAZ-00)
+**Son güncelleme:** 21.12.2026 (FAZ-01)
 
 ## Kullanıcının veya hocanın yanıtlaması gerekenler
 
@@ -71,4 +71,6 @@ Son iki satır birbirine bağlıdır: takılma süresi, route'un `maxDuration` d
 | A-21 | ESLint 9'un resmi desteği 06.08.2026'da bitti | Şimdilik 9 (K-06). Yalnızca geliştirme aracıdır, yayına girmez. jsx-a11y ESLint 10'u destekleyince geçilir | FAZ-10'da yeniden bakılır |
 | A-22 | TypeScript 7'ye geçiş | Bekle; `eslint-config-next` 16.5.3 `<6.1.0` istiyor | MVP sonrası |
 | A-23 | Karanlık tema MVP'de mi? | Hayır; tokenlar hazır tasarlanır | FAZ-02 |
+| A-28 | CSP'de `script-src 'unsafe-inline'` kaldırılsın mı? Next.js statik sayfaya satır içi script yazıyor. 21.12.2026'da denendi: izin olmadan, deneysel SRI ayarıyla bile, sayfa etkileşimli hale gelmedi | Her istekte üretilen tek kullanımlık kod (nonce). Sayfaların her istekte sunucuda üretilmesini gerektirir; ilk kullanıcı verisiyle birlikte geçilsin | FAZ-04 öncesi |
+| A-29 | JS bütçesi (≤ 170 KB). Boş başlangıç sayfası 158,2 KB ölçüldü; yaklaşık 148 KB'ı Next.js ve React'in kendisi. Kalan pay yaklaşık 12 KB | Sınır şimdilik kalsın; formlu ilk sayfada (FAZ-04) yeniden ölçülsün, aşılırsa gerekçeyle görüşülsün | FAZ-04 |
 | A-24 | Fotoğraf ve kişisel veri saklama süresi | Uzman görüşüyle | FAZ-11 öncesi |

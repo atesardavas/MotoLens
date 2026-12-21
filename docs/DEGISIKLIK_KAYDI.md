@@ -1,5 +1,12 @@
 # Değişiklik Kaydı
 
+## 1.4 — 21.12.2026 · FAZ-01: proje kurulumu ve temel altyapı
+- Next.js, TypeScript strict, Tailwind ve shadcn/ui kuruldu; sürümler `TEKNOLOJI_KARARLARI.md`'ye yazıldı.
+- Güvenlik başlıkları, hata ve bulunamadı sayfaları, Vitest/Playwright testleri ve GitHub Actions eklendi.
+- README'ye kurulum adımları (6.1) ve paket gerekçeleri (6.2) eklendi. **Yeni:** `docs/UI_UX_NOTES.md`.
+- İlk performans ölçümü kaydedildi. A-28 (CSP `'unsafe-inline'`) ve A-29 (JS bütçesi) açıldı.
+- Vercel deneme yayını yapıldı: https://motolens-gilt.vercel.app
+
 ## 1.3 — 21.12.2026 · FAZ-00: proje analizi ve mimari
 - **Yeni:** `FAZ-DURUMU.md`, `docs/MIMARI_OZET.md`, `docs/TEHDIT_MODELI.md`, `docs/EKRANLAR_VE_AKISLAR.md`, `docs/KARAR_KAYITLARI.md`, `docs/ACIK_KARARLAR.md`, `docs/OKUL_SARTLARI.md`.
 - Kullanıcının onayladığı kararlar (K-01 – K-06) veri modeline, teknoloji kararlarına, kurallara ve faz dosyalarına işlendi.
@@ -14,6 +21,11 @@
 - A-01 (5 Ocak 2027), A-04 ve A-05 kapandı. A-25 (e-posta doğrulama yöntemi), A-26 (küçültme sonrası 4 MB aşımı) ve A-27 (FAZ-12 teslime girecek mi) açıldı.
 - FAZ-09'a takılan kayıtların `failed` gösterilmesi eklendi; idempotency kuralı A-09 ile uyumlu yazıldı; FAZ-11 e-posta ayarı A-17'ye bağlandı.
 - README'ye şifre sıfırlama, hesap silme ve `PROJE_MAKALESI.md` eklendi.
+
+### FAZ-00 kapanışı (21.12.2026)
+- İkinci denetim `b342285` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-00, PR 2 ile `main`'e birleşti (https://github.com/atesardavas/MotoLens/pull/2, merge commit `a46ab24`).
+- `motorcycles` ve `profiles` yazımının kullanıcı oturumuyla ve RLS altında yapıldığı güvenlik kuralına, 4 ilke belgesine ve README'ye eklendi.
+- Rate limit ve maliyet başlangıç değerlerinin adresi A-19 olarak düzeltildi. Silme davranışının K-04 ile belirlendiği, yalnızca saklama süresinin (A-24) açık kaldığı yazıldı.
 
 ## 1.2 — 15.12.2026 · Cursor'dan Claude Code'a geçiş
 - GitHub için `.gitignore` ve `.claude/rules/08-git-workflow.md` (faz dalları, commit mesaj biçimi, sır güvenliği) eklendi.

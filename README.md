@@ -2,8 +2,8 @@
 
 > **Ödev türü:** Yazılım projesi yol haritası ve geliştirme kuralları  
 > **Proje:** Motolens — motosiklet ve scooter satın alma karar destek platformu  
-> **Belge sürümü:** 1.3 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 21.12.2026 (FAZ-00: mimari özeti, tehdit modeli, akışlar ve karar kayıtları eklendi)  
-> **Durum:** Planlama paketi; çalışan uygulama kaynak kodu değildir.  
+> **Belge sürümü:** 1.4 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 21.12.2026 (FAZ-01: başlangıç projesi, testler ve CI eklendi)  
+> **Durum:** Başlangıç projesi kuruldu (FAZ-01); hesap, kayıt ve analiz özellikleri henüz yok. Güncel durum: `FAZ-DURUMU.md`  
 > **GitHub:** https://github.com/atesardavas/motolens
 
 ## 1. Bu paket ne içeriyor?
@@ -22,6 +22,17 @@ Motolens/
 ├── TEKNOLOJI_KARARLARI.md
 ├── VERI_MODELI_TASLAGI.md
 ├── AI_ANALIZ_CIKTISI.md
+├── package.json, package-lock.json      (paketler ve komutlar)
+├── next.config.ts, tsconfig.json, …     (araç ayarları)
+├── .env.example                         (yalnızca değişken adları)
+├── .github/workflows/ci.yml             (otomatik kontroller)
+├── src/
+│   ├── app/                             (sayfalar)
+│   ├── components/ui/                   (ortak bileşenler)
+│   └── lib/                             (yardımcı kod; server/ yalnızca sunucu)
+├── tests/
+│   ├── unit/                            (Vitest)
+│   └── e2e/                             (Playwright)
 ├── .claude/
 │   └── rules/
 │       ├── 00-core.md                       (4 ilke öncelik sırası)
@@ -65,7 +76,8 @@ Motolens/
     ├── KABUL-VE-TEST-STANDARTLARI.md
     ├── KAYNAKLAR-VE-REFERANSLAR.md
     ├── MUSTERI_IHTIYACLARI_VE_VARSAYIMLAR.md
-    └── PERFORMANS_VE_UX_HEDEFLERI.md
+    ├── PERFORMANS_VE_UX_HEDEFLERI.md    (hedefler ve ölçüm kayıtları)
+    └── UI_UX_NOTES.md                   (shadcn/ui kurulum kaydı)
 ```
 
 ## 2. Claude ile çalışma düzeni
@@ -141,6 +153,59 @@ Motolens; kullanıcıların motosiklet veya scooter bilgilerini ve ilan fotoğra
 
 Ayrıntılar: `TEKNOLOJI_KARARLARI.md`. Ölçülebilir performans ve UI/UX hedefleri: `docs/PERFORMANS_VE_UX_HEDEFLERI.md`.
 
+## 6.1 Kurulum ve çalıştırma
+
+Gerekenler: [Node.js 26 LTS](https://nodejs.org) ve Git. FAZ-01'de hiçbir anahtar veya `.env.local` gerekmez.
+
+```bash
+git clone https://github.com/atesardavas/motolens.git
+```
+
+```bash
+cd motolens
+```
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+Tarayıcıda http://localhost:3000 açılır. Durdurmak için terminalde `Ctrl + C`.
+
+| Komut | Ne yapar? |
+|---|---|
+| `npm run lint` | Kod ve erişilebilirlik kurallarını denetler |
+| `npm run format` | Kodu tek biçime getirir (`format:check` yalnızca kontrol eder) |
+| `npm run typecheck` | TypeScript tip kontrolü |
+| `npm test` | Birim testleri (Vitest) |
+| `npm run test:e2e` | Derler ve gerçek tarayıcıda dener (Playwright) |
+| `npm run build` / `npm run start` | Yayın sürümünü derler / açar |
+
+Playwright'ı bilgisayarında ilk kez çalıştırmadan önce tarayıcısını bir kez kur:
+
+```bash
+npx playwright install chromium
+```
+
+Aynı kontroller her push ve Pull Request'te GitHub Actions'ta kendiliğinden çalışır.
+
+## 6.2 Eklenen paketler ve gerekçeleri
+
+| Paket | Neden? | Tarayıcıya iner mi? |
+|---|---|---|
+| `next`, `react`, `react-dom` | Uygulamanın çatısı | Evet (yaklaşık 148 KB, gzip) |
+| `@base-ui/react` | shadcn/ui bileşenlerinin erişilebilir temeli | Yalnızca kullanılan parça |
+| `class-variance-authority`, `cn` | shadcn/ui'da varyant ve sınıf birleştirme; `cn` shadcn'in resmi paketi | Evet (Base UI parçasıyla birlikte yaklaşık 10,5 KB) |
+| `lucide-react` | Kararlaştırılan tek ikon seti; henüz ikon kullanılmıyor | Şu an hayır |
+| `server-only` | Sunucu kodunun tarayıcıya sızmasını derlemede engeller | Hayır |
+| `tailwindcss`, `@tailwindcss/turbopack`, `tw-animate-css`, `shadcn` | Stil üretimi; `shadcn` ortak CSS'i ve bileşen ekleme aracını sağlar | Yalnızca üretilen CSS |
+| `typescript`, `@types/*` | Tip kontrolü | Hayır |
+| `eslint`, `eslint-config-next`, `eslint-plugin-jsx-a11y`, `prettier` | Kod kalitesi, erişilebilirlik, biçim | Hayır |
+| `vitest`, `@playwright/test` | Birim ve tarayıcı testleri | Hayır |
+
 ## 7. 4 Temel İlke
 
 Projede dört ilke bütün fazlarda önceliklidir: **(i) Güvenlik, (ii) Performans ve Hız, (iii) Kullanıcı Deneyimi (UX), (iv) Front-End Tasarım Kalitesi.** Her ilkenin `.claude/rules/` içinde ayrı bir kural dosyası vardır. Her faz dosyasında o faza özel “4 Temel İlke Kontrolü” bölümü bulunur. Ölçülebilir hedefler, çatışma kuralı (Güvenlik → Performans → UX → Tasarım) ve faz × ilke matrisi `docs/DORT_TEMEL_ILKE.md` dosyasındadır.
@@ -152,7 +217,7 @@ Performans yalnızca “hızlı olsun” şeklinde bırakılmamıştır. Core We
 ## 8. Güvenlikte vazgeçilmez kurallar
 
 - AI sağlayıcı anahtarı ve Supabase secret anahtarı tarayıcıya konulmaz.
-- Kullanıcı sahipliği yalnızca arayüzde değil, her sunucu işleminde doğrulanır. Okumada buna Supabase RLS politikaları da eklenir. `analyses`, `analysis_images` ve Storage yazımında RLS atlanır; koruma servisteki sahiplik kontrolü, tablolar için bileşik foreign key ve zorunlu negatif testtir (`docs/KARAR_KAYITLARI.md` K-01).
+- Kullanıcı sahipliği yalnızca arayüzde değil, her sunucu işleminde doğrulanır. Okumada buna Supabase RLS politikaları da eklenir. `analyses`, `analysis_images` ve Storage yazımında RLS atlanır; koruma servisteki sahiplik kontrolü, tablolar için bileşik foreign key ve zorunlu negatif testtir (`docs/KARAR_KAYITLARI.md` K-01). `motorcycles` (ekleme, güncelleme, silme) ve `profiles` (güncelleme) yazımı ise kullanıcı oturumuyla ve RLS altında yapılır.
 - Fotoğraflar özel bucket'ta tutulur; herkese açık kalıcı URL kullanılmaz.
 - Dosya türü, boyutu, sayısı ve gerçek dosya içeriği kontrol edilir.
 - AI yanıtı doğrulanmamış dış girdidir; Zod şemasıyla kontrol edilmeden raporda kullanılmaz.
@@ -166,4 +231,4 @@ AutoLens'in resmi sitesi; ilan fotoğraflarından AI analizi, araç karşılaşt
 
 ---
 
-**Teslim notu:** Bu paket öğretmenin istediği yol haritası ve AI kural dosyaları (`CLAUDE.md`, `.claude/rules/`) ödevini karşılamak için hazırlanmıştır. Uygulama kodu, çalışan AI entegrasyonu veya canlı servis hesabı içermez. Bunlar fazlar uygulanırken geliştirilecektir.
+**Teslim notu:** Bu paket öğretmenin istediği yol haritası ve AI kural dosyaları (`CLAUDE.md`, `.claude/rules/`) ödevini karşılamak için hazırlanmıştır. FAZ-01 ile başlangıç uygulama kodu eklendi; çalışan AI entegrasyonu veya canlı servis hesabı içermez. Bunlar sonraki fazlarda geliştirilecektir.

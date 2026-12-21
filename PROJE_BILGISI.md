@@ -75,7 +75,7 @@ Rapor her bulgu için mümkünse şunları içermelidir: bulgu başlığı, göz
 - İlk dil Türkçe; çoklu dil sonraki sürüm konusu.
 - İlk platform PWA özellikli web uygulaması.
 - AI sağlayıcısı değiştirilebilir servis adaptörüyle bağlanacaktır. Model adı ve maliyet/kalite karşılaştırması FAZ-07 başında doğrulanacaktır.
-- Fotoğraf ve kişisel veri saklama süreleri yayın öncesinde netleştirilecek; silme davranışı tasarlanacaktır.
+- Silme davranışı belirlendi: `docs/KARAR_KAYITLARI.md` K-04. Yalnızca fotoğraf ve kişisel veri **saklama süresi** açıktır; yayın öncesinde netleştirilecektir (`docs/ACIK_KARARLAR.md` A-24).
 - Fotoğraflarda plaka, yüz veya adres olabilir ve fotoğraflar yurt dışındaki bir AI servisine gidebilir. Geliştirmede yalnızca kendi veya izinli fotoğraflar kullanılır; gerçek kullanıcıdan önce KVKK için uzman görüşü alınır.
 - Güncel açık kararların tam listesi: `docs/ACIK_KARARLAR.md`.
 

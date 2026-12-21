@@ -34,7 +34,7 @@ Next.js 16, `next build` çıktısından `First Load JS` bilgisini kaldırdı. B
 3. Lighthouse JSON raporundaki `network-requests` listesinde türü `Script` olan isteklerin `transferSize` değerleri toplanır.
 4. Sonuç bayt/1024 ile KB'ye çevrilir. Route, commit, tarih ve araç sürümüyle yazılır.
 
-Hızlı kontrol için Chrome DevTools → Network → JS filtresi, "Disable cache" açıkken aynı toplamı gösterir. Lighthouse sürümünde bu alan yoksa DevTools değeri kullanılır ve bu durum yazılır. Yöntem FAZ-01'de ilk kez denenecektir.
+Hızlı kontrol için Chrome DevTools → Network → JS filtresi, "Disable cache" açıkken aynı toplamı gösterir. Lighthouse sürümünde bu alan yoksa DevTools değeri kullanılır ve bu durum yazılır. Yöntem FAZ-01'de denendi ve çalıştı.
 
 ## UI/UX hedefleri
 
@@ -50,3 +50,23 @@ Hızlı kontrol için Chrome DevTools → Network → JS filtresi, "Disable cach
 ## Raporlama şablonu
 
 Her ölçüm raporunda şu bilgiler bulunmalıdır: tarih, commit/sürüm, test edilen route, cihaz profili, ağ profili, kullanılan araç, ham ölçüm sonuçları, bulunan darboğaz ve yapılan düzeltme. Ölçülmeyen bir değer için “başarılı” veya “optimize edildi” yazılmaz.
+
+## Ölçüm kayıtları
+
+### FAZ-01 referans ölçümü — `/` (başlangıç sayfası)
+
+- **Tarih / commit:** 21.12.2026 / `1daaefe`
+- **Araç:** Lighthouse 13.9.1, Chromium 159 (headless), Node.js 26.15.1, `next build` + `next start`, yerel sunucu
+- **Cihaz profili:** Lighthouse mobil (412×823, 4 kat yavaşlatılmış işlemci)
+- **Ağ profili:** Lighthouse "simulate" (150 ms RTT, 1,6 Mbps)
+
+| Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Font | Accessibility |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 98 | 0,8 sn | 0 | 170 ms | 158,2 KB | 131,5 KB | 100 |
+| 2 | 95 | 0,8 sn | 0 | 250 ms | 158,2 KB | 131,5 KB | 100 |
+| 3 | 95 | 0,8 sn | 0 | 260 ms | 158,2 KB | 131,5 KB | 100 |
+
+- Bunlar laboratuvar değerleridir; gerçek kullanıcı verisi yoktur. INP ölçülmedi, TBT onun yerine geçmez.
+- JS'in dağılımı: shadcn/ui eklenmeden önce aynı sayfa 147,7 KB idi (`62a83b1`). Fark (yaklaşık 10,5 KB) hata sayfasındaki ortak `Button` ve sınıf birleştirme kodudur; `error.tsx` her sayfayla birlikte iner.
+- Bütçeye kalan pay yaklaşık 12 KB'dır → `docs/ACIK_KARARLAR.md` A-29.
+- Font dosyaları (`latin` + `latin-ext`, değişken ağırlık) toplam 131,5 KB'dır. Font seçimi kesinleşirken FAZ-02'de yeniden bakılmalıdır.

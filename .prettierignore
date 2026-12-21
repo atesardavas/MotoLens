@@ -1,0 +1,11 @@
+# Belgeler elle düzenlenir; biçimlendirici tabloları ve listeleri değiştirmesin.
+*.md
+package-lock.json
+
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+next-env.d.ts

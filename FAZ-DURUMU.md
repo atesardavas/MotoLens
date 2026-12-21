@@ -3,16 +3,17 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 21.12.2026  
-**Aktif faz:** FAZ-00 — denetim düzeltmeleri yapıldı, ayrı oturumda yeniden denetim bekliyor  
+**Aktif faz:** FAZ-01 — uygulama tamam; ayrı oturumda denetim bekliyor  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `claude/vigilant-hawking-qazmt8` (oturum ortamı bu dalı zorunlu tuttu; normalde `faz-00` olurdu)
+**Dal:** `claude/charming-maxwell-4bbw8i` (oturum ortamı bu dalı zorunlu tuttu; normalde `faz-01` olurdu)
 
 ## Durum tablosu
 
 | Faz | Durum | Uygulama | Denetim | Not |
 |---:|---|---|---|---|
-| 00 | Denetimde | 21.12.2026 (denetim düzeltmesi dahil) | Yeniden denetim bekliyor | Yalnızca belgeler; uygulama kodu yok |
-| 01–12 | Bekliyor | – | – | FAZ-01, FAZ-00 denetimi `GEÇİŞE HAZIR` demeden başlamaz |
+| 00 | Tamamlandı | 21.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `b342285`) | Yalnızca belgeler. PR 2: https://github.com/atesardavas/MotoLens/pull/2 |
+| 01 | Denetimde | 21.12.2026 | Bekliyor | Kurulum, testler, CI ve deneme yayını tamam: https://motolens-gilt.vercel.app |
+| 02–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -27,9 +28,18 @@ Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
 Ayrıntı: `docs/KARAR_KAYITLARI.md`
 
-## FAZ-01'den önce yanıt bekleyenler
+## FAZ-01'de ne yapıldı?
 
-Yok. A-01, A-04 ve A-05 kapandı. Sonraki fazlar için bekleyenler: `docs/ACIK_KARARLAR.md`
+- Next.js 16.5 + TypeScript strict + Tailwind 4.3 + shadcn/ui başlangıç projesi (`src/`).
+- Güvenlik başlıkları, Türkçe hata ve 404 sayfaları, `.env.example`.
+- Vitest ve Playwright testleri, GitHub Actions kontrolleri.
+- İlk JS ölçümü: 158,2 KB (sınır 170 KB).
+
+Ayrıntı ve kanıtlar: `roadmap/FAZ-01-proje-kurulumu-ve-temel-altyapi.md`
+
+## Yanıt bekleyenler
+
+FAZ-01 için: Vercel GitHub uygulamasının kurulması (kullanıcı); kurulana kadar yeni commit'ler kendiliğinden yayınlanmaz. FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi). Diğerleri: `docs/ACIK_KARARLAR.md`
 
 ## Teslim belgeleri
 
@@ -38,6 +48,7 @@ Yok. A-01, A-04 ve A-05 kapandı. Sonraki fazlar için bekleyenler: `docs/ACIK_K
 
 ## Açık riskler
 
+- CSP şimdilik satır içi script'e izin veriyor (A-28); JS bütçesinde yaklaşık 12 KB pay kaldı (A-29).
 - Teslime 15 gün var (21.12.2026'dan 5 Ocak 2027'ye) ve 11 faz (01–11) sırada. FAZ-12'nin teslime girip girmeyeceği açık (A-27).
 - ESLint 9'un resmi desteği bitti (A-21).
 - Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; yayındaki çözüm A-17 kararına bağlı.

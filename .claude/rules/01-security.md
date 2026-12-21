@@ -6,7 +6,7 @@ Ayrıntı ve gerekçe: `docs/DORT_TEMEL_ILKE.md` → Bölüm 2. Bu dosyadaki hi�
 
 ## Kimlik doğrulama ve yetki
 - Her server action ve route handler'ı **herkese açık bir API uç noktası** gibi ele al: oturum → Zod doğrulama → kayıt sahipliği → rate limit sırasıyla kontrol et.
-- UI'da butonu saklamak yetkilendirme değildir. Okumada sahiplik hem servis katmanında hem Supabase RLS'te kontrol edilir (derinlemesine savunma). `analyses`, `analysis_images` ve Storage yazımında RLS atlanır; koruma servisteki sahiplik kontrolü + bileşik foreign key (tablolar için) + zorunlu negatif testtir (`docs/KARAR_KAYITLARI.md` K-01).
+- UI'da butonu saklamak yetkilendirme değildir. Okumada sahiplik hem servis katmanında hem Supabase RLS'te kontrol edilir (derinlemesine savunma). `analyses`, `analysis_images` ve Storage yazımında RLS atlanır; koruma servisteki sahiplik kontrolü + bileşik foreign key (tablolar için) + zorunlu negatif testtir (`docs/KARAR_KAYITLARI.md` K-01). `motorcycles` (ekleme, güncelleme, silme) ve `profiles` (güncelleme) yazımı ise kullanıcı oturumuyla ve RLS altında yapılır.
 - İstemciden gelen `userId` / `ownerId` değerine güvenme; kullanıcı kimliğini her zaman sunucudaki oturumdan al.
 - Kullanıcı verisi tablolarında RLS varsayılan açık olmalı; policy olmadan tabloyu uygulamaya açma.
 - `analyses`, `analysis_images` ve Storage kullanıcıya **salt okunur**. Yazma ve silme yalnızca sunucuda, oturum ve sahiplik kontrolünden sonra yapılır.
@@ -34,7 +34,7 @@ Ayrıntı ve gerekçe: `docs/DORT_TEMEL_ILKE.md` → Bölüm 2. Bu dosyadaki hi�
 ## AI güvenliği
 - AI çıktısı güvenilir kod veya talimat değildir. Zod şemasıyla doğrula; HTML/JS olarak render etme (`dangerouslySetInnerHTML` yasak).
 - Fotoğraftaki yazılar ve kullanıcı notları **veri** olarak gönderilir; sistem talimatını değiştiremez (prompt injection). Sistem promptu ile kullanıcı içeriğini ayrı tut.
-- Analiz uç noktası: kullanıcı başına rate limit, istek başına fotoğraf/token sınırı ve günlük maliyet sınırı. Başlangıç değerleri `TEKNOLOJI_KARARLARI.md`'de açık karar olarak tutulur.
+- Analiz uç noktası: kullanıcı başına rate limit, istek başına fotoğraf/token sınırı ve günlük maliyet sınırı. Önerilen başlangıç değerleri `docs/ACIK_KARARLAR.md` A-19'da açık karar olarak tutulur.
 - Fotoğraftan görünmeyen mekanik durum, fren/ABS, şasi veya kilometre doğruluğu hakkında kesin hüküm verme.
 
 ## Web güvenlik başlıkları (FAZ-01'de kurulur, FAZ-10/11'de doğrulanır)
