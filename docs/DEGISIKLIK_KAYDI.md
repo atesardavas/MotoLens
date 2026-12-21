@@ -7,6 +7,9 @@
 - İlk performans ölçümü kaydedildi. A-28 (CSP `'unsafe-inline'`) ve A-29 (JS bütçesi) açıldı.
 - Vercel deneme yayını yapıldı: https://motolens-gilt.vercel.app
 
+### FAZ-01 kapanışı (21.12.2026)
+- Ayrı oturumdaki denetim `6e03966` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-01, PR 3 ile `main`'e birleşti (https://github.com/atesardavas/MotoLens/pull/3, merge commit `fc7727d`).
+
 ## 1.3 — 21.12.2026 · FAZ-00: proje analizi ve mimari
 - **Yeni:** `FAZ-DURUMU.md`, `docs/MIMARI_OZET.md`, `docs/TEHDIT_MODELI.md`, `docs/EKRANLAR_VE_AKISLAR.md`, `docs/KARAR_KAYITLARI.md`, `docs/ACIK_KARARLAR.md`, `docs/OKUL_SARTLARI.md`.
 - Kullanıcının onayladığı kararlar (K-01 – K-06) veri modeline, teknoloji kararlarına, kurallara ve faz dosyalarına işlendi.

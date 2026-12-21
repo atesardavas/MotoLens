@@ -3,17 +3,18 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 21.12.2026  
-**Aktif faz:** FAZ-01 — uygulama tamam; ayrı oturumda denetim bekliyor  
+**Aktif faz:** FAZ-02 — uygulama başladı  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `claude/charming-maxwell-4bbw8i` (oturum ortamı bu dalı zorunlu tuttu; normalde `faz-01` olurdu)
+**Dal:** `claude/zen-lamport-otjq7a` (oturum ortamı bu dalı zorunlu tuttu; normalde `faz-02` olurdu)
 
 ## Durum tablosu
 
 | Faz | Durum | Uygulama | Denetim | Not |
 |---:|---|---|---|---|
 | 00 | Tamamlandı | 21.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `b342285`) | Yalnızca belgeler. PR 2: https://github.com/atesardavas/MotoLens/pull/2 |
-| 01 | Denetimde | 21.12.2026 | Bekliyor | Kurulum, testler, CI ve deneme yayını tamam: https://motolens-gilt.vercel.app |
-| 02–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
+| 01 | Tamamlandı | 21.12.2026 | `GEÇİŞE HAZIR` (`6e03966`) | Kurulum, testler, CI ve deneme yayını: https://motolens-gilt.vercel.app · PR 3: https://github.com/atesardavas/MotoLens/pull/3 |
+| 02 | Devam ediyor | 21.12.2026 | Bekliyor | Tasarım sistemi ve ekran iskeletleri |
+| 03–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -39,7 +40,7 @@ Ayrıntı ve kanıtlar: `roadmap/FAZ-01-proje-kurulumu-ve-temel-altyapi.md`
 
 ## Yanıt bekleyenler
 
-FAZ-01 için: Vercel GitHub uygulamasının kurulması (kullanıcı); kurulana kadar yeni commit'ler kendiliğinden yayınlanmaz. FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi). Diğerleri: `docs/ACIK_KARARLAR.md`
+FAZ-01'den kalan: Vercel GitHub uygulamasının kurulması (kullanıcı); kurulana kadar yeni commit'ler kendiliğinden yayınlanmaz. FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi). Diğerleri: `docs/ACIK_KARARLAR.md`
 
 ## Teslim belgeleri
 
