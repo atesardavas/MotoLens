@@ -2,7 +2,7 @@
 
 Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse eski kayıt silinmez; altına tarihli bir güncelleme yazılır. Henüz verilmemiş kararlar `docs/ACIK_KARARLAR.md` dosyasındadır.
 
-**Karar tarihi:** 21.12.2026 (FAZ-00). K-01 – K-06 kullanıcı tarafından onaylandı. Bu kararlardan türeyen ayrıntılar en alttadır.
+**Karar tarihi:** 21.12.2026 (FAZ-00). Kullanıcı şunları açıkça onayladı: K-01 – K-05 (FAZ-00 başlangıç mesajı); K-06, K-01'in Storage'ı da kapsaması, T-1 – T-5, hesap silerken şifrenin yeniden istenmesi ve K-07 (FAZ-00 denetim düzeltmesi mesajı).
 
 ---
 
@@ -55,7 +55,7 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 **Neden:** Şifresini unutan kullanıcı hesabına dönemezdi. Hesap silme, `PROJE_BILGISI.md`'deki "kullanıcı verisini silebilir" ilkesinin ve KVKK hazırlığının gereğidir.
 
-**Hesap silme sırası:** Önce Storage dosyaları Storage API ile silinir, sonra Auth kullanıcısı silinir ve DB kayıtları cascade (zincirleme silme) ile temizlenir. Dosyalar silinemezse hesap silinmez; kullanıcı yeniden deneyebilir. Supabase, Storage'da dosyası olan kullanıcının silinemeyebileceğini belirtiyor.
+**Hesap silme sırası:** Önce kullanıcıdan şifresi yeniden istenir; yanlışsa hiçbir şey silinmez. Sonra Storage dosyaları Storage API ile silinir, ardından Auth kullanıcısı silinir ve DB kayıtları cascade (zincirleme silme) ile temizlenir. Dosyalar silinemezse hesap silinmez; kullanıcı yeniden deneyebilir. Supabase, Storage'da dosyası olan kullanıcının silinemeyebileceğini belirtiyor.
 
 ## K-05 — Fotoğraf gizliliği ve yurt dışına aktarım
 
@@ -81,11 +81,21 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | Supabase anahtarları | `anon` / `service_role` | Publishable (`sb_publishable_…`) / secret (`sb_secret_…`) |
 | LCP görseli | `priority` | `preload` (Next.js 16'da `priority` eskidi) |
 
+## K-07 — Deneme yayını, test araçları ve CI FAZ-01'de
+
+**Karar:**
+- Vercel'e ilk deneme yayını FAZ-01'in sonunda yapılır (A-04). Üretim yayını FAZ-11'de kalır.
+- Vitest ve Playwright kurulumu ile CI (her push'ta GitHub'ın kontrolleri otomatik çalıştırması) FAZ-01'e eklenir (A-05).
+
+**Neden:** Yayın sorunları erken görülür. FAZ-02 Playwright ekran görüntüsü, FAZ-03 erişim testi ister; kurulum daha önce hiçbir fazda yazmıyordu.
+
+**Sınır:** Deneme yayınında gizli anahtar, gerçek kullanıcı verisi ve gerçek kullanıcı bulunmaz (K-05).
+
 ---
 
 ## Bu kararlardan türeyen ayrıntılar
 
-Bunlar FAZ-00 oturumunda Claude tarafından yazıldı. Yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı itiraz ederse değiştirilir.
+Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.
 
 | No | Ayrıntı | Dayanağı |
 |---|---|---|

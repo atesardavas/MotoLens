@@ -14,17 +14,24 @@ Bu fazın amacı: proje kurulumu ve temel altyapı adımını kontrollü ve test
 - [ ] ESLint, formatlama ve `typecheck`, `lint`, `build` scriptlerini hazırla.
 - [ ] `.env.example` oluştur; gerçek sırları ekleme.
 - [ ] Temel layout, hata sayfası ve not-found sayfasını ekle.
+- [ ] Vitest ve Playwright'ı kur; her biri için çalışan en az bir gerçek test ve `package.json` script'i ekle (K-07).
+- [ ] CI kur: GitHub Actions her push ve Pull Request'te `lint`, `typecheck`, test ve `build` çalıştırsın (K-07).
+- [ ] Fazın sonunda Vercel'e deneme yayını yap (K-07). Vercel hesabını ve GitHub bağlantısını kullanıcı açar.
 
 ## Üretilecek çıktılar
 - Çalışan başlangıç Next.js projesi
 - `package.json` scriptleri ve yapılandırmalar
 - `.env.example` ve `.gitignore`
 - Kurulum/çalıştırma adımları `README` içine
+- Test yapılandırmaları ve CI iş akışı (`.github/workflows/`)
+- Deneme yayını adresi
 
 ## Kabul kriterleri
 - [ ] Temiz kurulumdan sonra geliştirme sunucusu açılır.
 - [ ] `npm run lint`, `npm run typecheck` ve `npm run build` başarılıdır.
 - [ ] Git deposuna `.env.local`, anahtar veya kişisel veri eklenmez.
+- [ ] Vitest ve Playwright testleri yerelde ve CI'da başarılıdır.
+- [ ] Deneme yayını `https://` ile açılır.
 - [ ] Boş başlangıç sayfası mobil ve masaüstünde açılır.
 - [ ] Uygulama kaynakları `src/` altında tutulur; `.claude/rules/` içindeki `paths` eşleşmeleri doğrulanır.
 
@@ -35,6 +42,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 - [ ] `.env.local` git'e girmesin; `.env.example` yalnızca değişken adları içersin.
 - [ ] `next.config` içinde güvenlik başlıklarını (CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy, frame-ancestors) kur.
 - [ ] `server-only` paketini ekle; sır kullanacak modüller için klasör yapısını (`src/lib/server/`) hazırla.
+- [ ] Deneme yayınında ve CI'da gizli anahtar veya gerçek kullanıcı verisi bulunmasın.
 - [ ] `npm audit` çalıştır ve sonucu raporla; lock dosyasını commit et.
 
 ### (ii) Performans ve Hız

@@ -8,7 +8,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 
 | No | Soru | Kim yanıtlar? | En geç | Neden önemli? |
 |---|---|---|---|---|
-| A-01 | Teslim tarihi nedir? | Kullanıcı | FAZ-01 öncesi | Fazların takvimi ve FAZ-12'nin teslime girip girmeyeceği buna bağlı |
+| A-01 | Teslim tarihi nedir? | Kullanıcı | – | **Kapandı → 5 Ocak 2027** (kullanıcı "5 Ocak" dedi) |
 | A-02 | Aylık AI bütçesi en fazla kaç TL/USD? | Kullanıcı | FAZ-07 öncesi | Günlük maliyet sınırı bu sayı olmadan belirlenemez |
 | A-03 | Okulun "alan adı yönlendirilmiş" şartı için ücretsiz `*.vercel.app` adresi yeterli mi? | Hoca | FAZ-11 öncesi, tercihen hemen | Yetmezse alan adı satın almak gerekir. A-17 (e-posta) kararını da etkiler |
 
@@ -16,10 +16,11 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 
 | No | Konu | Öneri | En geç | Karar verilmezse |
 |---|---|---|---|---|
-| A-04 | Vercel'e deneme yayını FAZ-01 sonuna alınsın mı? | Evet; yayın sorunları erken görülür | FAZ-01 öncesi | Yayın FAZ-11'de kalır |
-| A-05 | Vitest/Playwright kurulumu ve CI (GitHub'da otomatik kontrol) FAZ-01'e eklensin mi? | Evet. FAZ-02 Playwright ekran görüntüsü, FAZ-03 erişim testi istiyor; kurulum hiçbir fazda yazmıyor | FAZ-01 öncesi | Araçlar ilk ihtiyaç duyulan fazda kurulur |
+| A-04 | Vercel'e deneme yayını FAZ-01 sonuna alınsın mı? | – | – | **Kapandı → K-07** (evet) |
+| A-05 | Vitest/Playwright kurulumu ve CI FAZ-01'e eklensin mi? | – | – | **Kapandı → K-07** (evet) |
 | A-06 | `.claude/rules/04-backend-data.md` `paths` alanı `src/app` içindeki server action dosyalarını kapsamıyor. Genişletilsin mi? | Evet; kural bu dosyalarda da yüklensin | FAZ-04 öncesi | Server action yazarken bu kural otomatik yüklenmez |
 | A-07 | FAZ-08'deki "Kontrol listesini kaydet" MVP'de mi? | MVP dışı; listeyi göstermek yeterli. Kaydetmek yeni veri alanı ister | FAZ-08 öncesi | Rapor listeyi gösterir, kaydetme yapılmaz |
+| A-27 | FAZ-12 teslime girecek mi? (A-01 kapanınca açıldı; 21.12.2026'dan teslime 15 gün var) | Hayır; FAZ-12 MVP dışıdır | FAZ-11 öncesi | FAZ-12 teslimden sonraya kalır |
 
 ## Veri modeli
 
@@ -31,6 +32,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 | A-11 | Küçük önizlemenin yolu ayrı sütunda mı tutulsun, ana dosya adından mı türetilsin? | Ayrı sütun (`preview_path`) | FAZ-03 öncesi |
 | A-12 | Motosiklet silinince bağlı analizler ve Storage fotoğrafları ne olsun? | `on delete restrict` + sunucuda sıralı silme | FAZ-03 öncesi |
 | A-13 | Yarım bırakılan taslaklar (`draft`) ne zaman silinsin? | Geçmişte "Devam et / Sil" ile göster; otomatik silme sonraya | FAZ-06 öncesi |
+| A-26 | Fotoğraf tarayıcıda küçültüldükten sonra hâlâ 4 MB'ı aşarsa ne olsun? | Bir kez daha düşük kaliteyle sıkıştır; yine aşarsa dosyayı göndermeden reddet ve nedenini yaz | En geç FAZ-06 |
 
 > **A-12 neden önemli?** Kullanıcı kendi motosiklet kaydını silebilir. Foreign key `cascade` olursa bağlı analizler sunucu servisi çalışmadan silinir ve fotoğraflar Storage'da sahipsiz kalır. Bu, K-01'in amacını dolaylı yoldan bozar.
 
@@ -64,6 +66,7 @@ Son iki satır birbirine bağlıdır: takılma süresi, route'un `maxDuration` d
 | No | Konu | Öneri | En geç |
 |---|---|---|---|
 | A-17 | E-posta sağlayıcısı. Supabase'in hazır servisi saatte 2 mesaj gönderiyor ve yalnızca proje ekibinin adreslerine ulaşıyor | Yerelde Supabase CLI test posta kutusu; yayında özel SMTP. Birçok sağlayıcı kendi alan adını ister (doğrulanmalı) | FAZ-04 başı (plan), FAZ-11 (kurulum) |
+| A-25 | E-posta doğrulama yöntemi: bağlantı mı, tek kullanımlık kod mu; giriş için doğrulama zorunlu mu? | Bağlantı ve zorunlu doğrulama; akışlar şimdilik buna göre yazıldı | FAZ-04 başı |
 | A-20 | Üretim bölgesi (Vercel ve Supabase) | Aynı veya yakın bölge; KVKK görüşüyle birlikte | FAZ-11 öncesi |
 | A-21 | ESLint 9'un resmi desteği 06.08.2026'da bitti | Şimdilik 9 (K-06). Yalnızca geliştirme aracıdır, yayına girmez. jsx-a11y ESLint 10'u destekleyince geçilir | FAZ-10'da yeniden bakılır |
 | A-22 | TypeScript 7'ye geçiş | Bekle; `eslint-config-next` 16.5.3 `<6.1.0` istiyor | MVP sonrası |

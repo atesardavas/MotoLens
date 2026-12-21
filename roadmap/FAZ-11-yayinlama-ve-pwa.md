@@ -8,9 +8,9 @@
 Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şekilde tamamlamak.
 
 ## Yapılacaklar
-- [ ] Vercel proje yapılandırmasını yap.
+- [ ] FAZ-01'deki deneme yayınının Vercel projesini üretime göre yapılandır.
 - [ ] Üretim ve geliştirme env değişkenlerini ayır.
-- [ ] Supabase redirect URL, Auth e-posta (özel SMTP, A-17) ve storage ayarlarını üretime göre yapılandır.
+- [ ] Supabase redirect URL, Auth e-posta (A-17 kararına göre) ve storage ayarlarını üretime göre yapılandır.
 - [ ] Domain, HTTPS, hata izleme ve temel log yaklaşımını belirle.
 - [ ] PWA manifest ve uygun ikonları ekle; servis worker önbelleğini dikkatli tasarla.
 - [ ] Kullanıcıya özel raporları ve API yanıtlarını herkese açık cache etme.

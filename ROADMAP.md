@@ -7,7 +7,7 @@ Bu dosya fazların sırasını ve bağımlılıklarını gösteren ana dizindir.
 | Faz | Dosya | Amaç | Bağımlılık |
 |---:|---|---|---|
 | 00 | `roadmap/FAZ-00-proje-analizi-ve-mimari.md` | Gereksinim, kapsam, mimari ve karar kayıtları | Yok |
-| 01 | `roadmap/FAZ-01-proje-kurulumu-ve-temel-altyapi.md` | Next.js projesi ve geliştirme araçları | 00 |
+| 01 | `roadmap/FAZ-01-proje-kurulumu-ve-temel-altyapi.md` | Next.js projesi, test araçları, CI ve deneme yayını | 00 |
 | 02 | `roadmap/FAZ-02-ui-ux-ve-tasarim-sistemi.md` | Responsive tasarım sistemi ve ekran iskeletleri | 01 |
 | 03 | `roadmap/FAZ-03-veritabani-ve-guvenlik-temeli.md` | Supabase, şema, RLS ve Storage temeli | 01 |
 | 04 | `roadmap/FAZ-04-kimlik-dogrulama-ve-profil.md` | Kayıt, giriş, şifre sıfırlama ve profil | 02, 03 |

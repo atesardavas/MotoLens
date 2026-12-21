@@ -42,7 +42,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 ### 2.1 Kayıt ve giriş
 **Başlangıç:** Ana sayfa → **Sonuç:** Panel açılır.
 1. Kullanıcı e-posta ve şifresini girer.
-2. "E-postanı kontrol et" ekranını görür; bağlantıya tıklar.
+2. "E-postanı kontrol et" ekranını görür; bağlantıya tıklar. (Doğrulama yöntemi açık karar: A-25)
 3. Oturumu açılır ve panele gider. Sonraki girişlerde `/giris` ekranını kullanır.
 
 | Hata dalı | Ekranda ne olur? |
@@ -88,6 +88,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | Hata dalı | Ekranda ne olur? |
 |---|---|
 | Desteklenmeyen tür, 8 MB'tan büyük kaynak, 7. fotoğraf | Yalnızca o dosya reddedilir ve neden yazılır |
+| Küçültülen fotoğraf hâlâ 4 MB'tan büyük | Davranış açık karar (A-26). Sunucu bu dosyayı her durumda reddeder; neden yazılır ve diğer fotoğraflar sürer |
 | Bir fotoğraf yüklenemedi | O dosyada "Tekrar dene"; diğerleri sürer |
 | Hiç fotoğraf yok | "Analizi başlat" kapalıdır ve nedeni yazılıdır |
 | Kullanıcı yarıda bıraktı | Taslak geçmişte görünür (A-13) |

@@ -124,4 +124,4 @@ Süre değerleri açık karardır (A-19).
 | ESLint 9 uygun mu? | Evet, 9.39.5; `eslint-config-next` `>=9.0.0`, jsx-a11y en fazla 9 istiyor |
 | Tailwind 4.3, Zod 4, Vitest 4 | Yayında: 4.3.5, 4.6.7, 4.1.12 |
 
-**Sonuç:** Bilinen teknik engel yok. A-04 ve A-05 FAZ-01'in kapsamını etkiler ama başlamasını engellemez.
+**Sonuç:** Bilinen teknik engel yok. Deneme yayını, test araçları ve CI FAZ-01'e eklendi (K-07). Vercel hesabı kullanıcı tarafından açılmalıdır.
