@@ -152,7 +152,7 @@ Performans yalnızca “hızlı olsun” şeklinde bırakılmamıştır. Core We
 ## 8. Güvenlikte vazgeçilmez kurallar
 
 - AI sağlayıcı anahtarı ve Supabase secret anahtarı tarayıcıya konulmaz.
-- Kullanıcı sahipliği yalnızca arayüzde değil, her sunucu işleminde doğrulanır. Okumada buna Supabase RLS politikaları da eklenir. `analyses`, `analysis_images` ve Storage yazımında RLS atlanır; koruma servisteki sahiplik kontrolü, tablolar için bileşik foreign key ve zorunlu negatif testtir (`docs/KARAR_KAYITLARI.md` K-01).
+- Kullanıcı sahipliği yalnızca arayüzde değil, her sunucu işleminde doğrulanır. Okumada buna Supabase RLS politikaları da eklenir. `analyses`, `analysis_images` ve Storage yazımında RLS atlanır; koruma servisteki sahiplik kontrolü, tablolar için bileşik foreign key ve zorunlu negatif testtir (`docs/KARAR_KAYITLARI.md` K-01). `motorcycles` (ekleme, güncelleme, silme) ve `profiles` (güncelleme) yazımı ise kullanıcı oturumuyla ve RLS altında yapılır.
 - Fotoğraflar özel bucket'ta tutulur; herkese açık kalıcı URL kullanılmaz.
 - Dosya türü, boyutu, sayısı ve gerçek dosya içeriği kontrol edilir.
 - AI yanıtı doğrulanmamış dış girdidir; Zod şemasıyla kontrol edilmeden raporda kullanılmaz.

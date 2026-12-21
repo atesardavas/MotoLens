@@ -3,16 +3,17 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 21.12.2026  
-**Aktif faz:** FAZ-00 — denetim düzeltmeleri yapıldı, ayrı oturumda yeniden denetim bekliyor  
+**Aktif faz:** FAZ-01 — uygulama oturumu sürüyor  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `claude/vigilant-hawking-qazmt8` (oturum ortamı bu dalı zorunlu tuttu; normalde `faz-00` olurdu)
+**Dal:** `claude/charming-maxwell-4bbw8i` (oturum ortamı bu dalı zorunlu tuttu; normalde `faz-01` olurdu)
 
 ## Durum tablosu
 
 | Faz | Durum | Uygulama | Denetim | Not |
 |---:|---|---|---|---|
-| 00 | Denetimde | 21.12.2026 (denetim düzeltmesi dahil) | Yeniden denetim bekliyor | Yalnızca belgeler; uygulama kodu yok |
-| 01–12 | Bekliyor | – | – | FAZ-01, FAZ-00 denetimi `GEÇİŞE HAZIR` demeden başlamaz |
+| 00 | Tamamlandı | 21.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `b342285`) | Yalnızca belgeler. PR 2: https://github.com/atesardavas/MotoLens/pull/2 |
+| 01 | Devam ediyor | 21.12.2026 başladı | – | |
+| 02–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 

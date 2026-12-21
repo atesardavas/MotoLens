@@ -15,6 +15,11 @@
 - FAZ-09'a takılan kayıtların `failed` gösterilmesi eklendi; idempotency kuralı A-09 ile uyumlu yazıldı; FAZ-11 e-posta ayarı A-17'ye bağlandı.
 - README'ye şifre sıfırlama, hesap silme ve `PROJE_MAKALESI.md` eklendi.
 
+### FAZ-00 kapanışı (21.12.2026)
+- İkinci denetim `b342285` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-00, PR 2 ile `main`'e birleşti (https://github.com/atesardavas/MotoLens/pull/2, merge commit `a46ab24`).
+- `motorcycles` ve `profiles` yazımının kullanıcı oturumuyla ve RLS altında yapıldığı güvenlik kuralına, 4 ilke belgesine ve README'ye eklendi.
+- Rate limit ve maliyet başlangıç değerlerinin adresi A-19 olarak düzeltildi. Silme davranışının K-04 ile belirlendiği, yalnızca saklama süresinin (A-24) açık kaldığı yazıldı.
+
 ## 1.2 — 15.12.2026 · Cursor'dan Claude Code'a geçiş
 - GitHub için `.gitignore` ve `.claude/rules/08-git-workflow.md` (faz dalları, commit mesaj biçimi, sır güvenliği) eklendi.
 - Projede artık Cursor kullanılmıyor; planlama, kodlama, test ve denetim **Claude Code** ile yapılıyor.

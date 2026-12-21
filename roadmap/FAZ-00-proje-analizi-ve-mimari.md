@@ -1,6 +1,6 @@
 # FAZ-00 — Proje analizi ve mimari
 
-**Durum:** Denetimde (düzeltmeler yapıldı, yeniden denetim ayrı oturumda)  
+**Durum:** Tamamlandı (21.12.2026)  
 **Ön koşul:** Yok  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -69,10 +69,11 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: Denetimden sonra yazılacak (uygulama oturumu: 21.12.2026)
+- Tamamlanma tarihi: 21.12.2026
+- Birleştirme: PR 2 ile `main`'e alındı (https://github.com/atesardavas/MotoLens/pull/2), merge commit `a46ab24`
 - Dal: `claude/vigilant-hawking-qazmt8` (oturum ortamının zorunlu dalı; `faz-00` yerine)
 - Test sonucu: Uygulama kodu olmadığı için `lint`, `typecheck`, `test` ve `build` çalıştırılmadı. Yalnızca belge tutarlılık taramaları yapıldı.
-- Claude denetimi: İlk denetimin düzeltmeleri 21.12.2026'da yapıldı (ayrıntı: `docs/DEGISIKLIK_KAYDI.md`); yeniden denetim bekliyor. Yukarıdaki işaretler uygulama oturumunun beyanıdır; ayrı oturumda doğrulanacak.
+- Claude denetimi: İlk denetimin düzeltmeleri 21.12.2026'da yapıldı (ayrıntı: `docs/DEGISIKLIK_KAYDI.md`); ikinci denetim ayrı oturumda `b342285` commit'i için **`GEÇİŞE HAZIR`** kararı verdi.
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: karşılandı (belge düzeyinde) — `docs/TEHDIT_MODELI.md`. Negatif testler ilgili fazlarda.
   - Performans: karşılandı (belge düzeyinde) — `docs/MIMARI_OZET.md` Bölüm 4 ve 7. Ölçüm yok; ölçülecek uygulama yok.
