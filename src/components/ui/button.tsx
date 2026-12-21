@@ -1,21 +1,23 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
 
-import { cn } from "@/lib/utils";
-
-// shadcn/ui (base-nova) butonundan uyarlandı. Varyantlar ve boyutlar
-// 07-frontend-design-quality.md'ye, en az 44 px yükseklik 03-ux kuralına göredir.
+// shadcn/ui butonundan uyarlandı; tarayıcının kendi <button> öğesini kullanır
+// ve `cn` çağırmaz: bu dosya error.tsx üzerinden her sayfayla birlikte iner, `cn`
+// ise tek başına yaklaşık 11 KB'tır (A-29). className'i yalnızca varyantla
+// çakışmayan sınıflar için kullan. En az 44 px yükseklik 03-ux kuralına göredir.
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-center font-semibold transition-colors select-none disabled:cursor-not-allowed aria-disabled:cursor-progress motion-reduce:transition-none",
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-primary/85",
+        primary:
+          "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-hover disabled:bg-muted disabled:text-muted-foreground aria-disabled:bg-primary-hover",
         secondary:
-          "border-border bg-secondary text-secondary-foreground hover:bg-border border",
-        ghost: "hover:bg-muted",
+          "border-input bg-card text-foreground hover:bg-muted active:bg-border disabled:bg-muted disabled:text-muted-foreground border",
+        ghost:
+          "text-primary hover:bg-muted active:bg-border disabled:text-muted-foreground underline-offset-4",
         destructive:
-          "bg-destructive text-primary-foreground hover:bg-destructive/90",
+          "bg-danger text-primary-foreground hover:bg-danger-hover active:bg-danger-hover disabled:bg-muted disabled:text-muted-foreground",
       },
       size: {
         sm: "min-h-11 px-3 text-sm",
@@ -27,13 +29,28 @@ const buttonVariants = cva(
   },
 );
 
-type ButtonProps = ButtonPrimitive.Props & VariantProps<typeof buttonVariants>;
+type ButtonProps = ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    /** İşlem sürüyor: buton focus'u kaybetmez ama yeniden çalışmaz. */
+    pending?: boolean;
+  };
 
-function Button({ className, variant, size, ...props }: ButtonProps) {
+function Button({
+  className,
+  variant,
+  size,
+  type = "button",
+  pending = false,
+  onClick,
+  ...props
+}: ButtonProps) {
   return (
-    <ButtonPrimitive
+    <button
+      type={type}
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      aria-disabled={pending || undefined}
+      onClick={pending ? (event) => event.preventDefault() : onClick}
+      className={buttonVariants({ variant, size, className })}
       {...props}
     />
   );
