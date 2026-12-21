@@ -6,10 +6,10 @@ Ayrıntı ve gerekçe: `docs/DORT_TEMEL_ILKE.md` → Bölüm 2. Bu dosyadaki hi�
 
 ## Kimlik doğrulama ve yetki
 - Her server action ve route handler'ı **herkese açık bir API uç noktası** gibi ele al: oturum → Zod doğrulama → kayıt sahipliği → rate limit sırasıyla kontrol et.
-- UI'da butonu saklamak yetkilendirme değildir. Sahiplik hem servis katmanında hem Supabase RLS'te kontrol edilir (derinlemesine savunma).
+- UI'da butonu saklamak yetkilendirme değildir. Okumada sahiplik hem servis katmanında hem Supabase RLS'te kontrol edilir (derinlemesine savunma). `analyses`, `analysis_images` ve Storage yazımında RLS atlanır; koruma servisteki sahiplik kontrolü + bileşik foreign key (tablolar için) + zorunlu negatif testtir (`docs/KARAR_KAYITLARI.md` K-01).
 - İstemciden gelen `userId` / `ownerId` değerine güvenme; kullanıcı kimliğini her zaman sunucudaki oturumdan al.
 - Kullanıcı verisi tablolarında RLS varsayılan açık olmalı; policy olmadan tabloyu uygulamaya açma.
-- `analyses`, `analysis_images` ve Storage kullanıcıya **salt okunur**. Yazma ve silme yalnızca sunucuda, oturum ve sahiplik kontrolünden sonra yapılır. Bu yol RLS'i atladığı için her yazma işlemine negatif test zorunludur (`docs/KARAR_KAYITLARI.md` K-01).
+- `analyses`, `analysis_images` ve Storage kullanıcıya **salt okunur**. Yazma ve silme yalnızca sunucuda, oturum ve sahiplik kontrolünden sonra yapılır.
 - Giriş/kayıt hata mesajları e-postanın kayıtlı olup olmadığını ele vermemeli (hesap tespiti/enumeration).
 - Giriş sonrası yönlendirme (`?next=`) yalnızca uygulama içi göreli yolları kabul etsin (açık yönlendirme / open redirect engeli).
 - Oturum çerezleri Supabase SSR yardımcılarıyla `HttpOnly`, `Secure`, `SameSite=Lax` olarak yönetilir (`@supabase/ssr` varsayılanı `httpOnly: false`; `cookieOptions` ile açıkça ayarla); token'ı `localStorage`'a yazma.

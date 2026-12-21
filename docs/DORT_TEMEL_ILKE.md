@@ -30,7 +30,7 @@ Sıra bir ilkenin “daha az önemli” olduğu anlamına gelmez. Bir fazın kap
 
 ### Zorunlu ilkeler
 1. **Kimlik ve sahiplik:** Her server action/route handler bir genel API uç noktası (public endpoint) gibi ele alınır. Her istekte oturum, Zod doğrulaması ve kayıt sahipliği kontrol edilir. Arayüzde butonu gizlemek yetkilendirme sayılmaz.
-2. **Derinlemesine savunma:** Sahiplik hem servis katmanında hem Supabase RLS politikalarında kontrol edilir. Birinin atlanması diğerinin yakalamasıyla telafi edilir.
+2. **Derinlemesine savunma:** Okumada sahiplik hem servis katmanında hem Supabase RLS politikalarında kontrol edilir. `analyses`, `analysis_images` ve Storage **yazımında** (ekleme, güncelleme, silme) sunucu secret anahtar kullanır ve **RLS atlanır**; bu yolda RLS ikinci katman değildir. Koruma şunlardan gelir: serviste sahiplik kontrolü, tablolar için bileşik foreign key ve her yazma işlemi için zorunlu negatif test (K-01).
 3. **Sırlar:** Supabase secret anahtarı, AI API anahtarı ve benzerleri yalnızca server-only modüllerdedir. `NEXT_PUBLIC_` ön eki taşımaz, commit edilmez, loglanmaz.
 4. **Dosya güvenliği:** Adet ≤ 6, sunucuya gelen dosya ≤ 4 MB (kullanıcının seçtiği kaynak ≤ 8 MB, tarayıcıda küçültülür), MIME türü ve dosya imzası (magic bytes) kontrol edilir. Görsel yeniden kodlanır (re-encode). **EXIF/GPS konum verisi silinir.** Dosya adı UUID olur. Bucket private, signed URL süresi ≤ 10 dakikadır.
 5. **AI güvenliği:** Fotoğraftaki yazılar dahil hiçbir içerik sistem talimatını değiştiremez (prompt injection). Çıktı Zod ile doğrulanır, HTML olarak render edilmez. Analiz kullanıcı başına sınırlıdır (rate limit ve maliyet sınırı).
