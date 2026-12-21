@@ -91,5 +91,6 @@ Her ölçüm raporunda şu bilgiler bulunmalıdır: tarih, commit/sürüm, test 
 **Bütün sayfaların JS toplamı** (`ca253bf`; Lighthouse değil, Playwright ile boş önbellekte ağdan): `/` 151,1 · `/panel`, `/analizler`, durum ve rapor 151,5 · `/analizler/yeni` 154,3 · `/profil` 154,5 · 404 sayfası 155,4 · `/giris`, `/kayit` 156,2 KB. Hepsi 170 KB sınırının altında; en dar pay 13,8 KB.
 
 - **Darboğaz ve düzeltme:** İlk sürümde sayfalar 162–166 KB idi. Sınıf birleştirme paketi (`cn`), hata sayfasındaki buton yüzünden her sayfayla iniyordu. Buton onu artık çağırmıyor; yaklaşık 11 KB düştü. Font 131,5 KB'tan 77,8 KB'a indi (Inter yerine Barlow, üç dosya ağırlığı).
+- Karanlık tema (K-08) JS toplamını değiştirmedi; CSS 7,8 KB'tan 8,7 KB'a çıktı.
 - `global-error.tsx` eklemenin maliyeti yaklaşık 0,1 KB ölçüldü.
 - Bunlar laboratuvar değerleridir. INP ölçülmedi. Sayfalarda gerçek fotoğraf ve veritabanı sorgusu yok; FAZ-08 ve FAZ-10'da yeniden ölçülmeli.

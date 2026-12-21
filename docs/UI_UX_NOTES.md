@@ -23,7 +23,7 @@ Tailwind'in hazır renk, yazı, köşe ve gölge değerleri kapatıldı (`initia
 
 ### Renk
 
-Hex değerleri bilgi içindir; kaynak `oklch` değerleridir.
+Hex değerleri açık temaya aittir ve bilgi içindir; kaynak `oklch` değerleridir.
 
 | Token | Yaklaşık hex | Kullanım |
 |---|---|---|
@@ -33,14 +33,16 @@ Hex değerleri bilgi içindir; kaynak `oklch` değerleridir.
 | `border` | `#c8d3d6` | Süs çizgisi (tek başına bilgi taşımaz) |
 | `input` | `#6b7e85` | Form alanı ve ikincil buton çerçevesi |
 | `primary` / `primary-hover` | `#005161` / `#003d4b` | Ana renk / üzerine gelince |
-| `primary-foreground` / `primary-muted` | `#f6fbfc` / `#b5d4db` | Petrol zeminde metin / ikincil çizgi |
+| `primary-foreground` | `#f6fbfc` | Ana renk üzerindeki yazı |
+| `hero` / `hero-foreground` / `hero-muted` | `#005161` / `#f6fbfc` / `#b5d4db` | Ana sayfanın petrol alanı; karanlık temada da koyu kalır |
+| `overlay` | – | İletişim kutusunun arkasındaki karartma |
 | `ring` | `#0074a6` | Focus çizgisi (petrol zeminde beyaza döner) |
 | `success`, `warning`, `danger`, `info` | `#1a613a`, `#794d0b`, `#a92321`, `#185a89` | Uyarı ve durumlar; her birinin `-soft` zemini var |
 | `risk-low`, `risk-medium`, `risk-high`, `risk-unknown` | `#13604c`, `#794d0b`, `#a92321`, `#3d5157` | Yalnızca risk rozeti; her birinin `-soft` zemini var |
 
 ### Kontrast
 
-Hedef: metin ≥ 4,5:1, arayüz parçası ≥ 3:1. 33 çift `tests/unit/design-tokens.test.ts` ile her testte denetlenir.
+Hedef: metin ≥ 4,5:1, arayüz parçası ≥ 3:1. 34 çift, iki temada da `tests/unit/design-tokens.test.ts` ile her testte denetlenir. Tablo açık temaya aittir.
 
 | Çift | Oran | Çift | Oran |
 |---|---:|---|---:|
@@ -76,7 +78,7 @@ Aileler: Barlow 400 ve 600 (gövde), Barlow Condensed 600 (başlık); `latin` + 
 
 ### Karanlık tema
 
-Eklenmedi (A-23 yanıt bekliyor). Renkler değişken olduğu için ileride yalnızca `.dark` altında yeniden tanımlanır.
+Var (K-08). Cihazın ayarını izler; uygulama içinde düğme yoktur. Yalnızca renk değişkenleri değişir: ana renk açılır (`primary` açık petrol), üstündeki yazı koyulaşır. Bileşenlerde `dark:` sınıfı kullanılmaz. Birim testi, açık temadaki her rengin karanlıkta da tanımlı olmasını şart koşar.
 
 ## 3. Bileşenler
 
@@ -132,7 +134,7 @@ Sade, "sen" dili, abartısız. Butonda ne olacağı yazar ("Gönder" değil, "Pr
 
 - "İçeriğe geç" bağlantısı, görünür focus çizgisi, sayfa değişince focus başlıkta.
 - Dokunma hedefleri ≥ 44 px, sayfa başına tek `h1` ve en fazla bir birincil eylem: `tests/e2e/ekranlar.spec.ts` bütün durumlarda denetler.
-- axe-core taraması (360 px, 16 ekran ve durum): 0 bulgu. Otomatik tarama her sorunu bulamaz; ekran okuyucu ve gerçek telefon denemesi yapılmadı.
+- axe-core taraması (360 px, 16 ekran ve durum, açık ve karanlık tema): 0 bulgu. Otomatik tarama her sorunu bulamaz; ekran okuyucu ve gerçek telefon denemesi yapılmadı.
 
 ## 7. Sonraki fazlara notlar
 

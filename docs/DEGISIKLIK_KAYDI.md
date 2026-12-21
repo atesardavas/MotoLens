@@ -5,6 +5,7 @@
 - Temel bileşenler, menüler ve ekran iskeletleri (ana sayfa, giriş, kayıt, panel, analizler, yeni analiz, durum, rapor, profil) eklendi. Veri `src/mocks/` içindedir ve ekranda mock olarak yazar.
 - `global-error.tsx`, kontrast testi, ekran durumu testleri ve `npm run test:visual` eklendi.
 - `@base-ui/react` kaldırıldı; JS 151–156 KB, font 77,8 KB ölçüldü.
+- Kullanıcı kararıyla (K-08, A-23) karanlık tema eklendi; cihazın ayarını izler, ek JavaScript getirmez.
 - A-30 (form paketi) ve A-31 (şifre uzunluğu) açıldı.
 
 ## 1.4 — 21.12.2026 · FAZ-01: proje kurulumu ve temel altyapı

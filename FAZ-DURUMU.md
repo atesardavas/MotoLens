@@ -42,13 +42,12 @@ Ayrıntı ve kanıtlar: `roadmap/FAZ-01-proje-kurulumu-ve-temel-altyapi.md`
 
 - Tasarım tokenları, Barlow yazı ailesi, logo ve motosiklet çizimi.
 - 8 temel bileşen ve ekran iskeletleri; üstteki "Prototip" şeridinden bütün durumlar gezilir.
-- 33 ekran görüntüsü: `tests/visual/ekranlar/`. JS en çok 156,2 KB (sınır 170 KB).
+- Karanlık tema cihazın ayarını izler (K-08).
+- 41 ekran görüntüsü: `tests/visual/ekranlar/`. JS en çok 156,2 KB (sınır 170 KB).
 
 Ayrıntı: `docs/UI_UX_NOTES.md` ve `roadmap/FAZ-02-ui-ux-ve-tasarim-sistemi.md`
 
 ## Yanıt bekleyenler
-
-FAZ-02 için: A-23 (karanlık tema MVP'de mi? öneri: hayır).
 
 FAZ-01'den kalan: Vercel GitHub uygulamasının kurulması (kullanıcı); kurulana kadar yeni commit'ler kendiliğinden yayınlanmaz. FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi), A-30 (form paketi), A-31 (şifre uzunluğu). Diğerleri: `docs/ACIK_KARARLAR.md`
 

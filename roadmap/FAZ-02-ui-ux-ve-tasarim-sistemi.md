@@ -44,10 +44,10 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 - [x] Hata mesajı formülü (ne oldu + neden + ne yapabilirsin) örnek metinlerle `docs/UI_UX_NOTES.md`'ye yazılsın. → Kanıt: `docs/UI_UX_NOTES.md` Bölüm 5
 
 ### (iv) Front-End Tasarım Kalitesi
-- [x] **Bu fazın ana odağı.** Renk (primary, nötr, anlamsal, risk), tip ölçeği, 4 px boşluk ölçeği, radius, gölge ve süre tokenlarını `@theme` içinde tanımla. → Kanıt: `src/app/globals.css`; kontrast testi 33 çift
+- [x] **Bu fazın ana odağı.** Renk (primary, nötr, anlamsal, risk), tip ölçeği, 4 px boşluk ölçeği, radius, gölge ve süre tokenlarını `@theme` içinde tanımla. → Kanıt: `src/app/globals.css`; kontrast testi 34 çift × 2 tema
 - [x] Buton, input, kart, rozet, uyarı ve iletişim kutusu bileşenlerini sınırlı varyantlarla `src/components/ui` içinde oluştur. → Kanıt: `src/components/ui/`
 - [x] `docs/UI_UX_NOTES.md`: token tablosu, kontrast değerleri, bileşen varyantları, ekran başına birincil eylem. → Kanıt: Bölüm 2, 3 ve 4
-- [x] Ana ekranların 360 / 768 / 1280 px Playwright ekran görüntülerini al (`tests/visual/`). → Kanıt: `tests/visual/ekranlar/` (33 görüntü)
+- [x] Ana ekranların 360 / 768 / 1280 px Playwright ekran görüntülerini al (`tests/visual/`). → Kanıt: `tests/visual/ekranlar/` (33 açık, 8 karanlık tema görüntüsü)
 - [x] Keyfi değer taraması (`grep`) temiz olsun; AutoLens'e benzeyen öğe olmasın. → Kanıt: 21.12.2026 `grep`: keyfi `[#…]` veya `[…px]` yok. Tek hex, CSS okuyamayan `icon.svg` içinde
 
 **Gizlilik:** Gerçek kullanıcı verisi, parola, API anahtarı veya gizli token'ı kodda, logda veya örnek dosyada tutma.
@@ -75,18 +75,18 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 - Tamamlanma tarihi: Denetimden sonra yazılacak (uygulama oturumu: 21.12.2026)
 - Dal: `claude/zen-lamport-otjq7a` (oturum ortamının zorunlu dalı; `faz-02` yerine)
-- Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 50/50, Playwright 40/40; `npm audit` 0 bulgu; axe-core 16 ekran ve durumda 0 bulgu.
+- Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 86/86, Playwright 42/42; `npm audit` 0 bulgu; axe-core 16 ekran ve durumda, iki temada 0 bulgu.
 - Claude denetimi: Bekliyor
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: karşılandı — mock veri işaretli ve ayrı klasörde; negatif testler (JavaScript'siz gönderim, geçersiz `durum` değeri, bilinmeyen kayıt 404). Oturum kontrolü FAZ-04'te.
   - Performans: karşılandı — LCP en çok 0,80 sn, CLS 0, JS en çok 156,2 KB, font 77,8 KB. INP ölçülmedi.
   - UX: karşılandı — 5 durum, Türkçe hata metinleri, klavye ve 360 px testleri. Ekran okuyucu ve gerçek telefon denemesi yapılmadı.
-  - Tasarım: karşılandı — token dışı değer yok, 8 temel bileşen, 33 ekran görüntüsü.
+  - Tasarım: karşılandı — token dışı değer yok, 8 temel bileşen, iki tema, 41 ekran görüntüsü.
 - İlke çatışması ve seçilen çözüm: Performans–bileşen kolaylığı. shadcn'in Base UI temelli parçaları yerine tarayıcının kendi öğeleri kullanıldı; davranış testlerle korunuyor.
 - `global-error.tsx` kararı: Eklendi. Geçici kopyada kök düzen bilerek bozuldu; Türkçe sayfa açıldı (500), hata ayrıntısı görünmedi. Maliyeti yaklaşık 0,1 KB.
 - Bulunan ve düzeltilen hata: Sayfa tam yüklenmeden menüye basılırsa focus yeni başlığa taşınmıyordu (100 denemede 6). Düzeltmeden sonra 100 denemede 0.
 - Açık riskler:
-  - A-23 (karanlık tema) yanıt bekliyor; eklenmedi.
+  - Karanlık tema yalnızca cihaz ayarını izler; uygulama içi düğme yok (K-08).
   - A-30 (form paketi) ve A-31 (şifre uzunluğu) FAZ-04 başında karara bağlanmalı.
   - `/panel` gibi kişisel ekranlar şimdilik oturumsuz açılır; yalnızca uydurma veri içerir. Gerçek veri bağlanmadan önce FAZ-04 kontrolü zorunludur.
   - "Genellikle birkaç dakika sürer" metni varsayımdır; FAZ-07'de ölçülmeli.
