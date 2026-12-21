@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 
 import "./globals.css";
 
-// Geçici font: Türkçe karakterleri destekler. Kesin seçim FAZ-02'de yapılır.
-const inter = Inter({
+// Yol tabelası ve plaka yazılarından esinlenen aile. latin-ext: ğ, ş, İ, ₺.
+const barlow = Barlow({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
+  weight: ["400", "600"],
+  variable: "--font-barlow",
+  display: "swap",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin", "latin-ext"],
+  weight: "600",
+  variable: "--font-barlow-condensed",
   display: "swap",
 });
 
@@ -18,7 +26,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className={inter.variable}>
+    <html
+      lang="tr"
+      className={`${barlow.variable} ${barlowCondensed.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

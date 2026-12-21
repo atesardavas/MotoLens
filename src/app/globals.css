@@ -6,60 +6,134 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Token iskeleti. Değerler shadcn'in nötr başlangıç değerleridir; FAZ-02'de kesinleşir.
- * FAZ-02'de eklenecek gruplar: success/warning/info, risk-low/medium/high/unknown,
- * tip ölçeği, gölge ve geçiş süreleri, .dark değerleri.
+ * Motolens tasarım tokenları. Anlamları, kullanım yerleri ve kontrast değerleri:
+ * docs/UI_UX_NOTES.md. Kontrastlar tests/unit/design-tokens.test.ts ile denetlenir.
+ * Koyu tema eklenirse yalnızca bu değişkenler .dark altında yeniden tanımlanır.
  */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* Nötrler: petrol tonuna çok hafif kaçan soğuk griler */
+  --background: oklch(0.972 0.005 210);
+  --foreground: oklch(0.25 0.03 220);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.5 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  /* shadcn varsayılanı (0.708) beyaz zeminde 3:1 kontrastın altında kalıyordu. */
-  --ring: oklch(0.5 0 0);
-  --radius: 0.625rem;
+  --card-foreground: oklch(0.25 0.03 220);
+  --muted: oklch(0.935 0.009 210);
+  --muted-foreground: oklch(0.46 0.026 220);
+  --border: oklch(0.86 0.013 210);
+  --input: oklch(0.58 0.025 220);
+
+  /* Ana renk: petrol. Risk renkleriyle karışmaması için yeşil/sarı/kırmızı dışında. */
+  --primary: oklch(0.4 0.075 216);
+  --primary-hover: oklch(0.33 0.064 218);
+  --primary-foreground: oklch(0.985 0.005 210);
+  --primary-muted: oklch(0.85 0.035 212);
+  --ring: oklch(0.52 0.13 232);
+
+  /* Anlamsal renkler: koyu ton metin/ikon, "soft" ton zemin */
+  --success: oklch(0.44 0.095 155);
+  --success-soft: oklch(0.955 0.03 155);
+  --warning: oklch(0.46 0.095 70);
+  --warning-soft: oklch(0.96 0.05 88);
+  --danger: oklch(0.48 0.17 27);
+  --danger-hover: oklch(0.41 0.15 27);
+  --danger-soft: oklch(0.955 0.024 25);
+  --info: oklch(0.45 0.1 245);
+  --info-soft: oklch(0.955 0.022 240);
+
+  /* Risk seviyeleri: her zaman ikon ve metinle birlikte kullanılır */
+  --risk-low: oklch(0.44 0.08 170);
+  --risk-low-soft: oklch(0.95 0.03 170);
+  --risk-medium: oklch(0.46 0.095 70);
+  --risk-medium-soft: oklch(0.96 0.05 88);
+  --risk-high: oklch(0.48 0.17 27);
+  --risk-high-soft: oklch(0.955 0.024 25);
+  --risk-unknown: oklch(0.42 0.026 220);
+  --risk-unknown-soft: oklch(0.935 0.009 210);
+}
+
+/* "initial": Tailwind'in hazır paleti kapanır; yalnızca aşağıdaki tokenlar kullanılabilir. */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* 4 px tabanlı boşluk ölçeği */
+  --spacing: 0.25rem;
+
+  /* 6 basamaklı tip ölçeği */
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.125rem;
+  --text-2xl--line-height: 1.1;
+  --text-display: clamp(2.75rem, 2.2rem + 2.4vw, 4rem);
+  --text-display--line-height: 0.98;
+
+  /* Köşe: küçük parça, kontrol, panel */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
+
+  /* Gölge yalnızca sayfanın üstünde duran katmanda (iletişim kutusu) */
+  --shadow-overlay: 0 1.25rem 3rem -0.75rem oklch(0.25 0.03 220 / 0.4);
+
+  /* İçerik genişliği */
+  --container-page: 72rem;
+  --container-form: 27rem;
+
+  /* Geçiş süresi: 150–250 ms aralığında tek değer */
+  --default-transition-duration: 180ms;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-barlow, ui-sans-serif), system-ui, sans-serif;
+  --font-heading:
+    var(--font-barlow-condensed, ui-sans-serif), system-ui, sans-serif;
 
+  --color-transparent: transparent;
+  --color-current: currentColor;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-muted: var(--primary-muted);
   --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-risk-low: var(--risk-low);
+  --color-risk-low-soft: var(--risk-low-soft);
+  --color-risk-medium: var(--risk-medium);
+  --color-risk-medium-soft: var(--risk-medium-soft);
+  --color-risk-high: var(--risk-high);
+  --color-risk-high-soft: var(--risk-high-soft);
+  --color-risk-unknown: var(--risk-unknown);
+  --color-risk-unknown-soft: var(--risk-unknown-soft);
+}
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+/* Petrol zeminli alan. Koyu zeminde focus çizgisi açık renge döner. */
+@utility surface-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  --ring: var(--primary-foreground);
 }
 
 @layer base {
@@ -67,15 +141,35 @@
     @apply border-border;
   }
 
+  html {
+    /* Mobildeki sabit alt menü, focus alan öğenin üstünü kapatmasın. */
+    scroll-padding-block: calc(var(--spacing) * 6) calc(var(--spacing) * 24);
+  }
+
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground font-sans text-base;
+  }
+
+  h1,
+  h2 {
+    @apply font-heading font-semibold text-balance;
+  }
+
+  h3 {
+    @apply font-semibold;
   }
 
   :focus-visible {
     @apply outline-ring outline-2 outline-offset-2;
   }
 
-  button:not(:disabled) {
+  /* Başlığa kodla focus verilir (ekran okuyucu için); çizgi göstermeye gerek yok. */
+  h1[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  button:not(:disabled):not([aria-disabled="true"]),
+  summary {
     cursor: pointer;
   }
 }
