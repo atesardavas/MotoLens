@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/*
+ * Token iskeleti. Değerler geçici ve nötrdür; FAZ-02'de kesinleşir.
+ * FAZ-02'de eklenecek gruplar: success/warning/danger/info, risk-low/medium/
+ * high/unknown, tip ölçeği, gölge ve geçiş süreleri.
+ */
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2 0 0);
+  --primary: oklch(0.25 0 0);
+  --primary-foreground: oklch(0.98 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --ring: oklch(0.45 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  :focus-visible {
+    @apply outline-ring outline-2 outline-offset-2;
+  }
+}

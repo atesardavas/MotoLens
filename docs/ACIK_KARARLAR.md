@@ -71,4 +71,5 @@ Son iki satır birbirine bağlıdır: takılma süresi, route'un `maxDuration` d
 | A-21 | ESLint 9'un resmi desteği 06.08.2026'da bitti | Şimdilik 9 (K-06). Yalnızca geliştirme aracıdır, yayına girmez. jsx-a11y ESLint 10'u destekleyince geçilir | FAZ-10'da yeniden bakılır |
 | A-22 | TypeScript 7'ye geçiş | Bekle; `eslint-config-next` 16.5.3 `<6.1.0` istiyor | MVP sonrası |
 | A-23 | Karanlık tema MVP'de mi? | Hayır; tokenlar hazır tasarlanır | FAZ-02 |
+| A-28 | CSP'de `script-src 'unsafe-inline'` kaldırılsın mı? Next.js statik sayfaya satır içi script yazıyor. 21.12.2026'da denendi: izin olmadan, deneysel SRI ayarıyla bile, sayfa etkileşimli hale gelmedi | Her istekte üretilen tek kullanımlık kod (nonce). Sayfaların her istekte sunucuda üretilmesini gerektirir; ilk kullanıcı verisiyle birlikte geçilsin | FAZ-04 öncesi |
 | A-24 | Fotoğraf ve kişisel veri saklama süresi | Uzman görüşüyle | FAZ-11 öncesi |
