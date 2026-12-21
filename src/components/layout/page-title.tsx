@@ -2,7 +2,19 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-let isFirstPage = true;
+let hasMounted = false;
+
+/**
+ * Bu başlık, tarayıcının ilk açtığı sayfaya mı ait? Yalnızca "ilk çalışan başlık"
+ * diye bakmak yetmez: kullanıcı, ilk sayfanın başlığı etkileşimli hale gelmeden
+ * başka sayfaya geçebilir. Bu yüzden belgenin ilk adresiyle karşılaştırılır.
+ */
+function isInitialPage(): boolean {
+  if (hasMounted) return false;
+  hasMounted = true;
+  const [entry] = performance.getEntriesByType("navigation");
+  return !entry || new URL(entry.name).pathname === window.location.pathname;
+}
 
 type PageTitleProps = { className?: string; children: ReactNode };
 
@@ -13,10 +25,8 @@ export function PageTitle({
   const ref = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (isFirstPage) {
-      isFirstPage = false; // İlk açılışta focus tarayıcının varsayılan yerinde kalır.
-      return;
-    }
+    // İlk açılışta focus tarayıcının varsayılan yerinde kalır.
+    if (isInitialPage()) return;
     ref.current?.focus({ preventScroll: true });
   }, []);
 
