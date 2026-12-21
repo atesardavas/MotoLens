@@ -88,6 +88,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - Yöntem: Vercel GitHub uygulaması kurulu olmadığı için yayın Git bağlantısıyla değil, Vercel API'siyle başlatıldı; derleme bu herkese açık depodan sabit commit'i indirdi.
   - Vercel ilk yayını kendiliğinden "production" hedefine koydu. Bu yine deneme yayınıdır; üretim yayını FAZ-11'dedir (K-07).
   - Güvenlik başlıkları `/` ve `/yok` yanıtlarında görüldü.
+  - Kullanıcı 21.12.2026'da adresin kendi tarayıcısında açıldığını bildirdi.
 - Claude denetimi: Bekliyor
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: kısmen — başlıklar, `server-only`, sır taraması ve negatif testler tamam; deneme yayınında başlıklar doğrulandı; CSP `'unsafe-inline'` içeriyor (A-28).
@@ -97,7 +98,6 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - İlke çatışması ve seçilen çözüm: Güvenlik–Performans. Sıkı CSP (nonce) her sayfanın her istekte üretilmesini gerektirir. FAZ-01'de kullanıcı verisi ve girdisi olmadığı için başlıklar faz dosyasının istediği gibi `next.config` içinde kuruldu; nonce A-28 ile FAZ-04 öncesine bırakıldı.
 - Açık riskler:
   - Vercel–GitHub bağlantısı yok: yeni commit'ler kendiliğinden yayınlanmaz. Kullanıcı Vercel GitHub uygulamasını kurunca bağlanır.
-  - Yayın adresinin girişsiz açıldığı bu ortamdan denenemedi (ağ izni yok); kullanıcı tarayıcıda kontrol etmeli.
   - CSP `'unsafe-inline'` (A-28). SRI ayarı da denendi, satır içi script'leri kurtarmadı.
   - JS bütçesinde yaklaşık 12 KB pay kaldı (A-29).
   - ESLint 9'un resmi desteği bitti (A-21).
