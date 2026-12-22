@@ -490,6 +490,98 @@ test("yüklenemeyen dosya yer kaplıyorsa onu kaldırması söylenir", async ({
   await expect(alert).toContainText("Yüklenemeyen dosya da yer kaplıyor.");
 });
 
+test("klavyeyle yeniden denenince ve yükleme bitince focus kaybolmaz", async ({
+  page,
+  account,
+}) => {
+  await openDraft(page, account);
+  const title = page.getByRole("heading", { name: /^Fotoğrafların/ });
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  let requests = 0;
+  await page.route(IMAGES_API, async (route) => {
+    if (++requests === 1) return route.abort("connectionreset");
+    await held;
+    await route.continue();
+  });
+  await picker(page).setInputFiles(await photo("bir.jpg", 300, 200));
+  await page.getByRole("button", { name: "Tekrar dene" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Tekrar dene" })).toHaveCount(
+    0,
+  );
+  await expect(title).toBeFocused();
+
+  // Yükleme sürerken odaktaki düğme, dosya gidince kapanır ve sonra kaybolur.
+  release();
+  await count(page, 1);
+  await expect(title).toBeFocused();
+});
+
+test("yükleme sürerken odaktaki düğme kaybolunca focus başlığa geçer", async ({
+  page,
+  account,
+}) => {
+  await openDraft(page, account);
+  // Küçültme bekletilir: düğme odaktayken yükleme kendiliğinden ilerler.
+  await page.evaluate(() => {
+    const real = window.createImageBitmap.bind(window);
+    window.createImageBitmap = (async (source: ImageBitmapSource) => {
+      await new Promise((resolve) =>
+        window.addEventListener("devam", resolve, { once: true }),
+      );
+      return real(source);
+    }) as typeof window.createImageBitmap;
+  });
+  await picker(page).setInputFiles(await photo("bir.jpg", 300, 200));
+  const cancel = page.getByRole("button", { name: "İptal et" });
+  await cancel.focus();
+  await expect(cancel).toBeFocused();
+  await page.evaluate(() => window.dispatchEvent(new Event("devam")));
+  await count(page, 1);
+  await expect(
+    page.getByRole("heading", { name: "Fotoğrafların (1/6)" }),
+  ).toBeFocused();
+});
+
+test("silmeden sonra eklenen fotoğraf focus'u çalmaz", async ({
+  page,
+  account,
+}) => {
+  await openDraft(page, account);
+  await picker(page).setInputFiles(await photo("bir.jpg", 300, 200));
+  await count(page, 1);
+  await page.getByRole("button", { name: "1. fotoğrafı sil" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Fotoğrafı sil" })
+    .click();
+  await count(page, 0);
+  await picker(page).focus();
+  await picker(page).setInputFiles(await photo("iki.jpg", 300, 200));
+  await count(page, 1);
+  await expect(picker(page)).toBeFocused();
+});
+
+test("son boş yer dolunca kapanan seçicideki focus başlığa geçer", async ({
+  page,
+  account,
+}) => {
+  await openDraft(page, account);
+  const small = await photo("a.jpg", 300, 200);
+  await picker(page).focus();
+  await picker(page).setInputFiles(
+    Array.from({ length: 6 }, (_, index) => ({
+      ...small,
+      name: `foto-${index + 1}.jpg`,
+    })),
+  );
+  await count(page, 6);
+  await expect(
+    page.getByRole("heading", { name: "Fotoğrafların (6/6)" }),
+  ).toBeFocused();
+});
+
 test("başkasının taslağı 404 verir, oturumsuz istek reddedilir (T-01)", async ({
   page,
   account,

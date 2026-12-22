@@ -102,6 +102,7 @@ export function PhotoUploader({
   const activeCount = useRef(0);
   const controllers = useRef(new Map<string, AbortController>());
   const localUrls = useRef(new Map<string, string>());
+  const focused = useRef<HTMLElement>(null);
   const router = useRouter();
   // Yalnızca geri veya ileri tuşuyla dönülünce doludur.
   const [restored] = useState(() => {
@@ -134,6 +135,16 @@ export function PhotoUploader({
   useEffect(() => {
     if (restored && navigator.onLine) router.refresh();
   }, [restored, router]);
+
+  // Odaktaki düğme veya seçici kapanınca ya da kaybolunca focus başlığa geçer;
+  // klavye kullanıcısı yerini yitirmez. Her çizimden sonra bakılır.
+  useEffect(() => {
+    const element = focused.current;
+    if (element && (!element.isConnected || element.matches(":disabled"))) {
+      focused.current = null;
+      titleRef.current?.focus();
+    }
+  });
 
   // Yavaş ağda fotoğraf, bu kod çalışmadan önce seçilmiş olabilir; kaybolmasın.
   useEffect(() => {
@@ -291,7 +302,16 @@ export function PhotoUploader({
   ].join(" ");
 
   return (
-    <div className="grid gap-6">
+    <div
+      className="grid gap-6"
+      onFocus={(event) => {
+        focused.current = event.target;
+      }}
+      onBlur={(event) => {
+        // Pencere değişince de blur olur; o zaman öğe hâlâ odaktadır.
+        if (document.activeElement !== event.target) focused.current = null;
+      }}
+    >
       <Alert
         icon={<ShieldCheck className="size-5" />}
         title="Fotoğrafların nereye gidiyor?"
