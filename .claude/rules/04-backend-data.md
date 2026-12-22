@@ -1,6 +1,9 @@
 ---
 paths:
   - "src/app/api/**/*.{ts,tsx}"
+  - "src/app/auth/**/*.{ts,tsx}"
+  - "src/app/**/actions.ts"
+  - "src/proxy.ts"
   - "src/lib/server/**/*.{ts,tsx}"
   - "src/lib/supabase/**/*.{ts,tsx}"
   - "supabase/**/*.sql"
