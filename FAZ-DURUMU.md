@@ -3,9 +3,9 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 22.12.2026  
-**Aktif faz:** FAZ-05 — denetim düzeltmesi yapıldı, yeniden denetim bekliyor  
+**Aktif faz:** FAZ-06 — başlamadı  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `faz-05`
+**Dal:** `faz-06` (`main`'den açılacak)
 
 ## Durum tablosu
 
@@ -16,7 +16,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 02 | Tamamlandı | 21.12.2026 | `GEÇİŞE HAZIR` (`719b345`) | Tasarım sistemi, 8 ekranın iskeleti ve 5 durumu; veri mock · PR 4: https://github.com/atesardavas/MotoLens/pull/4 |
 | 03 | Tamamlandı | 22.12.2026 | `GEÇİŞE HAZIR` (`28e31a1`) | Tablolar, RLS, private bucket, istek sınırı sayacı, erişim testleri · PR 5: https://github.com/atesardavas/MotoLens/pull/5 |
 | 04 | Tamamlandı | 22.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `975070c`) | Kayıt, giriş, şifre sıfırlama, profil, oturum koruması · PR 6: https://github.com/atesardavas/MotoLens/pull/6 |
-| 05 | Denetimde | 22.12.2026 | `GEÇİŞE HAZIR` (ikinci denetim, `6038ec5`) | Motosiklet kaydı: ekle, listele, gör, düzenle, sil |
+| 05 | Tamamlandı | 22.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `6038ec5`) | Motosiklet kaydı: ekle, listele, gör, düzenle, sil · PR 7: https://github.com/atesardavas/MotoLens/pull/7 |
 | 06–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
@@ -90,7 +90,7 @@ Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 - JS bütçesinde en dar sayfada yaklaşık 15 KB pay var (K-20).
 - Yayında giriş ve kayıt, panel ayarları girilene kadar çalışmaz.
-- Teslime 14 gün var (22.12.2026'dan 5 Ocak 2027'ye) ve 7 faz (05–11) sırada; FAZ-05 denetimdedir. FAZ-12'nin teslime girip girmeyeceği açık (A-27).
+- Teslime 14 gün var (22.12.2026'dan 5 Ocak 2027'ye) ve 6 faz (06–11) sırada. FAZ-12'nin teslime girip girmeyeceği açık (A-27).
 - ESLint 9'un resmi desteği bitti (A-21).
 - Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; özel e-posta servisi FAZ-11'de kurulur (K-15).
 - Supabase İrlanda'da, Vercel fonksiyonları ABD'de çalışıyor; bölgeler yakınlaştırılmalı (A-20).

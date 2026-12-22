@@ -1,6 +1,6 @@
 # FAZ-05 — Motosiklet kayıt yönetimi
 
-**Durum:** Denetimde  
+**Durum:** Tamamlandı  
 **Ön koşul:** FAZ-04  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -72,7 +72,8 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: – (kod 22.12.2026'da yazıldı; faz denetimden sonra kapanır)
+- Tamamlanma tarihi: 22.12.2026
+- PR: https://github.com/atesardavas/MotoLens/pull/7
 - Dal: `faz-05`; kod commit'i `affd5dc`; denetim düzeltmesi `a629dde`
 - Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 173/173, veritabanı testleri 78/78, Playwright 95/95 (yerel Supabase; 3'ü geciktirilmiş veritabanıyla); veritabanı tipleri şemayla aynı; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya.
 - Claude denetimi: İlk denetim `BLOKE` (`1d1c4bf`): veritabanı yavaşken CLS bütçesi aşılıyordu. Düzeltildi. İkinci denetim (ayrı oturum, `6038ec5`): `GEÇİŞE HAZIR`; düzeltme geri alınınca yeni testin kaldığı da doğrulandı. İki P2 notu `docs/PERFORMANS_VE_UX_HEDEFLERI.md`'ye yazıldı

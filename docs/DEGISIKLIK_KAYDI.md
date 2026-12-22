@@ -8,6 +8,9 @@
 - Denetim düzeltmesi: kişisel sayfalarda alt bilgi ilk ekranın altında başlar; veritabanı yavaşken yükleniyor iskeleti sayfayı kaydırmaz. Yeni test: `tests/e2e/yavas-veritabani.spec.ts`.
 - FAZ-04 ikinci denetiminin P2 bulgusu: giriş ekranının 5 görüntüsü yenilendi (`d36f070`).
 
+### FAZ-05 kapanışı (22.12.2026)
+- Ayrı oturumdaki ikinci denetim `6038ec5` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-05, PR 7 ile `main`'e birleştirilir (https://github.com/atesardavas/MotoLens/pull/7).
+
 ## 1.7 — 22.12.2026 · FAZ-04: kimlik doğrulama ve profil
 - Kayıt, e-posta doğrulama, giriş, çıkış, şifre sıfırlama ve profil güncelleme gerçek hesapla çalışıyor. **Yeni:** `docs/KIMLIK_DOGRULAMA.md`, `/sifremi-unuttum`, `/sifre-yenile`, `/dogrulama-gonder`, `/auth/confirm`.
 - Kişisel sayfalar hem proxy'de hem sayfada oturum istiyor. CSP'den script için `'unsafe-inline'` kalktı.
