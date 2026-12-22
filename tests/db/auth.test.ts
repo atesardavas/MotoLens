@@ -12,6 +12,8 @@ import {
 
 import {
   AuthUnavailableError,
+  confirmEmailLink,
+  MIN_AUTH_RESPONSE_MS,
   setNewPassword,
   signIn,
   signUp,
@@ -21,7 +23,7 @@ import { limitEmail, limitLogin } from "@/lib/server/rate-limit";
 import { readSession } from "@/lib/server/session";
 import { createUserClient } from "@/lib/supabase/server";
 
-import { admin, createTestUser, sql, type TestUser } from "./helpers";
+import { admin, createTestUser, runSql, sql, type TestUser } from "./helpers";
 
 const request = vi.hoisted(() => ({
   jar: new Map<string, string>(),
@@ -70,7 +72,7 @@ describe("giriş", () => {
     expect(request.jar.size).toBe(0);
   });
 
-  it("doğrulanmamış hesap yalnızca doğru şifreyle söylenir", async () => {
+  it("doğrulanmamış hesap, doğru şifreyle bile yanlış şifreden ayırt edilmez", async () => {
     const credentials = {
       email: `${randomUUID()}@example.com`,
       password: "Deneme-Sifre-1",
@@ -79,8 +81,38 @@ describe("giriş", () => {
     expect(await signIn({ ...credentials, password: "yanlis" })).toBe(
       "invalid",
     );
-    expect(await signIn(credentials)).toBe("unconfirmed");
+    expect(await signIn(credentials)).toBe("invalid");
     expect(request.jar.size).toBe(0);
+    if (data.user) await admin.auth.admin.deleteUser(data.user.id);
+  });
+
+  it("başarısız giriş hesabı süresiyle de ele vermez; doğru giriş bekletilmez", async () => {
+    const unconfirmed = {
+      email: `${randomUUID()}@example.com`,
+      password: "Deneme-Sifre-1",
+    };
+    const { data } = await admin.auth.admin.createUser(unconfirmed);
+    const measure = async (credentials: {
+      email: string;
+      password: string;
+    }) => {
+      const start = performance.now();
+      const result = await signIn(credentials);
+      return { result, ms: performance.now() - start };
+    };
+    for (const credentials of [
+      { email: userA.email, password: "yanlis" },
+      { email: `${randomUUID()}@example.com`, password: "yanlis" },
+      unconfirmed,
+    ]) {
+      const { result, ms } = await measure(credentials);
+      expect(result).toBe("invalid");
+      expect(ms).toBeGreaterThanOrEqual(MIN_AUTH_RESPONSE_MS - 5);
+      expect(ms).toBeLessThan(MIN_AUTH_RESPONSE_MS + 150);
+    }
+    const success = await measure(userA);
+    expect(success.result).toBe("ok");
+    expect(success.ms).toBeLessThan(MIN_AUTH_RESPONSE_MS - 200);
     if (data.user) await admin.auth.admin.deleteUser(data.user.id);
   });
 
@@ -102,6 +134,44 @@ it("kayıtlı e-postayla yeniden kayıt, yeni kayıtla aynı yanıtı alır", as
   expect(await signUp({ email, password })).toBe("sent");
   const [row] = sql(`select id from auth.users where email = '${email}'`);
   await admin.auth.admin.deleteUser(String(row.id));
+});
+
+describe("e-posta bağlantısının süresi", () => {
+  it.each([
+    ["recovery", "recovery_sent_at"],
+    ["email", "confirmation_sent_at"],
+  ] as const)("%s: 1 saati geçen bağlantı reddedilir", async (type, column) => {
+    // Aynı bağlantı bir kez taze, bir kez 61 dakikalık denenir.
+    for (const [age, expected] of [
+      [0, "ok"],
+      [61, "invalid"],
+    ] as const) {
+      const email = `${randomUUID()}@example.com`;
+      const password = "Deneme-Sifre-1";
+      if (type === "recovery") {
+        await admin.auth.admin.createUser({
+          email,
+          password,
+          email_confirm: true,
+        });
+      }
+      const { data } = await admin.auth.admin.generateLink(
+        type === "recovery"
+          ? { type, email }
+          : { type: "signup", email, password },
+      );
+      const token_hash = data.properties?.hashed_token ?? "";
+      const id = data.user?.id ?? "";
+      expect(token_hash).not.toBe("");
+      runSql(
+        `update auth.users set ${column} = now() - interval '${age} minutes' where id = '${id}'`,
+      );
+      expect(await confirmEmailLink({ token_hash, type })).toBe(expected);
+      expect(request.jar.size > 0).toBe(expected === "ok");
+      request.jar.clear();
+      await admin.auth.admin.deleteUser(id);
+    }
+  });
 });
 
 it("şifre kuralını Supabase de uygular", async () => {
@@ -201,6 +271,30 @@ describe("istek sınırı", () => {
     }
     request.ip = "10.2.0.1";
     expect(await limitLogin(email)).toEqual({ allowed: true });
+  });
+
+  it("tek ağdan yapılan 40 deneme, kurbanı başka ağda kilitlemez (K-17)", async () => {
+    request.ip = "10.4.0.1";
+    for (let attempt = 0; attempt < 40; attempt++) {
+      await limitLogin(userB.email);
+    }
+    expect((await limitLogin(userB.email)).allowed).toBe(false);
+
+    request.ip = "10.4.0.2";
+    expect(await limitLogin(userB.email)).toEqual({ allowed: true });
+    expect(await signIn(userB)).toBe("ok");
+  });
+
+  it("çok sayıda ağdan gelen deneme hesap başına 30'da durur", async () => {
+    const email = `${randomUUID()}@example.com`;
+    let allowed = 0;
+    for (let network = 0; network < 8; network++) {
+      request.ip = `10.5.0.${network}`;
+      for (let attempt = 0; attempt < 5; attempt++) {
+        if ((await limitLogin(email)).allowed) allowed++;
+      }
+    }
+    expect(allowed).toBe(30);
   });
 
   it("bir adrese giden e-postayı ağ değişse de sınırlar", async () => {

@@ -1,7 +1,12 @@
 import { NextRequest } from "next/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { requireEmailLinkUser, requireUser } from "@/lib/server/session";
 import { proxy } from "@/proxy";
+
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ getAll: () => [], set: () => undefined }),
+}));
 
 // Oturum çerezi yokken Supabase'e gidilmez; ortam değişkeni de gerekmez.
 function visit(path: string, method = "GET") {
@@ -33,5 +38,49 @@ describe("proxy, oturumsuz istek", () => {
   it("form gönderimini yönlendirmez; kontrolü server action yapar", async () => {
     const response = await visit("/profil", "POST");
     expect(response.headers.get("location")).toBeNull();
+  });
+});
+
+describe("Supabase ayarı yokken", () => {
+  beforeEach(() => {
+    for (const name of ["URL", "PUBLISHABLE_KEY", "SECRET_KEY"]) {
+      vi.stubEnv(`SUPABASE_${name}`, "");
+    }
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  const visitWithCookie = (path: string) =>
+    proxy(
+      new NextRequest(`http://localhost${path}`, {
+        headers: { cookie: "sb-deneme-auth-token=base64-bozuk" },
+      }),
+    );
+
+  it("çerezli ziyaretçi herkese açık sayfayı görür", async () => {
+    const response = await visitWithCookie("/");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("location")).toBeNull();
+  });
+
+  it("kişisel sayfa kapalı kalır, nedeni girişte yazılır", async () => {
+    const response = await visitWithCookie("/profil");
+    expect(response.headers.get("location")).toBe(
+      "http://localhost/giris?next=%2Fprofil&durum=ulasilamadi",
+    );
+  });
+
+  it("sayfanın kendi kontrolü de kontrollü yönlendirir", async () => {
+    await expect(requireUser("/profil")).rejects.toMatchObject({
+      digest: expect.stringContaining(
+        "/giris?next=%2Fprofil&durum=ulasilamadi",
+      ),
+    });
+    await expect(requireEmailLinkUser()).rejects.toMatchObject({
+      digest: expect.stringContaining("/sifremi-unuttum?durum=ulasilamadi"),
+    });
   });
 });

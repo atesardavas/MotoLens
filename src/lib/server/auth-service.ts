@@ -50,7 +50,7 @@ export async function signOut(): Promise<void> {
  * E-posta gönderimi yanıtı yavaşlatır. Kayıtlı ve kayıtsız adres süreden de
  * ayırt edilmesin diye bütün yanıtlar en az bu kadar sürer (T-11).
  */
-const MIN_EMAIL_RESPONSE_MS = 1_200;
+export const MIN_AUTH_RESPONSE_MS = 1_200;
 
 async function runEmailRequest(
   operation: string,
@@ -58,7 +58,7 @@ async function runEmailRequest(
 ): Promise<AuthError | null> {
   const [{ error }] = await Promise.all([
     request(),
-    new Promise((resolve) => setTimeout(resolve, MIN_EMAIL_RESPONSE_MS)),
+    new Promise((resolve) => setTimeout(resolve, MIN_AUTH_RESPONSE_MS)),
   ]);
   if (error) {
     logAuthError(operation, error);

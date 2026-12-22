@@ -54,7 +54,9 @@ test("kayıt, e-posta doğrulama, çıkış ve yeniden giriş", async ({ page })
 
   // Doğrulamadan giriş yapılamaz.
   await signIn(page, { id: "", email, password });
-  await expect(heading(page, "Yeni doğrulama bağlantısı")).toBeVisible();
+  await expect(page.locator("[data-slot=alert]")).toContainText(
+    "E-postanı doğrulamadıysan",
+  );
 
   const link = await readEmailLink(email);
   expect(link.subject).toBe("Motolens: e-posta adresini doğrula");
@@ -198,6 +200,41 @@ test("mesajlar e-postanın kayıtlı olup olmadığını ele vermez (T-11)", asy
   }
   // Kayıtlı adrese yalnızca sıfırlama e-postası gitti, ikinci kayıt e-postası gitmedi.
   expect(await countEmails(account.email)).toBe(1);
+});
+
+test("kayıt olup aynı şifreyle giriş yapmak hesabı ele vermez (T-11)", async ({
+  page,
+  account,
+}) => {
+  const outcomes: string[][] = [];
+  for (const email of [account.email, uniqueEmail()]) {
+    const password = "Saldirgan-Sifresi-1";
+    await page.goto("/kayit");
+    await page.getByLabel("E-posta").fill(email);
+    await page.getByLabel("Şifre", { exact: true }).fill(password);
+    await page.getByRole("button", { name: "Hesap oluştur" }).click();
+    await expect(heading(page, "E-postanı kontrol et")).toBeVisible();
+
+    await page.goto("/giris");
+    await page.getByLabel("E-posta").fill(email);
+    await page.getByLabel("Şifre", { exact: true }).fill(password);
+    const answered = page.waitForResponse(
+      (response) => response.request().method() === "POST",
+    );
+    await page.getByRole("button", { name: "Giriş yap" }).click();
+    const status = (await answered).status();
+    await page.waitForLoadState("networkidle");
+    outcomes.push([
+      String(status),
+      page.url(),
+      await page.locator("main").innerText(),
+    ]);
+  }
+  expect(outcomes[1]).toEqual(outcomes[0]);
+  await page
+    .getByRole("link", { name: "Yeni doğrulama bağlantısı iste" })
+    .click();
+  await expect(heading(page, "Yeni doğrulama bağlantısı")).toBeVisible();
 });
 
 test("giriş sonrası başka siteye yönlendirilmez (T-12)", async ({
