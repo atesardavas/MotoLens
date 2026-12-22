@@ -13,7 +13,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 |---:|---|---|---|---|
 | 00 | Tamamlandı | 21.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `b342285`) | Yalnızca belgeler. PR 2: https://github.com/atesardavas/MotoLens/pull/2 |
 | 01 | Tamamlandı | 21.12.2026 | `GEÇİŞE HAZIR` (`6e03966`) | Kurulum, testler, CI ve deneme yayını: https://motolens-gilt.vercel.app · PR 3: https://github.com/atesardavas/MotoLens/pull/3 |
-| 02 | Denetimde | 21.12.2026 | Bekliyor | Tasarım sistemi, 8 ekranın iskeleti ve 5 durumu; veri mock |
+| 02 | Tamamlandı | 21.12.2026 | `GEÇİŞE HAZIR` (`719b345`) | Tasarım sistemi, 8 ekranın iskeleti ve 5 durumu; veri mock · PR 4: https://github.com/atesardavas/MotoLens/pull/4 |
 | 03–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`

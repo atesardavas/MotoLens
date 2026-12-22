@@ -8,6 +8,10 @@
 - Kullanıcı kararıyla (K-08, A-23) karanlık tema eklendi; cihazın ayarını izler, ek JavaScript getirmez.
 - A-30 (form paketi) ve A-31 (şifre uzunluğu) açıldı.
 
+### FAZ-02 kapanışı (22.12.2026)
+- Ayrı oturumdaki denetim `719b345` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-02, PR 4 ile `main`'e birleşti (https://github.com/atesardavas/MotoLens/pull/4, merge commit `d3d63d3`).
+- Kullanıcı AutoLens'e baktı: "benzemiyor". AutoLens'i daha modern, Motolens'i daha basit buldu; bu, FAZ-08 için tasarım notudur.
+
 ## 1.4 — 21.12.2026 · FAZ-01: proje kurulumu ve temel altyapı
 - Next.js, TypeScript strict, Tailwind ve shadcn/ui kuruldu; sürümler `TEKNOLOJI_KARARLARI.md`'ye yazıldı.
 - Güvenlik başlıkları, hata ve bulunamadı sayfaları, Vitest/Playwright testleri ve GitHub Actions eklendi.

@@ -1,6 +1,6 @@
 # FAZ-02 — UI/UX ve tasarım sistemi
 
-**Durum:** Denetimde (uygulama 21.12.2026)  
+**Durum:** Tamamlandı (22.12.2026)  
 **Ön koşul:** FAZ-01  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -24,7 +24,7 @@ Bu fazın amacı: ui/ux ve tasarım sistemi adımını kontrollü ve test edileb
 - [x] 360px genişlikte temel akış yatay kaydırmasızdır. → Kanıt: E2E, `mobil-360`: 10 adresin bütün durumları ve temel akış testi
 - [x] Klavye ile ana navigasyon ve formlar kullanılabilir. → Kanıt: E2E: menü, giriş formu ve silme onayı klavye testleri
 - [x] Ekranlar loading/empty/error durumlarına sahiptir. → Kanıt: E2E bütün durumları açar. Ana sayfa sabittir, bu durumlar gerekmez; durum ekranının "boş" hali (taslak) FAZ-06'dadır
-- [x] AutoLens görsel kimliği veya metinleri kopyalanmamıştır. → Kanıt: Bütün öğeler sıfırdan yazıldı (`docs/UI_UX_NOTES.md` Bölüm 1). AutoLens ekranlarıyla yan yana karşılaştırma yapılmadı
+- [x] AutoLens görsel kimliği veya metinleri kopyalanmamıştır. → Kanıt: Bütün öğeler sıfırdan yazıldı (`docs/UI_UX_NOTES.md` Bölüm 1). Kullanıcı 22.12.2026'da baktı ve "benzemiyor" dedi. AutoLens'i daha modern, Motolens'i daha basit buldu (FAZ-08 için tasarım notu)
 
 ## 4 Temel İlke Kontrolü (bu faza özel)
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
@@ -73,10 +73,11 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: Denetimden sonra yazılacak (uygulama oturumu: 21.12.2026)
+- Tamamlanma tarihi: 22.12.2026 (uygulama oturumu: 21.12.2026)
+- PR: https://github.com/atesardavas/MotoLens/pull/4 (`main`'e birleşti, merge commit `d3d63d3`)
 - Dal: `claude/zen-lamport-otjq7a` (oturum ortamının zorunlu dalı; `faz-02` yerine)
 - Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 86/86, Playwright 42/42; `npm audit` 0 bulgu; axe-core 16 ekran ve durumda, iki temada 0 bulgu.
-- Claude denetimi: Bekliyor
+- Claude denetimi: `GEÇİŞE HAZIR` (ayrı oturum, `719b345`)
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: karşılandı — mock veri işaretli ve ayrı klasörde; negatif testler (JavaScript'siz gönderim, geçersiz `durum` değeri, bilinmeyen kayıt 404). Oturum kontrolü FAZ-04'te.
   - Performans: karşılandı — LCP en çok 0,80 sn, CLS 0, JS en çok 156,2 KB, font 77,8 KB. INP ölçülmedi.
