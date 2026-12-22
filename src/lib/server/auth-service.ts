@@ -20,14 +20,30 @@ function logAuthError(operation: string, error: AuthError) {
 
 const GATEWAY_ERRORS = [0, 502, 503, 504];
 
+/**
+ * Kayıtlı adreste şifre karşılaştırılır veya e-posta gönderilir; bu, yanıtı
+ * yavaşlatır. Kayıtlı ve kayıtsız adres süreden ayırt edilmesin diye başarısız
+ * girişler ve e-posta istekleri en az bu kadar sürer (T-11).
+ */
+export const MIN_AUTH_RESPONSE_MS = 1_200;
+
+async function waitForMinimum(startedAt: number): Promise<void> {
+  const remaining = MIN_AUTH_RESPONSE_MS - (performance.now() - startedAt);
+  if (remaining > 0) {
+    await new Promise((resolve) => setTimeout(resolve, remaining));
+  }
+}
+
 type Credentials = { email: string; password: string };
 
 export async function signIn(
   credentials: Credentials,
 ): Promise<"ok" | "invalid"> {
+  const startedAt = performance.now();
   const client = await createUserClient();
   const { error } = await client.auth.signInWithPassword(credentials);
-  if (!error) return "ok";
+  if (!error) return "ok"; // Doğru giriş bekletilmez
+  await waitForMinimum(startedAt);
   // Doğrulanmamış hesap ayrıca söylenmez: bir adresle kayıt olup aynı şifreyle giriş
   // deneyen kişi, adresin daha önce kayıtlı olup olmadığını anlardı (T-11).
   if (error.code === "email_not_confirmed") return "invalid";
@@ -47,20 +63,13 @@ export async function signOut(): Promise<void> {
   if (error) logAuthError("sign-out", error);
 }
 
-/**
- * E-posta gönderimi yanıtı yavaşlatır. Kayıtlı ve kayıtsız adres süreden de
- * ayırt edilmesin diye bütün yanıtlar en az bu kadar sürer (T-11).
- */
-export const MIN_AUTH_RESPONSE_MS = 1_200;
-
 async function runEmailRequest(
   operation: string,
   request: () => Promise<{ error: AuthError | null }>,
 ): Promise<AuthError | null> {
-  const [{ error }] = await Promise.all([
-    request(),
-    new Promise((resolve) => setTimeout(resolve, MIN_AUTH_RESPONSE_MS)),
-  ]);
+  const startedAt = performance.now();
+  const { error } = await request();
+  await waitForMinimum(startedAt);
   if (error) {
     logAuthError(operation, error);
     if (GATEWAY_ERRORS.includes(error.status ?? 0)) {
