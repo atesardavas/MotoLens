@@ -68,7 +68,7 @@ Ayrıntı: `docs/KIMLIK_DOGRULAMA.md` ve `roadmap/FAZ-04-kimlik-dogrulama-ve-pro
 
 ## Yanıt bekleyenler
 
-**Kullanıcının yapacağı:** Supabase panel ayarları ve Vercel değişkenleri (`docs/KIMLIK_DOGRULAMA.md` → Bölüm 3).
+**ERTELENDİ, UNUTMA (kullanıcı kararı, 22.12.2026):** Supabase panel ayarları, e-posta şablonları ve Vercel değişkenleri. En geç FAZ-11 başında kullanıcıya hatırlatılır; görev listesi `roadmap/FAZ-11-yayinlama-ve-pwa.md` içindedir. O zamana kadar yayında giriş ve kayıt çalışmaz; yerelde çalışır.
 
 Açık kararlar: `docs/ACIK_KARARLAR.md`
 
