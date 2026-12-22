@@ -31,7 +31,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 
 ### (i) Güvenlik
 - [x] Mock veri açıkça `mock` olarak işaretlensin ve üretim akışına bağlanmasın. → Kanıt: `src/mocks/`, "Prototip: örnek veri (mock)" şeridi; E2E her ekranda arar
-- [x] Formlarda ileride sunucu doğrulaması yapılacağını varsay; istemci doğrulamasını güvenlik kontrolü sanma. → Kanıt: `field.tsx` açıklaması; yazılanlar gönderilmez. JavaScript kapalıyken şifre adrese yazılmaz (E2E)
+- [x] Formlarda ileride sunucu doğrulaması yapılacağını varsay; istemci doğrulamasını güvenlik kontrolü sanma. → Kanıt: `field.tsx` açıklaması; JavaScript açıkken yazılanlar gönderilmez. JavaScript kapalıyken form POST ile uygulamanın sunucusuna gider; şifre adrese yazılmaz (E2E)
 
 ### (ii) Performans ve Hız
 - [x] Fontlar `next/font` ile, yalnızca gereken ağırlıklarla yüklensin; CLS ≤ 0,1. → Kanıt: Barlow 400/600, Barlow Condensed 600; CLS 0 (9 ölçüm)

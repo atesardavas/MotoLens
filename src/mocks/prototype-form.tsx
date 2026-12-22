@@ -23,7 +23,8 @@ type PrototypeFormProps = {
 };
 
 /**
- * MOCK — yazılanlar hiçbir yere gönderilmez ve saklanmaz.
+ * MOCK — JavaScript açıkken yazılanlar gönderilmez. JavaScript kapalıyken tarayıcı
+ * formu POST ile uygulamanın sunucusuna yollar; sayfalar bu veriyi okumaz.
  * FAZ-04 ve sonrasında yerini server action kullanan form alır; <Form> kalır.
  */
 export function PrototypeForm({
