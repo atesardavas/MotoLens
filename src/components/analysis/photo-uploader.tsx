@@ -1,6 +1,12 @@
 "use client"; // Dosya seçimi, küçültme, ilerleme ve silme tarayıcıda yürür.
 
-import { ImageOff, ImagePlus, ShieldCheck, TriangleAlert } from "lucide-react";
+import {
+  ImageOff,
+  ImagePlus,
+  ImageUp,
+  ShieldCheck,
+  TriangleAlert,
+} from "lucide-react";
 import Image from "next/image";
 import {
   useEffect,
@@ -78,6 +84,7 @@ export function PhotoUploader({
   const [uploads, setUploads] = useState<Upload[]>([]);
   const [rejections, setRejections] = useState<Rejection[]>([]);
   const [dragging, setDragging] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const queue = useRef<Upload[]>([]);
   const activeCount = useRef(0);
@@ -93,6 +100,14 @@ export function PhotoUploader({
     .sort((a, b) => a.sortOrder - b.sortOrder);
   const freeCount = PHOTO_MAX_COUNT - photos.length - uploads.length;
   const isFull = freeCount <= 0;
+
+  // Yavaş ağda fotoğraf, bu kod çalışmadan önce seçilmiş olabilir; kaybolmasın.
+  useEffect(() => {
+    const input = inputRef.current;
+    if (input?.files?.length) {
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }, []);
 
   // Sayfadan çıkınca süren yüklemeler durur, yerel önizlemeler bellekten silinir.
   useEffect(() => {
@@ -266,6 +281,7 @@ export function PhotoUploader({
         }`}
       >
         <input
+          ref={inputRef}
           type="file"
           multiple
           accept={PHOTO_TYPES.join(",")}
@@ -379,6 +395,7 @@ type PhotoTileProps = {
 /** Bütün durumlar aynı kutuyu kullanır; durum değişince ızgara kaymaz. */
 function PhotoTile({ src, alt, failed = false, children }: PhotoTileProps) {
   const [brokenSrc, setBrokenSrc] = useState<string>();
+  const EmptyIcon = src === undefined && !failed ? ImageUp : ImageOff;
   return (
     <li
       className={`bg-card grid content-start overflow-hidden rounded-lg border ${failed ? "border-danger" : ""}`}
@@ -396,7 +413,7 @@ function PhotoTile({ src, alt, failed = false, children }: PhotoTileProps) {
           />
         ) : (
           <span className="text-muted-foreground grid justify-items-center gap-1 p-3 text-center text-sm">
-            <ImageOff aria-hidden className="size-6" />
+            <EmptyIcon aria-hidden className="size-6" />
             {src === undefined ? alt : "Önizleme açılamadı. Sayfayı yenile."}
           </span>
         )}

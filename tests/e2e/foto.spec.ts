@@ -172,9 +172,9 @@ test("bozuk dosya açıklanır; bağlantı hatasında yalnızca o dosya yeniden 
     await route.abort("connectionreset");
   });
   await picker(page).setInputFiles([
-    await photo("kesilen.jpg"),
+    await photo("bir.jpg"),
     { name: "bozuk.jpg", mimeType: "image/jpeg", buffer: Buffer.from("x") },
-    await photo("saglam.jpg"),
+    await photo("iki.jpg"),
   ]);
   await count(page, 1);
   const broken = tiles(page).filter({ hasText: "bozuk.jpg" });
@@ -182,8 +182,9 @@ test("bozuk dosya açıklanır; bağlantı hatasında yalnızca o dosya yeniden 
   await expect(broken.getByRole("button", { name: "Tekrar dene" })).toHaveCount(
     0,
   );
-  const cut = tiles(page).filter({ hasText: "kesilen.jpg" });
-  await expect(cut).toContainText("Bağlantı kesildi");
+  // İki dosya paralel küçülür; hangisinin isteğinin önce gittiği değişebilir.
+  const cut = tiles(page).filter({ hasText: "Bağlantı kesildi" });
+  await expect(cut).toHaveCount(1);
   await expectSoundLayout(page);
 
   await cut.getByRole("button", { name: "Tekrar dene" }).click();
@@ -265,6 +266,9 @@ test("fotoğraf sürüklenip bırakılır; klavyeyle seçici açılır", async (
   page,
   account,
 }) => {
+  // Dinleme baştan açılır; tuşa basarken açılırsa yük altında olay kaçabilir.
+  const choosers: boolean[] = [];
+  page.on("filechooser", (chooser) => choosers.push(chooser.isMultiple()));
   await openDraft(page, account);
   const { buffer } = await photo("birakilan.jpg", 300, 200);
   const transfer = await page.evaluateHandle((base64) => {
@@ -273,13 +277,35 @@ test("fotoğraf sürüklenip bırakılır; klavyeyle seçici açılır", async (
     data.items.add(new File([bytes], "birakilan.jpg", { type: "image/jpeg" }));
     return data;
   }, buffer.toString("base64"));
-  await page
-    .locator("label:has(input[type=file])")
-    .dispatchEvent("drop", { dataTransfer: transfer });
+  // Sayfanın JavaScript'i hazır değilken bırakılan dosya işlenmez; o zaman yinelenir.
+  await expect(async () => {
+    await page
+      .locator("label:has(input[type=file])")
+      .dispatchEvent("drop", { dataTransfer: transfer });
+    await expect(tiles(page)).not.toHaveCount(0, { timeout: 1000 });
+  }).toPass();
   await count(page, 1);
 
   await picker(page).focus();
-  const chooser = page.waitForEvent("filechooser");
+  await expect(picker(page)).toBeFocused();
   await page.keyboard.press("Enter");
-  expect((await chooser).isMultiple()).toBe(true);
+  await expect.poll(() => choosers).toEqual([true]);
+});
+
+test("sayfa hazır olmadan seçilen fotoğraf kaybolmaz", async ({
+  page,
+  account,
+}) => {
+  await openDraft(page, account);
+  // Yavaş ağ: sayfa görünür ama JavaScript henüz inmemiştir.
+  let release = () => {};
+  const ready = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await ready;
+    await route.continue();
+  });
+  await page.reload({ waitUntil: "commit" });
+  await picker(page).setInputFiles(await photo("erken.jpg", 300, 200));
+  release();
+  await count(page, 1);
 });
