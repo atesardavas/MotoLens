@@ -75,6 +75,7 @@ Aileler: Barlow 400 ve 600 (gövde), Barlow Condensed 600 (başlık); `latin` + 
 | Gölge | Yalnızca `overlay` (iletişim kutusu). Panellerde gölge yok, çizgi var |
 | Süre | 180 ms. İskeletler hareketsizdir; sürekli dönen öğe yok |
 | Genişlik | `max-w-page` 1152 px, `max-w-form` 432 px, `max-w-2xl` 672 px (iki sütunlu form), `max-w-prose` metin |
+| Sayfa boyu | Kişisel sayfalarda `<main>` en az bir ekran boyudur (`min-h-svh`). Alt bilgi kaydırınca görünür; karşılığında iskeletten içeriğe geçişte sayfa kaymaz |
 
 ### Karanlık tema
 

@@ -147,5 +147,27 @@ Düzeltmeden önce denetim, kayıtlı için 79 ms, kayıtsız için 20 ms medyan
 
 **JS toplamı** (Playwright, boş önbellek): `/panel`, `/motosikletler` 150,3 · `/motosikletler/[id]` 152,5 · `/analizler/yeni` 153,5 · `/giris` 153,9 · motosiklet ekle ve düzenle 154,3 · `/profil` 154,7 KB. En dar pay 15,3 KB.
 
+**Yukarıdaki CLS 0 eksik bir ölçümdü.** Veritabanı hızlı yanıt verdiği için yükleniyor iskeleti çizilmemişti. Denetim, yanıtı geciktirince bütçenin aşıldığını buldu.
+
+### FAZ-05 denetim düzeltmesi — veritabanı yavaşken CLS
+
+- **Tarih / commit:** 22.12.2026 / önce `1d1c4bf`, sonra `a629dde`
+- **Yöntem:** Yerel üretim derlemesi, Chromium 159 (headless), motosiklet sorguları yaklaşık 1 sn geciktirildi. Hücre: önce → sonra. Her hücre bir ölçümdür.
+- **Neden:** İskeletin boyu içerikten farklıydı; alt bilgi görünür alanda yer değiştiriyordu.
+- **Düzeltme:** `<main>` en az bir ekran boyu (`min-h-svh`); alt bilgi hep ilk ekranın altında başlar.
+
+| Route | Kayıt | 360 px | 412 px | 1280 px |
+|---|---:|---:|---:|---:|
+| `/motosikletler` | 0 | 0,069 → 0 | 0,032 → 0 | 0 → 0 |
+| `/motosikletler` | 3 | 0 → 0 | 0,003 → 0 | 0 → 0 |
+| `/motosikletler` | 20 | 0,001 → 0 | **0,102** → 0 | **0,144** → 0 |
+| `/analizler/yeni` | 0 | 0,089 → 0 | 0,075 → 0 | 0 → 0 |
+| `/analizler/yeni` | 3 | **0,147** → 0 | **0,146** → 0 | 0,014 → 0 |
+| `/analizler/yeni` | 20 | **0,193** → 0 | **0,237** → 0 | **0,144** → 0 |
+
+Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi `tests/slow-supabase.ts` yapar; yalnızca bu testin kullandığı ayrı sunucuyu etkiler.
+
+**FAZ-05 için diğer notlar:**
+
 - Liste sayfası bir veritabanı sorgusu yapar ve en çok 20 kayıt gösterir (`motorcycles.test.ts`).
 - INP ve yayındaki süre ölçülmedi.

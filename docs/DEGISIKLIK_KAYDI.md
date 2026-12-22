@@ -5,6 +5,7 @@
 - Yeni analiz ekranı gerçek kayıtları gösteriyor; sonraki adım hâlâ örnektir ve ekranda yazar.
 - Ortak form alanları (`SelectField`, `TextareaField`, `ChoiceField`, `FormSection`) eklendi; `ConfirmDialog` sunucu işlemini, beklemeyi ve hatayı gösterebiliyor.
 - A-30 kapandı; K-23 – K-26 yazıldı. Yeni paket ve migration yok.
+- Denetim düzeltmesi: kişisel sayfalarda alt bilgi ilk ekranın altında başlar; veritabanı yavaşken yükleniyor iskeleti sayfayı kaydırmaz. Yeni test: `tests/e2e/yavas-veritabani.spec.ts`.
 - FAZ-04 ikinci denetiminin P2 bulgusu: giriş ekranının 5 görüntüsü yenilendi (`d36f070`).
 
 ## 1.7 — 22.12.2026 · FAZ-04: kimlik doğrulama ve profil
