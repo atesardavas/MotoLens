@@ -87,7 +87,7 @@ export async function limitEmailLink(): Promise<RateLimitResult> {
 
 /** Oturumu açık kullanıcının küçük form işlemleri */
 export async function limitUserAction(
-  action: "new-password" | "profile",
+  action: "new-password" | "profile" | "motorcycle",
   userId: string,
 ): Promise<RateLimitResult> {
   return consume([{ action, subject: userId, limit: WIDE_ATTEMPTS }]);
