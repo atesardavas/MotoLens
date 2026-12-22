@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 
 import {
+  addMotorcycles,
   expect,
   signedInTest,
   signIn,
@@ -28,7 +29,7 @@ const publicScreens = [
 const mockScreens: Record<string, string[]> = {
   "/panel": ["bos", "yukleniyor", "hata", "devre-disi"],
   "/analizler": ["bos", "yukleniyor", "hata", "devre-disi"],
-  "/analizler/yeni": ["bos", "yukleniyor", "hata", "basarili", "devre-disi"],
+  "/analizler/yeni": ["basarili", "devre-disi"],
   "/analizler/ornek-bekleyen": ["hata", "basarili", "devre-disi"],
   "/analizler/ornek-hatali": ["yukleniyor", "basarili", "devre-disi"],
   "/analizler/ornek-rapor": [
@@ -88,14 +89,28 @@ anonymousTest("herkese açık ekranlar düzgün açılır", async ({ page }) => 
   expect(problems).toEqual([]);
 });
 
-signedInTest("profil ve yeni bildirimler düzgün açılır", async ({ page }) => {
-  const problems = collectProblems(page);
-  for (const path of ["/profil", "/panel?bildirim=sifre-yenilendi"]) {
-    await page.goto(path);
-    await expectSoundLayout(page);
-  }
-  expect(problems).toEqual([]);
-});
+signedInTest(
+  "gerçek verili ekranlar düzgün açılır",
+  async ({ page, session }) => {
+    const problems = collectProblems(page);
+    const detail = `/motosikletler/${session.motorcycleId}`;
+    for (const path of [
+      "/profil",
+      "/panel?bildirim=sifre-yenilendi",
+      "/motosikletler",
+      "/motosikletler?bildirim=silindi",
+      "/motosikletler/yeni",
+      detail,
+      `${detail}?bildirim=eklendi`,
+      `${detail}/duzenle`,
+      `/analizler/yeni?motosiklet=${session.motorcycleId}`,
+    ]) {
+      await page.goto(path);
+      await expectSoundLayout(page);
+    }
+    expect(problems).toEqual([]);
+  },
+);
 
 for (const [path, states] of Object.entries(mockScreens)) {
   signedInTest(`${path}: bütün durumlar düzgün açılır`, async ({ page }) => {
@@ -124,8 +139,8 @@ signedInTest(
     const profile = page
       .getByRole("navigation", { name: "Ana menü" })
       .getByRole("link", { name: "Profil" });
-    // Logo, Panel, Analizler, Profil
-    for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
+    // Logo, Panel, Motosikletler, Analizler, Profil
+    for (let i = 0; i < 5; i++) await page.keyboard.press("Tab");
     await expect(profile).toBeFocused();
     await expect(profile).toHaveCSS("outline-style", "solid");
     await page.keyboard.press("Enter");
@@ -207,6 +222,7 @@ anonymousTest(
 anonymousTest(
   "temel akış: giriş, panel, motosiklet seçimi, durum, geçmiş, rapor",
   async ({ page, account }) => {
+    await addMotorcycles(account);
     await signIn(page, account);
     await expect(page).toHaveURL("/panel");
 

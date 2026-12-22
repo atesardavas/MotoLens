@@ -4,7 +4,12 @@ import { getFieldError } from "@/lib/field-error";
 import { formatDate, formatKm, formatPrice } from "@/lib/format";
 import { parseScreenState } from "@/mocks/screen-state";
 
-const valid = { valueMissing: false, typeMismatch: false, tooShort: false };
+const valid = {
+  valueMissing: false,
+  typeMismatch: false,
+  tooShort: false,
+  patternMismatch: false,
+};
 
 describe("Türkçe biçimler", () => {
   it("km ve fiyatı nokta ayracıyla yazar", () => {

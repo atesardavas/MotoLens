@@ -35,6 +35,41 @@ export async function createAccount(): Promise<Account> {
   return { ...account, id: data.user.id };
 }
 
+export const sampleMotorcycle = {
+  vehicle_type: "motorcycle",
+  make: "Örnek Marka",
+  model: "N250",
+  model_year: 2019,
+  mileage_km: 24500,
+  asking_price: 185000,
+};
+
+/** Kaydı kullanıcının kendi oturumuyla ekler; yönetici bu tabloya yazamaz. */
+export async function addMotorcycles(
+  { email, password }: Account,
+  rows: Record<string, unknown>[] = [sampleMotorcycle],
+): Promise<string[]> {
+  const client = createClient(
+    requiredEnv("SUPABASE_URL"),
+    requiredEnv("SUPABASE_PUBLISHABLE_KEY"),
+    { auth: { persistSession: false, autoRefreshToken: false } },
+  );
+  const { error } = await client.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  const ids: string[] = [];
+  // Tek tek: liste sırası eklenme zamanına bağlıdır.
+  for (const row of rows) {
+    const { data } = await client
+      .from("motorcycles")
+      .insert(row)
+      .select("id")
+      .single()
+      .throwOnError();
+    ids.push(data.id);
+  }
+  return ids;
+}
+
 /** Her test ayrı bir ağdan geliyormuş gibi davranır; istek sınırları karışmaz. */
 const randomIp = () =>
   `10.${randomInt(256)}.${randomInt(256)}.${randomInt(256)}`;
@@ -61,14 +96,17 @@ export const test = base.extend<{ account: Account }>({
   },
 });
 
-/** Oturumu açık kullanıcı; giriş her test işçisinde bir kez yapılır. */
+/** Oturumu açık ve bir motosikleti olan kullanıcı; giriş her test işçisinde bir kez yapılır. */
 export const signedInTest = test.extend<
   object,
-  { session: { account: Account; state: StorageState } }
+  {
+    session: { account: Account; state: StorageState; motorcycleId: string };
+  }
 >({
   session: [
     async ({ browser }, provide, { project }) => {
       const account = await createAccount();
+      const [motorcycleId] = await addMotorcycles(account);
       const context = await browser.newContext({
         baseURL: project.use.baseURL,
         extraHTTPHeaders: { "x-forwarded-for": randomIp() },
@@ -78,7 +116,7 @@ export const signedInTest = test.extend<
       await expect(page).toHaveURL("/panel");
       const state = await context.storageState();
       await context.close();
-      await provide({ account, state });
+      await provide({ account, state, motorcycleId });
       await admin.auth.admin.deleteUser(account.id);
     },
     { scope: "worker" },
