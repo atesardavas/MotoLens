@@ -116,3 +116,14 @@ Her ölçüm raporunda şu bilgiler bulunmalıdır: tarih, commit/sürüm, test 
 
 - Bütün sayfalar artık her istekte sunucuda üretiliyor (K-19). Yerelde ilk yanıt 13–23 ms sürdü. Yayında ölçülmedi; Vercel ABD'de, Supabase İrlanda'da olduğu için profil sayfası daha yavaş olacaktır (A-20).
 - INP ölçülmedi.
+
+**Giriş yanıt süresi (T-11 düzeltmesi, `25ab279`):** Yerel üretim derlemesi, durum başına 20 istek, her istek ayrı ağdan; ms.
+
+| Durum | En az | Medyan | p95 | En çok |
+|---|---:|---:|---:|---:|
+| Kayıtlı, yanlış şifre | 1216 | 1220 | 1250 | 1250 |
+| Kayıtsız | 1216 | 1222 | 1227 | 1227 |
+| Doğrulanmamış, doğru şifre | 1216 | 1221 | 1235 | 1235 |
+| Doğru giriş | 73 | 79 | 84 | 84 |
+
+Düzeltmeden önce denetim, kayıtlı için 79 ms, kayıtsız için 20 ms medyan ölçmüştü.

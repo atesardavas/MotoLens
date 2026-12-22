@@ -38,7 +38,8 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 - `analyses` yazımlarında RLS ikinci katman değildir (K-01). Bir serviste sahiplik kontrolü unutulursa açık oluşur. Bu yüzden her yazma işlemine negatif test zorunludur.
 - Analizi olan motosiklet silinemez (K-13). Sıralı silme servisi yazılana kadar kullanıcı önce analizlerini silmelidir.
 - Kullanıcı kendi analizini silerse maliyet kaydı da silinir. Günlük sınır bu yüzden istek sayacıyla (K-09) tutulmalıdır (FAZ-07).
-- E-posta sunucusu çok yavaşsa kayıtlı ve kayıtsız adres yanıt süresinden ayırt edilebilir (en az süre 1,2 sn).
+- Supabase veya e-posta sunucusu 1,2 saniyeden yavaşsa kayıtlı ve kayıtsız adres yanıt süresinden ayırt edilebilir.
+- Saldırgan en az 6 farklı ağdan dener ve 15 dakikada 30 denemeye ulaşırsa hesaba giriş o dilimin sonuna kadar kapanır; doğru şifre de bekler. Sınır, çok ağdan şifre denemeyi durdurmak için bilerek tutuldu (K-17).
 - E-postadaki bağlantı tek tıkla oturum açar; bağlantıyı önceden açan e-posta güvenlik taraması onu harcayabilir. Yalnızca `HEAD` yoklaması engellendi.
 - Plaka ve yüz otomatik gizlenmez. Kullanıcı yalnızca uyarılır.
 

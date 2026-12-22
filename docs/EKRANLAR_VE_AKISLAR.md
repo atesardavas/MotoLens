@@ -51,7 +51,8 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | E-posta zaten kayıtlı | Yeni kayıtla aynı mesaj; kayıtlı olduğu söylenmez |
 | Şifre veya e-posta yanlış | "E-posta veya şifre hatalı." Hangisi olduğu söylenmez |
 | Bağlantının süresi dolmuş | Açıklama + "Yeni bağlantı gönder" |
-| E-posta doğrulanmadan giriş | Şifre doğruysa yeni bağlantı isteme sayfası açılır |
+| E-posta doğrulanmadan giriş | Yanlış şifreyle aynı mesaj; ikisinde de yeni bağlantı isteme yolu gösterilir |
+| Supabase'e ulaşılamıyor | Kişisel sayfa açılmaz; girişte açıklama. Oturum silinmez |
 | Çok fazla deneme | Ne kadar bekleneceği yazılır |
 | Oturum süresi dolmuş | Açıklamayla girişe gider, sonra kaldığı sayfaya döner |
 

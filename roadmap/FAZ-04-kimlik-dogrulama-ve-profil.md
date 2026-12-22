@@ -23,7 +23,7 @@ Bu fazın amacı: kimlik doğrulama ve profil adımını kontrollü ve test edil
 
 ## Kabul kriterleri
 - [x] Kullanıcı hesap oluşturabilir, giriş ve çıkış yapabilir. → Kanıt: `hesap.spec.ts`, gerçek yerel Supabase ve test posta kutusu
-- [x] Şifresini unutan kullanıcı bağlantıyla yeni şifre belirleyip giriş yapabilir; kullanılmış veya süresi dolmuş bağlantı reddedilir. → Kanıt: `hesap.spec.ts`: kullanılmış ve geçersiz bağlantı reddedildi. Süre dolması (1 saat) beklenerek denenmedi; Supabase ikisine de aynı `otp_expired` kodunu veriyor
+- [x] Şifresini unutan kullanıcı bağlantıyla yeni şifre belirleyip giriş yapabilir; kullanılmış veya süresi dolmuş bağlantı reddedilir. → Kanıt: `hesap.spec.ts`: kullanılmış ve geçersiz bağlantı reddedildi; `auth.test.ts`: 61 dakikalık bağlantı reddedildi, tazesi çalıştı
 - [x] Giriş yapmamış kişi korunan sayfaya erişemez. → Kanıt: `hesap.spec.ts`: 5 kişisel adresin hepsi 307 ile girişe gitti
 - [x] Bir kullanıcı başka profilin verisini okuyamaz/değiştiremez. → Kanıt: `tests/db/auth.test.ts` "profil", `access.test.ts`, `hesap.spec.ts`
 - [x] Hatalı giriş ve ağ hataları kullanıcıya anlaşılır gösterilir. → Kanıt: `hesap.spec.ts`: hatalı giriş, bağlantı kesilmesi; `auth.test.ts`: Supabase kapalı
@@ -76,8 +76,8 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 - Tamamlanma tarihi: – (uygulama 22.12.2026'da bitti; denetim bekleniyor)
 - Dal: `faz-04`
-- Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 127/127, veritabanı ve oturum testleri 64/64, Playwright 74/74; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya.
-- Claude denetimi: Bekliyor
+- Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 130/130, veritabanı ve oturum testleri 69/69, Playwright 76/76; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya.
+- Claude denetimi: `BLOKE` (ayrı oturum, `570931c`): hesap tespiti, giriş süresi, hesap kilitleme ve eksik ayarda 500. Her bulgu için önce kalan test yazıldı, sonra ayrı commit'lerle düzeltildi (`87ba906` – `25ab279`). Yeniden denetim bekleniyor.
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: kısmen — kod ve testler tamam. Buluttaki Supabase Auth ayarları girilmedi ve yayında denenmedi.
   - Performans: karşılandı — JS en çok 157,7 KB, Lighthouse 98–99 (yerel). Yayındaki süre ölçülmedi.
@@ -87,6 +87,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - Nonce için statik sayfadan vazgeçildi (Güvenlik > Performans).
   - Kayıtlı adresle kayıt olana "hesabın zaten var" denmez; e-postanın neden gelmeyebileceği yazılır (Güvenlik > UX).
 - Açık riskler:
+  - En az 6 farklı ağdan saldıran kişi bir hesabın girişini 15 dakikaya kadar kapatabilir (`docs/TEHDIT_MODELI.md`).
   - Panel ayarları ve Vercel değişkenleri girilene kadar yayında giriş ve kayıt çalışmaz: `docs/KIMLIK_DOGRULAMA.md` Bölüm 3.
   - Yayında e-posta yalnızca Supabase proje ekibine gider (K-15, FAZ-11).
   - Uygulama Supabase'e tek sunucudan bağlanır; Supabase'in IP başına giriş sınırı (varsayılan 5 dakikada 30) bütün kullanıcılar arasında paylaşılabilir. FAZ-10'da yük altında bakılmalı.

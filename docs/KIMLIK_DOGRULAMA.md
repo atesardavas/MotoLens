@@ -15,6 +15,7 @@ Kararlar: `docs/KARAR_KAYITLARI.md` K-14 – K-21. Akışlar: `docs/EKRANLAR_VE_
 
 - Oturum imzası sunucuda, Supabase'in açık anahtarıyla doğrulanır; her istekte Supabase'e gidilmez. Bedeli: başka cihazdan kapatılan oturum, o cihazda en fazla 1 saat (belge süresi) daha okunabilir.
 - Yeni şifre yalnızca e-postadaki bağlantı son 15 dakikada açıldıysa belirlenebilir. Supabase de kendi tarafında mevcut şifreyi ister.
+- Başarısız giriş ve e-posta istekleri en az 1,2 sn sürer; süreden hesabın varlığı anlaşılmaz. Doğru giriş bekletilmez.
 - **Yeni kişisel sayfa eklerken:** `PROTECTED_PATHS` listesine yaz ve sayfaya `requireUser()` koy. `tests/unit/auth-routes.test.ts` unutulanı yakalar.
 
 ## 2. Yerelde deneme
@@ -27,7 +28,9 @@ Kararlar: `docs/KARAR_KAYITLARI.md` K-14 – K-21. Akışlar: `docs/EKRANLAR_VE_
 
 1. **Supabase → Authentication → URL Configuration:** Site URL `https://motolens-gilt.vercel.app`
 2. **Supabase → Authentication → Sign In / Providers → Email:** "Confirm email" açık, en az şifre uzunluğu 8, "Secure password change" ve mevcut şifreyi isteme ayarı açık.
-3. **Supabase → Authentication → Emails:** "Confirm signup" için `supabase/templates/confirmation.html`, "Reset password" için `supabase/templates/recovery.html` içeriği yapıştırılır. Bu yapılmazsa e-postadaki bağlantı çalışmaz.
+3. **Supabase → Authentication → Emails:** "Confirm sign up" için `supabase/templates/confirmation.html`, "Reset password" için `supabase/templates/recovery.html` içeriği yapıştırılır. Konular: "Motolens: e-posta adresini doğrula" ve "Motolens: yeni şifre belirle". Bu yapılmazsa e-postadaki bağlantı çalışmaz.
 4. **Vercel → Settings → Environment Variables:** `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`. Sonra yeniden yayınlanır (Redeploy). Anahtar sohbete yazılmaz.
 
 Supabase'in hazır e-posta servisi saatte 2 mesaj ve yalnızca proje ekibinin adreslerine gönderir. Başka adresle kayıt, FAZ-11'de e-posta servisi kurulana kadar yayında tamamlanamaz (K-15).
+
+**Şablonlar panelde değiştirilemiyorsa** (kullanıcı 22.12.2026'da bildirdi; nedeni doğrulanmadı): FAZ-11'deki e-posta servisine kadar beklenir. O zamana kadar hesap **Authentication → Users → Add user** ile, "Auto Confirm User" işaretlenerek açılır.

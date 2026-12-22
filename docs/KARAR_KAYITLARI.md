@@ -124,7 +124,7 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-14 (A-06) | Backend kuralı server action'larda da yüklenir | `04-backend-data.md` → `actions.ts`, `src/app/auth`, `src/proxy.ts` |
 | K-15 (A-17) | E-posta yerelde test kutusuna düşer; yayındaki servis FAZ-11'de kurulur | O zamana kadar yayında yalnızca Supabase proje ekibinin adresine e-posta gider |
 | K-16 (A-30) | Giriş, kayıt ve profil formlarında ek form paketi yok | `ActionForm` + `Field`; sunucuda Zod zorunlu. FAZ-05'te yeniden bakılır |
-| K-17 (A-19'un ilgili satırı) | 15 dakikada 5 deneme | Giriş: e-posta + ağ başına 5. E-posta gönderen işlemler (kayıt, sıfırlama, yeniden gönderme): adres başına toplam 5. **Claude'un eki:** ağ (IP) başına 30, girişte ayrıca e-posta başına 30; profil ve yeni şifre kaydı kullanıcı başına 30. Böylece aynı okul ağındakiler birbirini, saldırgan da bir hesabı kolayca kilitleyemez |
+| K-17 (A-19'un ilgili satırı) | 15 dakikada 5 deneme | Giriş: e-posta + ağ başına 5. E-posta gönderen işlemler (kayıt, sıfırlama, yeniden gönderme): adres başına toplam 5. **Claude'un eki:** ağ (IP) başına 30, girişte ayrıca e-posta başına 30; profil ve yeni şifre kaydı kullanıcı başına 30. E-posta başına sayaç yalnızca dar sayaçlar izin verince artar: tek ağdan yapılan denemeler hesabı kilitleyemez, sahibi başka ağdan girebilir |
 | K-18 (A-25) | E-posta bağlantıyla doğrulanır, giriş için zorunludur | Bağlantı 1 saat geçerli, tek kullanımlık |
 | K-19 (A-28) | CSP'de `'unsafe-inline'` yerine nonce (her yanıta özel kod) | Bütün sayfalar her istekte sunucuda üretilir. `style-src` için `'unsafe-inline'` kaldı; script çalıştırmaz |
 | K-20 (A-29) | JS sınırı 170 KB kalır | Formlu sayfalar 153–158 KB ölçüldü |
