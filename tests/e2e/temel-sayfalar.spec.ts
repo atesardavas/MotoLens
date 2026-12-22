@@ -59,10 +59,34 @@ test("güvenlik başlıkları yanıtta bulunur, sunucu yazılımı gizlenir", as
       "frame-ancestors 'none'",
     );
     expect(headers["content-security-policy"]).not.toContain("unsafe-eval");
+    expect(headers["content-security-policy"]).toMatch(
+      /script-src 'self' 'nonce-[\w+/=]+' 'strict-dynamic';/,
+    );
     expect(headers["strict-transport-security"]).toContain("max-age=");
     expect(headers["x-content-type-options"]).toBe("nosniff");
     expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
     expect(headers["permissions-policy"]).toContain("geolocation=()");
     expect(headers["x-powered-by"]).toBeUndefined();
   }
+});
+
+test("sayfaya sokulan satır içi script çalışmaz (K-19)", async ({ page }) => {
+  await page.route("/giris", async (route) => {
+    const response = await route.fetch();
+    const injected =
+      '<script>window.sokulan = 1</script><img src="/yok" alt="" onerror="window.sokulan = 1">';
+    await route.fulfill({
+      response,
+      body: (await response.text()).replace("</main>", `${injected}</main>`),
+    });
+  });
+  const blocked: string[] = [];
+  page.on("console", (message) => {
+    if (message.text().includes("Content Security Policy")) {
+      blocked.push(message.text());
+    }
+  });
+  await page.goto("/giris", { waitUntil: "networkidle" });
+  expect(await page.evaluate(() => "sokulan" in window)).toBe(false);
+  expect(blocked).toHaveLength(2);
 });

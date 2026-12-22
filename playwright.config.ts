@@ -1,7 +1,19 @@
 import { defineConfig } from "@playwright/test";
 
+import { readLocalSupabase } from "./tests/local-supabase";
+
 const PORT = 3100;
 const isCI = Boolean(process.env.CI);
+
+// Testler ve uygulama yerel Supabase'i kullanır (önce: npm run db:start). Değerler bir
+// kez okunur; test işçileri aynı ortam değişkenlerini devralır. .env.local ezilir.
+if (!process.env.E2E_MAIL_URL) {
+  const local = readLocalSupabase();
+  process.env.SUPABASE_URL = local.url;
+  process.env.SUPABASE_PUBLISHABLE_KEY = local.publishableKey;
+  process.env.SUPABASE_SECRET_KEY = local.secretKey;
+  process.env.E2E_MAIL_URL = local.mailUrl;
+}
 
 export default defineConfig({
   testDir: "./tests/e2e",
