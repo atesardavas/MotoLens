@@ -8,6 +8,9 @@
 - A-08 – A-12 kapandı (K-09 – K-13).
 - Migration'lar buluttaki Supabase projesine uygulandı; dosya adları buluttaki sürümlerle eşitlendi.
 
+### FAZ-03 kapanışı (22.12.2026)
+- Ayrı oturumdaki denetim `28e31a1` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-03, PR 5 ile `main`'e birleştirilir (https://github.com/atesardavas/MotoLens/pull/5).
+
 ## 1.5 — 21.12.2026 · FAZ-02: UI/UX ve tasarım sistemi
 - Tasarım tokenları, Barlow yazı ailesi, logo ve motosiklet çizimi eklendi; `docs/UI_UX_NOTES.md` yeniden yazıldı.
 - Temel bileşenler, menüler ve ekran iskeletleri (ana sayfa, giriş, kayıt, panel, analizler, yeni analiz, durum, rapor, profil) eklendi. Veri `src/mocks/` içindedir ve ekranda mock olarak yazar.

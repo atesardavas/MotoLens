@@ -1,6 +1,6 @@
 # FAZ-03 — Veritabanı ve güvenlik temeli
 
-**Durum:** Denetimde (uygulama 22.12.2026)  
+**Durum:** Tamamlandı (22.12.2026)  
 **Ön koşul:** FAZ-01  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -71,12 +71,13 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: Denetimden sonra yazılacak (uygulama oturumu: 22.12.2026)
+- Tamamlanma tarihi: 22.12.2026
+- PR: https://github.com/atesardavas/MotoLens/pull/5
 - Dal: `faz-03`
 - Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 89/89, veritabanı testleri 50/50, Playwright 44/44; `npm audit` 0 bulgu.
 - Testlerin duyarlılığı: Yerelde izinler bilerek gevşetildi (yazma izni, kapalı RLS, açık Storage policy'si); 11 test kaldı. Veritabanı sıfırlanınca yeniden 50/50 geçti.
 - Buluttaki Supabase (22.12.2026): 4 migration kullanıcının onayıyla boş projeye uygulandı; dosya adları buluttaki sürüm numaralarıyla eşitlendi. Sütun, kısıt, indeks, policy, izin, fonksiyon, tetikleyici ve bucket özetleri yerel şemayla karşılaştırıldı: 11 başlığın 11'i aynı. İki kullanıcılı testler bulutta çalıştırılmadı; bu testler yalnızca yerelde ve CI'da çalışır.
-- Claude denetimi: Bekliyor
+- Claude denetimi: `GEÇİŞE HAZIR` (ayrı oturum, `28e31a1`; kararı kullanıcı bildirdi)
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: karşılandı — RLS, salt okunur analizler, private bucket, iki kullanıcılı negatif testler, sır taraması.
   - Performans: kısmen — indeksler ve basit policy hazır; gerçek veri olmadığı için sorgu süresi ölçülmedi.
