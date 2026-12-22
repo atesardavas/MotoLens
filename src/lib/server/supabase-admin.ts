@@ -1,0 +1,26 @@
+import "server-only";
+
+import { createClient } from "@supabase/supabase-js";
+
+import type { Database } from "@/lib/supabase/database.types";
+
+import { readSupabaseEnv } from "./supabase-env";
+
+/**
+ * DİKKAT: Secret anahtar kullanır ve RLS'i ATLAR (K-01).
+ * Yalnızca oturum ve sahiplik kontrolünden SONRA, analyses, analysis_images,
+ * Storage yazımı ve istek sınırı için kullanılır. Her sorguya owner_id koşulu eklenir.
+ */
+export function createAdminClient() {
+  return createClient<Database>(
+    readSupabaseEnv("SUPABASE_URL"),
+    readSupabaseEnv("SUPABASE_SECRET_KEY"),
+    {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+      },
+    },
+  );
+}
