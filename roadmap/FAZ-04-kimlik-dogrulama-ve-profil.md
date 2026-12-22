@@ -77,7 +77,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Tamamlanma tarihi: – (uygulama 22.12.2026'da bitti; denetim bekleniyor)
 - Dal: `faz-04`
 - Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 130/130, veritabanı ve oturum testleri 69/69, Playwright 76/76; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya.
-- Claude denetimi: `BLOKE` (ayrı oturum, `570931c`): hesap tespiti, giriş süresi, hesap kilitleme ve eksik ayarda 500. Her bulgu için önce kalan test yazıldı, sonra ayrı commit'lerle düzeltildi (`87ba906` – `25ab279`). Yeniden denetim bekleniyor.
+- Claude denetimi: `BLOKE` (ayrı oturum, `570931c`): hesap tespiti, giriş süresi, hesap kilitleme ve eksik ayarda 500. Her bulgu için önce kalan test yazıldı, sonra ayrı commit'lerle düzeltildi (`87ba906` – `25ab279`). Yeniden denetim (ayrı oturum, `975070c`): `GEÇİŞE HAZIR`; tek P2 notu `docs/TEHDIT_MODELI.md`'ye yazıldı. Yayında deneme FAZ-11'de.
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: kısmen — kod ve testler tamam. Buluttaki Supabase Auth ayarları girilmedi ve yayında denenmedi.
   - Performans: karşılandı — JS en çok 157,7 KB, Lighthouse 98–99 (yerel). Yayındaki süre ölçülmedi.

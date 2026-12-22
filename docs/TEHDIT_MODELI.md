@@ -40,6 +40,7 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 - Kullanıcı kendi analizini silerse maliyet kaydı da silinir. Günlük sınır bu yüzden istek sayacıyla (K-09) tutulmalıdır (FAZ-07).
 - Supabase veya e-posta sunucusu 1,2 saniyeden yavaşsa kayıtlı ve kayıtsız adres yanıt süresinden ayırt edilebilir.
 - Saldırgan en az 6 farklı ağdan dener ve 15 dakikada 30 denemeye ulaşırsa hesaba giriş o dilimin sonuna kadar kapanır; doğru şifre de bekler. Sınır, çok ağdan şifre denemeyi durdurmak için bilerek tutuldu (K-17).
+- Biri, tek ağdan bile, bir adres için 5 e-posta isteği yaparsa adresin sahibi o dilimin sonuna kadar (en çok 15 dakika) sıfırlama, kayıt ve doğrulama e-postası isteyemez. Sınır, posta kutusunun doldurulmasını önlemek için bilerek tutuldu (K-17); giriş etkilenmez.
 - E-postadaki bağlantı tek tıkla oturum açar; bağlantıyı önceden açan e-posta güvenlik taraması onu harcayabilir. Yalnızca `HEAD` yoklaması engellendi.
 - Plaka ve yüz otomatik gizlenmez. Kullanıcı yalnızca uyarılır.
 
