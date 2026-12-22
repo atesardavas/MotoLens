@@ -49,7 +49,7 @@ Ayrıntı: `docs/UI_UX_NOTES.md` ve `roadmap/FAZ-02-ui-ux-ve-tasarim-sistemi.md`
 
 ## Yanıt bekleyenler
 
-FAZ-01'den kalan: Vercel GitHub uygulamasının kurulması (kullanıcı); kurulana kadar yeni commit'ler kendiliğinden yayınlanmaz. FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi), A-30 (form paketi), A-31 (şifre uzunluğu). Diğerleri: `docs/ACIK_KARARLAR.md`
+FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi), A-30 (form paketi), A-31 (şifre uzunluğu). Diğerleri: `docs/ACIK_KARARLAR.md`
 
 ## Teslim belgeleri
 

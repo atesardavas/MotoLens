@@ -92,4 +92,4 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - `/panel` gibi kişisel ekranlar şimdilik oturumsuz açılır; yalnızca uydurma veri içerir. Gerçek veri bağlanmadan önce FAZ-04 kontrolü zorunludur.
   - "Genellikle birkaç dakika sürer" metni varsayımdır; FAZ-07'de ölçülmeli.
   - Ekran görüntüleri CI'da karşılaştırılmaz; görsel regresyon FAZ-10'dadır.
-  - Vercel–GitHub bağlantısı yok; deneme yayını hâlâ FAZ-01 sürümünü gösterir.
+  - Vercel–GitHub bağlantısı kuruldu: `c0a5cd3`, `719b345` ve `main` (`d3d63d3`) kendiliğinden yayınlandı (22.12.2026'da GitHub ve Vercel kayıtlarından doğrulandı).
