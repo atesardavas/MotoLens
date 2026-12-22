@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 
 import type { Database } from "@/lib/supabase/database.types";
 
+import { fetchWithTimeout } from "./fetch-with-timeout";
 import { readSupabaseEnv } from "./supabase-env";
 
 /**
@@ -21,6 +22,7 @@ export function createAdminClient() {
         autoRefreshToken: false,
         detectSessionInUrl: false,
       },
+      global: { fetch: fetchWithTimeout },
     },
   );
 }

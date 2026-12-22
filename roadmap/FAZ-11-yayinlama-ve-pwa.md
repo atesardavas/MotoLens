@@ -11,6 +11,11 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
 - [ ] FAZ-01'deki deneme yayınının Vercel projesini üretime göre yapılandır.
 - [ ] Üretim ve geliştirme env değişkenlerini ayır.
 - [ ] Supabase redirect URL, Auth e-posta (A-17 kararına göre) ve storage ayarlarını üretime göre yapılandır.
+- [ ] **Ertelenen kullanıcı adımları (22.12.2026, FAZ-04'ten; faz başında kullanıcıya hatırlat):** ayrıntı `docs/KIMLIK_DOGRULAMA.md` Bölüm 3.
+  - [ ] Supabase Site URL ve Email ayarları (doğrulama zorunlu, en az 8 karakter, güvenli şifre değişikliği)
+  - [ ] Özel e-posta servisi (SMTP), sonra iki e-posta şablonu
+  - [ ] Vercel'de `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`
+  - [ ] Yayında kayıt, doğrulama, giriş ve şifre sıfırlama denemesi
 - [ ] Domain, HTTPS, hata izleme ve temel log yaklaşımını belirle.
 - [ ] PWA manifest ve uygun ikonları ekle; servis worker önbelleğini dikkatli tasarla.
 - [ ] Kullanıcıya özel raporları ve API yanıtlarını herkese açık cache etme.

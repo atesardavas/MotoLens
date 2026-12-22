@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
+import { connection } from "next/server";
 
 import "./globals.css";
 
@@ -24,7 +25,10 @@ export const metadata: Metadata = {
     "Motosiklet ve scooter ilan fotoğrafları için açıklamalı ön değerlendirme. Ekspertiz değildir.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // CSP nonce'u her istekte değişir; bu yüzden hiçbir sayfa derlemede hazırlanmaz (K-19).
+  await connection();
+
   return (
     <html
       lang="tr"

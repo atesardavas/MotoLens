@@ -94,3 +94,36 @@ Her ölçüm raporunda şu bilgiler bulunmalıdır: tarih, commit/sürüm, test 
 - Karanlık tema (K-08) JS toplamını değiştirmedi; CSS 7,8 KB'tan 8,7 KB'a çıktı.
 - `global-error.tsx` eklemenin maliyeti yaklaşık 0,1 KB ölçüldü.
 - Bunlar laboratuvar değerleridir. INP ölçülmedi. Sayfalarda gerçek fotoğraf ve veritabanı sorgusu yok; FAZ-08 ve FAZ-10'da yeniden ölçülmeli.
+
+### FAZ-04 ölçümü — `/`, `/giris`, `/kayit`
+
+- **Tarih / commit:** 22.12.2026 / `d6fd056`
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, Chromium 159, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase)
+
+| Route | Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Font | Accessibility |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `/` | 1 | 99 | 0,76 sn | 0 | 147 ms | 150,0 KB | 76,3 KB | 100 |
+| `/` | 2 | 98 | 0,76 sn | 0 | 165 ms | 150,0 KB | 76,3 KB | 100 |
+| `/` | 3 | 99 | 0,79 sn | 0 | 113 ms | 150,0 KB | 76,3 KB | 100 |
+| `/giris` | 1 | 99 | 0,76 sn | 0 | 115 ms | 153,1 KB | 76,3 KB | 100 |
+| `/giris` | 2 | 99 | 0,76 sn | 0 | 117 ms | 153,1 KB | 76,3 KB | 100 |
+| `/giris` | 3 | 99 | 0,77 sn | 0 | 106 ms | 153,1 KB | 76,3 KB | 100 |
+| `/kayit` | 1 | 99 | 0,77 sn | 0 | 145 ms | 153,1 KB | 76,3 KB | 100 |
+| `/kayit` | 2 | 99 | 0,76 sn | 0 | 135 ms | 153,1 KB | 76,3 KB | 100 |
+| `/kayit` | 3 | 99 | 0,76 sn | 0 | 120 ms | 153,1 KB | 76,3 KB | 100 |
+
+**Oturumlu sayfaların JS toplamı** (Playwright, boş önbellek): `/panel`, `/profil`, rapor 154,8 · `/analizler/yeni` 157,7 KB. En dar pay 12,3 KB (K-20).
+
+- Bütün sayfalar artık her istekte sunucuda üretiliyor (K-19). Yerelde ilk yanıt 13–23 ms sürdü. Yayında ölçülmedi; Vercel ABD'de, Supabase İrlanda'da olduğu için profil sayfası daha yavaş olacaktır (A-20).
+- INP ölçülmedi.
+
+**Giriş yanıt süresi (T-11 düzeltmesi, `25ab279`):** Yerel üretim derlemesi, durum başına 20 istek, her istek ayrı ağdan; ms.
+
+| Durum | En az | Medyan | p95 | En çok |
+|---|---:|---:|---:|---:|
+| Kayıtlı, yanlış şifre | 1216 | 1220 | 1250 | 1250 |
+| Kayıtsız | 1216 | 1222 | 1227 | 1227 |
+| Doğrulanmamış, doğru şifre | 1216 | 1221 | 1235 | 1235 |
+| Doğru giriş | 73 | 79 | 84 | 84 |
+
+Düzeltmeden önce denetim, kayıtlı için 79 ms, kayıtsız için 20 ms medyan ölçmüştü.

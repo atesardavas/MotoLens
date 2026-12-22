@@ -1,8 +1,8 @@
 # Açık Kararlar
 
-Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdür; kullanıcı onaylamadan uygulanmaz. Karar verilince madde `docs/KARAR_KAYITLARI.md` dosyasına taşınır ve burada "Kapandı → K-XX" yazılır.
+Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdür; kullanıcı onaylamadan uygulanmaz. 22.12.2026'dan beri geri alınabilir konularda öneri doğrudan uygulanır ve karar kaydına yazılır (K-22). Karar verilince madde `docs/KARAR_KAYITLARI.md` dosyasına taşınır ve burada "Kapandı → K-XX" yazılır.
 
-**Son güncelleme:** 22.12.2026 (FAZ-03)
+**Son güncelleme:** 22.12.2026 (FAZ-04)
 
 ## Kullanıcının veya hocanın yanıtlaması gerekenler
 
@@ -18,7 +18,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 |---|---|---|---|---|
 | A-04 | Vercel'e deneme yayını FAZ-01 sonuna alınsın mı? | – | – | **Kapandı → K-07** (evet) |
 | A-05 | Vitest/Playwright kurulumu ve CI FAZ-01'e eklensin mi? | – | – | **Kapandı → K-07** (evet) |
-| A-06 | `.claude/rules/04-backend-data.md` `paths` alanı `src/app` içindeki server action dosyalarını kapsamıyor. Genişletilsin mi? | Evet; kural bu dosyalarda da yüklensin | FAZ-04 öncesi | Server action yazarken bu kural otomatik yüklenmez |
+| A-06 | Backend kuralı server action dosyalarında da yüklensin mi? | – | – | **Kapandı → K-14** (evet) |
 | A-07 | FAZ-08'deki "Kontrol listesini kaydet" MVP'de mi? | MVP dışı; listeyi göstermek yeterli. Kaydetmek yeni veri alanı ister | FAZ-08 öncesi | Rapor listeyi gösterir, kaydetme yapılmaz |
 | A-27 | FAZ-12 teslime girecek mi? (A-01 kapanınca açıldı; 21.12.2026'dan teslime 15 gün var) | Hayır; FAZ-12 MVP dışıdır | FAZ-11 öncesi | FAZ-12 teslimden sonraya kalır |
 
@@ -53,7 +53,7 @@ Hepsi **öneridir**. Ölçüme değil, küçük bir MVP için temkinli tahmine d
 | Aynı anda çalışan analiz | Kullanıcı başına 1 |
 | Tüm uygulamada günlük analiz | 20 (A-02 yanıtlanınca yeniden hesaplanır) |
 | Fotoğraf yükleme | Kullanıcı başına saatte 30 dosya |
-| Giriş ve şifre sıfırlama | 15 dakikada 5 deneme |
+| Giriş ve şifre sıfırlama | **Kapandı → K-17** (15 dakikada 5 deneme) |
 | AI çağrısı timeout ve deneme | 60 sn, en fazla 2 deneme |
 | Takılı kalan analizin `failed` sayılması | Son durum değişiminden 5 dakika sonra |
 
@@ -63,14 +63,14 @@ Son iki satır birbirine bağlıdır: takılma süresi, route'un `maxDuration` d
 
 | No | Konu | Öneri | En geç |
 |---|---|---|---|
-| A-17 | E-posta sağlayıcısı. Supabase'in hazır servisi saatte 2 mesaj gönderiyor ve yalnızca proje ekibinin adreslerine ulaşıyor | Yerelde Supabase CLI test posta kutusu; yayında özel SMTP. Birçok sağlayıcı kendi alan adını ister (doğrulanmalı) | FAZ-04 başı (plan), FAZ-11 (kurulum) |
-| A-25 | E-posta doğrulama yöntemi: bağlantı mı, tek kullanımlık kod mu; giriş için doğrulama zorunlu mu? | Bağlantı ve zorunlu doğrulama; akışlar şimdilik buna göre yazıldı | FAZ-04 başı |
+| A-17 | E-posta sağlayıcısı | **Kapandı → K-15** (yerelde test kutusu; yayında özel SMTP, FAZ-11). Sağlayıcı seçimi FAZ-11'de yapılır; alan adı isteyebilir (A-03) | FAZ-11 (kurulum) |
+| A-25 | E-posta doğrulama yöntemi | **Kapandı → K-18** (bağlantı; giriş için zorunlu) | – |
 | A-20 | Üretim bölgesi (Vercel ve Supabase) | Aynı veya yakın bölge; KVKK görüşüyle birlikte | FAZ-11 öncesi |
 | A-21 | ESLint 9'un resmi desteği 06.08.2026'da bitti | Şimdilik 9 (K-06). Yalnızca geliştirme aracıdır, yayına girmez. jsx-a11y ESLint 10'u destekleyince geçilir | FAZ-10'da yeniden bakılır |
 | A-22 | TypeScript 7'ye geçiş | Bekle; `eslint-config-next` 16.5.3 `<6.1.0` istiyor | MVP sonrası |
 | A-23 | Karanlık tema MVP'de mi? | **Kapandı → K-08** (evet; cihazın ayarını izler) | – |
-| A-28 | CSP'de `script-src 'unsafe-inline'` kaldırılsın mı? Next.js statik sayfaya satır içi script yazıyor. 21.12.2026'da denendi: izin olmadan, deneysel SRI ayarıyla bile, sayfa etkileşimli hale gelmedi | Her istekte üretilen tek kullanımlık kod (nonce). Sayfaların her istekte sunucuda üretilmesini gerektirir; ilk kullanıcı verisiyle birlikte geçilsin | FAZ-04 öncesi |
-| A-29 | JS bütçesi (≤ 170 KB). Boş başlangıç sayfası 158,2 KB ölçüldü; yaklaşık 148 KB'ı Next.js ve React'in kendisi. Kalan pay yaklaşık 12 KB. **FAZ-02 ölçümü:** formsuz sayfalar 151 KB, formlu sayfalar en çok 156 KB; kalan pay en az 14 KB | Sınır şimdilik kalsın; formlu ilk sayfada (FAZ-04) yeniden ölçülsün, aşılırsa gerekçeyle görüşülsün | FAZ-04 |
-| A-30 | Formlarda React Hook Form kullanılsın mı? `TEKNOLOJI_KARARLARI.md` bunu seçmişti; FAZ-02'deki `Field` ve `Form` bileşenleri aynı işi (alan hatası, ilk hataya gitme) paketsiz yapıyor | Kısa formlarda (giriş, kayıt, profil) paketsiz devam; Zod sunucuda zorunlu kalır. Motosiklet formunda (FAZ-05) yeniden bakılır | FAZ-04 başı |
-| A-31 | En az şifre uzunluğu | 8 karakter; FAZ-02 prototipinde varsayım olarak kullanıldı | FAZ-04 başı |
+| A-28 | CSP'de `script-src 'unsafe-inline'` | **Kapandı → K-19** (kaldırıldı; nonce kullanılıyor) | – |
+| A-29 | JS bütçesi (≤ 170 KB) | **Kapandı → K-20** (sınır kalıyor; FAZ-04 ölçümü en çok 157,7 KB) | – |
+| A-30 | Formlarda React Hook Form | **Kapandı → K-16** (giriş, kayıt ve profilde yok). Motosiklet formunda (FAZ-05) yeniden bakılır | – |
+| A-31 | En az şifre uzunluğu | **Kapandı → K-21** (8 karakter) | – |
 | A-24 | Fotoğraf ve kişisel veri saklama süresi | Uzman görüşüyle | FAZ-11 öncesi |

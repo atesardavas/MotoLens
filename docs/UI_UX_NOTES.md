@@ -87,6 +87,7 @@ Var (K-08). Cihazın ayarını izler; uygulama içinde düğme yoktur. Yalnızca
 | `Button` | `primary`, `secondary`, `ghost`, `destructive` · `sm`, `md`, `lg` | En az 44 px. `pending`: focus kaybolmaz, ikinci tıklama çalışmaz |
 | `Field` + `Input` | – | Görünür etiket, ipucu, alan hatası. Hata için yer ayrılır, buton kaymaz |
 | `Form` | – | İlk hatalı alana gider, hata sayısını duyurur |
+| `ActionForm` | – | Server action sonucu, bekleme ve bağlantı hatası; yazılanlar silinmez |
 | `Card` | `solid`, `unseen` | `unseen` kesik çizgilidir |
 | `Badge` | `neutral`, `info`, `success`, `danger`, `risk-*` | İkon zorunludur |
 | `Alert` | `info`, `success`, `warning`, `danger` | – |
@@ -102,8 +103,9 @@ shadcn/ui 21.12.2026'da CLI 4.24.1 ile kuruldu (`components.json`). Yapısı ve 
 | Ekran | Birincil eylem | Yükleniyor | Boş | Hata | Başarılı | Devre dışı |
 |---|---|---|---|---|---|---|
 | `/` | Hesap oluştur | Sabit sayfa, gerekmez | – | – | – | – |
-| `/giris` | Giriş yap | Buton "Giriş yapılıyor…" | Boş form | E-posta veya şifre hatalı | Panele geçiş | Çok fazla deneme |
-| `/kayit` | Hesap oluştur | Buton "Hesap oluşturuluyor…" | Boş form | Bağlantı sorunu | "E-postanı kontrol et" | Çok fazla deneme |
+| `/giris` | Giriş yap | Buton "Giriş yapılıyor…" | Boş form | E-posta veya şifre hatalı; bağlantı kesildi | Panele veya kalınan sayfaya geçiş | Çok fazla deneme (kaç dakika bekleneceği) |
+| `/kayit`, `/sifremi-unuttum`, `/dogrulama-gonder` | Hesap oluştur / Bağlantı gönder | Buton metni | Boş form | Bağlantı kesildi | "E-postanı kontrol et" | Çok fazla deneme |
+| `/sifre-yenile` | Şifreyi kaydet | Buton "Kaydediliyor…" | Boş form | Kısa veya eski şifre | Panelde "Şifren değişti" | Bağlantı geçersizse sayfa açılmaz |
 | `/panel` | Yeni analiz başlat | İskelet liste | İlk analizini başlat | Tekrar dene | Liste | Günlük sınır |
 | `/analizler` | Yeni analiz başlat | İskelet liste | Yeni analiz başlat | Tekrar dene | Liste | Günlük sınır |
 | `/analizler/yeni` | Devam et | İskelet | Motosiklet yok | Tekrar dene | Sonraki adıma geçiş | Günlük sınır |
@@ -111,7 +113,7 @@ shadcn/ui 21.12.2026'da CLI 4.24.1 ile kuruldu (`components.json`). Yapısı ve 
 | `/analizler/[id]` rapor | Kontrol listesine git | İskelet | Görünür bulgu yok | Tekrar dene | Rapor; ayrıca "yetersiz kanıt" | Fotoğraf bağlantıları kapalı |
 | `/profil` | Profili kaydet | İskelet | Ad boş | Tekrar dene | Profil kaydedildi | Kaydedilirken buton kapalı |
 
-**Kırılımlar:** 360 px tek sütun ve altta sabit menü · 768 px üst menü, listeler tek satır, giriş ve seçim ekranları iki sütun · 1280 px panel ve rapor iki sütunlu bölümler, ana sayfada metin + çizim.
+**Kırılımlar:** 360 px tek sütun ve altta sabit menü · 768 px üst menü, listeler tek satır, seçim ekranı iki sütun · 1280 px panel ve rapor iki sütunlu bölümler, ana sayfada metin + çizim.
 
 ## 5. Metin dili
 
@@ -139,7 +141,7 @@ Sade, "sen" dili, abartısız. Butonda ne olacağı yazar ("Gönder" değil, "Pr
 ## 7. Sonraki fazlara notlar
 
 - `src/mocks/` yalnızca prototiptir. Gerçek veri bağlanan ekranda `PrototypeBar`, `PrototypeForm` ve mock veri silinir.
-- **FAZ-04:** "Şifremi unuttum" bağlantısı, çıkış düğmesi, oturum kontrolü. Şu an `/panel` ve diğer kişisel ekranlar herkese açıktır ve yalnızca uydurma veri gösterir. A-30 ve A-31 karara bağlanmalı.
+- **FAZ-04 (yapıldı):** Hesap sayfaları ortada tek kartta; şifrede "Göster/Gizle"; çıkış üst menüde. `ActionForm` server action'lı formların ortak bileşenidir. Panel ve analiz ekranlarının verisi hâlâ mock'tur.
 - **FAZ-05:** Menüye "Motosikletler", "Motosiklet ekle" düğmesine gerçek bağlantı.
 - **FAZ-06:** Fotoğraf ekleme (`draft`) ekranı; "Devam et" şimdilik bunu atlar.
 - **FAZ-07:** "Genellikle birkaç dakika sürer" varsayımdır; ölçümden sonra düzeltilmeli.

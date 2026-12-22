@@ -115,6 +115,24 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-12 (A-11) | Önizleme yolu ayrı sütundadır | `analysis_images.preview_path`, zorunlu ve benzersiz |
 | K-13 (A-12) | Motosiklet silme: `on delete restrict` + sunucuda sıralı silme | Cascade olsaydı analizler sunucu çalışmadan silinir, fotoğraflar sahipsiz kalırdı. Sıra: Storage dosyaları → analizler → motosiklet. Hesap silmede cascade (K-04) bu kuralla birlikte çalışır; test edildi |
 
+## K-14 – K-22 — Kimlik doğrulama kararları
+
+**Dayanak (22.12.2026, FAZ-04):** Kullanıcı önceki oturumda şunu yazdı: "bana çoğu şeyi sormayı bırak ve direkt uygula gerçekten bensiz yapamayacağın bir şey varsa sor". Aşağıdaki kararlar tek tek onaylanmadı; belgelerdeki öneriler bu söze dayanarak uygulandı. Hepsi geri alınabilir.
+
+| No | Karar | Neden ve uygulama |
+|---|---|---|
+| K-14 (A-06) | Backend kuralı server action'larda da yüklenir | `04-backend-data.md` → `actions.ts`, `src/app/auth`, `src/proxy.ts` |
+| K-15 (A-17) | E-posta yerelde test kutusuna düşer; yayındaki servis FAZ-11'de kurulur | O zamana kadar yayında yalnızca Supabase proje ekibinin adresine e-posta gider |
+| K-16 (A-30) | Giriş, kayıt ve profil formlarında ek form paketi yok | `ActionForm` + `Field`; sunucuda Zod zorunlu. FAZ-05'te yeniden bakılır |
+| K-17 (A-19'un ilgili satırı) | 15 dakikada 5 deneme | Giriş: e-posta + ağ başına 5. E-posta gönderen işlemler (kayıt, sıfırlama, yeniden gönderme): adres başına toplam 5. **Claude'un eki:** ağ (IP) başına 30, girişte ayrıca e-posta başına 30; profil ve yeni şifre kaydı kullanıcı başına 30. E-posta başına sayaç yalnızca dar sayaçlar izin verince artar: tek ağdan yapılan denemeler hesabı kilitleyemez, sahibi başka ağdan girebilir |
+| K-18 (A-25) | E-posta bağlantıyla doğrulanır, giriş için zorunludur | Bağlantı 1 saat geçerli, tek kullanımlık |
+| K-19 (A-28) | CSP'de `'unsafe-inline'` yerine nonce (her yanıta özel kod) | Bütün sayfalar her istekte sunucuda üretilir. `style-src` için `'unsafe-inline'` kaldı; script çalıştırmaz |
+| K-20 (A-29) | JS sınırı 170 KB kalır | Formlu sayfalar 153–158 KB ölçüldü |
+| K-21 (A-31) | Şifre en az 8 karakter | Kural Supabase Auth ayarındadır; form aynı kuralı anlatır |
+| K-22 | Geri alınabilir konularda sorulmadan öneri uygulanır | Para harcama, veri silme ve güvenliği gevşetme bu kapsamda değildir; yine sorulur |
+
+**K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).
+
 ## Bu kararlardan türeyen ayrıntılar
 
 Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.

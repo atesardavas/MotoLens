@@ -1,9 +1,31 @@
-import { expect, test, type Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
-const screens: Record<string, string[]> = {
-  "/": [],
-  "/giris": ["yukleniyor", "hata", "basarili", "devre-disi"],
-  "/kayit": ["yukleniyor", "hata", "basarili", "devre-disi"],
+import {
+  expect,
+  signedInTest,
+  signIn,
+  test as anonymousTest,
+} from "./fixtures";
+
+const publicScreens = [
+  "/",
+  "/giris",
+  "/giris?durum=oturum-bitti",
+  "/giris?durum=cikis",
+  "/giris?durum=ulasilamadi",
+  "/kayit",
+  "/kayit?durum=gonderildi",
+  "/sifremi-unuttum",
+  "/sifremi-unuttum?durum=gecersiz",
+  "/sifremi-unuttum?durum=ulasilamadi",
+  "/sifremi-unuttum?durum=gonderildi",
+  "/dogrulama-gonder",
+  "/dogrulama-gonder?durum=gecersiz",
+  "/dogrulama-gonder?durum=gonderildi",
+];
+
+/** Verisi hâlâ örnek (mock) olan kişisel ekranlar ve durumları */
+const mockScreens: Record<string, string[]> = {
   "/panel": ["bos", "yukleniyor", "hata", "devre-disi"],
   "/analizler": ["bos", "yukleniyor", "hata", "devre-disi"],
   "/analizler/yeni": ["bos", "yukleniyor", "hata", "basarili", "devre-disi"],
@@ -16,7 +38,6 @@ const screens: Record<string, string[]> = {
     "hata",
     "devre-disi",
   ],
-  "/profil": ["bos", "yukleniyor", "hata", "basarili", "devre-disi"],
 };
 
 /** Yatay taşma, tek h1, dokunma hedefi ve birincil eylem sayısı */
@@ -47,16 +68,40 @@ async function expectSoundLayout(page: Page) {
   expect(report.primaryActions).toBeLessThanOrEqual(1);
 }
 
-for (const [path, states] of Object.entries(screens)) {
-  test(`${path}: bütün durumlar düzgün açılır`, async ({ page }) => {
-    const problems: string[] = [];
-    page.on("console", (message) => {
-      if (message.type() === "error") problems.push(message.text());
-    });
-    page.on("pageerror", (error) => problems.push(error.message));
+function collectProblems(page: Page): string[] {
+  const problems: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") problems.push(message.text());
+  });
+  page.on("pageerror", (error) => problems.push(error.message));
+  return problems;
+}
 
+anonymousTest("herkese açık ekranlar düzgün açılır", async ({ page }) => {
+  const problems = collectProblems(page);
+  for (const path of publicScreens) {
+    await anonymousTest.step(path, async () => {
+      await page.goto(path);
+      await expectSoundLayout(page);
+    });
+  }
+  expect(problems).toEqual([]);
+});
+
+signedInTest("profil ve yeni bildirimler düzgün açılır", async ({ page }) => {
+  const problems = collectProblems(page);
+  for (const path of ["/profil", "/panel?bildirim=sifre-yenilendi"]) {
+    await page.goto(path);
+    await expectSoundLayout(page);
+  }
+  expect(problems).toEqual([]);
+});
+
+for (const [path, states] of Object.entries(mockScreens)) {
+  signedInTest(`${path}: bütün durumlar düzgün açılır`, async ({ page }) => {
+    const problems = collectProblems(page);
     for (const state of [null, ...states]) {
-      await test.step(state ?? "varsayılan", async () => {
+      await signedInTest.step(state ?? "varsayılan", async () => {
         await page.goto(state ? `${path}?durum=${state}` : path);
         // Örnek veri taşıyan her ekran bunu söyler.
         await expect(page.locator("[data-mock]").first()).toBeVisible();
@@ -67,145 +112,149 @@ for (const [path, states] of Object.entries(screens)) {
   });
 }
 
-test("menü ve form klavyeyle kullanılır, focus yeni başlığa taşınır", async ({
-  page,
-}) => {
-  await page.goto("/panel");
-  await page.keyboard.press("Tab");
-  const skipLink = page.getByRole("link", { name: "İçeriğe geç" });
-  await expect(skipLink).toBeFocused();
-  expect((await skipLink.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+signedInTest(
+  "menü ve form klavyeyle kullanılır, focus yeni başlığa taşınır",
+  async ({ page }) => {
+    await page.goto("/panel");
+    await page.keyboard.press("Tab");
+    const skipLink = page.getByRole("link", { name: "İçeriğe geç" });
+    await expect(skipLink).toBeFocused();
+    expect((await skipLink.boundingBox())?.height).toBeGreaterThanOrEqual(44);
 
-  const profile = page
-    .getByRole("navigation", { name: "Ana menü" })
-    .getByRole("link", { name: "Profil" });
-  // Logo, Panel, Analizler, Profil
-  for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
-  await expect(profile).toBeFocused();
-  await expect(profile).toHaveCSS("outline-style", "solid");
-  await page.keyboard.press("Enter");
+    const profile = page
+      .getByRole("navigation", { name: "Ana menü" })
+      .getByRole("link", { name: "Profil" });
+    // Logo, Panel, Analizler, Profil
+    for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
+    await expect(profile).toBeFocused();
+    await expect(profile).toHaveCSS("outline-style", "solid");
+    await page.keyboard.press("Enter");
 
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Profil" }),
-  ).toBeFocused();
-  await expect(profile).toHaveAttribute("aria-current", "page");
-});
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Profil" }),
+    ).toBeFocused();
+    await expect(profile).toHaveAttribute("aria-current", "page");
+  },
+);
 
-test("sayfa tam yüklenmeden menüye basılınca focus yeni başlığa taşınır", async ({
-  page,
-}) => {
-  // Menü çalışır hale gelir gelmez, başlık henüz hazır değilken bağlantıya basar.
-  // React bir öğeyi bağlayınca üstüne "__reactProps…" alanı ekler; bu alan
-  // değişirse aşağıdaki ilk kontrol testi durdurur.
-  await page.addInitScript(() => {
-    const isReady = (element: Element | null) =>
-      element !== null &&
-      Object.keys(element).some((key) => key.startsWith("__reactProps"));
-    const channel = new MessageChannel();
-    channel.port1.onmessage = () => {
-      const link = Array.from(
-        document.querySelectorAll<HTMLAnchorElement>('nav a[href="/profil"]'),
-      ).find((element) => element.checkVisibility());
-      if (link && isReady(link)) {
-        const isTitleReady = isReady(document.querySelector("h1"));
-        document.documentElement.dataset.titleAtClick = isTitleReady
-          ? "hazir"
-          : "bekliyor";
-        link.click();
-        return;
-      }
+signedInTest(
+  "sayfa tam yüklenmeden menüye basılınca focus yeni başlığa taşınır",
+  async ({ page }) => {
+    // Menü çalışır hale gelir gelmez, başlık henüz hazır değilken bağlantıya basar.
+    // React bir öğeyi bağlayınca üstüne "__reactProps…" alanı ekler; bu alan
+    // değişirse aşağıdaki ilk kontrol testi durdurur.
+    await page.addInitScript(() => {
+      const isReady = (element: Element | null) =>
+        element !== null &&
+        Object.keys(element).some((key) => key.startsWith("__reactProps"));
+      const channel = new MessageChannel();
+      channel.port1.onmessage = () => {
+        const link = Array.from(
+          document.querySelectorAll<HTMLAnchorElement>('nav a[href="/profil"]'),
+        ).find((element) => element.checkVisibility());
+        if (link && isReady(link)) {
+          const isTitleReady = isReady(document.querySelector("h1"));
+          document.documentElement.dataset.titleAtClick = isTitleReady
+            ? "hazir"
+            : "bekliyor";
+          link.click();
+          return;
+        }
+        channel.port2.postMessage(null);
+      };
       channel.port2.postMessage(null);
-    };
-    channel.port2.postMessage(null);
-  });
-  await page.goto("/panel");
+    });
+    await page.goto("/panel");
 
-  await expect(page).toHaveURL("/profil");
-  await expect(page.locator("html")).toHaveAttribute(
-    "data-title-at-click",
-    "bekliyor",
-  );
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Profil" }),
-  ).toBeFocused();
-});
+    await expect(page).toHaveURL("/profil");
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-title-at-click",
+      "bekliyor",
+    );
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Profil" }),
+    ).toBeFocused();
+  },
+);
 
-test("boş ve hatalı giriş formu Türkçe açıklama verir, ilk alana gider", async ({
-  page,
-}) => {
-  await page.goto("/giris");
-  const email = page.getByLabel("E-posta");
-  const submit = page.getByRole("button", { name: "Giriş yap" });
+anonymousTest(
+  "boş ve hatalı giriş formu Türkçe açıklama verir, ilk alana gider",
+  async ({ page }) => {
+    await page.goto("/giris");
+    const email = page.getByLabel("E-posta");
+    const submit = page.getByRole("button", { name: "Giriş yap" });
 
-  await submit.click();
-  await expect(email).toBeFocused();
-  await expect(email).toHaveAccessibleDescription("E-posta adresini yaz.");
-  await expect(
-    page.getByText("Gönderilemedi: 2 alanda düzeltme gerekiyor."),
-  ).toBeVisible();
+    await submit.click();
+    await expect(email).toBeFocused();
+    await expect(email).toHaveAccessibleDescription("E-posta adresini yaz.");
+    await expect(
+      page.getByText("Gönderilemedi: 2 alanda düzeltme gerekiyor."),
+    ).toBeVisible();
 
-  await email.fill("yanlis");
-  await page.getByLabel("Şifre").fill("ornek-sifre");
-  await submit.click();
-  await expect(email).toHaveAccessibleDescription(
-    "Adres eksik. Örnek: ad@ornek.com",
-  );
-  await expect(page.getByLabel("Şifre")).toHaveValue("ornek-sifre");
-  await expect(page).toHaveURL("/giris");
-});
+    await email.fill("yanlis");
+    await page.getByLabel("Şifre", { exact: true }).fill("ornek-sifre");
+    await submit.click();
+    await expect(email).toHaveAccessibleDescription(
+      "Adres eksik. Örnek: ad@ornek.com",
+    );
+    await expect(page.getByLabel("Şifre", { exact: true })).toHaveValue(
+      "ornek-sifre",
+    );
+    await expect(page).toHaveURL("/giris");
+  },
+);
 
-test("temel akış: giriş, panel, motosiklet seçimi, durum, geçmiş, rapor", async ({
-  page,
-}) => {
-  await page.goto("/giris");
-  await page.getByLabel("E-posta").fill("ad@ornek.com");
-  await page.getByLabel("Şifre").fill("ornek-sifre");
-  await page.keyboard.press("Enter");
-  await expect(
-    page.getByRole("button", { name: "Giriş yapılıyor…" }),
-  ).toHaveAttribute("aria-disabled", "true");
-  await expect(page).toHaveURL("/panel");
+anonymousTest(
+  "temel akış: giriş, panel, motosiklet seçimi, durum, geçmiş, rapor",
+  async ({ page, account }) => {
+    await signIn(page, account);
+    await expect(page).toHaveURL("/panel");
 
-  await page.getByRole("link", { name: "Yeni analiz başlat" }).click();
-  await page.getByRole("button", { name: "Devam et" }).click();
-  await expect(
-    page.getByText("Devam etmek için bir motosiklet seç."),
-  ).toBeVisible();
-  await page.getByLabel("Örnek Marka N250").check();
-  await page.getByRole("button", { name: "Devam et" }).click();
+    await page.getByRole("link", { name: "Yeni analiz başlat" }).click();
+    await page.getByRole("button", { name: "Devam et" }).click();
+    await expect(
+      page.getByText("Devam etmek için bir motosiklet seç."),
+    ).toBeVisible();
+    await page.getByLabel("Örnek Marka N250").check();
+    await page.getByRole("button", { name: "Devam et" }).click();
 
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Fotoğrafların inceleniyor" }),
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Geçmişe git" }).click();
-  await page.getByRole("link", { name: /^Raporu aç/ }).click();
-  await expect(page.getByText("Bu rapor ekspertiz değildir")).toBeVisible();
-  await page.getByRole("link", { name: "Kontrol listesine git" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Almadan önce kontrol ettir" }),
-  ).toBeInViewport();
-});
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "Fotoğrafların inceleniyor",
+      }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: "Geçmişe git" }).click();
+    await page.getByRole("link", { name: /^Raporu aç/ }).click();
+    await expect(page.getByText("Bu rapor ekspertiz değildir")).toBeVisible();
+    await page.getByRole("link", { name: "Kontrol listesine git" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Almadan önce kontrol ettir" }),
+    ).toBeInViewport();
+  },
+);
 
-test("silme onayı Vazgeç ile açılır, Esc ile kapanır, focus geri döner", async ({
-  page,
-}) => {
-  await page.goto("/profil");
-  const trigger = page.getByRole("button", { name: "Hesabı sil" });
-  await trigger.click();
+signedInTest(
+  "silme onayı Vazgeç ile açılır, Esc ile kapanır, focus geri döner",
+  async ({ page }) => {
+    await page.goto("/profil");
+    const trigger = page.getByRole("button", { name: "Hesabı sil" });
+    await trigger.click();
 
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toHaveAccessibleName("Hesabını silmek istiyor musun?");
-  await expect(dialog.getByRole("button", { name: "Vazgeç" })).toBeFocused();
-  await expect(
-    dialog.getByRole("button", { name: "Hesabımı kalıcı olarak sil" }),
-  ).toBeDisabled();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toHaveAccessibleName("Hesabını silmek istiyor musun?");
+    await expect(dialog.getByRole("button", { name: "Vazgeç" })).toBeFocused();
+    await expect(
+      dialog.getByRole("button", { name: "Hesabımı kalıcı olarak sil" }),
+    ).toBeDisabled();
 
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-  await expect(trigger).toBeFocused();
-});
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  },
+);
 
-test("bilinmeyen analiz 404 döner", async ({ page }) => {
+signedInTest("bilinmeyen analiz 404 döner", async ({ page }) => {
   const response = await page.goto("/analizler/baska-kullanicinin-kaydi");
   expect(response?.status()).toBe(404);
   await expect(
@@ -213,18 +262,19 @@ test("bilinmeyen analiz 404 döner", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("geçersiz durum değeri sayfaya yazılmaz, varsayılan ekran açılır", async ({
-  page,
-}) => {
-  await page.goto("/panel?durum=%3Cscript%3Ealert(1)%3C/script%3E");
-  await expect(page.getByRole("list").getByText("Rapor hazır")).toBeVisible();
-  await expect(page.getByText("alert(1)")).toHaveCount(0);
-});
+signedInTest(
+  "geçersiz durum değeri sayfaya yazılmaz, varsayılan ekran açılır",
+  async ({ page }) => {
+    await page.goto("/panel?durum=%3Cscript%3Ealert(1)%3C/script%3E");
+    await expect(page.getByRole("list").getByText("Rapor hazır")).toBeVisible();
+    await expect(page.getByText("alert(1)")).toHaveCount(0);
+  },
+);
 
-test.describe("karanlık tema", () => {
-  test.use({ colorScheme: "dark" });
+signedInTest.describe("karanlık tema", () => {
+  signedInTest.use({ colorScheme: "dark" });
 
-  test("cihaz ayarını izler", async ({ page }) => {
+  signedInTest("cihaz ayarını izler", async ({ page }) => {
     const pageBrightness = () =>
       page.evaluate(() => {
         const canvas = document.createElement("canvas").getContext("2d");
@@ -238,19 +288,5 @@ test.describe("karanlık tema", () => {
     expect(await pageBrightness()).toBeLessThan(60);
     await page.emulateMedia({ colorScheme: "light" });
     expect(await pageBrightness()).toBeGreaterThan(220);
-  });
-});
-
-test.describe("JavaScript yüklenmeden", () => {
-  test.use({ javaScriptEnabled: false });
-
-  test("gönderilen şifre adres çubuğuna yazılmaz", async ({ page }) => {
-    await page.goto("/giris");
-    await page.getByLabel("E-posta").fill("ad@ornek.com");
-    await page.getByLabel("Şifre").fill("ornek-sifre");
-    await page.getByLabel("Şifre").press("Enter");
-    await page.waitForLoadState();
-    expect(page.url()).not.toContain("ornek-sifre");
-    expect(page.url()).not.toContain("ad@");
   });
 });

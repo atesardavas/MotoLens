@@ -13,6 +13,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | `/kayit` | Kayıt | Oturumsuz | Form | Hesap oluştur | 02, 04 |
 | `/giris` | Giriş | Oturumsuz | Form | Giriş yap | 02, 04 |
 | `/sifremi-unuttum` | Şifre sıfırlama isteği | Oturumsuz | Form | Bağlantı gönder | 04 |
+| `/dogrulama-gonder` | Yeni doğrulama bağlantısı | Oturumsuz | Form | Bağlantı gönder | 04 |
 | `/sifre-yenile` | Yeni şifre | Sıfırlama bağlantısıyla | Form | Şifreyi kaydet | 04 |
 | `/panel` | Dashboard | Sahibi | Yok | Yeni analiz başlat | 02 |
 | `/motosikletler` | Motosiklet listesi | Sahibi | Silme onayı | Motosiklet ekle | 05 |
@@ -42,7 +43,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 ### 2.1 Kayıt ve giriş
 **Başlangıç:** Ana sayfa → **Sonuç:** Panel açılır.
 1. Kullanıcı e-posta ve şifresini girer.
-2. "E-postanı kontrol et" ekranını görür; bağlantıya tıklar. (Doğrulama yöntemi açık karar: A-25)
+2. "E-postanı kontrol et" ekranını görür; bağlantıya tıklar. (K-18)
 3. Oturumu açılır ve panele gider. Sonraki girişlerde `/giris` ekranını kullanır.
 
 | Hata dalı | Ekranda ne olur? |
@@ -50,6 +51,8 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | E-posta zaten kayıtlı | Yeni kayıtla aynı mesaj; kayıtlı olduğu söylenmez |
 | Şifre veya e-posta yanlış | "E-posta veya şifre hatalı." Hangisi olduğu söylenmez |
 | Bağlantının süresi dolmuş | Açıklama + "Yeni bağlantı gönder" |
+| E-posta doğrulanmadan giriş | Yanlış şifreyle aynı mesaj; ikisinde de yeni bağlantı isteme yolu gösterilir |
+| Supabase'e ulaşılamıyor | Kişisel sayfa açılmaz; girişte açıklama. Oturum silinmez |
 | Çok fazla deneme | Ne kadar bekleneceği yazılır |
 | Oturum süresi dolmuş | Açıklamayla girişe gider, sonra kaldığı sayfaya döner |
 

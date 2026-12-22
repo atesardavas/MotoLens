@@ -2,8 +2,8 @@
 
 > **Ödev türü:** Yazılım projesi yol haritası ve geliştirme kuralları  
 > **Proje:** Motolens — motosiklet ve scooter satın alma karar destek platformu  
-> **Belge sürümü:** 1.4 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 22.12.2026 (FAZ-03: veritabanı ve erişim kuralları)  
-> **Durum:** Tasarım (FAZ-02) hazır, veritabanı temeli (FAZ-03) hazır; hesap, kayıt ve analiz özellikleri henüz yok. Güncel durum: `FAZ-DURUMU.md`  
+> **Belge sürümü:** 1.7 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 22.12.2026 (FAZ-04: kimlik doğrulama ve profil)  
+> **Durum:** Tasarım, veritabanı ve hesap işlemleri (FAZ-02 – FAZ-04) yazıldı; motosiklet kaydı ve analiz henüz yok. Güncel durum: `FAZ-DURUMU.md`  
 > **GitHub:** https://github.com/atesardavas/motolens
 
 ## 1. Bu paket ne içeriyor?
@@ -79,6 +79,7 @@ Motolens/
     ├── KAYNAKLAR-VE-REFERANSLAR.md
     ├── MUSTERI_IHTIYACLARI_VE_VARSAYIMLAR.md
     ├── PERFORMANS_VE_UX_HEDEFLERI.md    (hedefler ve ölçüm kayıtları)
+    ├── KIMLIK_DOGRULAMA.md              (oturum, e-posta ve panel ayarları)
     ├── VERITABANI.md                    (tablolar ve erişim kuralları)
     └── UI_UX_NOTES.md                   (shadcn/ui kurulum kaydı)
 ```
@@ -158,7 +159,7 @@ Ayrıntılar: `TEKNOLOJI_KARARLARI.md`. Ölçülebilir performans ve UI/UX hedef
 
 ## 6.1 Kurulum ve çalıştırma
 
-Gerekenler: [Node.js 26 LTS](https://nodejs.org) ve Git. Şimdilik hiçbir anahtar veya `.env.local` gerekmez.
+Gerekenler: [Node.js 26 LTS](https://nodejs.org) ve Git. Ana sayfa anahtarsız açılır; giriş ve kayıt için Supabase değerleri `.env.local` dosyasında olmalıdır (`docs/KIMLIK_DOGRULAMA.md`).
 
 ```bash
 git clone https://github.com/atesardavas/motolens.git
@@ -184,7 +185,7 @@ Tarayıcıda http://localhost:3000 açılır. Durdurmak için terminalde `Ctrl +
 | `npm run format` | Kodu tek biçime getirir (`format:check` yalnızca kontrol eder) |
 | `npm run typecheck` | TypeScript tip kontrolü |
 | `npm test` | Birim testleri (Vitest) |
-| `npm run test:e2e` | Derler ve gerçek tarayıcıda dener (Playwright) |
+| `npm run test:e2e` | Derler ve gerçek tarayıcıda dener (Playwright; önce `npm run db:start`) |
 | `npm run test:visual` | Ana ekranların 360 / 768 / 1280 px görüntüsünü `tests/visual/ekranlar/` içine kaydeder |
 | `npm run db:start` / `npm run test:db` | Yerel Supabase'i açar / erişim testlerini çalıştırır (Docker ister; `docs/VERITABANI.md`) |
 | `npm run build` / `npm run start` | Yayın sürümünü derler / açar |
@@ -205,6 +206,7 @@ Aynı kontroller her push ve Pull Request'te GitHub Actions'ta kendiliğinden ç
 | `class-variance-authority`, `cn` | shadcn/ui'da varyant ve sınıf birleştirme; `cn` shadcn'in resmi paketi | `class-variance-authority` evet; `cn` yalnızca sunucuda (tarayıcıya inseydi yaklaşık 11 KB) |
 | `lucide-react` | Kararlaştırılan tek ikon seti | Yalnızca istemci bileşenindeki ikonlar; diğerleri hazır SVG olarak gelir |
 | `@supabase/supabase-js`, `@supabase/ssr` | Veritabanı, Storage ve çerezli oturum | Hayır; yalnızca sunucuda |
+| `zod` | Form ve bağlantı doğrulaması | Hayır; yalnızca sunucuda |
 | `supabase` | Yerel Supabase, migration ve tip üretimi | Hayır |
 | `server-only` | Sunucu kodunun tarayıcıya sızmasını derlemede engeller | Hayır |
 | `tailwindcss`, `@tailwindcss/turbopack`, `tw-animate-css`, `shadcn` | Stil üretimi; `shadcn` ortak CSS'i ve bileşen ekleme aracını sağlar | Yalnızca üretilen CSS |

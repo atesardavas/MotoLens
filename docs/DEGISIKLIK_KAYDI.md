@@ -1,5 +1,16 @@
 # Değişiklik Kaydı
 
+## 1.7 — 22.12.2026 · FAZ-04: kimlik doğrulama ve profil
+- Kayıt, e-posta doğrulama, giriş, çıkış, şifre sıfırlama ve profil güncelleme gerçek hesapla çalışıyor. **Yeni:** `docs/KIMLIK_DOGRULAMA.md`, `/sifremi-unuttum`, `/sifre-yenile`, `/dogrulama-gonder`, `/auth/confirm`.
+- Kişisel sayfalar hem proxy'de hem sayfada oturum istiyor. CSP'den script için `'unsafe-inline'` kalktı.
+- Zod kuruldu. Tarayıcı testleri artık yerel Supabase ister; GitHub'da `veritabani` işinde çalışır.
+- A-06, A-17, A-25, A-28 – A-31 ve A-19'un giriş satırı kapandı (K-14 – K-22). `CLAUDE.md`'ye "geri alınabilir konularda sorma" tercihi eklendi.
+- Denetim düzeltmeleri (`BLOKE`, `570931c`): doğrulanmamış hesap yanlış şifreyle aynı yanıtı alıyor; başarısız giriş süresi eşitlendi; tek ağdan denemeler hesabı kilitlemiyor; Supabase ayarı yokken 500 yerine yönlendirme; süresi dolmuş bağlantı testi; profil yüklenirken oluşan ikinci `h1` kaldırıldı.
+- Not: Test dosyaları yanlışlıkla "ekran görüntüleri güncellendi" commit'ine (`d6fd056`) girdi. Geçmiş yeniden yazılmadı.
+
+### FAZ-04 kapanışı (22.12.2026)
+- Ayrı oturumdaki ikinci denetim `975070c` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-04, PR 6 ile `main`'e birleştirilir (https://github.com/atesardavas/MotoLens/pull/6).
+
 ## 1.6 — 22.12.2026 · FAZ-03: veritabanı ve güvenlik temeli
 - 4 migration eklendi: tablolar, RLS ve izinler, private `analysis-images` bucket'ı, istek sınırı sayacı. **Yeni:** `docs/VERITABANI.md`.
 - Kullanıcı ve yönetici Supabase istemcileri ayrı `server-only` modüllerde; oturum çerezi HttpOnly.

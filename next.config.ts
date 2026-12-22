@@ -21,9 +21,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: buildSecurityHeaders({
-          isDevelopment: process.env.NODE_ENV === "development",
-        }),
+        headers: buildSecurityHeaders(),
       },
     ];
   },

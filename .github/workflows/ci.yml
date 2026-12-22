@@ -33,22 +33,15 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: failure()
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 7
 
-  # RLS, Storage ve çapraz erişim testleri gerçek bir yerel Supabase'de çalışır.
+  # Erişim, oturum ve tarayıcı testleri gerçek bir yerel Supabase'de çalışır.
   # Anahtarlar bu işin içinde üretilir; depoda veya GitHub'da saklanmaz.
   veritabani:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       DO_NOT_TRACK: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -59,7 +52,17 @@ jobs:
           cache: npm
       - run: npm ci
       # Bütün migration'lar boş veritabanına sırayla uygulanır. Çıktı anahtar içerdiği için gizlenir.
-      - run: npm run db:start -- -x studio,imgproxy,postgres-meta,mailpit > /dev/null
+      - run: npm run db:start -- -x studio,imgproxy,postgres-meta > /dev/null
       - run: npm run test:db
       # Tip dosyası migration'larla aynı mı?
       - run: npm run db:types && git diff --exit-code src/lib/supabase/database.types.ts
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      # Rapor yalnızca yerel test hesaplarını içerir.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

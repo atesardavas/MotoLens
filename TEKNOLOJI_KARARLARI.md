@@ -10,7 +10,7 @@ Kararların nedenleri: `docs/KARAR_KAYITLARI.md`. Açık kararlar: `docs/ACIK_KA
 | Dil | TypeScript strict | Tip hatalarını geliştirme sırasında yakalamaya yardımcı olur |
 | Arayüz | Tailwind CSS | Responsive tasarımın tutarlı ve hızlı uygulanması |
 | Bileşen | shadcn/ui | Erişilebilir ve özelleştirilebilir temel bileşenler |
-| Form doğrulama | React Hook Form + Zod | Form durumunu ve veri şemasını düzenli yönetir |
+| Form doğrulama | Zod + kendi `ActionForm`/`Field` bileşenlerimiz | Kısa formlarda ek paket gerekmez (K-16); React Hook Form FAZ-05'te yeniden değerlendirilir |
 | Backend/veri | Supabase PostgreSQL | İlişkisel veri, Auth ve Storage tek platformda |
 | Yetkilendirme | Supabase RLS + sunucu kontrolü | Kullanıcıların yalnızca kendi verilerine erişmesi |
 | Görsel AI | Sağlayıcı adaptörü üzerinden görsel anlayan API | AI sağlayıcısını daha sonra değiştirebilme |
@@ -30,7 +30,7 @@ Kararların nedenleri: `docs/KARAR_KAYITLARI.md`. Açık kararlar: `docs/ACIK_KA
 | Tailwind CSS | **4.3.x** | v4 CSS-first yapılandırma (`@theme`); `tailwind.config.js` zorunlu değil |
 | shadcn/ui | CLI ile kurulum (paket değil) | Bileşen kodu repoya kopyalanır; kurulum tarihi `docs/UI_UX_NOTES.md`'ye yazılır |
 | İkon seti | lucide-react (shadcn varsayılanı) | Tek ikon seti; ikinci set eklenmez |
-| React Hook Form | **7.x** | |
+| React Hook Form | **7.x** | Kurulmadı (K-16) |
 | Zod | **4.x** | Giriş verisi ve AI çıktısı şemaları |
 | Supabase | `@supabase/supabase-js` **2.x** + `@supabase/ssr` | Supabase CLI ile yerel geliştirme ve migration. Yeni publishable/secret anahtarlar kullanılır; eski `anon`/`service_role` anahtarları kullanılmaz |
 | Vitest | **4.x** | Birim/entegrasyon testleri |
@@ -41,6 +41,8 @@ Kararların nedenleri: `docs/KARAR_KAYITLARI.md`. Açık kararlar: `docs/ACIK_KA
 **FAZ-01'de kurulan sürümler (21.12.2026):** Node.js 26.15.1, Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, Vitest 4.1.12, Playwright 1.65.2, ESLint 9.39.5. Vercel'in Node.js 26'yı varsayılan sürüm olarak desteklediği resmi belgesinin arama sonucundan doğrulandı. React Hook Form ve Zod ilk kullanılacakları fazda kurulur.
 
 **FAZ-03'te kurulanlar (22.12.2026):** `@supabase/supabase-js` 2.121.0, `@supabase/ssr` 0.12.7, Supabase CLI (`supabase`) 3.7.0; yerel PostgreSQL 17.
+
+**FAZ-04'te kurulan (22.12.2026):** Zod 4.6.7.
 
 **Next.js belgesi:** Kurulu sürümün resmi belgesi `node_modules/next/dist/docs/` klasöründedir. 16.5'te bazı kullanımlar değişti (örneğin `error.tsx` artık `reset` yerine `retry` alır); kod yazmadan önce buraya bakılır.
 
@@ -83,7 +85,7 @@ Tam ve güncel liste `docs/ACIK_KARARLAR.md` dosyasındadır. Teknolojiyle ilgil
 
 - AI sağlayıcısı/modeli ve bir analiz başına tahmini maliyet
 - Fotoğraf başına çözünürlük/token sınırları
-- E-posta sağlayıcısı ve doğrulama yöntemi
+- E-posta sağlayıcısı (FAZ-11)
 - Üretim ortamındaki bölge/hosting tercihi
 - TypeScript 7'ye geçiş zamanı
 
