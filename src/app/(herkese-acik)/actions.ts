@@ -38,12 +38,12 @@ export async function signInAction(
     if (!limit.allowed) return tooManyAttempts(limit.retryMinutes);
 
     const result = await signIn(parsed.data);
-    if (result === "unconfirmed") redirect("/dogrulama-gonder");
     if (result === "invalid") {
       return {
         error: {
           title: "Giriş yapılamadı",
-          description: "E-posta veya şifre hatalı. Kontrol edip yeniden dene.",
+          description:
+            "E-posta veya şifre hatalı. E-postanı doğrulamadıysan aşağıdan yeni bağlantı iste.",
         },
       };
     }

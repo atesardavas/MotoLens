@@ -24,12 +24,13 @@ type Credentials = { email: string; password: string };
 
 export async function signIn(
   credentials: Credentials,
-): Promise<"ok" | "invalid" | "unconfirmed"> {
+): Promise<"ok" | "invalid"> {
   const client = await createUserClient();
   const { error } = await client.auth.signInWithPassword(credentials);
   if (!error) return "ok";
-  // Supabase bunu yalnızca şifre doğruysa söyler; hesabı ele vermez.
-  if (error.code === "email_not_confirmed") return "unconfirmed";
+  // Doğrulanmamış hesap ayrıca söylenmez: bir adresle kayıt olup aynı şifreyle giriş
+  // deneyen kişi, adresin daha önce kayıtlı olup olmadığını anlardı (T-11).
+  if (error.code === "email_not_confirmed") return "invalid";
   if (error.code === "invalid_credentials") return "invalid";
   logAuthError("sign-in", error);
   if (isAuthRetryableFetchError(error) || error.status === 429) {

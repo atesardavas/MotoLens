@@ -64,6 +64,9 @@ export default async function LoginPage({ searchParams }: PageProps<"/giris">) {
       </ActionForm>
       <div className="grid justify-items-start">
         <AuthLink href="/sifremi-unuttum">Şifremi unuttum</AuthLink>
+        <AuthLink href="/dogrulama-gonder">
+          Yeni doğrulama bağlantısı iste
+        </AuthLink>
         <p>
           Hesabın yok mu? <AuthLink href="/kayit">Hesap oluştur</AuthLink>
         </p>
