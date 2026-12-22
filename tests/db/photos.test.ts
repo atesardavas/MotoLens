@@ -119,7 +119,6 @@ function breakRequests(matches: (method: string, url: string) => boolean) {
 
 beforeAll(async () => {
   [owner, stranger] = await Promise.all([createTestUser(), createTestUser()]);
-  motorcycleId = (await addMotorcycle(owner)).id;
 });
 
 afterAll(async () => {
@@ -141,6 +140,7 @@ afterAll(async () => {
 
 beforeEach(async () => {
   await actAs(owner);
+  motorcycleId = (await addMotorcycle(owner)).id;
   analysisId = (await addAnalysis(owner, motorcycleId)).id;
 });
 afterEach(() => vi.restoreAllMocks());
@@ -151,6 +151,47 @@ describe("taslak", () => {
     const first = await openDraft(owner.id, bike);
     expect(first.error).toBeNull();
     expect(await openDraft(owner.id, bike)).toEqual(first);
+  });
+
+  it("aynı anda gelen istekler tek taslak açar (K-27)", async () => {
+    const bike = (await addMotorcycle(owner)).id;
+    // Beşi de "taslak yok" yanıtını alana kadar hiçbiri kayıt eklemez.
+    const real = globalThis.fetch;
+    let waiting = 0;
+    let release = () => {};
+    const allRead = new Promise<void>((resolve) => (release = resolve));
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const response = await real(input, init);
+      if (String(input).includes("status=eq.draft")) {
+        if (++waiting === 5) release();
+        await allRead;
+      }
+      return response;
+    });
+    const drafts = await Promise.all(
+      Array.from({ length: 5 }, () => openDraft(owner.id, bike)),
+    );
+    expect(drafts.map(({ error }) => error)).toEqual(Array(5).fill(null));
+    expect(new Set(drafts.map(({ data }) => data?.id)).size).toBe(1);
+    const { count } = await admin
+      .from("analyses")
+      .select("id", { count: "exact", head: true })
+      .eq("motorcycle_id", bike)
+      .throwOnError();
+    expect(count).toBe(1);
+  });
+
+  it("başlatılmış analiz yeni taslağa engel olmaz", async () => {
+    const bike = (await addMotorcycle(owner)).id;
+    const first = await openDraft(owner.id, bike);
+    await admin
+      .from("analyses")
+      .update({ status: "pending" })
+      .eq("id", first.data?.id ?? "")
+      .throwOnError();
+    const second = await openDraft(owner.id, bike);
+    expect(second.error).toBeNull();
+    expect(second.data?.id).not.toBe(first.data?.id);
   });
 
   it("başkasının motosikletiyle taslak açılmaz, taslağı okunmaz (T-01)", async () => {
@@ -349,7 +390,7 @@ describe("silme", () => {
 
   it("oturumsuz, başkası ve başka analiz üzerinden silinemez", async () => {
     const photo = await uploadOk();
-    const other = (await addAnalysis(owner, motorcycleId)).id;
+    const other = (await addAnalysis(owner)).id;
     expect(await errorOf(await remove(photo.id, other))).toEqual([
       404,
       "not_found",

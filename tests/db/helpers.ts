@@ -57,7 +57,9 @@ export async function addMotorcycle(user: TestUser) {
   return data;
 }
 
-export async function addAnalysis(user: TestUser, motorcycleId: string) {
+/** Motosiklet verilmezse yenisi eklenir: bir motosikletin tek taslağı olabilir (K-27). */
+export async function addAnalysis(user: TestUser, motorcycleId?: string) {
+  motorcycleId ??= (await addMotorcycle(user)).id;
   const { data } = await admin
     .from("analyses")
     .insert({ owner_id: user.id, motorcycle_id: motorcycleId })

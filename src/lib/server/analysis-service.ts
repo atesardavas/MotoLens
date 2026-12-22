@@ -26,26 +26,34 @@ export async function openDraft(
   if (motorcycle.error) return motorcycle;
 
   const client = await createUserClient();
-  const existing = await client
-    .from("analyses")
-    .select("id")
-    .eq("owner_id", ownerId)
-    .eq("motorcycle_id", motorcycleId)
-    .eq("status", "draft")
-    .order("created_at", { ascending: false })
-    .limit(1);
+  const findDraft = () =>
+    client
+      .from("analyses")
+      .select("id")
+      .eq("owner_id", ownerId)
+      .eq("motorcycle_id", motorcycleId)
+      .eq("status", "draft")
+      .limit(1)
+      .maybeSingle();
+  const existing = await findDraft();
   if (existing.error) {
     return { data: null, error: getDbErrorKind(existing.error.code) };
   }
-  if (existing.data.length > 0) return { data: existing.data[0], error: null };
+  if (existing.data) return { data: existing.data, error: null };
 
   const { data, error } = await createAdminClient()
     .from("analyses")
     .insert({ owner_id: ownerId, motorcycle_id: motorcycleId })
     .select("id")
     .single();
-  if (error) return { data: null, error: getDbErrorKind(error.code) };
-  return { data, error: null };
+  if (!error) return { data, error: null };
+  const kind = getDbErrorKind(error.code);
+  if (kind === "duplicate") {
+    // Aynı anda gelen başka bir istek taslağı açmış; o taslak kullanılır.
+    const opened = await findDraft();
+    if (opened.data) return { data: opened.data, error: null };
+  }
+  return { data: null, error: kind };
 }
 
 export type AnalysisDetail = {

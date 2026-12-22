@@ -44,7 +44,7 @@ describe("sahiplik bağı (bileşik foreign key, K-06)", () => {
   });
 
   it("sunucu bile başkasının analizine fotoğraf bağlayamaz", async () => {
-    const analysis = await addAnalysis(userA, motorcycleId);
+    const analysis = await addAnalysis(userA);
     const { error } = await admin
       .from("analysis_images")
       .insert(imageRow(userB.id, analysis.id));
@@ -70,7 +70,7 @@ describe("değer sınırları", () => {
   });
 
   it("rapor yalnızca completed, hata kodu yalnızca failed kaydında olur", async () => {
-    const { id } = await addAnalysis(userA, motorcycleId);
+    const { id } = await addAnalysis(userA);
     const update = (
       values: Database["public"]["Tables"]["analyses"]["Update"],
     ) => admin.from("analyses").update(values).eq("id", id).select("status");
@@ -97,7 +97,7 @@ describe("değer sınırları", () => {
   });
 
   it("aynı anda gelen 8 fotoğraftan en çok 6'sı kaydedilir", async () => {
-    const { id } = await addAnalysis(userA, motorcycleId);
+    const { id } = await addAnalysis(userA);
     const results = await Promise.all(
       [0, 1, 2, 3, 4, 5, 5, 6].map((order) =>
         admin.from("analysis_images").insert(imageRow(userA.id, id, order)),
@@ -108,12 +108,29 @@ describe("değer sınırları", () => {
   });
 
   it("başka klasörü gösteren dosya yolu reddedilir", async () => {
-    const { id } = await addAnalysis(userA, motorcycleId);
+    const { id } = await addAnalysis(userA);
     const { error } = await admin.from("analysis_images").insert({
       ...imageRow(userA.id, id),
       preview_path: `${userB.id}/${id}/${randomUUID()}.webp`,
     });
     expect(error?.code).toBe(CHECK);
+  });
+});
+
+describe("tek taslak (K-27)", () => {
+  it("motosikletin ikinci taslağı reddedilir; başlatılmış analiz engel olmaz", async () => {
+    const { id } = await addMotorcycle(userA);
+    const analysis = await addAnalysis(userA, id);
+    const addDraft = () =>
+      admin.from("analyses").insert({ owner_id: userA.id, motorcycle_id: id });
+    expect((await addDraft()).error?.code).toBe("23505");
+
+    await admin
+      .from("analyses")
+      .update({ status: "pending" })
+      .eq("id", analysis.id)
+      .throwOnError();
+    expect((await addDraft()).error).toBeNull();
   });
 });
 
@@ -163,7 +180,7 @@ describe("atomik durum geçişi (A-09)", () => {
       .select("id");
 
   it("aynı anda gelen 10 başlatma isteğinden yalnızca biri başarılı olur", async () => {
-    const { id } = await addAnalysis(userA, motorcycleId);
+    const { id } = await addAnalysis(userA);
     const results = await Promise.all(
       Array.from({ length: 10 }, () => start(id)),
     );
@@ -172,7 +189,7 @@ describe("atomik durum geçişi (A-09)", () => {
   });
 
   it("eski denemenin geç gelen sonucu yeni denemeyi değiştirmez", async () => {
-    const { id } = await addAnalysis(userA, motorcycleId);
+    const { id } = await addAnalysis(userA);
     const begin = async () => {
       await start(id).throwOnError();
       const { data } = await admin
