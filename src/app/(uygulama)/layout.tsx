@@ -12,10 +12,12 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
       <AppHeader />
+      {/* min-h-svh: alt bilgi hep ilk ekranın altında başlar. Yükleniyor iskeletinin
+          boyu içerikten farklı olsa da görünen hiçbir şey kaymaz (CLS). */}
       <main
         id="icerik"
         tabIndex={-1}
-        className="max-w-page mx-auto w-full grow px-4 pt-4 pb-10 outline-none md:px-6 md:pt-6 md:pb-16"
+        className="max-w-page mx-auto min-h-svh w-full grow px-4 pt-4 pb-10 outline-none md:px-6 md:pt-6 md:pb-16"
       >
         {children}
       </main>

@@ -79,6 +79,10 @@ async function capture(
       }
     }
   });
+  // Ekran boyuna bağlı yükseklik (min-h-svh) pencereyle birlikte uzamasın.
+  await page.locator("main").evaluate((main) => {
+    main.style.minHeight = getComputedStyle(main).minHeight;
+  });
   // Pencere sayfa boyuna uzatılır; sabit alt menü görüntünün ortasında kalmaz.
   const width = page.viewportSize()?.width ?? 0;
   const height = await page.evaluate(
