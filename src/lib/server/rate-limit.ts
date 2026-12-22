@@ -54,13 +54,20 @@ async function consume(counters: Counter[]): Promise<RateLimitResult> {
   };
 }
 
-/** Şifre denemesi. Başkası bir hesabı kilitleyemesin diye asıl sayaç e-posta + ağdır. */
+/**
+ * Şifre denemesi. Asıl sayaç e-posta + ağdır. Hesabın genel sayacı yalnızca dar
+ * sayaçlar izin verirse artar: tek ağdan ne kadar denenirse denensin, hesabın
+ * sahibi başka ağdan girebilir (K-17).
+ */
 export async function limitLogin(email: string): Promise<RateLimitResult> {
   const ip = await getClientIp();
-  return consume([
+  const narrow = await consume([
     { action: "login", subject: `${email}|${ip}`, limit: ATTEMPTS },
-    { action: "login-email", subject: email, limit: WIDE_ATTEMPTS },
     { action: "login-ip", subject: ip, limit: WIDE_ATTEMPTS },
+  ]);
+  if (!narrow.allowed) return narrow;
+  return consume([
+    { action: "login-email", subject: email, limit: WIDE_ATTEMPTS },
   ]);
 }
 
