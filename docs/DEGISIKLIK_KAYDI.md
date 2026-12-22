@@ -7,6 +7,7 @@
 - `sharp` doğrudan bağımlılık oldu. CSP yalnızca fotoğraf bucket'ının imzalı bağlantılarına açıldı.
 - A-13, A-26 ve A-19'un fotoğraf satırı kapandı (K-27 – K-31). `PrototypeForm` silindi.
 - Testte bulunup düzeltildi: yavaş ağda sayfa hazır olmadan seçilen fotoğraf kayboluyordu.
+- Denetim düzeltmeleri (`BLOKE`, `65f0443`): geri ve ileri tuşundan sonra fotoğraf listesi sunucuyla aynı; bozuk dosya yer kaplarken doğru mesaj; kaybolan düğmedeki focus başlığa geçiyor; aynı yükleme kimliği aynı anda gelince aynı fotoğraf dönüyor; bir motosiklete aynı anda tek taslak açılıyor (yeni migration, buluta uygulanmadı). FAZ-07 ve FAZ-10'a birer görev eklendi.
 
 ## 1.8 — 22.12.2026 · FAZ-05: motosiklet kayıt yönetimi
 - Motosiklet ve scooter kaydı ekleme, listeleme, görüntüleme, düzenleme ve silme gerçek veriyle çalışıyor (`/motosikletler`). Menüye "Motosikletler" eklendi.

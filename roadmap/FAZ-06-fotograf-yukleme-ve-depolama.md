@@ -75,10 +75,19 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: Uygulama 22.12.2026; faz kapanmadı, denetim bekliyor
-- Dal: `faz-06`
-- Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 184/184, veritabanı testleri 93/93, Playwright 109/109 (yerel Supabase); veritabanı tipleri şemayla aynı; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya.
-- Claude denetimi: Bekliyor
+- Tamamlanma tarihi: Uygulama ve denetim düzeltmesi 22.12.2026; faz kapanmadı, ikinci denetim bekliyor
+- Dal: `faz-06`; denetim düzeltmesi `775a67f` – `22a99fd`
+- Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 184/184, veritabanı testleri 99/99, Playwright 129/129 (yerel Supabase; `22a99fd`); veritabanı tipleri şemayla aynı; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya.
+- Claude denetimi: İlk denetim (ayrı oturum, `65f0443`): `BLOKE`. İkinci denetim bekliyor. Bulgular ve düzeltmeler (her biri için önce başarısız olan test yazıldı):
+
+  | Öncelik | Bulgu | Düzeltme | Test |
+  |---|---|---|---|
+  | P1 | Geri tuşundan sonra liste eski kalıyordu | Next.js geri ve ileri tuşunda sayfayı önbellekten açar. Ekran son görünen listeyi hatırlar, sonra sunucudan yeniler | `foto.spec.ts`: ekleme, silme, başka yerde silme, yenileme sırasında yükleme ve önizleme, bağlantı yokken (360 ve 1280 px) |
+  | P2 | Bozuk dosya yer kaplarken "bir fotoğrafı sil" yazıyordu | "Boş yer kalmadı" ve yüklenemeyen dosyayı kaldırma önerisi; telefonda da görünür | `foto.spec.ts` |
+  | P2 | "Tekrar dene"den sonra focus kayboluyordu | Odaktaki düğme veya seçici kapanınca ya da kaybolunca focus "Fotoğrafların" başlığına geçer | `foto.spec.ts` (4 senaryo) |
+  | P2 | Aynı yükleme kimliği aynı anda gelince ikinci istek 409 alıyordu | Kimlik çakışması sıra çakışmasından ayrıldı; aynı analizdeki fotoğraf döner, fazla dosyalar silinir. Başkasının kimliği bilgi vermez | `photos.test.ts` |
+  | P2 | Aynı anda birden fazla taslak açılıyordu | Motosiklet başına tek taslak kuralı veritabanında (yeni migration) | `photos.test.ts`, `rules.test.ts` |
+
 - Kabul kriteri kanıtları:
   - Desteklenmeyen tür, aşırı boyut, fazla dosya: `tests/unit/photo-processing.test.ts`, `tests/db/photos.test.ts` (aynı anda 8 istekten 6'sı kaydedildi), `tests/e2e/foto.spec.ts`
   - Başkasının dosyası: `photos.test.ts` ve `foto.spec.ts` (404 / 401), `storage.test.ts`
@@ -86,17 +95,20 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - Hata ekranı kilitlemez: `foto.spec.ts` (bozuk dosya, kopan bağlantı, iptal, biten oturum)
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: karşılandı — imza, boyut, piksel, adet, sahiplik ve taslak kontrolü sunucuda; EXIF/GPS silinir; yarım kalan yükleme temizlenir. Bulutta denenmedi.
-  - Performans: karşılandı — taslak sayfası 163,9 KB JS, Lighthouse 99–100, CLS 0 (yerel). `/analizler/yeni` üç ölçümün birinde LCP 2,91 sn verdi; diğer ikisi 0,77 sn.
+  - Performans: kısmen — taslak sayfası 164,2 KB JS, Lighthouse 97–99, CLS 0 (yerel, düzeltmeden sonra). `/analizler/yeni` LCP bütçesini aralıklı aşıyor (denetimde 13 ölçümün 4'ü); FAZ-06'dan önce de vardı, FAZ-10 görevidir.
   - UX: kısmen — dosya başına ilerleme, iptal, yeniden deneme ve gizlilik bilgisi var. Gerçek telefonda kamera ve galeri denenmedi.
   - Tasarım: karşılandı — 360/768/1280 ve karanlık görüntüler (`tests/visual/ekranlar/fotograf-ekle*`); yeni token ve keyfi değer yok.
 - İlke çatışması ve seçilen çözüm:
   - CSP dış görsele kapalıydı. Yalnızca fotoğraf bucket'ının imzalı bağlantı yolu açıldı; Supabase'in tamamı değil (Güvenlik > Performans).
   - Dosya sunucuya ulaştıktan sonra "İptal et" kapanır; fotoğraf bitince silinebilir. Böylece iptal edildi sanılan fotoğraf kaydedilmez (Güvenlik > UX).
-- Migration: `20261222141500_draft_only_photos.sql` yerelde uygulandı. **Buluttaki Supabase'e uygulanmadı;** denetimden sonra uygulanmalı ve dosya adındaki sayı buluttaki sürümle eşitlenmelidir (`docs/VERITABANI.md`).
+  - Yenileme yalnızca geri dönülünce yapılır, her yüklemeden sonra değil: `router.refresh()` ağ hatası alırsa Next.js sayfayı baştan açar ve süren yüklemeler kaybolurdu (UX).
+- Migration: `20261222141500_draft_only_photos.sql` ve `20261222223000_one_draft_per_motorcycle.sql` yerelde uygulandı. **Buluttaki Supabase'e uygulanmadı;** denetimden sonra uygulanmalı ve dosya adındaki sayı buluttaki sürümle eşitlenmelidir (`docs/VERITABANI.md`).
 - Açık riskler:
   - Gerçek telefonda kamera/galeri denemesi eksik. Telafi: yayın çalışınca (FAZ-11) veya aynı ağdaki telefondan yerelde denenir.
   - "Analizi başlat" FAZ-07'ye kadar kapalıdır ve nedeni yazar.
   - Taslağı olan motosiklet silinemez (K-13); taslak silme FAZ-09'dadır. Kullanıcı o zamana kadar taslağı kaldıramaz.
   - Sunucu dosya yazımı ile kayıt arasında durursa sahipsiz dosya kalabilir; FAZ-09 görevine yazıldı.
-  - Taslak sayfasında JS payı 6,1 KB kaldı; FAZ-07 bu sayfaya kod eklerken ölçülmelidir.
-  - `/analizler/yeni` LCP sapmasının nedeni araştırılmadı; FAZ-10'da yeniden ölçülmelidir.
+  - Taslak sayfasında JS payı 5,8 KB kaldı; FAZ-07 bu sayfaya kod eklerken ölçülmelidir.
+  - `/analizler/yeni` LCP aşımının nedeni araştırılmadı; FAZ-10 görev listesine eklendi.
+  - Geri dönülen sayfa yenilenirken bağlantı zayıfsa tarayıcı sayfayı baştan açar. Bağlantı tümüyle kesikse yenileme denenmez ve son görünen liste durur.
+  - Fotoğraf silinirken analiz başlatılırsa kayıt dosyasız kalabilir. Analiz henüz başlatılamadığı için bugün oluşmaz; FAZ-07 görevine yazıldı.

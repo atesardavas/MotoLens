@@ -19,6 +19,7 @@ Bu fazın amacı: yapay zekâ analiz servisi adımını kontrollü ve test edile
 - [ ] İstek başına fotoğraf sayısı/token/maliyet sınırı koy.
 
 - [ ] Taslak ekranındaki kapalı "Analizi başlat" düğmesini bağla (`src/components/analysis/photo-uploader.tsx`); en az bir fotoğraf koşulunu sunucuda da denetle.
+- [ ] Fotoğraf silinirken analiz başlatılırsa dosyasız kayıt kalmasın. Bugün silme önce dosyaları, sonra kaydı siler (`deletePhoto`, T-14). Arada durum `pending` olursa `require_draft_analysis` kaydın silinmesini reddeder ve dosyası olmayan fotoğraf analize girer. Silme ile başlatmayı veritabanında sıraya koy veya başlatırken dosyaların varlığını denetle; ikisini aynı anda çalıştıran bir test yaz.
 
 ## Üretilecek çıktılar
 - AI sağlayıcı adaptörü ve prompt şablonu

@@ -148,7 +148,7 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 | No | Karar | Neden ve uygulama |
 |---|---|---|
-| K-27 (A-13) | Taslak otomatik silinmez. Aynı motosiklet yeniden seçilince yarım kalan taslak açılır | Fotoğraflar kaybolmaz, taslaklar birikmez. Geçmişte "Devam et / Sil" FAZ-09'dadır |
+| K-27 (A-13) | Taslak otomatik silinmez. Aynı motosiklet yeniden seçilince yarım kalan taslak açılır. Bir motosikletin aynı anda en fazla bir taslağı olur | Fotoğraflar kaybolmaz, taslaklar birikmez. Aynı anda gelen iki istekte de geçerlidir: veritabanı ikinci taslağı reddeder, uygulama var olanı açar (`analyses_one_draft_per_motorcycle_idx`). Geçmişte "Devam et / Sil" FAZ-09'dadır |
 | K-28 (A-19'un ilgili satırı) | Fotoğraf yükleme kullanıcı başına saatte 30 dosya. Fotoğraf silme ve taslak açma ayrı ayrı 15 dakikada 30 | Reddedilen dosya da sayılır; sayaç dosya okunmadan önce artar |
 | K-29 (A-26) | Küçültülen fotoğraf 4 MB'ı aşarsa bir kez daha düşük kaliteyle (0,9 → 0,7) sıkıştırılır; yine aşarsa gönderilmez ve nedeni yazılır | Kullanıcının elle küçültmesi gerekmesin |
 | K-30 | Sunucu görseli `sharp` ile yeniden kodlar. Saklanan iki dosya da WebP'dir: tam boy (kalite 85) ve 640 px önizleme (kalite 70) | `sharp` zaten Next.js ile kuruluydu; doğrudan bağımlılık yapıldı, yeni dosya inmedi. Yalnızca sunucudadır, tarayıcıya inmez. Metadata'yı kendiliğinden yazmaz |
