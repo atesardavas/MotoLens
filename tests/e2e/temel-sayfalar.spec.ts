@@ -22,7 +22,10 @@ test("başlangıç sayfası Türkçe açılır, taşmaz ve tarayıcı hatası ü
 
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
   await expect(
-    page.getByRole("heading", { level: 1, name: "Motolens" }),
+    page.getByRole("heading", {
+      level: 1,
+      name: "İlan fotoğrafı neyi gösteriyor, neyi göstermiyor?",
+    }),
   ).toBeVisible();
   await expectNoHorizontalOverflow(page);
   expect(problems).toEqual([]);

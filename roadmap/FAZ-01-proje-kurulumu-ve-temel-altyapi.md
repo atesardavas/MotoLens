@@ -1,6 +1,6 @@
 # FAZ-01 — Proje kurulumu ve temel altyapı
 
-**Durum:** Denetimde (uygulama 21.12.2026)  
+**Durum:** Tamamlandı (21.12.2026)  
 **Ön koşul:** FAZ-00  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -81,7 +81,8 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: Denetimden sonra yazılacak (uygulama oturumu: 21.12.2026)
+- Tamamlanma tarihi: 21.12.2026 (uygulama ve denetim aynı gün, ayrı oturumlarda)
+- Pull Request: https://github.com/atesardavas/MotoLens/pull/3 (merge commit `fc7727d`)
 - Dal: `claude/charming-maxwell-4bbw8i` (oturum ortamının zorunlu dalı; `faz-01` yerine)
 - Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 6/6, Playwright 6/6; `npm audit` 0 bulgu.
 - Deneme yayını: https://motolens-gilt.vercel.app (21.12.2026, commit `1002b4e`, Node.js 26.15.1, Next.js 16.5.3).
@@ -89,7 +90,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - Vercel ilk yayını kendiliğinden "production" hedefine koydu. Bu yine deneme yayınıdır; üretim yayını FAZ-11'dedir (K-07).
   - Güvenlik başlıkları `/` ve `/yok` yanıtlarında görüldü.
   - Kullanıcı 21.12.2026'da adresin kendi tarayıcısında açıldığını bildirdi.
-- Claude denetimi: Bekliyor
+- Claude denetimi: `GEÇİŞE HAZIR` — ayrı oturumda `6e03966` commit'i denetlendi. Denetimde `lint`, `format:check`, `typecheck` ve `build` geçti; Vitest 6/6, Playwright 6/6, `npm audit` 0 bulgu. Lighthouse mobil, yerel, 3 ölçüm: Performance 98, LCP 0,8 sn, CLS 0, JS 158,2 KB. Kaynak: PR 3 açıklaması
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: kısmen — başlıklar, `server-only`, sır taraması ve negatif testler tamam; deneme yayınında başlıklar doğrulandı; CSP `'unsafe-inline'` içeriyor (A-28).
   - Performans: karşılandı — LCP 0,8 sn, CLS 0, JS 158,2 KB (sınır 170 KB). Pay az (A-29).

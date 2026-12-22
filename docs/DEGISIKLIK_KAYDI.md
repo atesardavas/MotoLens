@@ -1,11 +1,22 @@
 # Değişiklik Kaydı
 
+## 1.5 — 21.12.2026 · FAZ-02: UI/UX ve tasarım sistemi
+- Tasarım tokenları, Barlow yazı ailesi, logo ve motosiklet çizimi eklendi; `docs/UI_UX_NOTES.md` yeniden yazıldı.
+- Temel bileşenler, menüler ve ekran iskeletleri (ana sayfa, giriş, kayıt, panel, analizler, yeni analiz, durum, rapor, profil) eklendi. Veri `src/mocks/` içindedir ve ekranda mock olarak yazar.
+- `global-error.tsx`, kontrast testi, ekran durumu testleri ve `npm run test:visual` eklendi.
+- `@base-ui/react` kaldırıldı; JS 151–156 KB, font 77,8 KB ölçüldü.
+- Kullanıcı kararıyla (K-08, A-23) karanlık tema eklendi; cihazın ayarını izler, ek JavaScript getirmez.
+- A-30 (form paketi) ve A-31 (şifre uzunluğu) açıldı.
+
 ## 1.4 — 21.12.2026 · FAZ-01: proje kurulumu ve temel altyapı
 - Next.js, TypeScript strict, Tailwind ve shadcn/ui kuruldu; sürümler `TEKNOLOJI_KARARLARI.md`'ye yazıldı.
 - Güvenlik başlıkları, hata ve bulunamadı sayfaları, Vitest/Playwright testleri ve GitHub Actions eklendi.
 - README'ye kurulum adımları (6.1) ve paket gerekçeleri (6.2) eklendi. **Yeni:** `docs/UI_UX_NOTES.md`.
 - İlk performans ölçümü kaydedildi. A-28 (CSP `'unsafe-inline'`) ve A-29 (JS bütçesi) açıldı.
 - Vercel deneme yayını yapıldı: https://motolens-gilt.vercel.app
+
+### FAZ-01 kapanışı (21.12.2026)
+- Ayrı oturumdaki denetim `6e03966` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-01, PR 3 ile `main`'e birleşti (https://github.com/atesardavas/MotoLens/pull/3, merge commit `fc7727d`).
 
 ## 1.3 — 21.12.2026 · FAZ-00: proje analizi ve mimari
 - **Yeni:** `FAZ-DURUMU.md`, `docs/MIMARI_OZET.md`, `docs/TEHDIT_MODELI.md`, `docs/EKRANLAR_VE_AKISLAR.md`, `docs/KARAR_KAYITLARI.md`, `docs/ACIK_KARARLAR.md`, `docs/OKUL_SARTLARI.md`.

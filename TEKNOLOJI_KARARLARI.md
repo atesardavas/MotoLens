@@ -85,6 +85,5 @@ Tam ve güncel liste `docs/ACIK_KARARLAR.md` dosyasındadır. Teknolojiyle ilgil
 - E-posta sağlayıcısı ve doğrulama yöntemi
 - Üretim ortamındaki bölge/hosting tercihi
 - TypeScript 7'ye geçiş zamanı
-- Karanlık tema (dark mode) MVP'ye girecek mi? Tokenlar buna hazır tasarlanır, varsayılan açık tema
 
 Bu kararlar ilgili fazda güncel dokümantasyon, maliyet ve küçük bir prototip ile doğrulanır. Model adı veya fiyatı bu plan içinde sabitlenmemiştir.

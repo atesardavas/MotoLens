@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { PageTitle } from "@/components/layout/page-title";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 type ErrorPageProps = { error: unknown; retry: () => void };
@@ -10,7 +11,7 @@ type ErrorPageProps = { error: unknown; retry: () => void };
 export default function ErrorPage({ retry }: ErrorPageProps) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-prose flex-col items-start justify-center gap-4 px-4 py-12">
-      <h1 className="text-2xl font-semibold">Sayfa açılamadı</h1>
+      <PageTitle>Sayfa açılamadı</PageTitle>
       <p>
         Beklenmeyen bir sorun oluştu. Tekrar deneyebilir veya ana sayfaya
         dönebilirsin.

@@ -1,16 +1,146 @@
-# UI/UX Notları
+# UI/UX Notları — Motolens tasarım sistemi
 
-Bu dosya FAZ-01'de yalnızca kurulum kaydı için açıldı. Tasarım sistemi (token değerleri, tip ölçeği, bileşen varyantları) FAZ-02'de buraya yazılır.
+**Sürüm:** FAZ-02 (21.12.2026) · **Token kaynağı:** `src/app/globals.css` · **Bileşen kaynağı:** `src/components/ui`
 
-## shadcn/ui kurulumu
+## 1. Görsel yön
 
-- **Tarih:** 21.12.2026
-- **Araç:** `shadcn` CLI 4.24.1, stil `base-nova` (Base UI tabanlı), ayarlar `components.json`
-- **Kurulan bileşen:** `Button` (`src/components/ui/button.tsx`)
-- **Uyarlamalar:** varyantlar `primary | secondary | ghost | destructive`, boyutlar `sm | md | lg`, en az 44 px yükseklik. `--ring` ve `--muted-foreground` tokenları kontrast için koyulaştırıldı.
+Üç anahtar kelime: **güvenilir, sade, teknik** (`docs/EKRANLAR_VE_AKISLAR.md` → Bölüm 4). Fikir: bir ustanın kontrol formu.
 
-## Geçici seçimler (FAZ-02'de kesinleşecek)
+| Karar | Neden? |
+|---|---|
+| Ana görsel, sıfırdan çizilmiş motosiklet şemasıdır | Ürünün asıl sorusunu gösterir: fotoğrafta ne görülür, ne görülmez? |
+| **Düz çizgi = görülen, kesik çizgi = görülemeyen veya henüz olmayan** | Tek kural her yerde geçerlidir: çizim, "değerlendirilemeyenler", "yetersiz kanıt" rozeti, boş durumlar |
+| Ana renk petrol mavisi | Risk renkleri yeşil, sarı ve kırmızıdır; marka rengi onlarla karışmamalıdır |
+| Barlow ve Barlow Condensed | Yol tabelası ve plaka yazılarından esinlenir; ç, ğ, ı, İ, ö, ş, ü ve ₺ vardır |
+| Rapor, bölge bölge ilerleyen tek bir formdur | Kart yığını yerine ustaya gösterilebilecek bir liste |
+| Logo: cıvata başı + mercek | Motosiklete ve incelemeye özgü; `src/components/layout/logo.tsx` |
 
-- Font: Inter (`latin`, `latin-ext`)
-- Renkler: shadcn'in nötr gri başlangıç değerleri
-- Site simgesi: `src/app/icon.svg`
+**AutoLens'ten fark:** Puan, oylama ve piyasa bilgisi yoktur. Renk, logo, çizim, metin ve düzen bu fazda sıfırdan hazırlandı; AutoLens'ten hiçbir öğe alınmadı.
+
+## 2. Tokenlar
+
+Tailwind'in hazır renk, yazı, köşe ve gölge değerleri kapatıldı (`initial`). Listede olmayan bir değer sınıf olarak çalışmaz.
+
+### Renk
+
+Hex değerleri açık temaya aittir ve bilgi içindir; kaynak `oklch` değerleridir.
+
+| Token | Yaklaşık hex | Kullanım |
+|---|---|---|
+| `background` / `foreground` | `#f2f7f8` / `#10252c` | Sayfa zemini / metin |
+| `card` | `#ffffff` | Panel ve form alanı zemini |
+| `muted` / `muted-foreground` | `#e3ebed` / `#485c62` | İkincil zemin / ikincil metin |
+| `border` | `#c8d3d6` | Süs çizgisi (tek başına bilgi taşımaz) |
+| `input` | `#6b7e85` | Form alanı ve ikincil buton çerçevesi |
+| `primary` / `primary-hover` | `#005161` / `#003d4b` | Ana renk / üzerine gelince |
+| `primary-foreground` | `#f6fbfc` | Ana renk üzerindeki yazı |
+| `hero` / `hero-foreground` / `hero-muted` | `#005161` / `#f6fbfc` / `#b5d4db` | Ana sayfanın petrol alanı; karanlık temada da koyu kalır |
+| `overlay` | – | İletişim kutusunun arkasındaki karartma |
+| `ring` | `#0074a6` | Focus çizgisi (petrol zeminde beyaza döner) |
+| `success`, `warning`, `danger`, `info` | `#1a613a`, `#794d0b`, `#a92321`, `#185a89` | Uyarı ve durumlar; her birinin `-soft` zemini var |
+| `risk-low`, `risk-medium`, `risk-high`, `risk-unknown` | `#13604c`, `#794d0b`, `#a92321`, `#3d5157` | Yalnızca risk rozeti; her birinin `-soft` zemini var |
+
+### Kontrast
+
+Hedef: metin ≥ 4,5:1, arayüz parçası ≥ 3:1. 34 çift, iki temada da `tests/unit/design-tokens.test.ts` ile her testte denetlenir. Tablo açık temaya aittir.
+
+| Çift | Oran | Çift | Oran |
+|---|---:|---|---:|
+| metin / zemin | 14,7 | risk-low / soft | 6,5 |
+| ikincil metin / zemin | 6,5 | risk-medium / soft | 6,5 |
+| ikincil metin / muted | 5,8 | risk-high / soft | 6,2 |
+| primary / zemin | 8,2 | risk-unknown / soft | 6,9 |
+| beyaz / primary | 8,5 | input çerçevesi / zemin | 3,9 |
+| beyaz / danger | 6,8 | focus çizgisi / zemin | 4,8 |
+
+### Yazı
+
+| Token | Boyut / satır | Kullanım |
+|---|---|---|
+| `text-sm` | 14 px / 1,5 | Yardım metni, rozet, tarih |
+| `text-base` | 16 px / 1,55 | Gövde |
+| `text-lg` | 19 px / 1,5 | Giriş paragrafı, küçük başlık |
+| `text-xl` | 24 px / 1,25 | `h2` |
+| `text-2xl` | 34 px / 1,1 | `h1` |
+| `text-display` | 44–64 px / 0,98 | Yalnızca ana sayfa başlığı |
+
+Aileler: Barlow 400 ve 600 (gövde), Barlow Condensed 600 (başlık); `latin` + `latin-ext`.
+
+### Boşluk, köşe, gölge, süre
+
+| Grup | Değer |
+|---|---|
+| Boşluk | 4 px'in katları (`--spacing`) |
+| Köşe | `sm` 4 px (rozet), `md` 6 px (buton, alan), `lg` 10 px (panel) |
+| Gölge | Yalnızca `overlay` (iletişim kutusu). Panellerde gölge yok, çizgi var |
+| Süre | 180 ms. İskeletler hareketsizdir; sürekli dönen öğe yok |
+| Genişlik | `max-w-page` 1152 px, `max-w-form` 432 px, `max-w-prose` metin |
+
+### Karanlık tema
+
+Var (K-08). Cihazın ayarını izler; uygulama içinde düğme yoktur. Yalnızca renk değişkenleri değişir: ana renk açılır (`primary` açık petrol), üstündeki yazı koyulaşır. Bileşenlerde `dark:` sınıfı kullanılmaz. Birim testi, açık temadaki her rengin karanlıkta da tanımlı olmasını şart koşar.
+
+## 3. Bileşenler
+
+| Bileşen | Varyantlar | Not |
+|---|---|---|
+| `Button` | `primary`, `secondary`, `ghost`, `destructive` · `sm`, `md`, `lg` | En az 44 px. `pending`: focus kaybolmaz, ikinci tıklama çalışmaz |
+| `Field` + `Input` | – | Görünür etiket, ipucu, alan hatası. Hata için yer ayrılır, buton kaymaz |
+| `Form` | – | İlk hatalı alana gider, hata sayısını duyurur |
+| `Card` | `solid`, `unseen` | `unseen` kesik çizgilidir |
+| `Badge` | `neutral`, `info`, `success`, `danger`, `risk-*` | İkon zorunludur |
+| `Alert` | `info`, `success`, `warning`, `danger` | – |
+| `ConfirmDialog` | – | İlk focus "Vazgeç"te; Esc ile kapanır |
+| `Skeleton` | – | Hareketsiz |
+
+shadcn/ui 21.12.2026'da CLI 4.24.1 ile kuruldu (`components.json`). Yapısı ve adlandırması korunur. Bileşenler tarayıcının kendi öğelerini (`<button>`, `<dialog>`, form doğrulaması) kullanır. Bu yüzden `@base-ui/react` kaldırıldı; ileride gereken bir shadcn bileşeni onu yeniden isteyebilir.
+
+## 4. Ekranlar ve birincil eylem
+
+"Durum" sütunu prototipte `?durum=` ile açılır. Adres: sayfanın üstündeki "Prototip: örnek veri (mock)" şeridi.
+
+| Ekran | Birincil eylem | Yükleniyor | Boş | Hata | Başarılı | Devre dışı |
+|---|---|---|---|---|---|---|
+| `/` | Hesap oluştur | Sabit sayfa, gerekmez | – | – | – | – |
+| `/giris` | Giriş yap | Buton "Giriş yapılıyor…" | Boş form | E-posta veya şifre hatalı | Panele geçiş | Çok fazla deneme |
+| `/kayit` | Hesap oluştur | Buton "Hesap oluşturuluyor…" | Boş form | Bağlantı sorunu | "E-postanı kontrol et" | Çok fazla deneme |
+| `/panel` | Yeni analiz başlat | İskelet liste | İlk analizini başlat | Tekrar dene | Liste | Günlük sınır |
+| `/analizler` | Yeni analiz başlat | İskelet liste | Yeni analiz başlat | Tekrar dene | Liste | Günlük sınır |
+| `/analizler/yeni` | Devam et | İskelet | Motosiklet yok | Tekrar dene | Sonraki adıma geçiş | Günlük sınır |
+| `/analizler/[id]` durum | Geçmişe git / Tekrar dene / Raporu aç | Adım listesi | Taslak ekranı FAZ-06'da | Analiz tamamlanamadı | Raporun hazır | "Tekrar dene" kapalı |
+| `/analizler/[id]` rapor | Kontrol listesine git | İskelet | Görünür bulgu yok | Tekrar dene | Rapor; ayrıca "yetersiz kanıt" | Fotoğraf bağlantıları kapalı |
+| `/profil` | Profili kaydet | İskelet | Ad boş | Tekrar dene | Profil kaydedildi | Kaydedilirken buton kapalı |
+
+**Kırılımlar:** 360 px tek sütun ve altta sabit menü · 768 px üst menü, listeler tek satır, giriş ve seçim ekranları iki sütun · 1280 px panel ve rapor iki sütunlu bölümler, ana sayfada metin + çizim.
+
+## 5. Metin dili
+
+Sade, "sen" dili, abartısız. Butonda ne olacağı yazar ("Gönder" değil, "Profili kaydet").
+
+**Hata formülü: ne oldu + neden + ne yapabilirsin**
+
+| Durum | Metin |
+|---|---|
+| Liste yüklenemedi | Analizlerin yüklenemedi. Bağlantı kesilmiş olabilir. Kayıtların silinmedi; sayfayı yeniden dene. |
+| Giriş hatası | Giriş yapılamadı. E-posta veya şifre hatalı. Kontrol edip yeniden dene. |
+| Analiz hatası | Analiz tamamlanamadı. İnceleme servisinden geçerli bir sonuç gelmedi. Fotoğrafların duruyor; yeniden deneyebilirsin. |
+| Alan hatası | Şifre kısa. En az 8 karakter yaz. |
+| Büyük fotoğraf (FAZ-06) | Fotoğraf yüklenemedi. Dosya 8 MB'tan büyük. Daha küçük bir fotoğraf seç. |
+| Kapalı buton | Bugünkü analiz sınırına ulaştın. Yarın yeniden başlatabilirsin. |
+
+**Risk dili:** "Düşük risk" yanında onay işareti kullanılmaz; "alabilirsin" demek değildir. Önem ("Sorun gerçekse ne kadar ciddi?") ve güven ("Fotoğraftan ne kadar emin?") ayrı sorulardır.
+
+## 6. Erişilebilirlik
+
+- "İçeriğe geç" bağlantısı, görünür focus çizgisi, sayfa değişince focus başlıkta.
+- Dokunma hedefleri ≥ 44 px, sayfa başına tek `h1` ve en fazla bir birincil eylem: `tests/e2e/ekranlar.spec.ts` bütün durumlarda denetler.
+- axe-core taraması (360 px, 16 ekran ve durum, açık ve karanlık tema): 0 bulgu. Otomatik tarama her sorunu bulamaz; ekran okuyucu ve gerçek telefon denemesi yapılmadı.
+
+## 7. Sonraki fazlara notlar
+
+- `src/mocks/` yalnızca prototiptir. Gerçek veri bağlanan ekranda `PrototypeBar`, `PrototypeForm` ve mock veri silinir.
+- **FAZ-04:** "Şifremi unuttum" bağlantısı, çıkış düğmesi, oturum kontrolü. Şu an `/panel` ve diğer kişisel ekranlar herkese açıktır ve yalnızca uydurma veri gösterir. A-30 ve A-31 karara bağlanmalı.
+- **FAZ-05:** Menüye "Motosikletler", "Motosiklet ekle" düğmesine gerçek bağlantı.
+- **FAZ-06:** Fotoğraf ekleme (`draft`) ekranı; "Devam et" şimdilik bunu atlar.
+- **FAZ-07:** "Genellikle birkaç dakika sürer" varsayımdır; ölçümden sonra düzeltilmeli.
+- **FAZ-08:** Kayıt kontrolü `<Suspense>` dışında yapılmalı; yoksa bulunamayan rapor 404 yerine 200 döner.

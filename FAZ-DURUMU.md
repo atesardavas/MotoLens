@@ -3,17 +3,18 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 21.12.2026  
-**Aktif faz:** FAZ-01 — uygulama tamam; ayrı oturumda denetim bekliyor  
+**Aktif faz:** FAZ-02 — uygulama tamam; ayrı oturumda denetim bekliyor  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `claude/charming-maxwell-4bbw8i` (oturum ortamı bu dalı zorunlu tuttu; normalde `faz-01` olurdu)
+**Dal:** `claude/zen-lamport-otjq7a` (oturum ortamı bu dalı zorunlu tuttu; normalde `faz-02` olurdu)
 
 ## Durum tablosu
 
 | Faz | Durum | Uygulama | Denetim | Not |
 |---:|---|---|---|---|
 | 00 | Tamamlandı | 21.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `b342285`) | Yalnızca belgeler. PR 2: https://github.com/atesardavas/MotoLens/pull/2 |
-| 01 | Denetimde | 21.12.2026 | Bekliyor | Kurulum, testler, CI ve deneme yayını tamam: https://motolens-gilt.vercel.app |
-| 02–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
+| 01 | Tamamlandı | 21.12.2026 | `GEÇİŞE HAZIR` (`6e03966`) | Kurulum, testler, CI ve deneme yayını: https://motolens-gilt.vercel.app · PR 3: https://github.com/atesardavas/MotoLens/pull/3 |
+| 02 | Denetimde | 21.12.2026 | Bekliyor | Tasarım sistemi, 8 ekranın iskeleti ve 5 durumu; veri mock |
+| 03–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -37,9 +38,18 @@ Ayrıntı: `docs/KARAR_KAYITLARI.md`
 
 Ayrıntı ve kanıtlar: `roadmap/FAZ-01-proje-kurulumu-ve-temel-altyapi.md`
 
+## FAZ-02'de ne yapıldı?
+
+- Tasarım tokenları, Barlow yazı ailesi, logo ve motosiklet çizimi.
+- 8 temel bileşen ve ekran iskeletleri; üstteki "Prototip" şeridinden bütün durumlar gezilir.
+- Karanlık tema cihazın ayarını izler (K-08).
+- 41 ekran görüntüsü: `tests/visual/ekranlar/`. JS en çok 156,2 KB (sınır 170 KB).
+
+Ayrıntı: `docs/UI_UX_NOTES.md` ve `roadmap/FAZ-02-ui-ux-ve-tasarim-sistemi.md`
+
 ## Yanıt bekleyenler
 
-FAZ-01 için: Vercel GitHub uygulamasının kurulması (kullanıcı); kurulana kadar yeni commit'ler kendiliğinden yayınlanmaz. FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi). Diğerleri: `docs/ACIK_KARARLAR.md`
+FAZ-01'den kalan: Vercel GitHub uygulamasının kurulması (kullanıcı); kurulana kadar yeni commit'ler kendiliğinden yayınlanmaz. FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi), A-30 (form paketi), A-31 (şifre uzunluğu). Diğerleri: `docs/ACIK_KARARLAR.md`
 
 ## Teslim belgeleri
 
@@ -48,7 +58,8 @@ FAZ-01 için: Vercel GitHub uygulamasının kurulması (kullanıcı); kurulana k
 
 ## Açık riskler
 
-- CSP şimdilik satır içi script'e izin veriyor (A-28); JS bütçesinde yaklaşık 12 KB pay kaldı (A-29).
+- CSP şimdilik satır içi script'e izin veriyor (A-28); JS bütçesinde en dar sayfada yaklaşık 14 KB pay var (A-29).
+- Kişisel ekranlar FAZ-04'e kadar oturumsuz açılır; yalnızca uydurma veri gösterir.
 - Teslime 15 gün var (21.12.2026'dan 5 Ocak 2027'ye) ve 11 faz (01–11) sırada. FAZ-12'nin teslime girip girmeyeceği açık (A-27).
 - ESLint 9'un resmi desteği bitti (A-21).
 - Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; yayındaki çözüm A-17 kararına bağlı.

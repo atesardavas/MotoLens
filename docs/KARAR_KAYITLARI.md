@@ -93,6 +93,16 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 ---
 
+## K-08 — Karanlık tema MVP'de
+
+**Karar (21.12.2026, FAZ-02):** Kullanıcı "Karanlık tema olsun" dedi. A-23 kapandı.
+
+**Uygulama ayrıntısı (Claude'un seçimi):** Tema cihazın ayarını izler (`prefers-color-scheme`); tercih bildirmeyen cihazda açık tema görünür. Uygulama içinde ayrı bir düğme yoktur.
+
+**Neden bu yol?** Ek JavaScript, çerez veya kayıt gerekmez; sayfa açılırken yanlış renk parlamaz. Düğme istenirse tercihin saklanması gerekir; bu ayrı bir karardır.
+
+**Sonucu:** Her yeni renk iki temada da tanımlanır ve kontrast testinden geçer. UI fazlarında ana ekranların karanlık görüntüsü de alınır.
+
 ## Bu kararlardan türeyen ayrıntılar
 
 Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.
