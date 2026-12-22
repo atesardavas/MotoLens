@@ -1,18 +1,21 @@
 export type SecurityHeader = { key: string; value: string };
 
-type Options = { isDevelopment: boolean };
+type CspOptions = { isDevelopment: boolean; nonce: string };
 
 /**
  * İçerik Güvenlik Politikası (CSP): tarayıcıya hangi kaynaklardan dosya
- * yükleyebileceğini söyler. Dış alan adı yoktur; Supabase adresi FAZ-03'te,
- * yalnızca gereken yönergeye tam alan adıyla eklenir.
+ * yükleyebileceğini söyler. Her istekte yeniden üretildiği için src/proxy.ts ekler.
+ * Supabase'e yalnızca sunucudan gidilir; bu yüzden dış alan adı yoktur.
  */
-export function buildContentSecurityPolicy({ isDevelopment }: Options): string {
+export function buildContentSecurityPolicy({
+  isDevelopment,
+  nonce,
+}: CspOptions): string {
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
-    // Next.js statik sayfalara satır içi script yazar; 'unsafe-inline' olmadan
-    // sayfa etkileşimli hale gelmiyor. Sıkılaştırma: docs/ACIK_KARARLAR.md A-28.
-    "script-src": ["'self'", "'unsafe-inline'"],
+    // Yalnızca bu yanıta özel kodu (nonce) taşıyan script çalışır; araya sokulan
+    // satır içi script çalışmaz (K-19). "strict-dynamic": Next.js parçalarını yükleyebilir.
+    "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'"],
     "style-src": ["'self'", "'unsafe-inline'"],
     "img-src": ["'self'", "blob:", "data:"],
     "font-src": ["'self'"],
@@ -33,12 +36,9 @@ export function buildContentSecurityPolicy({ isDevelopment }: Options): string {
     .join("; ");
 }
 
-export function buildSecurityHeaders(options: Options): SecurityHeader[] {
+/** Her yanıtta aynı olan başlıklar; next.config.ts ekler. */
+export function buildSecurityHeaders(): SecurityHeader[] {
   return [
-    {
-      key: "Content-Security-Policy",
-      value: buildContentSecurityPolicy(options),
-    },
     {
       key: "Strict-Transport-Security",
       value: "max-age=63072000; includeSubDomains",
