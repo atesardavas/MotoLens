@@ -438,6 +438,58 @@ test("bağlantı yokken geri dönülünce son görünen liste durur", async ({
   await page.context().setOffline(false);
 });
 
+test("yüklenemeyen dosya yer kaplıyorsa onu kaldırması söylenir", async ({
+  page,
+  account,
+}) => {
+  await openDraft(page, account);
+  const small = await photo("a.jpg", 300, 200);
+  await picker(page).setInputFiles([
+    ...Array.from({ length: 5 }, (_, index) => ({
+      ...small,
+      name: `foto-${index + 1}.jpg`,
+    })),
+    { name: "bozuk.jpg", mimeType: "image/jpeg", buffer: Buffer.from("x") },
+  ]);
+  await count(page, 5);
+  const area = page.locator("label:has(input[type=file])");
+  await expect(area).not.toContainText("6 fotoğraf sınırına ulaştın");
+  await expect(area).not.toContainText("fotoğrafı sil");
+  await expect(
+    area.getByText(
+      "Yüklenemeyen dosya da yer kaplıyor. Yer açmak için onu listeden kaldır.",
+    ),
+  ).toBeVisible();
+  await expectSoundLayout(page);
+
+  await tiles(page)
+    .filter({ hasText: "bozuk.jpg" })
+    .getByRole("button", { name: "Kaldır" })
+    .click();
+  await expect(picker(page)).toBeEnabled();
+
+  // Sığmayan dosyanın nedeni de aynı kuralı izler.
+  await picker(page).setInputFiles([
+    { name: "bozuk-2.jpg", mimeType: "image/jpeg", buffer: Buffer.from("x") },
+  ]);
+  await expect(tiles(page).filter({ hasText: "bozuk-2.jpg" })).toContainText(
+    "Fotoğraf açılamadı",
+  );
+  await page.getByRole("button", { name: "1. fotoğrafı sil" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Fotoğrafı sil" })
+    .click();
+  await count(page, 4);
+  await picker(page).setInputFiles([
+    { ...small, name: "sigan.jpg" },
+    { ...small, name: "sigmayan.jpg" },
+  ]);
+  const alert = page.locator("main [role=alert]");
+  await expect(alert).toContainText("sigmayan.jpg: En fazla 6 fotoğraf");
+  await expect(alert).toContainText("Yüklenemeyen dosya da yer kaplıyor.");
+});
+
 test("başkasının taslağı 404 verir, oturumsuz istek reddedilir (T-01)", async ({
   page,
   account,

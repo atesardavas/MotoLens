@@ -45,6 +45,10 @@ import {
  */
 const lastShown = new WeakMap<AnalysisPhoto[], AnalysisPhoto[]>();
 
+/** Yüklenemeyen dosya yer kaplarken "bir fotoğrafı sil" demek yanıltıcı olur. */
+const FAILED_TAKES_PLACE =
+  "Yüklenemeyen dosya da yer kaplıyor. Yer açmak için onu listeden kaldır.";
+
 /** Aynı anda en fazla 2: telefonda bellek ve bağlantı zorlanmaz. */
 const MAX_PARALLEL = 2;
 
@@ -116,6 +120,10 @@ export function PhotoUploader({
     .sort((a, b) => a.sortOrder - b.sortOrder);
   const freeCount = PHOTO_MAX_COUNT - photos.length - uploads.length;
   const isFull = freeCount <= 0;
+  const failedCount = uploads.filter(
+    ({ status }) => status === "failed",
+  ).length;
+  const failedTakesPlace = failedCount > 0 && photos.length < PHOTO_MAX_COUNT;
 
   useEffect(() => {
     lastShown.set(initialPhotos, photos);
@@ -228,7 +236,11 @@ export function PhotoUploader({
         (accepted.length >= freeCount ? ("too_many" as const) : null);
       if (error) {
         const { title, description } = getPhotoErrorMessage({ error });
-        rejected.push({ name: file.name, reason: `${title}. ${description}` });
+        const advice =
+          error === "too_many" && failedTakesPlace
+            ? FAILED_TAKES_PLACE
+            : description;
+        rejected.push({ name: file.name, reason: `${title}. ${advice}` });
       } else {
         accepted.push({ key: crypto.randomUUID(), file, status: "waiting" });
       }
@@ -270,9 +282,6 @@ export function PhotoUploader({
     addFiles(Array.from(event.dataTransfer.files));
   }
 
-  const failedCount = uploads.filter(
-    ({ status }) => status === "failed",
-  ).length;
   const summary = [
     `${photos.length} fotoğraf eklendi.`,
     uploads.length > failedCount
@@ -321,12 +330,18 @@ export function PhotoUploader({
         />
         <ImagePlus aria-hidden className="text-primary size-6" />
         <span className="font-semibold">
-          {isFull ? "6 fotoğraf sınırına ulaştın" : "Fotoğraf seç veya çek"}
+          {!isFull
+            ? "Fotoğraf seç veya çek"
+            : failedTakesPlace
+              ? "Boş yer kalmadı"
+              : "6 fotoğraf sınırına ulaştın"}
         </span>
-        <span className="hidden md:block">
-          {isFull
-            ? "Yer açmak için bir fotoğrafı sil."
-            : "Dosyaları buraya sürükleyip de bırakabilirsin."}
+        <span className={isFull ? undefined : "hidden md:block"}>
+          {!isFull
+            ? "Dosyaları buraya sürükleyip de bırakabilirsin."
+            : failedTakesPlace
+              ? FAILED_TAKES_PLACE
+              : "Yer açmak için bir fotoğrafı sil."}
         </span>
         <span
           id="fotograf-kurallari"
