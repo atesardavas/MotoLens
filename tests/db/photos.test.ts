@@ -301,6 +301,68 @@ describe("yükleme", () => {
     expect(await files()).toHaveLength(2);
   });
 
+  it("aynı kimlik aynı anda iki kez gelirse ikisi de aynı fotoğrafı alır", async () => {
+    const uploadId = randomUUID();
+    const responses = await Promise.all([
+      upload(analysisId, { uploadId }),
+      upload(analysisId, { uploadId }),
+    ]);
+    expect(responses.map(({ status }) => status)).toEqual([201, 201]);
+    for (const response of responses) {
+      const saved = (await response.json()) as AnalysisPhoto;
+      expect(saved).toMatchObject({ id: uploadId, sortOrder: 0 });
+      expect((await fetch(saved.previewUrl ?? "")).ok).toBe(true);
+    }
+    expect(await rows()).toHaveLength(1);
+    // Yalnızca kaydın iki dosyası kaldı; ikinci isteğin dosyaları silindi.
+    const [{ storage_path, preview_path }] = await rows();
+    expect(
+      (await files()).map(({ name }) => `${owner.id}/${analysisId}/${name}`),
+    ).toEqual([storage_path, preview_path].sort());
+  });
+
+  it("son boş yere aynı kimlik iki kez gelirse sınır hatası verilmez", async () => {
+    const photo = { full: jpeg, preview: jpeg };
+    for (let index = 0; index < 5; index++) {
+      expect((await savePhoto(owner.id, analysisId, photo)).error).toBeNull();
+    }
+    const id = randomUUID();
+    const save = () => savePhoto(owner.id, analysisId, photo, { id });
+    for (const { data, error } of await Promise.all([save(), save()])) {
+      expect(error).toBeNull();
+      expect(data).toMatchObject({ id, sortOrder: 5 });
+    }
+    // İkinci istek, birincisi bittikten sonra da kontrol edilebilir.
+    expect((await save()).data).toMatchObject({ id, sortOrder: 5 });
+    expect(await rows()).toHaveLength(6);
+    expect(await files()).toHaveLength(12);
+  });
+
+  it("başka analizin veya kullanıcının fotoğraf kimliği o fotoğrafı vermez (T-01)", async () => {
+    const { id } = await uploadOk();
+    const other = (await addAnalysis(owner, (await addMotorcycle(owner)).id))
+      .id;
+    expect(await errorOf(await upload(other, { uploadId: id }))).toEqual([
+      500,
+      "server",
+    ]);
+    expect(await rows(other)).toEqual([]);
+    expect(await files(other)).toEqual([]);
+
+    const foreign = (await addAnalysis(stranger)).id;
+    await actAs(stranger);
+    expect(await errorOf(await upload(foreign, { uploadId: id }))).toEqual([
+      500,
+      "server",
+    ]);
+    expect(await rows(foreign)).toEqual([]);
+    const { data } = await admin.storage
+      .from(BUCKET)
+      .list(`${stranger.id}/${foreign}`);
+    expect(data).toEqual([]);
+    expect(await rows()).toHaveLength(1);
+  });
+
   it("taslak olmayan analizde yükleme ve silme reddedilir (T-5)", async () => {
     const photo = await uploadOk();
     await admin

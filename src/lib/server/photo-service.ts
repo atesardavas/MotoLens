@@ -23,6 +23,8 @@ export const PHOTO_BUCKET = "analysis-images";
 export const PREVIEW_URL_SECONDS = 10 * 60;
 
 const UNIQUE_VIOLATION = "23505";
+/** Kimlik kısıtı; aynı kodu veren sıra (sort_order) kısıtından adıyla ayrılır. */
+const PRIMARY_KEY = "analysis_images_pkey";
 const NOT_DRAFT = "55000"; // require_draft_analysis tetikleyicisi
 
 const fail = (error: PhotoErrorCode) => ({ data: null, error }) as const;
@@ -124,6 +126,8 @@ export async function savePhoto(
 ): Promise<Result<AnalysisPhoto>> {
   const draft = await getOwnDraft(ownerId, analysisId);
   if (draft.error) return draft;
+  const saved = draft.data.images.find((image) => image.id === id);
+  if (saved) return { data: await toPhoto(saved), error: null };
   const taken = new Set(draft.data.images.map((image) => image.sortOrder));
   if (taken.size >= PHOTO_MAX_COUNT) return fail("too_many");
 
@@ -165,6 +169,18 @@ export async function savePhoto(
         data: await toPhoto({ id, sortOrder, previewPath }),
         error: null,
       };
+    }
+    if (
+      error.code === UNIQUE_VIOLATION &&
+      error.message.includes(PRIMARY_KEY)
+    ) {
+      // Aynı yükleme aynı anda iki kez gelmiş; bu isteğin dosyaları fazladır.
+      await discardFiles(paths);
+      const current = await getOwnDraft(ownerId, analysisId);
+      if (current.error) return current;
+      const twin = current.data.images.find((image) => image.id === id);
+      // Kimlik başka bir analizdeyse o fotoğraf hakkında bilgi verilmez.
+      return twin ? { data: await toPhoto(twin), error: null } : fail("server");
     }
     if (error.code !== UNIQUE_VIOLATION) {
       // Yanıt kaybolduysa kayıt yazılmış olabilir; dosyasız kayıt bırakılmaz.
