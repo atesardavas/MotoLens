@@ -36,6 +36,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 |---|---|---|
 | `/auth/confirm` | E-posta doğrulama ve şifre sıfırlama bağlantısını karşılar | 04 |
 | `/api/analyses/[id]/images` | Tek fotoğraf alır | 06 |
+| `/api/analyses/[id]/images/[imageId]` | Fotoğrafı siler | 06 |
 | `/api/analyses/[id]/status` | Analiz durumunu döner | 07 |
 
 ## 2. Akışlar
@@ -91,10 +92,10 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | Hata dalı | Ekranda ne olur? |
 |---|---|
 | Desteklenmeyen tür, 8 MB'tan büyük kaynak, 7. fotoğraf | Yalnızca o dosya reddedilir ve neden yazılır |
-| Küçültülen fotoğraf hâlâ 4 MB'tan büyük | Davranış açık karar (A-26). Sunucu bu dosyayı her durumda reddeder; neden yazılır ve diğer fotoğraflar sürer |
+| Küçültülen fotoğraf hâlâ 4 MB'tan büyük | Bir kez daha sıkıştırılır (K-29). Yine büyükse gönderilmez; neden yazılır ve diğer fotoğraflar sürer |
 | Bir fotoğraf yüklenemedi | O dosyada "Tekrar dene"; diğerleri sürer |
 | Hiç fotoğraf yok | "Analizi başlat" kapalıdır ve nedeni yazılıdır |
-| Kullanıcı yarıda bıraktı | Taslak geçmişte görünür (A-13) |
+| Kullanıcı yarıda bıraktı | Aynı motosikleti seçince taslağı açılır (K-27); geçmişte FAZ-09'da görünür |
 | Günlük sınır doldu | Ne zaman yeniden deneyebileceği yazılır |
 | AI hatası, timeout, geçersiz çıktı veya takılan iş | `failed`; "Tekrar dene". Yarım rapor gösterilmez |
 

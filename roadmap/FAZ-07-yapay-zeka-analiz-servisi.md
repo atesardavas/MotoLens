@@ -18,6 +18,8 @@ Bu fazın amacı: yapay zekâ analiz servisi adımını kontrollü ve test edile
 - [ ] Timeout, sağlayıcı hatası, geçersiz JSON ve tekrar deneme davranışını tanımla.
 - [ ] İstek başına fotoğraf sayısı/token/maliyet sınırı koy.
 
+- [ ] Taslak ekranındaki kapalı "Analizi başlat" düğmesini bağla (`src/components/analysis/photo-uploader.tsx`); en az bir fotoğraf koşulunu sunucuda da denetle.
+
 ## Üretilecek çıktılar
 - AI sağlayıcı adaptörü ve prompt şablonu
 - Sunucu analiz endpointi

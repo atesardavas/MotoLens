@@ -20,8 +20,8 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 | T-02 | **Sahte rapor:** Kullanıcı publishable anahtarla kendi raporunu değiştirir | `analyses` ve `analysis_images` salt okunur (K-01) | 03: sahibi bile `update` yapamaz |
 | T-03 | **Başkasının analizine fotoğraf bağlama** | Bileşik foreign key + servis kontrolü | 03: uyuşmayan `owner_id` reddedilir |
 | T-04 | **Kontrolsüz dosya:** Storage'a doğrudan yazma | Kullanıcıya Storage yazma/silme izni yok (K-01) | 03, 06: doğrudan yükleme reddedilir |
-| T-05 | **Kötü niyetli dosya:** sahte uzantı, çok büyük piksel, bozuk görsel | MIME + dosya imzası + piksel sınırı + yeniden kodlama; adet kontrolü eşzamanlı isteklerde de geçerli | 06: sahte MIME, sınır aşımı |
-| T-06 | **Konum sızıntısı:** fotoğraftaki GPS bilgisi | EXIF/GPS silinir | 06: çıktıda metadata yok |
+| T-05 | **Kötü niyetli dosya:** sahte uzantı, çok büyük piksel, bozuk görsel | MIME + dosya imzası + piksel sınırı + yeniden kodlama; adet kontrolü eşzamanlı isteklerde de geçerli | 06: sahte MIME, sınır aşımı, piksel bombası (`photo-processing.test.ts`, `photos.test.ts`) |
+| T-06 | **Konum sızıntısı:** fotoğraftaki GPS bilgisi | EXIF/GPS silinir | 06: çıktıda metadata yok (`photo-processing.test.ts`) |
 | T-07 | **Sır sızıntısı:** anahtar tarayıcıya, loga veya git'e düşer | `server-only`, `NEXT_PUBLIC_` yasağı, `.gitignore`, build taraması | 01, 03, 07, 10: tarama |
 | T-08 | **Prompt injection:** fotoğraftaki yazı veya not AI'a talimat verir | Sabit talimat ayrı, kullanıcı içeriği veri; çıktı Zod'dan geçer; düz metin gösterilir | 07, 08: talimat içeren fotoğraf/not |
 | T-09 | **Maliyet kötüye kullanımı:** çok sayıda analiz veya çift tıklama | Rate limit, günlük sınır, tekil başlatma (atomik durum) | 07: sınır aşımı, eşzamanlı iki istek |
@@ -29,7 +29,7 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 | T-11 | **Hesap tespiti:** giriş, kayıt veya şifre sıfırlama mesajı e-postanın kayıtlı olduğunu söyler | Her durumda aynı mesaj | 04: iki durumda aynı yanıt (`hesap.spec.ts`, `auth.test.ts`) |
 | T-12 | **Açık yönlendirme:** `?next=` ile başka siteye gönderme | Yalnızca uygulama içi göreli yol | 04: dış adres denemesi (`auth-routes.test.ts`, `hesap.spec.ts`) |
 | T-13 | **Oturum çalınması** | `HttpOnly`, `Secure`, `SameSite=Lax`; CSP | 04 (`hesap.spec.ts`, `temel-sayfalar.spec.ts`), 10: çerez ve başlık kontrolü |
-| T-14 | **Yarım silme:** kayıt gider, fotoğraf kalır | Önce Storage, sonra DB; hatada tekrar deneme | 06, 09: Storage hatası senaryosu |
+| T-14 | **Yarım silme:** kayıt gider, fotoğraf kalır | Önce Storage, sonra DB; hatada tekrar deneme | 06 (`photos.test.ts`), 09: Storage hatası senaryosu |
 | T-15 | **Önbellekten sızıntı:** özel fotoğraf veya rapor cache'te kalır | `unoptimized`, public cache yok, service worker özel veri tutmaz | 08, 11: yanıt başlıkları |
 | T-16 | **Yurt dışına aktarım:** fotoğraf AI servisine gider | Yüklemeden önce açık bilgi, izinli fotoğraf, uzman görüşü (K-05) | 06, 07, 11 |
 | T-17 | **İlan bağlantısı kötüye kullanımı** (SSRF: sunucuya istenmeyen adres açtırma) | Bağlantı sunucudan hiç açılmaz; yalnızca `http/https` kabul edilir | 05: `javascript:` ve iç adres denemesi (`motorcycle-schema.test.ts`); sunucunun adresi açmadığı (`motorcycles.test.ts`) |
@@ -42,6 +42,8 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 - Saldırgan en az 6 farklı ağdan dener ve 15 dakikada 30 denemeye ulaşırsa hesaba giriş o dilimin sonuna kadar kapanır; doğru şifre de bekler. Sınır, çok ağdan şifre denemeyi durdurmak için bilerek tutuldu (K-17).
 - Biri, tek ağdan bile, bir adres için 5 e-posta isteği yaparsa adresin sahibi o dilimin sonuna kadar (en çok 15 dakika) sıfırlama, kayıt ve doğrulama e-postası isteyemez. Sınır, posta kutusunun doldurulmasını önlemek için bilerek tutuldu (K-17); giriş etkilenmez.
 - E-postadaki bağlantı tek tıkla oturum açar; bağlantıyı önceden açan e-posta güvenlik taraması onu harcayabilir. Yalnızca `HEAD` yoklaması engellendi.
+- Sunucu, dosyayı yazdıktan sonra kayıt eklenmeden durursa Storage'da sahipsiz dosya kalır. FAZ-09'daki silme, dosyaları kayıttan değil klasörden (`sahip/analiz/`) bulmalıdır.
+- İmzalı önizleme bağlantısını ele geçiren biri, bağlantının süresi (en fazla 10 dakika) dolana kadar fotoğrafı görebilir.
 - Plaka ve yüz otomatik gizlenmez. Kullanıcı yalnızca uyarılır.
 
 ## 3. Erişim tablosu — sayfalar ve işlemler

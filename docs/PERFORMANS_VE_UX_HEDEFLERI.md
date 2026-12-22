@@ -186,3 +186,21 @@ Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi 
 
 - Liste sayfası bir veritabanı sorgusu yapar ve en çok 20 kayıt gösterir (`motorcycles.test.ts`).
 - INP ve yayındaki süre ölçülmedi.
+
+### FAZ-06 ölçümü — fotoğraf ekleme
+
+- **Tarih / commit:** 22.12.2026 / `464339c` üzerine ikon düzeltmesi (sonraki commit). Ardından eklenen erken seçim düzeltmesi birkaç satırdır; ölçüm yinelenmedi.
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase). Taslakta 6 fotoğraf vardı.
+
+| Route | Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Accessibility |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `/analizler/[id]` taslak | 1 | 99 | 0,68 sn | 0 | 149 ms | 163,9 KB | 100 |
+| `/analizler/[id]` taslak | 2 | 100 | 0,62 sn | 0 | 65 ms | 163,9 KB | 100 |
+| `/analizler/[id]` taslak | 3 | 100 | 0,62 sn | 0 | 85 ms | 163,9 KB | 100 |
+| `/analizler/yeni` | 1 | 98 | 0,77 sn | 0 | 150 ms | 155,0 KB | 100 |
+| `/analizler/yeni` | 2 | 98 | 0,77 sn | 0 | 170 ms | 155,0 KB | 100 |
+| `/analizler/yeni` | 3 | 94 | **2,91 sn** | 0 | 134 ms | 155,0 KB | 100 |
+
+- `/analizler/yeni` üçüncü ölçümde LCP bütçesini (2,5 sn) aştı; diğer ikisi 0,77 sn. Nedeni araştırılmadı. FAZ-10'da yeniden ölçülmeli.
+- **En dar JS payı artık 6,1 KB** (taslak sayfası).
+- **Yükleme:** 4000×3000, 2,1 MB'lık 6 yapay fotoğraf, ikişer ikişer. İsteğin gönderilmesinden yanıta kadar 489–618 ms (yerel; yayında ağ süresi eklenir).

@@ -1,5 +1,13 @@
 # Değişiklik Kaydı
 
+## 1.9 — 22.12.2026 · FAZ-06: fotoğraf yükleme ve depolama
+- Yeni analizde motosiklet seçilince taslak oluşuyor; `/analizler/[id]` ekranında en fazla 6 fotoğraf ekleniyor ve siliniyor. **Yeni:** `/api/analyses/[id]/images` ve `/api/analyses/[id]/images/[imageId]`.
+- Fotoğraf tarayıcıda 2048 piksele küçültülüyor; sunucu imzayı denetleyip yeniden kodluyor, EXIF/GPS siliniyor.
+- Yeni migration: fotoğraf kaydı yalnızca taslakta değişir. Buluttaki Supabase'e henüz uygulanmadı.
+- `sharp` doğrudan bağımlılık oldu. CSP yalnızca fotoğraf bucket'ının imzalı bağlantılarına açıldı.
+- A-13, A-26 ve A-19'un fotoğraf satırı kapandı (K-27 – K-31). `PrototypeForm` silindi.
+- Testte bulunup düzeltildi: yavaş ağda sayfa hazır olmadan seçilen fotoğraf kayboluyordu.
+
 ## 1.8 — 22.12.2026 · FAZ-05: motosiklet kayıt yönetimi
 - Motosiklet ve scooter kaydı ekleme, listeleme, görüntüleme, düzenleme ve silme gerçek veriyle çalışıyor (`/motosikletler`). Menüye "Motosikletler" eklendi.
 - Yeni analiz ekranı gerçek kayıtları gösteriyor; sonraki adım hâlâ örnektir ve ekranda yazar.

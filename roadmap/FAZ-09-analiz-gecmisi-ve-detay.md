@@ -13,6 +13,8 @@ Bu fazın amacı: analiz geçmişi ve detay adımını kontrollü ve test edileb
 - [ ] Rapor detayına erişim ekle.
 - [ ] Başarısız analizler için durum ve tekrar deneme akışı sun.
 - [ ] Kullanıcının analizini silmesini ve ilişkili fotoğrafların temizlenmesini sağla.
+- [ ] Taslakları geçmişte "Devam et / Sil" ile göster (K-27).
+- [ ] Silmede dosyaları kayıttan değil Storage klasöründen (`sahip/analiz/`) listele; yarım kalmış yüklemenin dosyası da silinsin.
 - [ ] Analizi olan motosikleti silen sunucu servisini ekle: önce Storage dosyaları, sonra analizler, en son motosiklet; bir adım başarısızsa sonraki adıma geçilmez ve tekrar denenebilir (K-13). FAZ-05'te bu silme yalnızca engellenir ve nedeni yazılır.
 - [ ] Süresi geçen `pending`/`processing` kaydını geçmişte ve detayda `failed` göster, "Tekrar dene" sun (K-03, `docs/MIMARI_OZET.md` → Bölüm 4).
 - [ ] Hesap silmeyi ekle: şifreyi yeniden iste, önce Storage fotoğrafları, sonra hesap ve bağlı DB kayıtları (K-04).

@@ -142,6 +142,18 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-25 | İlan bağlantısında IP adresi, yerel ad (`localhost`, `.local`, `.internal` …) ve kullanıcı adı/şifre taşıyan adres reddedilir | Sunucu bağlantıyı zaten hiç açmaz (T-17); bu, ek önlemdir |
 | K-26 | Silme düğmesi yalnızca kayıt ayrıntısındadır, listede yoktur | Kullanıcı neyi sildiğini görür, yanlış dokunma azalır, liste sayfasına ek JavaScript inmez |
 
+## K-27 – K-31 — Fotoğraf yükleme kararları
+
+**Dayanak (22.12.2026, FAZ-06):** K-22. Tek tek onaylanmadı; hepsi geri alınabilir.
+
+| No | Karar | Neden ve uygulama |
+|---|---|---|
+| K-27 (A-13) | Taslak otomatik silinmez. Aynı motosiklet yeniden seçilince yarım kalan taslak açılır | Fotoğraflar kaybolmaz, taslaklar birikmez. Geçmişte "Devam et / Sil" FAZ-09'dadır |
+| K-28 (A-19'un ilgili satırı) | Fotoğraf yükleme kullanıcı başına saatte 30 dosya. Fotoğraf silme ve taslak açma ayrı ayrı 15 dakikada 30 | Reddedilen dosya da sayılır; sayaç dosya okunmadan önce artar |
+| K-29 (A-26) | Küçültülen fotoğraf 4 MB'ı aşarsa bir kez daha düşük kaliteyle (0,9 → 0,7) sıkıştırılır; yine aşarsa gönderilmez ve nedeni yazılır | Kullanıcının elle küçültmesi gerekmesin |
+| K-30 | Sunucu görseli `sharp` ile yeniden kodlar. Saklanan iki dosya da WebP'dir: tam boy (kalite 85) ve 640 px önizleme (kalite 70) | `sharp` zaten Next.js ile kuruluydu; doğrudan bağımlılık yapıldı, yeni dosya inmedi. Yalnızca sunucudadır, tarayıcıya inmez. Metadata'yı kendiliğinden yazmaz |
+| K-31 | "Yalnızca taslakta değişir" kuralı veritabanında da korunur (`require_draft_analysis` tetikleyicisi) | Yazmada RLS ikinci katman değildir (K-01). Yükleme sürerken analiz başlatılırsa da kayıt eklenmez |
+
 **K-17'ye ek:** Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
 
 **K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).

@@ -3,9 +3,9 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 22.12.2026  
-**Aktif faz:** FAZ-06 — başlamadı  
+**Aktif faz:** FAZ-06 — uygulandı, denetim bekliyor  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `faz-06` (`main`'den açılacak)
+**Dal:** `faz-06`
 
 ## Durum tablosu
 
@@ -17,7 +17,8 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 03 | Tamamlandı | 22.12.2026 | `GEÇİŞE HAZIR` (`28e31a1`) | Tablolar, RLS, private bucket, istek sınırı sayacı, erişim testleri · PR 5: https://github.com/atesardavas/MotoLens/pull/5 |
 | 04 | Tamamlandı | 22.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `975070c`) | Kayıt, giriş, şifre sıfırlama, profil, oturum koruması · PR 6: https://github.com/atesardavas/MotoLens/pull/6 |
 | 05 | Tamamlandı | 22.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `6038ec5`) | Motosiklet kaydı: ekle, listele, gör, düzenle, sil · PR 7: https://github.com/atesardavas/MotoLens/pull/7 |
-| 06–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
+| 06 | Denetimde | 22.12.2026 | Bekliyor | Fotoğraf yükleme, silme ve taslak akışı |
+| 07–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -75,6 +76,15 @@ Ayrıntı: `docs/KIMLIK_DOGRULAMA.md` ve `roadmap/FAZ-04-kimlik-dogrulama-ve-pro
 
 Ayrıntı: `roadmap/FAZ-05-motosiklet-kayit-yonetimi.md`; kararlar K-23 – K-26
 
+## FAZ-06'da ne yapıldı?
+
+- Motosiklet seçilince taslak açılıyor; en fazla 6 fotoğraf ekleniyor, siliniyor ve taslak kaldığı yerden sürüyor (yerelde denendi).
+- Fotoğraf küçültülüyor, sunucuda yeniden kodlanıyor; konum bilgisi siliniyor. Dosyalar herkese kapalı, bağlantılar en fazla 10 dakika geçerli.
+- Yeni migration buluttaki Supabase'e henüz uygulanmadı. Gerçek telefonda kamera denenmedi.
+- Analiz başlatma FAZ-07'dedir; panel, geçmiş ve rapor hâlâ örnek veridir.
+
+Ayrıntı: `roadmap/FAZ-06-fotograf-yukleme-ve-depolama.md`; kararlar K-27 – K-31
+
 ## Yanıt bekleyenler
 
 **ERTELENDİ, UNUTMA (kullanıcı kararı, 22.12.2026):** Supabase panel ayarları, e-posta şablonları ve Vercel değişkenleri. En geç FAZ-11 başında kullanıcıya hatırlatılır; görev listesi `roadmap/FAZ-11-yayinlama-ve-pwa.md` içindedir. O zamana kadar yayında giriş ve kayıt çalışmaz; yerelde çalışır.
@@ -88,7 +98,7 @@ Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 ## Açık riskler
 
-- JS bütçesinde en dar sayfada yaklaşık 15 KB pay var (K-20).
+- JS bütçesinde en dar sayfada (fotoğraf ekleme) yaklaşık 6 KB pay var (K-20).
 - Yayında giriş ve kayıt, panel ayarları girilene kadar çalışmaz.
 - Teslime 14 gün var (22.12.2026'dan 5 Ocak 2027'ye) ve 6 faz (06–11) sırada. FAZ-12'nin teslime girip girmeyeceği açık (A-27).
 - ESLint 9'un resmi desteği bitti (A-21).
