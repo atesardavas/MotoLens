@@ -28,7 +28,7 @@ export async function proxy(request: NextRequest) {
     .some(({ name }) => isSessionCookie(name));
   // Oturum çerezi yoksa Supabase istemcisi hiç kurulmaz.
   if (hadSession) {
-    session = await readSession(
+    session = await readSession(() =>
       createSessionClient({
         getAll: () => request.cookies.getAll(),
         setAll: (cookiesToSet, headers) => {
@@ -64,10 +64,11 @@ function redirectFor(
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   const { pathname, search } = request.nextUrl;
 
-  if (session.status === "none" && isProtectedPath(pathname)) {
+  if (session.status !== "active" && isProtectedPath(pathname)) {
+    const ended = hadSession ? "oturum-bitti" : undefined;
     const target = loginPath(
       `${pathname}${search}`,
-      hadSession ? "oturum-bitti" : undefined,
+      session.status === "unavailable" ? "ulasilamadi" : ended,
     );
     return NextResponse.redirect(new URL(target, request.url));
   }

@@ -18,7 +18,7 @@ export async function updateProfileAction(
 ): Promise<FormState> {
   return guardAction(formData, ["displayName"], async () => {
     // Kimlik formdan değil oturumdan alınır.
-    const user = await requireUser("/profil");
+    const user = await requireUser("/profil", "action");
     const parsed = parseForm(profileSchema, formData);
     if (!parsed.success) return parsed.state;
 

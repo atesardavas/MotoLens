@@ -12,6 +12,7 @@ const publicScreens = [
   "/giris",
   "/giris?durum=oturum-bitti",
   "/giris?durum=cikis",
+  "/giris?durum=ulasilamadi",
   "/kayit",
   "/kayit?durum=gonderildi",
   "/sifremi-unuttum",

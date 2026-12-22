@@ -183,9 +183,9 @@ it("şifre kuralını Supabase de uygular", async () => {
 describe("oturum", () => {
   it("her istekte ağ çağrısı yapmadan doğrulanır", async () => {
     await signIn(userA);
-    await readSession(await createUserClient()); // açık anahtar bir kez alınır
+    await readSession(createUserClient); // açık anahtar bir kez alınır
     const network = vi.spyOn(globalThis, "fetch");
-    const session = await readSession(await createUserClient());
+    const session = await readSession(createUserClient);
     expect(session).toEqual({
       status: "active",
       user: { id: userA.id, email: userA.email, emailLinkAgeSeconds: null },
@@ -215,13 +215,13 @@ describe("oturum", () => {
       baseName,
       `base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`,
     );
-    expect(await readSession(await createUserClient())).toEqual({
+    expect(await readSession(createUserClient)).toEqual({
       status: "none",
     });
   });
 
   it("çerez yoksa oturum yoktur", async () => {
-    expect(await readSession(await createUserClient())).toEqual({
+    expect(await readSession(createUserClient)).toEqual({
       status: "none",
     });
   });

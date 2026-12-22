@@ -35,7 +35,10 @@ export function safeNextPath(value: unknown): string {
   return `${url.pathname}${url.search}`;
 }
 
-export function loginPath(next: string, notice?: "oturum-bitti"): string {
+export function loginPath(
+  next: string,
+  notice?: "oturum-bitti" | "ulasilamadi",
+): string {
   const query = new URLSearchParams({ next });
   if (notice) query.set("durum", notice);
   return `/giris?${query}`;

@@ -1,7 +1,7 @@
 import "server-only";
 
 import { isAuthRetryableFetchError } from "@supabase/supabase-js";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { cache } from "react";
 
 import { loginPath } from "@/lib/auth/routes";
@@ -17,7 +17,7 @@ export type SessionUser = {
 export type SessionResult =
   | { status: "active"; user: SessionUser }
   | { status: "none" }
-  /** Supabase'e ulaşılamadı; oturumun geçerli olup olmadığı bilinmiyor. */
+  /** Supabase'e ulaşılamadı veya ayarı eksik; oturumun geçerli olup olmadığı bilinmiyor. */
   | { status: "unavailable" };
 
 // Paket, ağ hatasında oturum yenilemeyi 30 saniyeye kadar dener; o kadar bekletmeyiz.
@@ -32,12 +32,15 @@ export function isSessionCookie(name: string): boolean {
  * Oturumun okunduğu tek yer; proxy ve sayfalar bunu kullanır. İmza burada, açık
  * anahtarla doğrulanır: her istekte Supabase'e gidilmez. Süresi dolan oturum yenilenir.
  */
-export async function readSession(client: UserClient): Promise<SessionResult> {
+export async function readSession(
+  openClient: () => UserClient | Promise<UserClient>,
+): Promise<SessionResult> {
   let timer: NodeJS.Timeout | undefined;
   const timeout = new Promise<"timeout">((resolve) => {
     timer = setTimeout(() => resolve("timeout"), MAX_WAIT_MS);
   });
   try {
+    const client = await openClient();
     const result = await Promise.race([client.auth.getClaims(), timeout]);
     if (result === "timeout") return { status: "unavailable" };
     if (result.error) {
@@ -57,6 +60,11 @@ export async function readSession(client: UserClient): Promise<SessionResult> {
         emailLinkAgeSeconds: getEmailLinkAge(claims.amr),
       },
     };
+  } catch (error) {
+    unstable_rethrow(error); // Next.js'in kendi sinyalleri
+    // Örneğin eksik ortam değişkeni; mesaj yalnızca değişkenin adını içerir.
+    console.error("[oturum]", error instanceof Error ? error.message : "?");
+    return { status: "unavailable" };
   } finally {
     clearTimeout(timer);
   }
@@ -81,31 +89,45 @@ function getEmailLinkAge(amr: unknown): number | null {
 }
 
 /** Aynı sayfa çiziminde birden çok kez çağrılsa da oturum bir kez okunur. */
-export const getSession = cache(async () =>
-  readSession(await createUserClient()),
-);
+export const getSession = cache(async () => readSession(createUserClient));
+
+/**
+ * Supabase'e ulaşılamıyorsa: "page" açıklamalı bir sayfaya yönlendirir; "action"
+ * hata fırlatır, form kullanıcının yazdıklarını koruyarak mesaj gösterir.
+ */
+type Caller = "page" | "action";
+
+function closeAccess(caller: Caller, target: string): never {
+  if (caller === "page") redirect(target);
+  throw new Error("Oturum hizmetine ulaşılamadı");
+}
 
 /**
  * Korunan her sayfa ve server action bununla başlar. Proxy'deki kontrol yalnızca
  * erken yönlendirmedir; asıl kontrol budur.
  */
-export async function requireUser(returnTo: string): Promise<SessionUser> {
+export async function requireUser(
+  returnTo: string,
+  caller: Caller = "page",
+): Promise<SessionUser> {
   const session = await getSession();
   if (session.status === "active") return session.user;
-  if (session.status === "none") {
-    redirect(loginPath(returnTo, "oturum-bitti"));
+  if (session.status === "unavailable") {
+    closeAccess(caller, loginPath(returnTo, "ulasilamadi"));
   }
-  throw new Error("Oturum hizmetine ulaşılamadı");
+  redirect(loginPath(returnTo, "oturum-bitti"));
 }
 
 // Bağlantı 1 saat geçerlidir; açıldıktan sonra yeni şifre için bu kadar süre vardır.
 const NEW_PASSWORD_WINDOW_SECONDS = 15 * 60;
 
 /** Yeni şifre yalnızca e-postadaki bağlantı yeni açılmışsa belirlenebilir. */
-export async function requireEmailLinkUser(): Promise<SessionUser> {
+export async function requireEmailLinkUser(
+  caller: Caller = "page",
+): Promise<SessionUser> {
   const session = await getSession();
   if (session.status === "unavailable") {
-    throw new Error("Oturum hizmetine ulaşılamadı");
+    closeAccess(caller, "/sifremi-unuttum?durum=ulasilamadi");
   }
   if (
     session.status !== "active" ||

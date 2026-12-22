@@ -27,6 +27,15 @@ const notices = new Map<string, Notice>([
     },
   ],
   [
+    "ulasilamadi",
+    {
+      tone: "warning",
+      title: "Hesabına ulaşılamadı",
+      description:
+        "Sunucu yanıt vermedi. Oturumun açık kalmış olabilir; biraz sonra sayfayı yenile.",
+    },
+  ],
+  [
     "cikis",
     {
       tone: "success",

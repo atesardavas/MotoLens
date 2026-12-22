@@ -116,7 +116,7 @@ export async function setNewPasswordAction(
   formData: FormData,
 ): Promise<FormState> {
   return guardAction(formData, [], async () => {
-    const user = await requireEmailLinkUser();
+    const user = await requireEmailLinkUser("action");
     const parsed = parseForm(newPasswordSchema, formData);
     if (!parsed.success) return parsed.state;
 
