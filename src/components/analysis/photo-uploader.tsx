@@ -8,6 +8,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   useEffect,
   useRef,
@@ -36,6 +37,13 @@ import {
   shrinkPhoto,
   uploadPhoto,
 } from "@/lib/photo-client";
+
+/**
+ * Sunucunun gönderdiği liste → o listeyle ekranda en son görünen fotoğraflar.
+ * Next.js geri ve ileri tuşunda aynı (eski) listeyi önbellekten yeniden verir;
+ * burada kaydı olan liste bu yüzden "eski" demektir.
+ */
+const lastShown = new WeakMap<AnalysisPhoto[], AnalysisPhoto[]>();
 
 /** Aynı anda en fazla 2: telefonda bellek ve bağlantı zorlanmaz. */
 const MAX_PARALLEL = 2;
@@ -90,16 +98,34 @@ export function PhotoUploader({
   const activeCount = useRef(0);
   const controllers = useRef(new Map<string, AbortController>());
   const localUrls = useRef(new Map<string, string>());
+  const router = useRouter();
+  // Yalnızca geri veya ileri tuşuyla dönülünce doludur.
+  const [restored] = useState(() => {
+    const shown = lastShown.get(initialPhotos);
+    return shown && { from: initialPhotos, shown };
+  });
 
   // Sayfa yenilenince sunucunun listesi geçerlidir; yeni eklenenler üstüne konur.
+  const listed =
+    restored?.from === initialPhotos ? restored.shown : initialPhotos;
   const photos = [
-    ...initialPhotos,
-    ...added.filter(({ id }) => !initialPhotos.some((item) => item.id === id)),
+    ...listed,
+    ...added.filter(({ id }) => !listed.some((item) => item.id === id)),
   ]
     .filter(({ id }) => !removedIds.includes(id))
     .sort((a, b) => a.sortOrder - b.sortOrder);
   const freeCount = PHOTO_MAX_COUNT - photos.length - uploads.length;
   const isFull = freeCount <= 0;
+
+  useEffect(() => {
+    lastShown.set(initialPhotos, photos);
+  });
+
+  // Dönülen sayfada önce son görünen liste durur, sonra sunucudan yenilenir. Bu,
+  // yükleme sırasında yapılmaz: yenileme ağ hatası alırsa Next.js sayfayı baştan açar.
+  useEffect(() => {
+    if (restored && navigator.onLine) router.refresh();
+  }, [restored, router]);
 
   // Yavaş ağda fotoğraf, bu kod çalışmadan önce seçilmiş olabilir; kaybolmasın.
   useEffect(() => {
