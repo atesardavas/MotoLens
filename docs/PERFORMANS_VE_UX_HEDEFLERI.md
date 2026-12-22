@@ -167,6 +167,21 @@ Düzeltmeden önce denetim, kayıtlı için 79 ms, kayıtsız için 20 ms medyan
 
 Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi `tests/slow-supabase.ts` yapar; yalnızca bu testin kullandığı ayrı sunucuyu etkiler.
 
+### FAZ-05 ikinci denetim ölçümü — düzeltmeden sonra
+
+- **Tarih / commit:** 22.12.2026 / `6038ec5`
+- **Araç, cihaz ve ağ profili:** Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase; hesapta 20 kayıt. Hücrelerde 3 ölçüm sırayla yazılır.
+
+| Route | Performance | LCP (sn) | CLS | TBT (ms) | Accessibility |
+|---|---|---|---|---|---|
+| `/motosikletler` | 99 · 98 · 98 | 0,78 · 0,77 · 0,77 | 0 · 0 · 0 | 92 · 168 · 175 | 100 · 100 · 100 |
+| `/motosikletler/yeni` | 99 · 99 · 99 | 0,63 · 0,69 · 0,62 | 0 · 0 · 0 | 132 · 126 · 111 | 100 · 100 · 100 |
+| `/motosikletler/[id]` | 97 · 97 · 97 | 0,66 · 0,62 · 0,66 | 0 · 0 · 0 | 208 · 186 · 181 | 100 · 100 · 100 |
+| `/analizler/yeni` | 98 · 97 · 98 | 0,77 · 0,76 · 0,77 | 0 · 0 · 0 | 164 · 187 · 180 | 100 · 100 · 100 |
+
+- JS toplamı düzeltmeden önceki değerlerle aynı; en çok 154,7 KB (`/profil`).
+- Motosiklet sorguları yapay olarak 1 sn geciktirilince LCP `/motosikletler` için 3,12 sn, `/analizler/yeni` için 3,17 sn oldu (birer ölçüm; bütçe 2,5 sn). CLS yine 0. Vercel ile Supabase uzak bölgelerde olduğu için LCP, FAZ-11'de yayında ölçülmelidir (A-20).
+
 **FAZ-05 için diğer notlar:**
 
 - Liste sayfası bir veritabanı sorgusu yapar ve en çok 20 kayıt gösterir (`motorcycles.test.ts`).
