@@ -6,6 +6,7 @@
 - 50 veritabanı testi (`npm run test:db`) ve GitHub Actions'ta `veritabani` işi eklendi.
 - Veritabanı hata kodları Türkçe mesajlara eşlendi (`src/lib/db-errors.ts`).
 - A-08 – A-12 kapandı (K-09 – K-13).
+- Migration'lar buluttaki Supabase projesine uygulandı; dosya adları buluttaki sürümlerle eşitlendi.
 
 ## 1.5 — 21.12.2026 · FAZ-02: UI/UX ve tasarım sistemi
 - Tasarım tokenları, Barlow yazı ailesi, logo ve motosiklet çizimi eklendi; `docs/UI_UX_NOTES.md` yeniden yazıldı.

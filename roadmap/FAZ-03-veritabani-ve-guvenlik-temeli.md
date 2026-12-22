@@ -8,11 +8,11 @@
 Bu fazın amacı: veritabanı ve güvenlik temeli adımını kontrollü ve test edilebilir şekilde tamamlamak.
 
 ## Yapılacaklar
-- [x] Supabase projesini yerel ortamla bağlamak için gereken yapılandırmayı kur. → Kanıt: `supabase/config.jsonc`, `npm run db:start`. Buluttaki Supabase projesi henüz açılmadı (Açık riskler)
-- [x] `profiles`, `motorcycles`, `analyses`, `analysis_images` tablolarını migration ile oluştur. → Kanıt: `20261222090000_tables.sql`
+- [x] Supabase projesini yerel ortamla bağlamak için gereken yapılandırmayı kur. → Kanıt: `supabase/config.jsonc`, `npm run db:start`. Buluttaki projeye de uygulandı (Faz sonu notu)
+- [x] `profiles`, `motorcycles`, `analyses`, `analysis_images` tablolarını migration ile oluştur. → Kanıt: `20261222003548_tables.sql`
 - [x] Foreign key (sahiplik için bileşik foreign key dahil), check constraint ve gerekli indeksleri ekle. → Kanıt: Aynı dosya; `tests/db/rules.test.ts`
-- [x] Tüm kullanıcı verisi tabloları için RLS aç ve owner policy yaz; `analyses` ve `analysis_images` kullanıcıya salt okunur (K-01). → Kanıt: `20261222090100_row_level_security.sql`
-- [x] Private Storage bucket ve sahiplik temelli erişim politikalarını tasarla. → Kanıt: `20261222090200_storage.sql`
+- [x] Tüm kullanıcı verisi tabloları için RLS aç ve owner policy yaz; `analyses` ve `analysis_images` kullanıcıya salt okunur (K-01). → Kanıt: `20261222003609_row_level_security.sql`
+- [x] Private Storage bucket ve sahiplik temelli erişim politikalarını tasarla. → Kanıt: `20261222003736_storage.sql`
 - [x] `.env.example` içine yalnızca değişken adlarını ekle. → Kanıt: `.env.example`
 - [x] Migration ve policy değişikliklerini dokümante et. → Kanıt: `docs/VERITABANI.md`
 
@@ -75,6 +75,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Dal: `faz-03`
 - Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 89/89, veritabanı testleri 50/50, Playwright 44/44; `npm audit` 0 bulgu.
 - Testlerin duyarlılığı: Yerelde izinler bilerek gevşetildi (yazma izni, kapalı RLS, açık Storage policy'si); 11 test kaldı. Veritabanı sıfırlanınca yeniden 50/50 geçti.
+- Buluttaki Supabase (22.12.2026): 4 migration kullanıcının onayıyla boş projeye uygulandı; dosya adları buluttaki sürüm numaralarıyla eşitlendi. Sütun, kısıt, indeks, policy, izin, fonksiyon, tetikleyici ve bucket özetleri yerel şemayla karşılaştırıldı: 11 başlığın 11'i aynı. İki kullanıcılı testler bulutta çalıştırılmadı; bu testler yalnızca yerelde ve CI'da çalışır.
 - Claude denetimi: Bekliyor
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: karşılandı — RLS, salt okunur analizler, private bucket, iki kullanıcılı negatif testler, sır taraması.
@@ -83,7 +84,8 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - Tasarım: karşılandı — arayüz değişmedi.
 - İlke çatışması ve seçilen çözüm: Yok.
 - Açık riskler:
-  - Buluttaki Supabase projesi açılmadı; migration'lar yalnızca yerelde denendi. FAZ-04'ten önce kullanıcı projeyi açmalı.
+  - Supabase İrlanda'da (`eu-west-1`), Vercel fonksiyonları ABD'de (`iad1`). Uzaklık her sorguyu yavaşlatır; bölge kararı A-20'dedir.
+  - Supabase denetçisi 2 uyarı veriyor: `rls_auto_enable()`. Bu fonksiyonu Supabase'in "Enable RLS on new tables automatically" ayarı ekledi. Yalnızca olay tetikleyicisidir; PostgreSQL doğrudan çağrılmasına izin vermez.
   - Analizi olan motosikleti silme servisi (K-13) yazılmadı: Storage ve analiz silme FAZ-06 ve FAZ-09'dadır.
   - Kullanıcı analizini silerse maliyet kaydı da silinir; günlük sınır istek sayacıyla tutulmalı (FAZ-07).
   - Metin uzunluğu, yıl ve km sınırları ile maliyetin USD olması varsayımdır (`docs/VERITABANI.md`, K-11).

@@ -52,13 +52,12 @@ Ayrıntı: `docs/UI_UX_NOTES.md` ve `roadmap/FAZ-02-ui-ux-ve-tasarim-sistemi.md`
 
 - 4 tablo, erişim kuralları (RLS) ve private fotoğraf alanı migration dosyalarıyla kuruldu.
 - Kullanıcı analizlerini ve fotoğraflarını yalnızca okur; başkasının verisine erişemez (50 test, gerçek yerel Supabase).
+- Aynı migration'lar buluttaki Supabase projesine uygulandı; şema yereldekiyle aynı.
 - A-08 – A-12 onaylandı ve K-09 – K-13 oldu.
 
 Ayrıntı: `docs/VERITABANI.md` ve `roadmap/FAZ-03-veritabani-ve-guvenlik-temeli.md`
 
 ## Yanıt bekleyenler
-
-Kullanıcı: FAZ-04'ten önce supabase.com'da proje açmalı.
 
 FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi), A-30 (form paketi), A-31 (şifre uzunluğu). Diğerleri: `docs/ACIK_KARARLAR.md`
 
@@ -74,6 +73,6 @@ FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi), A-30 (form paketi
 - Teslime 14 gün var (22.12.2026'dan 5 Ocak 2027'ye) ve 8 faz (04–11) sırada. FAZ-12'nin teslime girip girmeyeceği açık (A-27).
 - ESLint 9'un resmi desteği bitti (A-21).
 - Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; yayındaki çözüm A-17 kararına bağlı.
-- Migration'lar buluttaki Supabase'de henüz denenmedi; proje açılmadı.
+- Supabase İrlanda'da, Vercel fonksiyonları ABD'de çalışıyor; bölgeler yakınlaştırılmalı (A-20).
 - Supabase ve Vercel bilgileri resmi sitelerin arama sonuçlarından alındı; sayfalar ilgili fazda açılıp yeniden kontrol edilmeli.
 - Supabase'i kendi bilgisayarında çalıştırmak Docker ister. Kurulu değilse testler GitHub Actions'ta çalışır.

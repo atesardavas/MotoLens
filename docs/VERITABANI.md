@@ -6,10 +6,12 @@
 
 | Dosya | İçerik |
 |---|---|
-| `20261222090000_tables.sql` | 4 tablo, kısıtlar, indeksler, `updated_at` ve otomatik profil |
-| `20261222090100_row_level_security.sql` | RLS policy'leri ve tablo izinleri |
-| `20261222090200_storage.sql` | Private `analysis-images` bucket'ı ve okuma policy'si |
-| `20261222090300_rate_limits.sql` | İstek sınırı sayacı (K-09) |
+| `20261222003548_tables.sql` | 4 tablo, kısıtlar, indeksler, `updated_at` ve otomatik profil |
+| `20261222003609_row_level_security.sql` | RLS policy'leri ve tablo izinleri |
+| `20261222003736_storage.sql` | Private `analysis-images` bucket'ı ve okuma policy'si |
+| `20261222003748_rate_limits.sql` | İstek sınırı sayacı (K-09) |
+
+Dosya adındaki sayı, buluttaki migration geçmişindeki sürüm numarasıyla aynı olmalıdır; değilse aynı dosya ikinci kez uygulanmaya çalışılır.
 
 ## 2. Kim ne yapabilir?
 
