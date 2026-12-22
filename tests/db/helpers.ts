@@ -89,10 +89,12 @@ export function runSql(statement: string): string {
   );
 }
 
+type Rows = Record<string, unknown>[];
+
 /** Satır döndüren tek bir SQL sorgusu */
-export function sql(query: string): Record<string, unknown>[] {
-  const { rows } = JSON.parse(runSql(query)) as {
-    rows: Record<string, unknown>[];
-  };
-  return rows;
+export function sql(query: string): Rows {
+  // CLI, bir AI aracı içinden çalışınca satırları { rows } içine koyar;
+  // terminalde ve CI'da doğrudan dizi yazar.
+  const output = JSON.parse(runSql(query)) as Rows | { rows: Rows };
+  return Array.isArray(output) ? output : output.rows;
 }
