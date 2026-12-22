@@ -127,3 +127,25 @@ Her ölçüm raporunda şu bilgiler bulunmalıdır: tarih, commit/sürüm, test 
 | Doğru giriş | 73 | 79 | 84 | 84 |
 
 Düzeltmeden önce denetim, kayıtlı için 79 ms, kayıtsız için 20 ms medyan ölçmüştü.
+
+### FAZ-05 ölçümü — motosiklet sayfaları
+
+- **Tarih / commit:** 22.12.2026 / `affd5dc`
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase). Test hesabında 20 kayıt vardı.
+
+| Route | Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Font | Accessibility |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `/motosikletler` | 1 | 98 | 0,78 sn | 0 | 161 ms | 150,3 KB | 76,3 KB | 100 |
+| `/motosikletler` | 2 | 98 | 0,77 sn | 0 | 160 ms | 150,3 KB | 76,3 KB | 100 |
+| `/motosikletler` | 3 | 98 | 0,77 sn | 0 | 157 ms | 150,3 KB | 76,3 KB | 100 |
+| `/motosikletler/yeni` | 1 | 98 | 0,62 sn | 0 | 170 ms | 154,3 KB | 76,3 KB | 100 |
+| `/motosikletler/yeni` | 2 | 99 | 0,62 sn | 0 | 94 ms | 154,3 KB | 76,3 KB | 100 |
+| `/motosikletler/yeni` | 3 | 98 | 0,62 sn | 0 | 173 ms | 154,3 KB | 76,3 KB | 100 |
+| `/motosikletler/[id]` | 1 | 98 | 0,64 sn | 0 | 163 ms | 152,5 KB | 76,3 KB | 100 |
+| `/motosikletler/[id]` | 2 | 97 | 0,79 sn | 0 | 186 ms | 152,5 KB | 76,3 KB | 100 |
+| `/motosikletler/[id]` | 3 | 93 | 0,63 sn | 0 | 305 ms | 152,5 KB | 76,3 KB | 100 |
+
+**JS toplamı** (Playwright, boş önbellek): `/panel`, `/motosikletler` 150,3 · `/motosikletler/[id]` 152,5 · `/analizler/yeni` 153,5 · `/giris` 153,9 · motosiklet ekle ve düzenle 154,3 · `/profil` 154,7 KB. En dar pay 15,3 KB.
+
+- Liste sayfası bir veritabanı sorgusu yapar ve en çok 20 kayıt gösterir (`motorcycles.test.ts`).
+- INP ve yayındaki süre ölçülmedi.

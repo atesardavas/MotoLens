@@ -39,7 +39,7 @@ RLS (Row Level Security), her satır için "bu kişi bunu görebilir mi?" kural�
 | Analizi olan motosiklet silinemez | `on delete restrict` (K-13) |
 | Hesap silinince kayıtlar silinir | `on delete cascade` (K-04). Storage dosyalarını silmez; önce sunucu siler (FAZ-09) |
 
-**Varsayım olan sınırlar** (FAZ-05'te formla birlikte gözden geçirilir): marka ve model 60, not 2000, görünen ad 80 karakter; yıl 1900–2100; km en fazla 2.000.000.
+**Varsayım olan sınırlar** (FAZ-05'te gözden geçirildi, değişmedi; form daha dar sınır uygular: K-24): marka ve model 60, not 2000, görünen ad 80 karakter; yıl 1900–2100; km en fazla 2.000.000.
 
 ## 4. Hata kodları
 

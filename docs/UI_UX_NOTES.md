@@ -74,7 +74,7 @@ Aileler: Barlow 400 ve 600 (gövde), Barlow Condensed 600 (başlık); `latin` + 
 | Köşe | `sm` 4 px (rozet), `md` 6 px (buton, alan), `lg` 10 px (panel) |
 | Gölge | Yalnızca `overlay` (iletişim kutusu). Panellerde gölge yok, çizgi var |
 | Süre | 180 ms. İskeletler hareketsizdir; sürekli dönen öğe yok |
-| Genişlik | `max-w-page` 1152 px, `max-w-form` 432 px, `max-w-prose` metin |
+| Genişlik | `max-w-page` 1152 px, `max-w-form` 432 px, `max-w-2xl` 672 px (iki sütunlu form), `max-w-prose` metin |
 
 ### Karanlık tema
 
@@ -85,13 +85,15 @@ Var (K-08). Cihazın ayarını izler; uygulama içinde düğme yoktur. Yalnızca
 | Bileşen | Varyantlar | Not |
 |---|---|---|
 | `Button` | `primary`, `secondary`, `ghost`, `destructive` · `sm`, `md`, `lg` | En az 44 px. `pending`: focus kaybolmaz, ikinci tıklama çalışmaz |
-| `Field` + `Input` | – | Görünür etiket, ipucu, alan hatası. Hata için yer ayrılır, buton kaymaz |
+| `Field` + `Input` | – | Görünür etiket, ipucu, alan hatası. Hata için yer ayrılır, buton kaymaz. `groupDigits`: 12500 → 12.500 |
+| `SelectField`, `TextareaField`, `ChoiceField` | – | `Field` ile aynı etiket ve hata davranışı. Liste tarayıcınındır; `ChoiceField` yan yana tek seçimdir |
+| `FormSection` | – | Uzun formda başlıklı alan grubu |
 | `Form` | – | İlk hatalı alana gider, hata sayısını duyurur |
 | `ActionForm` | – | Server action sonucu, bekleme ve bağlantı hatası; yazılanlar silinmez |
 | `Card` | `solid`, `unseen` | `unseen` kesik çizgilidir |
 | `Badge` | `neutral`, `info`, `success`, `danger`, `risk-*` | İkon zorunludur |
 | `Alert` | `info`, `success`, `warning`, `danger` | – |
-| `ConfirmDialog` | – | İlk focus "Vazgeç"te; Esc ile kapanır |
+| `ConfirmDialog` | – | İlk focus "Vazgeç"te; Esc ile kapanır. Beklerken düğme metni değişir, hata pencerede yazılır |
 | `Skeleton` | – | Hareketsiz |
 
 shadcn/ui 21.12.2026'da CLI 4.24.1 ile kuruldu (`components.json`). Yapısı ve adlandırması korunur. Bileşenler tarayıcının kendi öğelerini (`<button>`, `<dialog>`, form doğrulaması) kullanır. Bu yüzden `@base-ui/react` kaldırıldı; ileride gereken bir shadcn bileşeni onu yeniden isteyebilir.
@@ -107,6 +109,9 @@ shadcn/ui 21.12.2026'da CLI 4.24.1 ile kuruldu (`components.json`). Yapısı ve 
 | `/kayit`, `/sifremi-unuttum`, `/dogrulama-gonder` | Hesap oluştur / Bağlantı gönder | Buton metni | Boş form | Bağlantı kesildi | "E-postanı kontrol et" | Çok fazla deneme |
 | `/sifre-yenile` | Şifreyi kaydet | Buton "Kaydediliyor…" | Boş form | Kısa veya eski şifre | Panelde "Şifren değişti" | Bağlantı geçersizse sayfa açılmaz |
 | `/panel` | Yeni analiz başlat | İskelet liste | İlk analizini başlat | Tekrar dene | Liste | Günlük sınır |
+| `/motosikletler` | Motosiklet ekle | İskelet liste | İlk motosikletini ekle | Tekrar dene | Liste; "Motosiklet silindi" | Kapalı eylem yok |
+| `/motosikletler/yeni`, `/duzenle` | Kaydet / Değişiklikleri kaydet | Buton "Kaydediliyor…" | Boş form | Alan hatası; bağlantı kesildi | Ayrıntıda bildirim | Kaydedilirken buton kapalı |
+| `/motosikletler/[id]` | Bu motosikleti analiz et | Yok: gerçek 404 için | "Yazılmadı" | Tekrar dene; bulunamadı | Kayıt | Silinirken buton kapalı |
 | `/analizler` | Yeni analiz başlat | İskelet liste | Yeni analiz başlat | Tekrar dene | Liste | Günlük sınır |
 | `/analizler/yeni` | Devam et | İskelet | Motosiklet yok | Tekrar dene | Sonraki adıma geçiş | Günlük sınır |
 | `/analizler/[id]` durum | Geçmişe git / Tekrar dene / Raporu aç | Adım listesi | Taslak ekranı FAZ-06'da | Analiz tamamlanamadı | Raporun hazır | "Tekrar dene" kapalı |
@@ -142,7 +147,7 @@ Sade, "sen" dili, abartısız. Butonda ne olacağı yazar ("Gönder" değil, "Pr
 
 - `src/mocks/` yalnızca prototiptir. Gerçek veri bağlanan ekranda `PrototypeBar`, `PrototypeForm` ve mock veri silinir.
 - **FAZ-04 (yapıldı):** Hesap sayfaları ortada tek kartta; şifrede "Göster/Gizle"; çıkış üst menüde. `ActionForm` server action'lı formların ortak bileşenidir. Panel ve analiz ekranlarının verisi hâlâ mock'tur.
-- **FAZ-05:** Menüye "Motosikletler", "Motosiklet ekle" düğmesine gerçek bağlantı.
+- **FAZ-05 (yapıldı):** Menüde "Motosikletler"; liste mobilde kart, 768 px'ten itibaren sütunları hizalı panel. Yeni analizdeki motosikletler gerçek kayıttır; "Devam et" sonrası hâlâ mock'tur ve ekranda yazar.
 - **FAZ-06:** Fotoğraf ekleme (`draft`) ekranı; "Devam et" şimdilik bunu atlar.
 - **FAZ-07:** "Genellikle birkaç dakika sürer" varsayımdır; ölçümden sonra düzeltilmeli.
 - **FAZ-08:** Kayıt kontrolü `<Suspense>` dışında yapılmalı; yoksa bulunamayan rapor 404 yerine 200 döner.

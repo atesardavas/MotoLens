@@ -131,6 +131,19 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-21 (A-31) | Şifre en az 8 karakter | Kural Supabase Auth ayarındadır; form aynı kuralı anlatır |
 | K-22 | Geri alınabilir konularda sorulmadan öneri uygulanır | Para harcama, veri silme ve güvenliği gevşetme bu kapsamda değildir; yine sorulur |
 
+## K-23 – K-26 — Motosiklet kaydı kararları
+
+**Dayanak (22.12.2026, FAZ-05):** K-22. Tek tek onaylanmadı; hepsi geri alınabilir.
+
+| No | Karar | Neden ve uygulama |
+|---|---|---|
+| K-23 (A-30) | Motosiklet formunda da ek form paketi (React Hook Form) yok | 10 alanlı form `ActionForm` + `Field` ailesiyle çalıştı: alan hatası, yazılanların korunması, JavaScript'siz gönderim. Paket yalnızca JS boyutunu artırırdı |
+| K-24 | Form sınırları: yıl 1900 – gelecek yıl; km 0–999.999; fiyat 1–99.999.999, kuruşsuz; marka ve model 60, not 2000 karakter; para birimi TRY, EUR, USD | **Varsayım.** Veritabanı sınırları daha geniştir (`docs/VERITABANI.md` Bölüm 3) ve değişmedi; yeni migration gerekmedi. Zorunlu alanlar: tür, marka, model, yıl |
+| K-25 | İlan bağlantısında IP adresi, yerel ad (`localhost`, `.local`, `.internal` …) ve kullanıcı adı/şifre taşıyan adres reddedilir | Sunucu bağlantıyı zaten hiç açmaz (T-17); bu, ek önlemdir |
+| K-26 | Silme düğmesi yalnızca kayıt ayrıntısındadır, listede yoktur | Kullanıcı neyi sildiğini görür, yanlış dokunma azalır, liste sayfasına ek JavaScript inmez |
+
+**K-17'ye ek:** Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
+
 **K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).
 
 ## Bu kararlardan türeyen ayrıntılar
