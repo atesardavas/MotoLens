@@ -3,9 +3,9 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 22.12.2026  
-**Aktif faz:** FAZ-04 — başlamadı  
+**Aktif faz:** FAZ-04 — denetimde  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `faz-04` (`main`'den açılacak)
+**Dal:** `faz-04`
 
 ## Durum tablosu
 
@@ -15,7 +15,8 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 01 | Tamamlandı | 21.12.2026 | `GEÇİŞE HAZIR` (`6e03966`) | Kurulum, testler, CI ve deneme yayını: https://motolens-gilt.vercel.app · PR 3: https://github.com/atesardavas/MotoLens/pull/3 |
 | 02 | Tamamlandı | 21.12.2026 | `GEÇİŞE HAZIR` (`719b345`) | Tasarım sistemi, 8 ekranın iskeleti ve 5 durumu; veri mock · PR 4: https://github.com/atesardavas/MotoLens/pull/4 |
 | 03 | Tamamlandı | 22.12.2026 | `GEÇİŞE HAZIR` (`28e31a1`) | Tablolar, RLS, private bucket, istek sınırı sayacı, erişim testleri · PR 5: https://github.com/atesardavas/MotoLens/pull/5 |
-| 04–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
+| 04 | Denetimde | 22.12.2026 | – | Kayıt, giriş, şifre sıfırlama, profil, oturum koruması |
+| 05–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -57,9 +58,19 @@ Ayrıntı: `docs/UI_UX_NOTES.md` ve `roadmap/FAZ-02-ui-ux-ve-tasarim-sistemi.md`
 
 Ayrıntı: `docs/VERITABANI.md` ve `roadmap/FAZ-03-veritabani-ve-guvenlik-temeli.md`
 
+## FAZ-04'te ne yapıldı?
+
+- Kayıt, e-posta doğrulama, giriş, çıkış, şifre sıfırlama ve profil gerçek hesapla çalışıyor (yerelde denendi).
+- Kişisel sayfalar oturum istiyor. Panel ve analiz verileri hâlâ örnektir.
+- Script'ler nonce ile korunuyor; 15 dakikada 5 deneme sınırı var.
+
+Ayrıntı: `docs/KIMLIK_DOGRULAMA.md` ve `roadmap/FAZ-04-kimlik-dogrulama-ve-profil.md`
+
 ## Yanıt bekleyenler
 
-FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi), A-30 (form paketi), A-31 (şifre uzunluğu). Diğerleri: `docs/ACIK_KARARLAR.md`
+**Kullanıcının yapacağı:** Supabase panel ayarları ve Vercel değişkenleri (`docs/KIMLIK_DOGRULAMA.md` → Bölüm 3).
+
+Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 ## Teslim belgeleri
 
@@ -68,11 +79,11 @@ FAZ-04 öncesi yeni kararlar: A-28 (CSP), A-29 (JS bütçesi), A-30 (form paketi
 
 ## Açık riskler
 
-- CSP şimdilik satır içi script'e izin veriyor (A-28); JS bütçesinde en dar sayfada yaklaşık 14 KB pay var (A-29).
-- Kişisel ekranlar FAZ-04'e kadar oturumsuz açılır; yalnızca uydurma veri gösterir.
+- JS bütçesinde en dar sayfada yaklaşık 12 KB pay var (K-20).
+- Yayında giriş ve kayıt, panel ayarları girilene kadar çalışmaz.
 - Teslime 14 gün var (22.12.2026'dan 5 Ocak 2027'ye) ve 8 faz (04–11) sırada. FAZ-12'nin teslime girip girmeyeceği açık (A-27).
 - ESLint 9'un resmi desteği bitti (A-21).
-- Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; yayındaki çözüm A-17 kararına bağlı.
+- Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; özel e-posta servisi FAZ-11'de kurulur (K-15).
 - Supabase İrlanda'da, Vercel fonksiyonları ABD'de çalışıyor; bölgeler yakınlaştırılmalı (A-20).
 - Supabase ve Vercel bilgileri resmi sitelerin arama sonuçlarından alındı; sayfalar ilgili fazda açılıp yeniden kontrol edilmeli.
 - Supabase'i kendi bilgisayarında çalıştırmak Docker ister. Kurulu değilse testler GitHub Actions'ta çalışır.

@@ -26,9 +26,9 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 | T-08 | **Prompt injection:** fotoğraftaki yazı veya not AI'a talimat verir | Sabit talimat ayrı, kullanıcı içeriği veri; çıktı Zod'dan geçer; düz metin gösterilir | 07, 08: talimat içeren fotoğraf/not |
 | T-09 | **Maliyet kötüye kullanımı:** çok sayıda analiz veya çift tıklama | Rate limit, günlük sınır, tekil başlatma (atomik durum) | 07: sınır aşımı, eşzamanlı iki istek |
 | T-10 | **Yanıltıcı rapor:** AI kesin hüküm verir | Şema, sabit sınır metinleri, "değerlendirilemez" bölümü | 07, 08: kalite denemesi |
-| T-11 | **Hesap tespiti:** giriş, kayıt veya şifre sıfırlama mesajı e-postanın kayıtlı olduğunu söyler | Her durumda aynı mesaj | 04: iki durumda aynı yanıt |
-| T-12 | **Açık yönlendirme:** `?next=` ile başka siteye gönderme | Yalnızca uygulama içi göreli yol | 04: dış adres denemesi |
-| T-13 | **Oturum çalınması** | `HttpOnly`, `Secure`, `SameSite=Lax`; CSP | 04, 10: çerez ve başlık kontrolü |
+| T-11 | **Hesap tespiti:** giriş, kayıt veya şifre sıfırlama mesajı e-postanın kayıtlı olduğunu söyler | Her durumda aynı mesaj | 04: iki durumda aynı yanıt (`hesap.spec.ts`, `auth.test.ts`) |
+| T-12 | **Açık yönlendirme:** `?next=` ile başka siteye gönderme | Yalnızca uygulama içi göreli yol | 04: dış adres denemesi (`auth-routes.test.ts`, `hesap.spec.ts`) |
+| T-13 | **Oturum çalınması** | `HttpOnly`, `Secure`, `SameSite=Lax`; CSP | 04 (`hesap.spec.ts`, `temel-sayfalar.spec.ts`), 10: çerez ve başlık kontrolü |
 | T-14 | **Yarım silme:** kayıt gider, fotoğraf kalır | Önce Storage, sonra DB; hatada tekrar deneme | 06, 09: Storage hatası senaryosu |
 | T-15 | **Önbellekten sızıntı:** özel fotoğraf veya rapor cache'te kalır | `unoptimized`, public cache yok, service worker özel veri tutmaz | 08, 11: yanıt başlıkları |
 | T-16 | **Yurt dışına aktarım:** fotoğraf AI servisine gider | Yüklemeden önce açık bilgi, izinli fotoğraf, uzman görüşü (K-05) | 06, 07, 11 |
@@ -38,6 +38,8 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 - `analyses` yazımlarında RLS ikinci katman değildir (K-01). Bir serviste sahiplik kontrolü unutulursa açık oluşur. Bu yüzden her yazma işlemine negatif test zorunludur.
 - Analizi olan motosiklet silinemez (K-13). Sıralı silme servisi yazılana kadar kullanıcı önce analizlerini silmelidir.
 - Kullanıcı kendi analizini silerse maliyet kaydı da silinir. Günlük sınır bu yüzden istek sayacıyla (K-09) tutulmalıdır (FAZ-07).
+- E-posta sunucusu çok yavaşsa kayıtlı ve kayıtsız adres yanıt süresinden ayırt edilebilir (en az süre 1,2 sn).
+- E-postadaki bağlantı tek tıkla oturum açar; bağlantıyı önceden açan e-posta güvenlik taraması onu harcayabilir. Yalnızca `HEAD` yoklaması engellendi.
 - Plaka ve yüz otomatik gizlenmez. Kullanıcı yalnızca uyarılır.
 
 ## 3. Erişim tablosu — sayfalar ve işlemler

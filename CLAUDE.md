@@ -17,6 +17,7 @@ Belgeler arasında çelişki bulursan kod veya prompt üretmeden önce çelişki
 - Oturumun türü kullanıcının mesajında yazar: **uygulama** (aktif fazı kodla) veya **denetim** (kod yazma, yalnızca incele). Tür belli değilse sor.
 - Bir fazın kapsamı dışındaki işleri sonraki faza not et, şimdiki faza ekleme.
 - Varsayımı gerçek gibi sunma. Bilinmeyenleri `Açık karar` olarak işaretle.
+- Belirsiz ama geri alınabilir konularda sorma: belgelerdeki öneriyi uygula ve karar kaydına yaz. Yalnızca kullanıcısız yapılamayan işleri, para harcamayı, veri silmeyi ve güvenliği gevşetmeyi sor (K-22).
 - Kullanıcının başlangıç seviyesine göre teknik kavramı ilk geçtiği yerde kısa açıkla.
 - Uygulama oturumunda yalnızca aktif fazın kodunu yaz; denetim oturumunda kod yazma, yalnızca denetle ve gerekirse tek bir düzeltme promptu hazırla.
 - Test çalıştırılmadıysa başarılıymış gibi yazma. Kanıt olarak komut ve gerçek çıktıyı iste.
