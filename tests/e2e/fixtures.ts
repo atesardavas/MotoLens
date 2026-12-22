@@ -35,6 +35,23 @@ export async function createAccount(): Promise<Account> {
   return { ...account, id: data.user.id };
 }
 
+/** Hesabı siler. Fotoğraf dosyaları kayıtlarla birlikte silinmez; önce onlar gider. */
+export async function deleteAccount({ id }: Account) {
+  const bucket = admin.storage.from("analysis-images");
+  const { data: analyses } = await admin
+    .from("analyses")
+    .select("id")
+    .eq("owner_id", id);
+  for (const analysis of analyses ?? []) {
+    const folder = `${id}/${analysis.id}`;
+    const { data: files } = await bucket.list(folder);
+    if (files?.length) {
+      await bucket.remove(files.map(({ name }) => `${folder}/${name}`));
+    }
+  }
+  await admin.auth.admin.deleteUser(id);
+}
+
 export const sampleMotorcycle = {
   vehicle_type: "motorcycle",
   make: "Örnek Marka",
@@ -92,7 +109,7 @@ export const test = base.extend<{ account: Account }>({
   account: async ({}, provide) => {
     const account = await createAccount();
     await provide(account);
-    await admin.auth.admin.deleteUser(account.id);
+    await deleteAccount(account);
   },
 });
 
@@ -117,7 +134,7 @@ export const signedInTest = test.extend<
       const state = await context.storageState();
       await context.close();
       await provide({ account, state, motorcycleId });
-      await admin.auth.admin.deleteUser(account.id);
+      await deleteAccount(account);
     },
     { scope: "worker" },
   ],

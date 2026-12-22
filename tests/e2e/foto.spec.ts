@@ -1,0 +1,285 @@
+import type { Page } from "@playwright/test";
+import sharp from "sharp";
+
+import {
+  addMotorcycles,
+  admin,
+  createAccount,
+  deleteAccount,
+  expect,
+  signIn,
+  test,
+  type Account,
+} from "./fixtures";
+import { collectProblems, expectSoundLayout } from "./layout";
+
+const IMAGES_API = "**/api/analyses/*/images";
+
+const photo = async (name: string, width = 1600, height = 1200) => ({
+  name,
+  mimeType: "image/jpeg",
+  buffer: await sharp({
+    create: { width, height, channels: 3, background: "#7a8c94" },
+  })
+    .jpeg()
+    .toBuffer(),
+});
+
+const heading = (page: Page) =>
+  page.getByRole("heading", { level: 1, name: "Fotoğraf ekle" });
+const picker = (page: Page) => page.locator("input[type=file]");
+const tiles = (page: Page) => page.locator("main ul > li:has(.aspect-4\\/3)");
+const count = (page: Page, value: number) =>
+  expect(
+    page.getByRole("heading", { name: `Fotoğrafların (${value}/6)` }),
+  ).toBeVisible();
+
+async function createDraft(account: Account): Promise<string> {
+  const [motorcycleId] = await addMotorcycles(account);
+  const { data } = await admin
+    .from("analyses")
+    .insert({ owner_id: account.id, motorcycle_id: motorcycleId })
+    .select("id")
+    .single()
+    .throwOnError();
+  return data.id;
+}
+
+async function openDraft(page: Page, account: Account): Promise<string> {
+  const id = await createDraft(account);
+  const path = `/analizler/${id}`;
+  await signIn(page, account, `/giris?next=${encodeURIComponent(path)}`);
+  await expect(heading(page)).toBeVisible();
+  return id;
+}
+
+const readImages = async (analysisId: string) =>
+  (
+    await admin
+      .from("analysis_images")
+      .select("id, storage_path, preview_path")
+      .eq("analysis_id", analysisId)
+      .throwOnError()
+  ).data;
+
+test("motosiklet seç, fotoğraf ekle, sil; taslak kaldığı yerden açılır", async ({
+  page,
+  account,
+}) => {
+  const problems = collectProblems(page);
+  await addMotorcycles(account);
+  await signIn(page, account, "/giris?next=/analizler/yeni");
+  await page.getByLabel("Örnek Marka N250").check();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(heading(page)).toBeFocused();
+  const draftUrl = page.url();
+
+  // Bilgi, yüklemeden önce görünür (K-05).
+  await expect(page.getByText("yapay zekâ servisine gönderilir")).toBeVisible();
+  await expect(page.getByText("en fazla 8 MB")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Analizi başlat" }),
+  ).toHaveAccessibleDescription("Önce en az bir fotoğraf ekle.");
+  await expectSoundLayout(page);
+
+  await picker(page).setInputFiles([
+    await photo("buyuk.jpg", 4000, 3000),
+    await photo("dik.jpg", 900, 1600),
+  ]);
+  await count(page, 2);
+  await expect(page.getByRole("status")).toContainText("2 fotoğraf eklendi.");
+  for (const image of await page.locator("main li img").all()) {
+    await expect
+      .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
+      .toBeGreaterThan(0);
+    expect(await image.getAttribute("src")).toContain("/object/sign/");
+  }
+  await expectSoundLayout(page);
+
+  // Kaynak 4000 pikseldi; saklanan dosya küçültülmüştür.
+  const id = draftUrl.split("/").at(-1) ?? "";
+  for (const { storage_path } of await readImages(id)) {
+    const { data } = await admin.storage
+      .from("analysis-images")
+      .download(storage_path);
+    const { width, height } = await sharp(
+      Buffer.from((await data?.arrayBuffer()) ?? new ArrayBuffer(0)),
+    ).metadata();
+    expect(Math.max(width, height)).toBeLessThanOrEqual(2048);
+  }
+
+  // Aynı motosiklet yeniden seçilince aynı taslak açılır (K-27).
+  await page.goto("/analizler/yeni");
+  await page.getByLabel("Örnek Marka N250").check();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page).toHaveURL(draftUrl);
+  await count(page, 2);
+
+  await page.getByRole("button", { name: "1. fotoğrafı sil" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("button", { name: "Vazgeç" })).toBeFocused();
+  await expect(dialog.getByRole("alert")).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Fotoğrafı sil" }).click();
+  await count(page, 1);
+  await expect(
+    page.getByRole("heading", { name: "Fotoğrafların (1/6)" }),
+  ).toBeFocused();
+  await page.reload();
+  await count(page, 1);
+  expect(problems).toEqual([]);
+});
+
+test("uygun olmayan dosya nedeniyle reddedilir, diğerleri yüklenir", async ({
+  page,
+  account,
+}) => {
+  const id = await openDraft(page, account);
+  const small = await photo("a.jpg", 300, 200);
+  await picker(page).setInputFiles([
+    { name: "animasyon.gif", mimeType: "image/gif", buffer: Buffer.from("G") },
+    {
+      name: "dev.jpg",
+      mimeType: "image/jpeg",
+      buffer: Buffer.alloc(8 * 1024 * 1024 + 1),
+    },
+    ...Array.from({ length: 7 }, (_, index) => ({
+      ...small,
+      name: `foto-${index + 1}.jpg`,
+    })),
+  ]);
+  const alert = page.locator("main [role=alert]");
+  await expect(alert).toContainText("3 dosya eklenmedi");
+  await expect(alert).toContainText("animasyon.gif: Bu dosya türü");
+  await expect(alert).toContainText("dev.jpg: Dosya 8 MB'tan büyük");
+  await expect(alert).toContainText("foto-7.jpg: En fazla 6 fotoğraf");
+  await count(page, 6);
+  await expect(picker(page)).toBeDisabled();
+  await expect(page.getByText("6 fotoğraf sınırına ulaştın")).toBeVisible();
+  await expectSoundLayout(page);
+  expect(await readImages(id)).toHaveLength(6);
+});
+
+test("bozuk dosya açıklanır; bağlantı hatasında yalnızca o dosya yeniden denenir", async ({
+  page,
+  account,
+}) => {
+  const id = await openDraft(page, account);
+  // İlk istek sunucuya ulaşır ama yanıtı yolda kaybolur.
+  let requests = 0;
+  await page.route(IMAGES_API, async (route) => {
+    if (++requests > 1) return route.continue();
+    await route.fetch();
+    await route.abort("connectionreset");
+  });
+  await picker(page).setInputFiles([
+    await photo("kesilen.jpg"),
+    { name: "bozuk.jpg", mimeType: "image/jpeg", buffer: Buffer.from("x") },
+    await photo("saglam.jpg"),
+  ]);
+  await count(page, 1);
+  const broken = tiles(page).filter({ hasText: "bozuk.jpg" });
+  await expect(broken).toContainText("Fotoğraf açılamadı");
+  await expect(broken.getByRole("button", { name: "Tekrar dene" })).toHaveCount(
+    0,
+  );
+  const cut = tiles(page).filter({ hasText: "kesilen.jpg" });
+  await expect(cut).toContainText("Bağlantı kesildi");
+  await expectSoundLayout(page);
+
+  await cut.getByRole("button", { name: "Tekrar dene" }).click();
+  await count(page, 2);
+  await broken.getByRole("button", { name: "Kaldır" }).click();
+  await expect(tiles(page)).toHaveCount(2);
+  // Yanıtı kaybolan fotoğraf iki kez kaydedilmedi.
+  expect(await readImages(id)).toHaveLength(2);
+});
+
+test("süren yükleme iptal edilir, diğeri etkilenmez", async ({
+  page,
+  account,
+}) => {
+  const id = await openDraft(page, account);
+  // Yavaş ağ: dosya gönderilirken iptale zaman kalır.
+  const network = await page.context().newCDPSession(page);
+  await network.send("Network.emulateNetworkConditions", {
+    offline: false,
+    latency: 0,
+    downloadThroughput: -1,
+    uploadThroughput: 60 * 1024,
+  });
+  const noise = await sharp({
+    create: {
+      width: 1600,
+      height: 1200,
+      channels: 3,
+      background: "gray",
+      noise: { type: "gaussian", mean: 128, sigma: 40 },
+    },
+  })
+    .jpeg()
+    .toBuffer();
+  await picker(page).setInputFiles([
+    { name: "iptal.jpg", mimeType: "image/jpeg", buffer: noise },
+    await photo("kalan.jpg", 300, 200),
+  ]);
+  const tile = tiles(page).filter({ hasText: "iptal.jpg" });
+  await expect(tile).toContainText(/Yükleniyor: %\d+/);
+  await expect(tile.getByRole("progressbar")).toBeVisible();
+  await tile.getByRole("button", { name: "İptal et" }).click();
+  await expect(tile).toHaveCount(0);
+  await count(page, 1);
+  expect(await readImages(id)).toHaveLength(1);
+});
+
+test("başkasının taslağı 404 verir, oturumsuz istek reddedilir (T-01)", async ({
+  page,
+  account,
+}) => {
+  const victim = await createAccount();
+  const victimDraft = await createDraft(victim);
+  await openDraft(page, account);
+  const response = await page.goto(`/analizler/${victimDraft}`);
+  expect(response?.status()).toBe(404);
+
+  const url = `/api/analyses/${victimDraft}/images`;
+  const { buffer: data } = await photo("a.jpg", 100, 100);
+  const headers = { "content-type": "image/jpeg" };
+  expect((await page.request.post(url, { data, headers })).status()).toBe(404);
+  await page.context().clearCookies();
+  expect((await page.request.post(url, { data, headers })).status()).toBe(401);
+  expect(
+    (await page.request.delete(`${url}/${crypto.randomUUID()}`)).status(),
+  ).toBe(401);
+  expect(await readImages(victimDraft)).toEqual([]);
+  await deleteAccount(victim);
+});
+
+test("oturum bittiyse dosyanın yanında yazar", async ({ page, account }) => {
+  await openDraft(page, account);
+  await page.context().clearCookies();
+  await picker(page).setInputFiles(await photo("a.jpg", 300, 200));
+  await expect(tiles(page)).toContainText("Oturumun kapandı");
+});
+
+test("fotoğraf sürüklenip bırakılır; klavyeyle seçici açılır", async ({
+  page,
+  account,
+}) => {
+  await openDraft(page, account);
+  const { buffer } = await photo("birakilan.jpg", 300, 200);
+  const transfer = await page.evaluateHandle((base64) => {
+    const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+    const data = new DataTransfer();
+    data.items.add(new File([bytes], "birakilan.jpg", { type: "image/jpeg" }));
+    return data;
+  }, buffer.toString("base64"));
+  await page
+    .locator("label:has(input[type=file])")
+    .dispatchEvent("drop", { dataTransfer: transfer });
+  await count(page, 1);
+
+  await picker(page).focus();
+  const chooser = page.waitForEvent("filechooser");
+  await page.keyboard.press("Enter");
+  expect((await chooser).isMultiple()).toBe(true);
+});

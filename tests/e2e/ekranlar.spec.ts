@@ -1,5 +1,3 @@
-import type { Page } from "@playwright/test";
-
 import {
   addMotorcycles,
   expect,
@@ -7,6 +5,7 @@ import {
   signIn,
   test as anonymousTest,
 } from "./fixtures";
+import { collectProblems, expectSoundLayout } from "./layout";
 
 const publicScreens = [
   "/",
@@ -29,7 +28,6 @@ const publicScreens = [
 const mockScreens: Record<string, string[]> = {
   "/panel": ["bos", "yukleniyor", "hata", "devre-disi"],
   "/analizler": ["bos", "yukleniyor", "hata", "devre-disi"],
-  "/analizler/yeni": ["basarili", "devre-disi"],
   "/analizler/ornek-bekleyen": ["hata", "basarili", "devre-disi"],
   "/analizler/ornek-hatali": ["yukleniyor", "basarili", "devre-disi"],
   "/analizler/ornek-rapor": [
@@ -40,43 +38,6 @@ const mockScreens: Record<string, string[]> = {
     "devre-disi",
   ],
 };
-
-/** Yatay taşma, tek h1, dokunma hedefi ve birincil eylem sayısı */
-async function expectSoundLayout(page: Page) {
-  const report = await page.evaluate(() => {
-    const isVisible = (element: Element) =>
-      element.checkVisibility() && element.getBoundingClientRect().width > 1;
-    const targets = Array.from(
-      document.querySelectorAll("a, button, summary, input:not([type=radio])"),
-    ).filter(isVisible);
-    return {
-      overflow:
-        document.documentElement.scrollWidth -
-        document.documentElement.clientWidth,
-      headings: document.querySelectorAll("h1").length,
-      smallTargets: targets
-        .filter((element) => element.getBoundingClientRect().height < 44)
-        .map((element) => element.textContent),
-      primaryActions: Array.from(
-        document.querySelectorAll("main .bg-primary"),
-      ).filter((element) => element.matches("a, button") && isVisible(element))
-        .length,
-    };
-  });
-  expect(report.overflow).toBeLessThanOrEqual(0);
-  expect(report.headings).toBe(1);
-  expect(report.smallTargets).toEqual([]);
-  expect(report.primaryActions).toBeLessThanOrEqual(1);
-}
-
-function collectProblems(page: Page): string[] {
-  const problems: string[] = [];
-  page.on("console", (message) => {
-    if (message.type() === "error") problems.push(message.text());
-  });
-  page.on("pageerror", (error) => problems.push(error.message));
-  return problems;
-}
 
 anonymousTest("herkese açık ekranlar düzgün açılır", async ({ page }) => {
   const problems = collectProblems(page);
@@ -220,7 +181,7 @@ anonymousTest(
 );
 
 anonymousTest(
-  "temel akış: giriş, panel, motosiklet seçimi, durum, geçmiş, rapor",
+  "temel akış: giriş, panel, motosiklet seçimi, taslak, geçmiş, rapor",
   async ({ page, account }) => {
     await addMotorcycles(account);
     await signIn(page, account);
@@ -237,10 +198,14 @@ anonymousTest(
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "Fotoğrafların inceleniyor",
+        name: "Fotoğraf ekle",
       }),
-    ).toBeVisible();
-    await page.getByRole("link", { name: "Geçmişe git" }).click();
+    ).toBeFocused();
+    // Geçmiş ve rapor hâlâ örnek veridir (FAZ-08, FAZ-09).
+    await page
+      .getByRole("navigation", { name: "Ana menü" })
+      .getByRole("link", { name: "Analizler" })
+      .click();
     await page.getByRole("link", { name: /^Raporu aç/ }).click();
     await expect(page.getByText("Bu rapor ekspertiz değildir")).toBeVisible();
     await page.getByRole("link", { name: "Kontrol listesine git" }).click();

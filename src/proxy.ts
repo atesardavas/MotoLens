@@ -82,6 +82,7 @@ function next(request: NextRequest): NextResponse {
   const csp = buildContentSecurityPolicy({
     isDevelopment: process.env.NODE_ENV === "development",
     nonce: Buffer.from(crypto.randomUUID()).toString("base64"),
+    supabaseUrl: process.env.SUPABASE_URL?.trim(),
   });
   // Next.js nonce'u istekteki CSP başlığından okur ve kendi script'lerine yazar.
   const requestHeaders = new Headers(request.headers);

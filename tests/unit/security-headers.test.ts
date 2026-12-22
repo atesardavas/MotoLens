@@ -57,4 +57,21 @@ describe("güvenlik başlıkları", () => {
       buildContentSecurityPolicy({ isDevelopment: true, nonce: "abc" }),
     ).toContain("'unsafe-eval'");
   });
+
+  it("dış görseli yalnızca fotoğraf bucket'ının imzalı bağlantısından alır", () => {
+    const imageSources = (supabaseUrl?: string) =>
+      /img-src ([^;]+)/.exec(
+        buildContentSecurityPolicy({
+          isDevelopment: false,
+          nonce: "abc",
+          supabaseUrl,
+        }),
+      )?.[1];
+
+    expect(imageSources("https://proje.supabase.co")).toBe(
+      "'self' blob: data: https://proje.supabase.co/storage/v1/object/sign/analysis-images/",
+    );
+    expect(imageSources()).toBe("'self' blob: data:");
+    expect(imageSources("bozuk")).toBe("'self' blob: data:");
+  });
 });
