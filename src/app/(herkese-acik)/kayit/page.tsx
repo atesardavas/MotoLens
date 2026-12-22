@@ -33,7 +33,7 @@ export default async function SignUpPage({
       path="/kayit"
       states={STATES}
       current={state}
-      note="Kayıt henüz çalışmıyor. Gerçek şifreni yazma; yazdıkların hiçbir yere gönderilmez."
+      note="Kayıt henüz çalışmıyor. Gerçek şifreni yazma; bu form yalnızca örnektir."
     />
   );
 

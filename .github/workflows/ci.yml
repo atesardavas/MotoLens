@@ -41,3 +41,25 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # RLS, Storage ve çapraz erişim testleri gerçek bir yerel Supabase'de çalışır.
+  # Anahtarlar bu işin içinde üretilir; depoda veya GitHub'da saklanmaz.
+  veritabani:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Bütün migration'lar boş veritabanına sırayla uygulanır. Çıktı anahtar içerdiği için gizlenir.
+      - run: npm run db:start -- -x studio,imgproxy,postgres-meta,mailpit > /dev/null
+      - run: npm run test:db
+      # Tip dosyası migration'larla aynı mı?
+      - run: npm run db:types && git diff --exit-code src/lib/supabase/database.types.ts

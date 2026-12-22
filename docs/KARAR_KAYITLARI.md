@@ -103,6 +103,18 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 **Sonucu:** Her yeni renk iki temada da tanımlanır ve kontrast testinden geçer. UI fazlarında ana ekranların karanlık görüntüsü de alınır.
 
+## K-09 – K-13 — Veri modeli kararları
+
+**Karar (22.12.2026, FAZ-03):** Kullanıcı A-08 – A-12 önerilerini onayladı.
+
+| No | Karar | Neden ve uygulama |
+|---|---|---|
+| K-09 (A-08) | İstek sınırı sayacı Postgres tablosundadır | Ek servis gerekmez. Tablo API'ye kapalıdır; sayma ve kontrol tek komuttadır. Süresi dolan sayaç silinir. Sınır değerleri açık kalır (A-19) |
+| K-10 (A-09) | Ek idempotency anahtarı şimdilik yok | Test: aynı anda 10 başlatma isteğinden 1'i başarılı. Geç gelen eski sonuç, `updated_at` karşılaştırmasıyla ek sütun olmadan reddedildi. FAZ-07 bu yöntemi gerçek AI akışında doğrular |
+| K-11 (A-10) | AI maliyeti ve token sayısı kaydedilir | `input_tokens`, `output_tokens`, `cost_usd`; kaydın bütün denemelerinin toplamı. **Varsayım:** birim USD'dir; sağlayıcı seçilince (A-18) doğrulanır |
+| K-12 (A-11) | Önizleme yolu ayrı sütundadır | `analysis_images.preview_path`, zorunlu ve benzersiz |
+| K-13 (A-12) | Motosiklet silme: `on delete restrict` + sunucuda sıralı silme | Cascade olsaydı analizler sunucu çalışmadan silinir, fotoğraflar sahipsiz kalırdı. Sıra: Storage dosyaları → analizler → motosiklet. Hesap silmede cascade (K-04) bu kuralla birlikte çalışır; test edildi |
+
 ## Bu kararlardan türeyen ayrıntılar
 
 Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.

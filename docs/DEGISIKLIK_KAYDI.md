@@ -1,5 +1,16 @@
 # Değişiklik Kaydı
 
+## 1.6 — 22.12.2026 · FAZ-03: veritabanı ve güvenlik temeli
+- 4 migration eklendi: tablolar, RLS ve izinler, private `analysis-images` bucket'ı, istek sınırı sayacı. **Yeni:** `docs/VERITABANI.md`.
+- Kullanıcı ve yönetici Supabase istemcileri ayrı `server-only` modüllerde; oturum çerezi HttpOnly.
+- 50 veritabanı testi (`npm run test:db`) ve GitHub Actions'ta `veritabani` işi eklendi.
+- Veritabanı hata kodları Türkçe mesajlara eşlendi (`src/lib/db-errors.ts`).
+- A-08 – A-12 kapandı (K-09 – K-13).
+- Migration'lar buluttaki Supabase projesine uygulandı; dosya adları buluttaki sürümlerle eşitlendi.
+
+### FAZ-03 kapanışı (22.12.2026)
+- Ayrı oturumdaki denetim `28e31a1` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-03, PR 5 ile `main`'e birleştirilir (https://github.com/atesardavas/MotoLens/pull/5).
+
 ## 1.5 — 21.12.2026 · FAZ-02: UI/UX ve tasarım sistemi
 - Tasarım tokenları, Barlow yazı ailesi, logo ve motosiklet çizimi eklendi; `docs/UI_UX_NOTES.md` yeniden yazıldı.
 - Temel bileşenler, menüler ve ekran iskeletleri (ana sayfa, giriş, kayıt, panel, analizler, yeni analiz, durum, rapor, profil) eklendi. Veri `src/mocks/` içindedir ve ekranda mock olarak yazar.
@@ -7,6 +18,10 @@
 - `@base-ui/react` kaldırıldı; JS 151–156 KB, font 77,8 KB ölçüldü.
 - Kullanıcı kararıyla (K-08, A-23) karanlık tema eklendi; cihazın ayarını izler, ek JavaScript getirmez.
 - A-30 (form paketi) ve A-31 (şifre uzunluğu) açıldı.
+
+### FAZ-02 kapanışı (22.12.2026)
+- Ayrı oturumdaki denetim `719b345` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-02, PR 4 ile `main`'e birleşti (https://github.com/atesardavas/MotoLens/pull/4, merge commit `d3d63d3`).
+- Kullanıcı AutoLens'e baktı: "benzemiyor". AutoLens'i daha modern, Motolens'i daha basit buldu; bu, FAZ-08 için tasarım notudur.
 
 ## 1.4 — 21.12.2026 · FAZ-01: proje kurulumu ve temel altyapı
 - Next.js, TypeScript strict, Tailwind ve shadcn/ui kuruldu; sürümler `TEKNOLOJI_KARARLARI.md`'ye yazıldı.

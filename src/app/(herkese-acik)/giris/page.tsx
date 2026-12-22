@@ -31,7 +31,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/giris">) {
           path="/giris"
           states={STATES}
           current={state}
-          note="Giriş henüz çalışmıyor. Gerçek şifreni yazma; yazdıkların hiçbir yere gönderilmez."
+          note="Giriş henüz çalışmıyor. Gerçek şifreni yazma; bu form yalnızca örnektir."
         />
       }
     >

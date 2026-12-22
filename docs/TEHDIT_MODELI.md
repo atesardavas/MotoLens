@@ -36,7 +36,8 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 
 **Kalan riskler:**
 - `analyses` yazımlarında RLS ikinci katman değildir (K-01). Bir serviste sahiplik kontrolü unutulursa açık oluşur. Bu yüzden her yazma işlemine negatif test zorunludur.
-- Motosiklet silme yolu henüz kapalı değildir (A-12). FAZ-03 öncesinde karara bağlanmalıdır.
+- Analizi olan motosiklet silinemez (K-13). Sıralı silme servisi yazılana kadar kullanıcı önce analizlerini silmelidir.
+- Kullanıcı kendi analizini silerse maliyet kaydı da silinir. Günlük sınır bu yüzden istek sayacıyla (K-09) tutulmalıdır (FAZ-07).
 - Plaka ve yüz otomatik gizlenmez. Kullanıcı yalnızca uyarılır.
 
 ## 3. Erişim tablosu — sayfalar ve işlemler
@@ -68,7 +69,7 @@ Kullanıcının kendi oturumuyla veritabanına **doğrudan** yapabilecekleri. T�
 | Veri | Okuma | Ekleme | Güncelleme | Silme |
 |---|:-:|:-:|:-:|:-:|
 | `profiles` | ✓ | Sunucu/DB | ✓ | Hesap silme ile, sunucu |
-| `motorcycles` | ✓ | ✓ | ✓ | ✓ (A-12 açık) |
+| `motorcycles` | ✓ | ✓ | ✓ | ✓ analizi yoksa (K-13) |
 | `analyses` | ✓ | Sunucu | Sunucu | Sunucu |
 | `analysis_images` | ✓ | Sunucu | Sunucu | Sunucu |
 | Storage fotoğrafları | ✓ | Sunucu | Sunucu | Sunucu |

@@ -75,7 +75,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | Mantıksız yıl/km/fiyat | Alan bazlı hata; diğer bilgiler korunur |
 | Ağ hatası | "Tekrar dene"; form silinmez |
 | Kayıt başkasına ait veya yok | "Bulunamadı" sayfası |
-| Bağlı analizi olan kaydı silme | Davranış açık karar (A-12) |
+| Bağlı analizi olan kaydı silme | Kayıt silinmez; önce bağlı analizlerin silinmesi gerektiği yazılır (K-13) |
 
 ### 2.4 Yeni analiz
 **Başlangıç:** Panel → **Sonuç:** Rapor hazır olur veya anlaşılır bir hata görünür.
