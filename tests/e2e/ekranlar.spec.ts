@@ -91,6 +91,45 @@ test("menü ve form klavyeyle kullanılır, focus yeni başlığa taşınır", a
   await expect(profile).toHaveAttribute("aria-current", "page");
 });
 
+test("sayfa tam yüklenmeden menüye basılınca focus yeni başlığa taşınır", async ({
+  page,
+}) => {
+  // Menü çalışır hale gelir gelmez, başlık henüz hazır değilken bağlantıya basar.
+  // React bir öğeyi bağlayınca üstüne "__reactProps…" alanı ekler; bu alan
+  // değişirse aşağıdaki ilk kontrol testi durdurur.
+  await page.addInitScript(() => {
+    const isReady = (element: Element | null) =>
+      element !== null &&
+      Object.keys(element).some((key) => key.startsWith("__reactProps"));
+    const channel = new MessageChannel();
+    channel.port1.onmessage = () => {
+      const link = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>('nav a[href="/profil"]'),
+      ).find((element) => element.checkVisibility());
+      if (link && isReady(link)) {
+        const isTitleReady = isReady(document.querySelector("h1"));
+        document.documentElement.dataset.titleAtClick = isTitleReady
+          ? "hazir"
+          : "bekliyor";
+        link.click();
+        return;
+      }
+      channel.port2.postMessage(null);
+    };
+    channel.port2.postMessage(null);
+  });
+  await page.goto("/panel");
+
+  await expect(page).toHaveURL("/profil");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-title-at-click",
+    "bekliyor",
+  );
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Profil" }),
+  ).toBeFocused();
+});
+
 test("boş ve hatalı giriş formu Türkçe açıklama verir, ilk alana gider", async ({
   page,
 }) => {

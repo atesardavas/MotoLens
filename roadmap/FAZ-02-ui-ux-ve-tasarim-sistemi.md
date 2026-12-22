@@ -85,7 +85,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - Tasarım: karşılandı — token dışı değer yok, 8 temel bileşen, iki tema, 41 ekran görüntüsü.
 - İlke çatışması ve seçilen çözüm: Performans–bileşen kolaylığı. shadcn'in Base UI temelli parçaları yerine tarayıcının kendi öğeleri kullanıldı; davranış testlerle korunuyor.
 - `global-error.tsx` kararı: Eklendi. Geçici kopyada kök düzen bilerek bozuldu; Türkçe sayfa açıldı (500), hata ayrıntısı görünmedi. Maliyeti yaklaşık 0,1 KB.
-- Bulunan ve düzeltilen hata: Sayfa tam yüklenmeden menüye basılırsa focus yeni başlığa taşınmıyordu (100 denemede 6). Düzeltmeden sonra 100 denemede 0.
+- Bulunan ve düzeltilen hata: Sayfa tam yüklenmeden menüye basılırsa focus yeni başlığa taşınmıyordu (100 denemede 6). Düzeltmeden sonra 100 denemede 0. 22.12.2026'da kalıcı E2E testi eklendi: `27452fb` öncesindeki `page-title.tsx` ile 20 denemenin 20'si kaldı, şimdiki kodla 20'si geçti.
 - Açık riskler:
   - Karanlık tema yalnızca cihaz ayarını izler; uygulama içi düğme yok (K-08).
   - A-30 (form paketi) ve A-31 (şifre uzunluğu) FAZ-04 başında karara bağlanmalı.
