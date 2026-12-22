@@ -2,8 +2,8 @@
 
 > **Ödev türü:** Yazılım projesi yol haritası ve geliştirme kuralları  
 > **Proje:** Motolens — motosiklet ve scooter satın alma karar destek platformu  
-> **Belge sürümü:** 1.7 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 22.12.2026 (FAZ-04: kimlik doğrulama ve profil)  
-> **Durum:** Tasarım, veritabanı ve hesap işlemleri (FAZ-02 – FAZ-04) yazıldı; motosiklet kaydı ve analiz henüz yok. Güncel durum: `FAZ-DURUMU.md`  
+> **Belge sürümü:** 1.8 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 22.12.2026 (FAZ-05: motosiklet kayıt yönetimi)  
+> **Durum:** Tasarım, veritabanı, hesap işlemleri ve motosiklet kaydı (FAZ-02 – FAZ-05) tamamlandı. Analiz henüz yok. Güncel durum: `FAZ-DURUMU.md`  
 > **GitHub:** https://github.com/atesardavas/motolens
 
 ## 1. Bu paket ne içeriyor?

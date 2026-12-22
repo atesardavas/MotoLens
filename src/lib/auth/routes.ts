@@ -1,5 +1,5 @@
 /** Oturum isteyen sayfalar. Yeni bir kişisel sayfa eklenince buraya da yazılır. */
-const PROTECTED_PATHS = ["/panel", "/analizler", "/profil"];
+const PROTECTED_PATHS = ["/panel", "/motosikletler", "/analizler", "/profil"];
 
 /** Oturumu açık olanın işine yaramayan sayfalar; panele yönlendirilir. */
 const GUEST_PATHS = [

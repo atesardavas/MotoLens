@@ -2,16 +2,18 @@
 
 import { useState } from "react";
 
-import type { Motorcycle } from "@/lib/analysis";
 import { formatKm, formatPrice } from "@/lib/format";
+import { getMotorcycleName, type MotorcycleSummary } from "@/lib/motorcycle";
 
 type MotorcycleOptionsProps = {
-  motorcycles: Motorcycle[];
+  motorcycles: MotorcycleSummary[];
+  selectedId?: string;
   disabled?: boolean;
 };
 
 export function MotorcycleOptions({
   motorcycles,
+  selectedId,
   disabled = false,
 }: MotorcycleOptionsProps) {
   const [missing, setMissing] = useState(false);
@@ -33,6 +35,7 @@ export function MotorcycleOptions({
             name="motorcycleId"
             value={motorcycle.id}
             required
+            defaultChecked={motorcycle.id === selectedId}
             className="accent-primary size-5 shrink-0"
             onInvalid={(event) => {
               event.preventDefault();
@@ -40,11 +43,19 @@ export function MotorcycleOptions({
             }}
             onChange={() => setMissing(false)}
           />
-          <span className="font-semibold">{motorcycle.name}</span>
+          <span className="min-w-0 flex-1 font-semibold wrap-anywhere">
+            {getMotorcycleName(motorcycle)}
+          </span>
           <span className="text-muted-foreground flex w-full flex-wrap gap-x-4 pl-9 text-sm">
             <span>{motorcycle.modelYear} model</span>
-            <span>{formatKm(motorcycle.mileageKm)}</span>
-            <span>{formatPrice(motorcycle.askingPrice)}</span>
+            {motorcycle.mileageKm === null ? null : (
+              <span>{formatKm(motorcycle.mileageKm)}</span>
+            )}
+            {motorcycle.askingPrice === null ? null : (
+              <span>
+                {formatPrice(motorcycle.askingPrice, motorcycle.currency)}
+              </span>
+            )}
           </span>
         </label>
       ))}

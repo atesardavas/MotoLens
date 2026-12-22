@@ -30,14 +30,6 @@ export type AnalysisReport = {
   buyerChecklist: string[];
 };
 
-export type Motorcycle = {
-  id: string;
-  name: string;
-  modelYear: number;
-  mileageKm: number;
-  askingPrice: number;
-};
-
 export type AnalysisListItem = {
   id: string;
   motorcycleName: string;

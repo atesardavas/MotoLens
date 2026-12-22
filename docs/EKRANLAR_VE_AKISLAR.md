@@ -16,7 +16,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | `/dogrulama-gonder` | Yeni doğrulama bağlantısı | Oturumsuz | Form | Bağlantı gönder | 04 |
 | `/sifre-yenile` | Yeni şifre | Sıfırlama bağlantısıyla | Form | Şifreyi kaydet | 04 |
 | `/panel` | Dashboard | Sahibi | Yok | Yeni analiz başlat | 02 |
-| `/motosikletler` | Motosiklet listesi | Sahibi | Silme onayı | Motosiklet ekle | 05 |
+| `/motosikletler` | Motosiklet listesi | Sahibi | Yok (silme ayrıntıda, K-26) | Motosiklet ekle | 05 |
 | `/motosikletler/yeni` | Yeni kayıt | Sahibi | Form | Kaydet | 05 |
 | `/motosikletler/[id]` | Kayıt ayrıntısı | Sahibi | Silme onayı | Bu motosikleti analiz et | 05 |
 | `/motosikletler/[id]/duzenle` | Düzenleme | Sahibi | Form | Değişiklikleri kaydet | 05 |

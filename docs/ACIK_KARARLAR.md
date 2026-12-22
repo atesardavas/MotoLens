@@ -2,7 +2,7 @@
 
 Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdür; kullanıcı onaylamadan uygulanmaz. 22.12.2026'dan beri geri alınabilir konularda öneri doğrudan uygulanır ve karar kaydına yazılır (K-22). Karar verilince madde `docs/KARAR_KAYITLARI.md` dosyasına taşınır ve burada "Kapandı → K-XX" yazılır.
 
-**Son güncelleme:** 22.12.2026 (FAZ-04)
+**Son güncelleme:** 22.12.2026 (FAZ-05)
 
 ## Kullanıcının veya hocanın yanıtlaması gerekenler
 
@@ -71,6 +71,6 @@ Son iki satır birbirine bağlıdır: takılma süresi, route'un `maxDuration` d
 | A-23 | Karanlık tema MVP'de mi? | **Kapandı → K-08** (evet; cihazın ayarını izler) | – |
 | A-28 | CSP'de `script-src 'unsafe-inline'` | **Kapandı → K-19** (kaldırıldı; nonce kullanılıyor) | – |
 | A-29 | JS bütçesi (≤ 170 KB) | **Kapandı → K-20** (sınır kalıyor; FAZ-04 ölçümü en çok 157,7 KB) | – |
-| A-30 | Formlarda React Hook Form | **Kapandı → K-16** (giriş, kayıt ve profilde yok). Motosiklet formunda (FAZ-05) yeniden bakılır | – |
+| A-30 | Formlarda React Hook Form | **Kapandı → K-16** (giriş, kayıt ve profilde yok) ve **K-23** (motosiklet formunda da yok) | – |
 | A-31 | En az şifre uzunluğu | **Kapandı → K-21** (8 karakter) | – |
 | A-24 | Fotoğraf ve kişisel veri saklama süresi | Uzman görüşüyle | FAZ-11 öncesi |

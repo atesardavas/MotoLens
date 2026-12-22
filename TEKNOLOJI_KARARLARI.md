@@ -10,7 +10,7 @@ Kararların nedenleri: `docs/KARAR_KAYITLARI.md`. Açık kararlar: `docs/ACIK_KA
 | Dil | TypeScript strict | Tip hatalarını geliştirme sırasında yakalamaya yardımcı olur |
 | Arayüz | Tailwind CSS | Responsive tasarımın tutarlı ve hızlı uygulanması |
 | Bileşen | shadcn/ui | Erişilebilir ve özelleştirilebilir temel bileşenler |
-| Form doğrulama | Zod + kendi `ActionForm`/`Field` bileşenlerimiz | Kısa formlarda ek paket gerekmez (K-16); React Hook Form FAZ-05'te yeniden değerlendirilir |
+| Form doğrulama | Zod + kendi `ActionForm`/`Field` bileşenlerimiz | Ek paket gerekmez (K-16, K-23) |
 | Backend/veri | Supabase PostgreSQL | İlişkisel veri, Auth ve Storage tek platformda |
 | Yetkilendirme | Supabase RLS + sunucu kontrolü | Kullanıcıların yalnızca kendi verilerine erişmesi |
 | Görsel AI | Sağlayıcı adaptörü üzerinden görsel anlayan API | AI sağlayıcısını daha sonra değiştirebilme |

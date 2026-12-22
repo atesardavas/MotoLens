@@ -127,3 +127,62 @@ Her ölçüm raporunda şu bilgiler bulunmalıdır: tarih, commit/sürüm, test 
 | Doğru giriş | 73 | 79 | 84 | 84 |
 
 Düzeltmeden önce denetim, kayıtlı için 79 ms, kayıtsız için 20 ms medyan ölçmüştü.
+
+### FAZ-05 ölçümü — motosiklet sayfaları
+
+- **Tarih / commit:** 22.12.2026 / `affd5dc`
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase). Test hesabında 20 kayıt vardı.
+
+| Route | Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Font | Accessibility |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `/motosikletler` | 1 | 98 | 0,78 sn | 0 | 161 ms | 150,3 KB | 76,3 KB | 100 |
+| `/motosikletler` | 2 | 98 | 0,77 sn | 0 | 160 ms | 150,3 KB | 76,3 KB | 100 |
+| `/motosikletler` | 3 | 98 | 0,77 sn | 0 | 157 ms | 150,3 KB | 76,3 KB | 100 |
+| `/motosikletler/yeni` | 1 | 98 | 0,62 sn | 0 | 170 ms | 154,3 KB | 76,3 KB | 100 |
+| `/motosikletler/yeni` | 2 | 99 | 0,62 sn | 0 | 94 ms | 154,3 KB | 76,3 KB | 100 |
+| `/motosikletler/yeni` | 3 | 98 | 0,62 sn | 0 | 173 ms | 154,3 KB | 76,3 KB | 100 |
+| `/motosikletler/[id]` | 1 | 98 | 0,64 sn | 0 | 163 ms | 152,5 KB | 76,3 KB | 100 |
+| `/motosikletler/[id]` | 2 | 97 | 0,79 sn | 0 | 186 ms | 152,5 KB | 76,3 KB | 100 |
+| `/motosikletler/[id]` | 3 | 93 | 0,63 sn | 0 | 305 ms | 152,5 KB | 76,3 KB | 100 |
+
+**JS toplamı** (Playwright, boş önbellek): `/panel`, `/motosikletler` 150,3 · `/motosikletler/[id]` 152,5 · `/analizler/yeni` 153,5 · `/giris` 153,9 · motosiklet ekle ve düzenle 154,3 · `/profil` 154,7 KB. En dar pay 15,3 KB.
+
+**Yukarıdaki CLS 0 eksik bir ölçümdü.** Veritabanı hızlı yanıt verdiği için yükleniyor iskeleti çizilmemişti. Denetim, yanıtı geciktirince bütçenin aşıldığını buldu.
+
+### FAZ-05 denetim düzeltmesi — veritabanı yavaşken CLS
+
+- **Tarih / commit:** 22.12.2026 / önce `1d1c4bf`, sonra `a629dde`
+- **Yöntem:** Yerel üretim derlemesi, Chromium 159 (headless), motosiklet sorguları yaklaşık 1 sn geciktirildi. Hücre: önce → sonra. Her hücre bir ölçümdür.
+- **Neden:** İskeletin boyu içerikten farklıydı; alt bilgi görünür alanda yer değiştiriyordu.
+- **Düzeltme:** `<main>` en az bir ekran boyu (`min-h-svh`); alt bilgi hep ilk ekranın altında başlar.
+
+| Route | Kayıt | 360 px | 412 px | 1280 px |
+|---|---:|---:|---:|---:|
+| `/motosikletler` | 0 | 0,069 → 0 | 0,032 → 0 | 0 → 0 |
+| `/motosikletler` | 3 | 0 → 0 | 0,003 → 0 | 0 → 0 |
+| `/motosikletler` | 20 | 0,001 → 0 | **0,102** → 0 | **0,144** → 0 |
+| `/analizler/yeni` | 0 | 0,089 → 0 | 0,075 → 0 | 0 → 0 |
+| `/analizler/yeni` | 3 | **0,147** → 0 | **0,146** → 0 | 0,014 → 0 |
+| `/analizler/yeni` | 20 | **0,193** → 0 | **0,237** → 0 | **0,144** → 0 |
+
+Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi `tests/slow-supabase.ts` yapar; yalnızca bu testin kullandığı ayrı sunucuyu etkiler.
+
+### FAZ-05 ikinci denetim ölçümü — düzeltmeden sonra
+
+- **Tarih / commit:** 22.12.2026 / `6038ec5`
+- **Araç, cihaz ve ağ profili:** Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase; hesapta 20 kayıt. Hücrelerde 3 ölçüm sırayla yazılır.
+
+| Route | Performance | LCP (sn) | CLS | TBT (ms) | Accessibility |
+|---|---|---|---|---|---|
+| `/motosikletler` | 99 · 98 · 98 | 0,78 · 0,77 · 0,77 | 0 · 0 · 0 | 92 · 168 · 175 | 100 · 100 · 100 |
+| `/motosikletler/yeni` | 99 · 99 · 99 | 0,63 · 0,69 · 0,62 | 0 · 0 · 0 | 132 · 126 · 111 | 100 · 100 · 100 |
+| `/motosikletler/[id]` | 97 · 97 · 97 | 0,66 · 0,62 · 0,66 | 0 · 0 · 0 | 208 · 186 · 181 | 100 · 100 · 100 |
+| `/analizler/yeni` | 98 · 97 · 98 | 0,77 · 0,76 · 0,77 | 0 · 0 · 0 | 164 · 187 · 180 | 100 · 100 · 100 |
+
+- JS toplamı düzeltmeden önceki değerlerle aynı; en çok 154,7 KB (`/profil`).
+- Motosiklet sorguları yapay olarak 1 sn geciktirilince LCP `/motosikletler` için 3,12 sn, `/analizler/yeni` için 3,17 sn oldu (birer ölçüm; bütçe 2,5 sn). CLS yine 0. Vercel ile Supabase uzak bölgelerde olduğu için LCP, FAZ-11'de yayında ölçülmelidir (A-20).
+
+**FAZ-05 için diğer notlar:**
+
+- Liste sayfası bir veritabanı sorgusu yapar ve en çok 20 kayıt gösterir (`motorcycles.test.ts`).
+- INP ve yayındaki süre ölçülmedi.

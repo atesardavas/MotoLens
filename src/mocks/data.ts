@@ -1,29 +1,8 @@
 /**
  * MOCK — uydurma örnek veri. Gerçek kişi, araç, ilan veya marka içermez.
- * Üretim akışına bağlanmaz; FAZ-05, 07, 08 ve 09'da gerçek veriyle değişir.
+ * Üretim akışına bağlanmaz; FAZ-07, 08 ve 09'da gerçek veriyle değişir.
  */
-import type {
-  AnalysisListItem,
-  AnalysisReport,
-  Motorcycle,
-} from "@/lib/analysis";
-
-export const mockMotorcycles: Motorcycle[] = [
-  {
-    id: "ornek-n250",
-    name: "Örnek Marka N250",
-    modelYear: 2019,
-    mileageKm: 24500,
-    askingPrice: 185000,
-  },
-  {
-    id: "ornek-s125",
-    name: "Örnek Scooter S125",
-    modelYear: 2021,
-    mileageKm: 12500,
-    askingPrice: 92000,
-  },
-];
+import type { AnalysisListItem, AnalysisReport } from "@/lib/analysis";
 
 export const mockAnalyses: AnalysisListItem[] = [
   {

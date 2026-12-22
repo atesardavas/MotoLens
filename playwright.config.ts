@@ -3,6 +3,10 @@ import { defineConfig } from "@playwright/test";
 import { readLocalSupabase } from "./tests/local-supabase";
 
 const PORT = 3100;
+/** Veritabanı yanıtı geciktirilen ikinci sunucu (tests/slow-supabase.ts) */
+const SLOW_PORT = 3102;
+const SLOW_SUPABASE_PORT = 3101;
+const SLOW_TESTS = /yavas-veritabani\.spec\.ts/;
 const isCI = Boolean(process.env.CI);
 
 // Testler ve uygulama yerel Supabase'i kullanır (önce: npm run db:start). Değerler bir
@@ -34,6 +38,7 @@ export default defineConfig({
   projects: [
     {
       name: "mobil-360",
+      testIgnore: SLOW_TESTS,
       use: {
         viewport: { width: 360, height: 740 },
         isMobile: true,
@@ -42,15 +47,38 @@ export default defineConfig({
     },
     {
       name: "masaustu-1280",
+      testIgnore: SLOW_TESTS,
       use: { viewport: { width: 1280, height: 800 } },
     },
+    {
+      // Ekran genişliklerini testin kendisi değiştirir.
+      name: "yavas-veritabani",
+      testMatch: SLOW_TESTS,
+      use: { baseURL: `http://localhost:${SLOW_PORT}` },
+    },
   ],
-  webServer: {
-    // Testler üretim derlemesinde çalışır. CI'da derleme ayrı bir adımdır.
-    command: isCI
-      ? `npm run start -- -p ${PORT}`
-      : `npm run build && npm run start -- -p ${PORT}`,
-    url: `http://localhost:${PORT}`,
-    timeout: 120_000,
-  },
+  // Sunucular sırayla açılır: ikinci uygulama, birincinin derlemesini kullanır.
+  webServer: [
+    {
+      // Testler üretim derlemesinde çalışır. CI'da derleme ayrı bir adımdır.
+      command: isCI
+        ? `npm run start -- -p ${PORT}`
+        : `npm run build && npm run start -- -p ${PORT}`,
+      url: `http://localhost:${PORT}`,
+      timeout: 120_000,
+    },
+    {
+      command: "node tests/slow-supabase.ts",
+      port: SLOW_SUPABASE_PORT,
+      env: {
+        SLOW_SUPABASE_TARGET: process.env.SUPABASE_URL ?? "",
+        SLOW_SUPABASE_PORT: String(SLOW_SUPABASE_PORT),
+      },
+    },
+    {
+      command: `npm run start -- -p ${SLOW_PORT}`,
+      url: `http://localhost:${SLOW_PORT}`,
+      env: { SUPABASE_URL: `http://127.0.0.1:${SLOW_SUPABASE_PORT}` },
+    },
+  ],
 });

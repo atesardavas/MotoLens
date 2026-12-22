@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_rethrow } from "next/navigation";
 
 import type { FormState } from "@/lib/form-state";
+import type { MotorcycleField } from "@/lib/motorcycle";
 
 import { AuthUnavailableError } from "./auth-service";
 
@@ -15,6 +16,9 @@ export function tooManyAttempts(retryMinutes: number): FormState {
   };
 }
 
+/** Şifre bu listeye asla eklenmez. */
+type KeptField = "email" | "displayName" | MotorcycleField;
+
 /**
  * Server action'ı çalıştırır; beklenmeyen hatada (ağ, eksik ayar) kullanıcıya
  * anlaşılır bir mesaj döner. İç ayrıntı ekrana yazılmaz.
@@ -22,7 +26,7 @@ export function tooManyAttempts(retryMinutes: number): FormState {
  */
 export async function guardAction(
   formData: FormData,
-  keep: readonly ("email" | "displayName")[],
+  keep: readonly KeptField[],
   run: () => Promise<FormState>,
 ): Promise<FormState> {
   let state: FormState;

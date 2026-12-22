@@ -1,28 +1,28 @@
 import { Bike, CloudOff } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { MotorcycleOptions } from "@/components/analysis/motorcycle-options";
 import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { RetryLink } from "@/components/layout/retry-link";
+import { Pagination } from "@/components/layout/pagination";
+import { buttonVariants } from "@/components/ui/button";
+import { parsePageNumber } from "@/lib/page-number";
+import {
+  getMotorcycle,
+  listMotorcycles,
+} from "@/lib/server/motorcycle-service";
 import { requireUser } from "@/lib/server/session";
-import { mockMotorcycles } from "@/mocks/data";
 import { PrototypeBar } from "@/mocks/prototype-bar";
 import { PrototypeForm } from "@/mocks/prototype-form";
 import { parseScreenState } from "@/mocks/screen-state";
 
 export const metadata: Metadata = { title: "Yeni analiz" };
 
-const STATES = [
-  "dolu",
-  "bos",
-  "yukleniyor",
-  "hata",
-  "basarili",
-  "devre-disi",
-] as const;
+// Boş, yükleniyor ve hata durumları artık gerçektir; bunlar yalnızca örnek adımındır.
+const STATES = ["dolu", "basarili", "devre-disi"] as const;
 
 const photoTips = [
   "Sağ yan",
@@ -36,10 +36,27 @@ const photoTips = [
 export default async function NewAnalysisPage({
   searchParams,
 }: PageProps<"/analizler/yeni">) {
-  await requireUser("/analizler/yeni");
-  const state = parseScreenState((await searchParams).durum, STATES);
-  const showForm =
-    state === "dolu" || state === "basarili" || state === "devre-disi";
+  const { durum, motosiklet, sayfa } = await searchParams;
+  const state = parseScreenState(durum, STATES);
+  const page = parsePageNumber(sayfa);
+  // Kayıt ayrıntısından gelindiyse o motosiklet seçili açılır. Giriş gerekirse seçim kaybolmaz.
+  const selectedId = typeof motosiklet === "string" ? motosiklet : undefined;
+  const user = await requireUser(
+    selectedId
+      ? `/analizler/yeni?${new URLSearchParams({ motosiklet: selectedId })}`
+      : "/analizler/yeni",
+  );
+  const [{ data }, { data: selected }] = await Promise.all([
+    listMotorcycles(user.id, page),
+    selectedId ? getMotorcycle(user.id, selectedId) : { data: null },
+  ]);
+  if (page > 1 && data?.items.length === 0) redirect("/analizler/yeni");
+  // Seçili kayıt bu sayfada değilse başa eklenir.
+  const items = data?.items ?? [];
+  const motorcycles =
+    selected && !items.some(({ id }) => id === selected.id)
+      ? [selected, ...items]
+      : items;
 
   return (
     <>
@@ -47,7 +64,7 @@ export default async function NewAnalysisPage({
         path="/analizler/yeni"
         states={STATES}
         current={state}
-        note="Bilgiler uydurmadır. Fotoğraf ekleme adımı henüz yok; “Devam et” seni doğrudan bekleme ekranına götürür."
+        note="Motosikletler senin kayıtların. Fotoğraf ekleme ve analiz henüz yok: “Devam et” hiçbir analiz başlatmaz, seni uydurma verili örnek bekleme ekranına götürür."
       />
       <PageHeader
         title="Yeni analiz"
@@ -55,68 +72,62 @@ export default async function NewAnalysisPage({
       />
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-7">
-          {state === "yukleniyor" ? (
-            <div role="status" className="grid gap-3">
-              <p className="sr-only">Motosikletlerin yükleniyor…</p>
-              <Skeleton className="h-6 w-56" />
-              <Skeleton className="h-20" />
-              <Skeleton className="h-20" />
-              <Skeleton className="h-11" />
-            </div>
-          ) : null}
-          {state === "bos" ? (
+          {data === null ? (
+            <MessagePanel
+              icon={CloudOff}
+              title="Motosikletlerin yüklenemedi"
+              description="Bağlantı kesilmiş olabilir. Kayıtların silinmedi; sayfayı yeniden dene."
+              action={<RetryLink href="/analizler/yeni" />}
+            />
+          ) : motorcycles.length === 0 ? (
             <MessagePanel
               icon={Bike}
               title="Kayıtlı motosikletin yok"
               description="Analiz bir motosiklet kaydına bağlanır. Önce marka, model ve yılını eklemen gerekir."
               action={
-                <div className="grid gap-2">
-                  <Button disabled aria-describedby="kayit-notu">
-                    Motosiklet ekle
-                  </Button>
-                  <p id="kayit-notu" className="text-sm">
-                    Kayıt ekranı henüz hazır değil.
-                  </p>
-                </div>
-              }
-            />
-          ) : null}
-          {state === "hata" ? (
-            <MessagePanel
-              icon={CloudOff}
-              title="Motosikletlerin yüklenemedi"
-              description="Bağlantı kesilmiş olabilir. Kayıtların silinmedi; sayfayı yeniden dene."
-              action={
-                <Link href="/analizler/yeni" className={buttonVariants()}>
-                  Tekrar dene
+                <Link href="/motosikletler/yeni" className={buttonVariants()}>
+                  Motosiklet ekle
                 </Link>
               }
             />
-          ) : null}
-          {showForm ? (
-            <PrototypeForm
-              key={state}
-              label="Motosiklet seçimi"
-              submitLabel="Devam et"
-              pendingLabel="Hazırlanıyor…"
-              initialStatus={state === "basarili" ? "success" : "idle"}
-              redirectTo="/analizler/ornek-bekleyen"
-              success={{
-                title: "Motosiklet seçildi",
-                description: "Sonraki adım açılıyor.",
-              }}
-              disabledReason={
-                state === "devre-disi"
-                  ? "Bugünkü analiz sınırına ulaştın. Yarın yeniden başlatabilirsin."
-                  : undefined
-              }
-            >
-              <MotorcycleOptions
-                motorcycles={mockMotorcycles}
-                disabled={state === "devre-disi"}
+          ) : (
+            <>
+              <PrototypeForm
+                key={state}
+                label="Motosiklet seçimi"
+                submitLabel="Devam et"
+                pendingLabel="Hazırlanıyor…"
+                initialStatus={state === "basarili" ? "success" : "idle"}
+                redirectTo="/analizler/ornek-bekleyen"
+                success={{
+                  title: "Motosiklet seçildi",
+                  description: "Sonraki adım açılıyor.",
+                }}
+                disabledReason={
+                  state === "devre-disi"
+                    ? "Bugünkü analiz sınırına ulaştın. Yarın yeniden başlatabilirsin."
+                    : undefined
+                }
+              >
+                <MotorcycleOptions
+                  motorcycles={motorcycles}
+                  selectedId={selected?.id}
+                  disabled={state === "devre-disi"}
+                />
+              </PrototypeForm>
+              <Pagination
+                path="/analizler/yeni"
+                page={page}
+                hasNext={data.hasNext}
               />
-            </PrototypeForm>
-          ) : null}
+              <Link
+                href="/motosikletler/yeni"
+                className="text-primary mt-4 inline-flex min-h-11 items-center underline underline-offset-4"
+              >
+                Başka bir motosiklet ekle
+              </Link>
+            </>
+          )}
         </div>
 
         <section className="grid content-start gap-3 md:col-span-5">

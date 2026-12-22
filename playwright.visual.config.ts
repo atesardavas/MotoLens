@@ -17,7 +17,7 @@ export default defineConfig({
     // Karanlık tema yalnızca renk değiştirir; ana ekranlar ve iki uç genişlik yeter.
     ...[360, 1280].map((width) => ({
       name: `${width}-karanlik`,
-      grep: / (ana-sayfa|giris|panel|rapor)$/,
+      grep: / (ana-sayfa|giris|panel|rapor|motosikletler|motosiklet-duzenle)$/,
       use: {
         viewport: { width, height: 800 },
         colorScheme: "dark" as const,

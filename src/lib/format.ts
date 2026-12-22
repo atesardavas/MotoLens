@@ -8,12 +8,23 @@ const dateFormat = new Intl.DateTimeFormat("tr-TR", {
   timeZone: "Europe/Istanbul",
 });
 
-export function formatKm(km: number): string {
-  return `${numberFormat.format(km)} km`;
+/** Form alanlarında ve metinde aynı yazım: 12.500 */
+export function formatNumber(value: number): string {
+  return numberFormat.format(value);
 }
 
-export function formatPrice(amount: number): string {
-  return `${numberFormat.format(amount)} ₺`;
+export function formatKm(km: number): string {
+  return `${formatNumber(km)} km`;
+}
+
+const currencySymbols = new Map([
+  ["TRY", "₺"],
+  ["EUR", "€"],
+  ["USD", "$"],
+]);
+
+export function formatPrice(amount: number, currency = "TRY"): string {
+  return `${formatNumber(amount)} ${currencySymbols.get(currency) ?? currency}`;
 }
 
 export function formatDate(isoDate: string): string {
