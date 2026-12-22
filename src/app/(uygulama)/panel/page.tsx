@@ -1,4 +1,4 @@
-import { ClipboardList, CloudOff } from "lucide-react";
+import { CircleCheck, ClipboardList, CloudOff } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -10,7 +10,9 @@ import { NewAnalysisAction } from "@/components/analysis/new-analysis-action";
 import { RiskLegend } from "@/components/analysis/risk-legend";
 import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
+import { Alert } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
+import { requireUser } from "@/lib/server/session";
 import { mockAnalyses } from "@/mocks/data";
 import { PrototypeBar } from "@/mocks/prototype-bar";
 import { parseScreenState } from "@/mocks/screen-state";
@@ -22,7 +24,9 @@ const STATES = ["dolu", "bos", "yukleniyor", "hata", "devre-disi"] as const;
 export default async function DashboardPage({
   searchParams,
 }: PageProps<"/panel">) {
-  const state = parseScreenState((await searchParams).durum, STATES);
+  await requireUser("/panel");
+  const { durum, bildirim } = await searchParams;
+  const state = parseScreenState(durum, STATES);
 
   return (
     <>
@@ -37,6 +41,18 @@ export default async function DashboardPage({
           )
         }
       />
+
+      {bildirim === "sifre-yenilendi" ? (
+        <div className="mb-6">
+          <Alert
+            tone="success"
+            icon={<CircleCheck className="size-5" />}
+            title="Şifren değişti"
+          >
+            <p>Diğer cihazlardaki oturumların kapatıldı.</p>
+          </Alert>
+        </div>
+      ) : null}
 
       <div className="grid gap-10 xl:grid-cols-12">
         <section className="grid content-start gap-3 xl:col-span-8">

@@ -7,6 +7,7 @@ import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { requireUser } from "@/lib/server/session";
 import { mockMotorcycles } from "@/mocks/data";
 import { PrototypeBar } from "@/mocks/prototype-bar";
 import { PrototypeForm } from "@/mocks/prototype-form";
@@ -35,6 +36,7 @@ const photoTips = [
 export default async function NewAnalysisPage({
   searchParams,
 }: PageProps<"/analizler/yeni">) {
+  await requireUser("/analizler/yeni");
   const state = parseScreenState((await searchParams).durum, STATES);
   const showForm =
     state === "dolu" || state === "basarili" || state === "devre-disi";

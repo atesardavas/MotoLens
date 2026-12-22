@@ -1,33 +1,32 @@
 import type { ReactNode } from "react";
 
+import { Card } from "@/components/ui/card";
+
 import { PageTitle } from "./page-title";
 
 type AuthLayoutProps = {
   title: string;
   description: string;
-  bar: ReactNode;
+  /** Sayfaya gelme nedeni: oturum bitti, bağlantı geçersiz vb. */
+  notice?: ReactNode;
   children: ReactNode;
 };
 
-/** Mobilde tek sütun; 768 px'ten itibaren solda açıklama, sağda form. */
+/** Hesap sayfalarının ortak düzeni: ortada başlık ve tek kart. */
 export function AuthLayout({
   title,
   description,
-  bar,
+  notice,
   children,
 }: AuthLayoutProps) {
   return (
-    <div className="max-w-page mx-auto px-4 pt-4 pb-10 md:px-6 md:pt-6 md:pb-16">
-      {bar}
-      <div className="grid gap-6 md:grid-cols-2 md:gap-12 md:pt-6">
-        <div className="grid content-start gap-3">
-          <PageTitle>{title}</PageTitle>
-          <p className="max-w-prose text-lg">{description}</p>
-        </div>
-        <div className="max-w-form grid w-full content-start gap-4">
-          {children}
-        </div>
+    <div className="max-w-form mx-auto grid gap-6 px-4 py-8 md:px-0 md:py-14">
+      <div className="grid gap-3">
+        <PageTitle>{title}</PageTitle>
+        <p className="wrap-anywhere">{description}</p>
       </div>
+      {notice}
+      <Card className="grid gap-4">{children}</Card>
     </div>
   );
 }

@@ -1,72 +1,58 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
+import { AuthLink } from "@/components/auth/auth-link";
+import {
+  AuthNotice,
+  pickNotice,
+  type Notice,
+} from "@/components/auth/auth-notice";
+import { EmailField } from "@/components/auth/fields";
 import { AuthLayout } from "@/components/layout/auth-layout";
+import { ActionForm } from "@/components/ui/action-form";
 import { Field } from "@/components/ui/field";
-import { PrototypeBar } from "@/mocks/prototype-bar";
-import { PrototypeForm } from "@/mocks/prototype-form";
-import { parseScreenState } from "@/mocks/screen-state";
+import { safeNextPath } from "@/lib/auth/routes";
+
+import { signInAction } from "../actions";
 
 export const metadata: Metadata = { title: "Giriş yap" };
 
-const STATES = ["bos", "yukleniyor", "hata", "basarili", "devre-disi"] as const;
-
-const statusByState = {
-  bos: "idle",
-  yukleniyor: "pending",
-  hata: "error",
-  basarili: "success",
-  "devre-disi": "idle",
-} as const;
+const notices = new Map<string, Notice>([
+  [
+    "oturum-bitti",
+    {
+      tone: "info",
+      title: "Oturumun kapandı",
+      description:
+        "Süresi dolmuş veya başka yerde kapatılmış olabilir. Giriş yapınca kaldığın sayfaya dönersin.",
+    },
+  ],
+  [
+    "cikis",
+    {
+      tone: "success",
+      title: "Çıkış yapıldı",
+      description: "Bu cihazdaki oturumun kapandı.",
+    },
+  ],
+]);
 
 export default async function LoginPage({ searchParams }: PageProps<"/giris">) {
-  const state = parseScreenState((await searchParams).durum, STATES);
+  const { next, durum } = await searchParams;
 
   return (
     <AuthLayout
       title="Giriş yap"
       description="Kayıtlı motosikletlerini ve raporlarını yalnızca sen görürsün."
-      bar={
-        <PrototypeBar
-          path="/giris"
-          states={STATES}
-          current={state}
-          note="Giriş henüz çalışmıyor. Gerçek şifreni yazma; bu form yalnızca örnektir."
-        />
-      }
+      notice={<AuthNotice notice={pickNotice(durum, notices)} />}
     >
-      <PrototypeForm
-        key={state}
+      <ActionForm
+        action={signInAction}
         label="Giriş"
         submitLabel="Giriş yap"
         pendingLabel="Giriş yapılıyor…"
-        initialStatus={statusByState[state]}
-        redirectTo="/panel"
-        error={{
-          title: "Giriş yapılamadı",
-          description: "E-posta veya şifre hatalı. Kontrol edip yeniden dene.",
-        }}
-        success={{
-          title: "Giriş yapıldı",
-          description: "Panel açılıyor.",
-        }}
-        disabledReason={
-          state === "devre-disi"
-            ? "Çok fazla deneme yapıldı. Güvenlik için bir süre bekleyip yeniden dene."
-            : undefined
-        }
       >
-        <Field
-          label="E-posta"
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          messages={{
-            valueMissing: "E-posta adresini yaz.",
-            typeMismatch: "Adres eksik. Örnek: ad@ornek.com",
-          }}
-        />
+        <input type="hidden" name="next" value={safeNextPath(next)} />
+        <EmailField />
         <Field
           label="Şifre"
           name="password"
@@ -75,16 +61,13 @@ export default async function LoginPage({ searchParams }: PageProps<"/giris">) {
           autoComplete="current-password"
           messages={{ valueMissing: "Şifreni yaz." }}
         />
-      </PrototypeForm>
-      <p>
-        Hesabın yok mu?{" "}
-        <Link
-          href="/kayit"
-          className="text-primary inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
-        >
-          Hesap oluştur
-        </Link>
-      </p>
+      </ActionForm>
+      <div className="grid justify-items-start">
+        <AuthLink href="/sifremi-unuttum">Şifremi unuttum</AuthLink>
+        <p>
+          Hesabın yok mu? <AuthLink href="/kayit">Hesap oluştur</AuthLink>
+        </p>
+      </div>
     </AuthLayout>
   );
 }

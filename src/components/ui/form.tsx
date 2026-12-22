@@ -1,12 +1,20 @@
 "use client"; // Gönderimden önce alanları denetler ve ilk hatalı alana gider.
 
-import { useState, type ReactNode, type SubmitEvent } from "react";
+import {
+  useState,
+  type ReactNode,
+  type RefObject,
+  type SubmitEvent,
+} from "react";
 
 type FormProps = {
   /** Ekran okuyucu için formun adı */
   label: string;
   pending: boolean;
-  onValidSubmit: () => void;
+  onValidSubmit: (formData: FormData) => void;
+  /** Server action. JavaScript yüklenmeden gönderilen form da buraya gider. */
+  action?: (formData: FormData) => void;
+  ref?: RefObject<HTMLFormElement | null>;
   children: ReactNode;
 };
 
@@ -20,14 +28,23 @@ function isControl(element: Element): element is Control {
   );
 }
 
-export function Form({ label, pending, onValidSubmit, children }: FormProps) {
+export function Form({
+  label,
+  pending,
+  onValidSubmit,
+  action,
+  ref,
+  children,
+}: FormProps) {
   const [invalidCount, setInvalidCount] = useState(0);
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    // Tarayıcının ve React'in kendi gönderimi durur: ikisi de alanları boşaltır.
     event.preventDefault();
     if (pending) return; // Çift gönderim yok
 
-    const invalid = Array.from(event.currentTarget.elements)
+    const form = event.currentTarget;
+    const invalid = Array.from(form.elements)
       .filter(isControl)
       .filter((control) => !control.checkValidity());
     // Aynı gruptaki seçenekler (radio) tek alan sayılır.
@@ -37,13 +54,15 @@ export function Form({ label, pending, onValidSubmit, children }: FormProps) {
       invalid[0].focus();
       return;
     }
-    onValidSubmit();
+    onValidSubmit(new FormData(form));
   }
 
   return (
-    // method="post": JavaScript yüklenmeden gönderilirse şifre adres çubuğuna yazılmaz.
     <form
-      method="post"
+      ref={ref}
+      // JavaScript yüklenmeden gönderilirse şifre adres çubuğuna yazılmaz. Server
+      // action verilince yöntemi (POST) React kendisi yazar.
+      {...(action ? { action } : { method: "post" })}
       noValidate
       aria-label={label}
       aria-busy={pending}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { ReportScreen } from "@/components/analysis/report-screen";
 import { StatusScreen } from "@/components/analysis/status-screen";
+import { requireUser } from "@/lib/server/session";
 import {
   mockAnalyses,
   mockInsufficientReport,
@@ -41,6 +42,7 @@ export default async function AnalysisPage({
   searchParams,
 }: PageProps<"/analizler/[id]">) {
   const { id } = await params;
+  await requireUser(`/analizler/${encodeURIComponent(id)}`);
   const { durum } = await searchParams;
   const analysis = mockAnalyses.find((item) => item.id === id);
   if (!analysis) notFound();

@@ -1,12 +1,16 @@
 import { ClipboardList, House, UserRound } from "lucide-react";
 import Link from "next/link";
 
+import { signOutAction } from "@/app/(uygulama)/actions";
+import { Button } from "@/components/ui/button";
+
 import { Logo } from "./logo";
 import { NavLink } from "./nav-link";
 
 /**
  * Oturum açmış kullanıcının menüsü. Tek <nav>: mobilde başparmağa yakın alt
  * çubuk, 768 px'ten itibaren üst menü. "Motosikletler" FAZ-05'te eklenir.
+ * Çıkış, JavaScript olmadan da çalışan bir formdur.
  */
 export function AppHeader() {
   return (
@@ -17,7 +21,7 @@ export function AppHeader() {
         </Link>
         <nav
           aria-label="Ana menü"
-          className="bg-card fixed inset-x-0 bottom-0 z-10 border-t md:static md:-mr-4 md:border-t-0"
+          className="bg-card fixed inset-x-0 bottom-0 z-10 border-t md:static md:ml-auto md:border-t-0"
         >
           <ul className="grid grid-cols-3 md:flex">
             <li>
@@ -40,6 +44,11 @@ export function AppHeader() {
             </li>
           </ul>
         </nav>
+        <form action={signOutAction} className="-mr-4">
+          <Button type="submit" variant="ghost">
+            Çıkış yap
+          </Button>
+        </form>
       </div>
     </header>
   );

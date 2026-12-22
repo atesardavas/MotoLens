@@ -10,6 +10,7 @@ import { NewAnalysisAction } from "@/components/analysis/new-analysis-action";
 import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
 import { buttonVariants } from "@/components/ui/button";
+import { requireUser } from "@/lib/server/session";
 import { mockAnalyses } from "@/mocks/data";
 import { PrototypeBar } from "@/mocks/prototype-bar";
 import { parseScreenState } from "@/mocks/screen-state";
@@ -21,6 +22,7 @@ const STATES = ["dolu", "bos", "yukleniyor", "hata", "devre-disi"] as const;
 export default async function AnalysesPage({
   searchParams,
 }: PageProps<"/analizler">) {
+  await requireUser("/analizler");
   const state = parseScreenState((await searchParams).durum, STATES);
 
   return (
