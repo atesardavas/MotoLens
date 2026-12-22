@@ -16,6 +16,10 @@ const WIDE_ATTEMPTS = 30;
 export type RateLimitResult =
   { allowed: true } | { allowed: false; retryMinutes: number };
 
+/** Fotoğraf yükleme: kullanıcı başına saatte 30 dosya (K-28) */
+const UPLOAD_WINDOW_SECONDS = 60 * 60;
+const UPLOADS = 30;
+
 type Counter = { action: string; subject: string; limit: number };
 
 /** E-posta ve IP adresi veritabanına açık yazılmaz; anahtarlı özeti yazılır. */
@@ -31,7 +35,10 @@ async function getClientIp(): Promise<string> {
   return forwarded?.split(",")[0].trim() || "bilinmiyor";
 }
 
-async function consume(counters: Counter[]): Promise<RateLimitResult> {
+async function consume(
+  counters: Counter[],
+  windowSeconds = WINDOW_SECONDS,
+): Promise<RateLimitResult> {
   const admin = createAdminClient();
   const results = await Promise.all(
     counters.map(({ action, subject, limit }) =>
@@ -40,17 +47,17 @@ async function consume(counters: Counter[]): Promise<RateLimitResult> {
           p_action: action,
           p_subject: hashSubject(subject),
           p_limit: limit,
-          p_window_seconds: WINDOW_SECONDS,
+          p_window_seconds: windowSeconds,
         })
         .throwOnError(),
     ),
   );
   if (results.every(({ data }) => data === true)) return { allowed: true };
-  // Sayaç sabit 15 dakikalık dilimlerle çalışır; kalan süre dilimin sonudur.
-  const elapsed = (Date.now() / 1000) % WINDOW_SECONDS;
+  // Sayaç sabit dilimlerle çalışır; kalan süre dilimin sonudur.
+  const elapsed = (Date.now() / 1000) % windowSeconds;
   return {
     allowed: false,
-    retryMinutes: Math.ceil((WINDOW_SECONDS - elapsed) / 60),
+    retryMinutes: Math.ceil((windowSeconds - elapsed) / 60),
   };
 }
 
@@ -85,9 +92,19 @@ export async function limitEmailLink(): Promise<RateLimitResult> {
   ]);
 }
 
-/** Oturumu açık kullanıcının küçük form işlemleri */
+export async function limitPhotoUpload(
+  userId: string,
+): Promise<RateLimitResult> {
+  return consume(
+    [{ action: "photo-upload", subject: userId, limit: UPLOADS }],
+    UPLOAD_WINDOW_SECONDS,
+  );
+}
+
+/** Oturumu açık kullanıcının küçük işlemleri */
 export async function limitUserAction(
-  action: "new-password" | "profile" | "motorcycle",
+  action:
+    "new-password" | "profile" | "motorcycle" | "analysis" | "photo-delete",
   userId: string,
 ): Promise<RateLimitResult> {
   return consume([{ action, subject: userId, limit: WIDE_ATTEMPTS }]);
