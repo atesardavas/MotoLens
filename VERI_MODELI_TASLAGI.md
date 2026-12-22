@@ -1,7 +1,7 @@
 
 # Veri Modeli Taslağı
 
-> Bu bir başlangıç taslağıdır. Gerçek migration'lar FAZ-03'te hazırlanır; alan tipleri ve kısıtlar migration öncesi gözden geçirilmelidir.
+> FAZ-03'te uygulandı. Kesin şema `supabase/migrations/` içindedir; erişim kuralları ve kısıtlar `docs/VERITABANI.md` dosyasında anlatılır. Bu belge tasarım özetidir.
 
 ## Tablolar
 
@@ -33,6 +33,7 @@
 - `model`: text, nullable
 - `result`: JSONB, nullable; yalnızca doğrulanmış AI çıktı şeması
 - `error_code`: text, nullable; hassas teknik detay içermez
+- `input_tokens`, `output_tokens`: integer, nullable; `cost_usd`: numeric, nullable (K-11)
 - `created_at`, `updated_at`, `completed_at`: timestamptz
 
 ### `analysis_images`
@@ -40,6 +41,7 @@
 - `owner_id`: UUID
 - `analysis_id`: UUID, `analyses.id` foreign key
 - `storage_path`: text, benzersiz
+- `preview_path`: text, benzersiz (K-12)
 - `mime_type`: text
 - `size_bytes`: integer
 - `sort_order`: smallint
@@ -75,7 +77,3 @@
 ## Veri yaşam döngüsü
 
 Kullanıcı hesabını veya analizini sildiğinde ilişkili fotoğraf nesnelerinin de silinmesi gerekir. DB cascade ile storage dosya silme aynı mekanizma değildir; güvenilir sunucu işlemi/cleanup yaklaşımı tasarlanmalıdır. Silme başarısızlıkları gözlemlenebilir ve tekrar denenebilir olmalıdır. Sıra: önce Storage API ile dosyalar, sonra DB kaydı veya hesap (K-04).
-
-## FAZ-03'ten önce karar bekleyenler
-
-Rate limit sayacı (A-08), idempotency anahtarı (A-09), AI maliyeti alanları (A-10), önizleme yolu (A-11) ve motosiklet silinince bağlı kayıtlar (A-12). Ayrıntı: `docs/ACIK_KARARLAR.md`. Bu alanlar onaylanmadan şemaya eklenmez.

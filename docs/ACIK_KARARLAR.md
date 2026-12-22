@@ -2,7 +2,7 @@
 
 Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdür; kullanıcı onaylamadan uygulanmaz. Karar verilince madde `docs/KARAR_KAYITLARI.md` dosyasına taşınır ve burada "Kapandı → K-XX" yazılır.
 
-**Son güncelleme:** 21.12.2026 (FAZ-02)
+**Son güncelleme:** 22.12.2026 (FAZ-03)
 
 ## Kullanıcının veya hocanın yanıtlaması gerekenler
 
@@ -26,15 +26,13 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 
 | No | Konu | Öneri | En geç |
 |---|---|---|---|
-| A-08 | Rate limit (istek sayısı sınırı) sayacı nerede tutulsun? | Ek servis yerine Postgres tablosu | FAZ-03 öncesi |
-| A-09 | Atomik durum geçişine **ek olarak** `analyses` tablosuna idempotency anahtarı (aynı isteğin iki kez işlenmesini önleyen kimlik) eklensin mi? Zorunlu olan atomik geçiştir; açık olan yalnızca ek anahtardır | Önce atomik geçişin yetip yetmediğine bakılsın (`docs/MIMARI_OZET.md` → Bölüm 4) | FAZ-03 öncesi |
-| A-10 | AI maliyeti ve token sayısı kaydedilsin mi? | Evet; günlük sınır başka türlü hesaplanamaz | FAZ-03 öncesi |
-| A-11 | Küçük önizlemenin yolu ayrı sütunda mı tutulsun, ana dosya adından mı türetilsin? | Ayrı sütun (`preview_path`) | FAZ-03 öncesi |
-| A-12 | Motosiklet silinince bağlı analizler ve Storage fotoğrafları ne olsun? | `on delete restrict` + sunucuda sıralı silme | FAZ-03 öncesi |
+| A-08 | Rate limit (istek sayısı sınırı) sayacı nerede tutulsun? | **Kapandı → K-09** (Postgres tablosunda) | – |
+| A-09 | Atomik durum geçişine ek olarak idempotency anahtarı eklensin mi? | **Kapandı → K-10** (şimdilik hayır; atomik geçiş testte yetti) | – |
+| A-10 | AI maliyeti ve token sayısı kaydedilsin mi? | **Kapandı → K-11** (evet) | – |
+| A-11 | Küçük önizlemenin yolu ayrı sütunda mı tutulsun? | **Kapandı → K-12** (evet, `preview_path`) | – |
+| A-12 | Motosiklet silinince bağlı analizler ve Storage fotoğrafları ne olsun? | **Kapandı → K-13** (`on delete restrict` + sunucuda sıralı silme) | – |
 | A-13 | Yarım bırakılan taslaklar (`draft`) ne zaman silinsin? | Geçmişte "Devam et / Sil" ile göster; otomatik silme sonraya | FAZ-06 öncesi |
 | A-26 | Fotoğraf tarayıcıda küçültüldükten sonra hâlâ 4 MB'ı aşarsa ne olsun? | Bir kez daha düşük kaliteyle sıkıştır; yine aşarsa dosyayı göndermeden reddet ve nedenini yaz | En geç FAZ-06 |
-
-> **A-12 neden önemli?** Kullanıcı kendi motosiklet kaydını silebilir. Foreign key `cascade` olursa bağlı analizler sunucu servisi çalışmadan silinir ve fotoğraflar Storage'da sahipsiz kalır. Bu, K-01'in amacını dolaylı yoldan bozar.
 
 ## AI
 

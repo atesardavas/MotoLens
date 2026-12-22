@@ -38,7 +38,9 @@ Kararların nedenleri: `docs/KARAR_KAYITLARI.md`. Açık kararlar: `docs/ACIK_KA
 | ESLint | **9.x** (flat config) | `eslint-plugin-jsx-a11y` 6.10.2 ESLint 10'u desteklemiyor. ESLint 9'un resmi desteği 06.08.2026'da bitti → `docs/ACIK_KARARLAR.md` A-21 |
 | Lighthouse / Lighthouse CI | Güncel kararlı sürüm | FAZ-10 ölçümlerinde kullanılan sürüm rapora yazılır |
 
-**FAZ-01'de kurulan sürümler (21.12.2026):** Node.js 26.15.1, Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, Vitest 4.1.12, Playwright 1.65.2, ESLint 9.39.5. Vercel'in Node.js 26'yı varsayılan sürüm olarak desteklediği resmi belgesinin arama sonucundan doğrulandı. React Hook Form, Zod ve Supabase paketleri ilk kullanılacakları fazda kurulur.
+**FAZ-01'de kurulan sürümler (21.12.2026):** Node.js 26.15.1, Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, Vitest 4.1.12, Playwright 1.65.2, ESLint 9.39.5. Vercel'in Node.js 26'yı varsayılan sürüm olarak desteklediği resmi belgesinin arama sonucundan doğrulandı. React Hook Form ve Zod ilk kullanılacakları fazda kurulur.
+
+**FAZ-03'te kurulanlar (22.12.2026):** `@supabase/supabase-js` 2.121.0, `@supabase/ssr` 0.12.7, Supabase CLI (`supabase`) 3.7.0; yerel PostgreSQL 17.
 
 **Next.js belgesi:** Kurulu sürümün resmi belgesi `node_modules/next/dist/docs/` klasöründedir. 16.5'te bazı kullanımlar değişti (örneğin `error.tsx` artık `reset` yerine `retry` alır); kod yazmadan önce buraya bakılır.
 
@@ -81,7 +83,6 @@ Tam ve güncel liste `docs/ACIK_KARARLAR.md` dosyasındadır. Teknolojiyle ilgil
 
 - AI sağlayıcısı/modeli ve bir analiz başına tahmini maliyet
 - Fotoğraf başına çözünürlük/token sınırları
-- Rate limit için kullanılacak altyapı
 - E-posta sağlayıcısı ve doğrulama yöntemi
 - Üretim ortamındaki bölge/hosting tercihi
 - TypeScript 7'ye geçiş zamanı
