@@ -23,8 +23,8 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 | T-05 | **Kötü niyetli dosya:** sahte uzantı, çok büyük piksel, bozuk görsel | MIME + dosya imzası + piksel sınırı + yeniden kodlama; adet kontrolü eşzamanlı isteklerde de geçerli | 06: sahte MIME, sınır aşımı, piksel bombası (`photo-processing.test.ts`, `photos.test.ts`) |
 | T-06 | **Konum sızıntısı:** fotoğraftaki GPS bilgisi | EXIF/GPS silinir | 06: çıktıda metadata yok (`photo-processing.test.ts`) |
 | T-07 | **Sır sızıntısı:** anahtar tarayıcıya, loga veya git'e düşer | `server-only`, `NEXT_PUBLIC_` yasağı, `.gitignore`, build taraması | 01, 03, 07, 10: tarama |
-| T-08 | **Prompt injection:** fotoğraftaki yazı veya not AI'a talimat verir | Sabit talimat ayrı, kullanıcı içeriği veri; çıktı Zod'dan geçer; düz metin gösterilir | 07, 08: talimat içeren fotoğraf/not |
-| T-09 | **Maliyet kötüye kullanımı:** çok sayıda analiz veya çift tıklama | Rate limit, günlük sınır, tekil başlatma (atomik durum) | 07: sınır aşımı, eşzamanlı iki istek |
+| T-08 | **Prompt injection:** fotoğraftaki yazı veya not AI'a talimat verir | Sabit talimat ayrı, kullanıcı içeriği veri; çıktı Zod'dan geçer; düz metin gösterilir | 07: not veri olarak gider, bağlantı ve HTML reddedilir (`analysis-ai.test.ts`); talimat içeren fotoğraf gerçek AI ile denenecek. 08 |
+| T-09 | **Maliyet kötüye kullanımı:** çok sayıda analiz veya çift tıklama | Rate limit, günlük sınır, tekil başlatma (atomik durum) | 07: sınır aşımı, eşzamanlı istekler (`analysis.test.ts`) |
 | T-10 | **Yanıltıcı rapor:** AI kesin hüküm verir | Şema, sabit sınır metinleri, "değerlendirilemez" bölümü | 07, 08: kalite denemesi |
 | T-11 | **Hesap tespiti:** giriş, kayıt veya şifre sıfırlama mesajı e-postanın kayıtlı olduğunu söyler | Her durumda aynı mesaj | 04: iki durumda aynı yanıt (`hesap.spec.ts`, `auth.test.ts`) |
 | T-12 | **Açık yönlendirme:** `?next=` ile başka siteye gönderme | Yalnızca uygulama içi göreli yol | 04: dış adres denemesi (`auth-routes.test.ts`, `hesap.spec.ts`) |
@@ -37,7 +37,9 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 **Kalan riskler:**
 - `analyses` yazımlarında RLS ikinci katman değildir (K-01). Bir serviste sahiplik kontrolü unutulursa açık oluşur. Bu yüzden her yazma işlemine negatif test zorunludur.
 - Analizi olan motosiklet silinemez (K-13). Sıralı silme servisi yazılana kadar kullanıcı önce analizlerini silmelidir; analiz silme ekranı FAZ-09'dadır.
-- Kullanıcı kendi analizini silerse maliyet kaydı da silinir. Günlük sınır bu yüzden istek sayacıyla (K-09) tutulmalıdır (FAZ-07).
+- Kullanıcı kendi analizini silerse maliyet kaydı da silinir. Günlük sınır bu yüzden istek sayacıyla (K-09) tutulur; silme hakkı geri vermez (`analysis.test.ts`).
+- Durum sorgusunda istek sınırı yoktur: tek satır okur, ücretli iş başlatmaz ve oturum ile sahiplik ister. Sınır, her soruda ek bir veritabanı yazımı olurdu.
+- Zaman aşımına uğrayan AI çağrısının ücreti bilinemez; `cost_usd` o çağrıyı içermez.
 - Supabase veya e-posta sunucusu 1,2 saniyeden yavaşsa kayıtlı ve kayıtsız adres yanıt süresinden ayırt edilebilir.
 - Saldırgan en az 6 farklı ağdan dener ve 15 dakikada 30 denemeye ulaşırsa hesaba giriş o dilimin sonuna kadar kapanır; doğru şifre de bekler. Sınır, çok ağdan şifre denemeyi durdurmak için bilerek tutuldu (K-17).
 - Biri, tek ağdan bile, bir adres için 5 e-posta isteği yaparsa adresin sahibi o dilimin sonuna kadar (en çok 15 dakika) sıfırlama, kayıt ve doğrulama e-postası isteyemez. Sınır, posta kutusunun doldurulmasını önlemek için bilerek tutuldu (K-17); giriş etkilenmez.

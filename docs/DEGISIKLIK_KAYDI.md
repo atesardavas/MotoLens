@@ -1,5 +1,12 @@
 # Değişiklik Kaydı
 
+## 1.10 — 23.12.2026 · FAZ-07: yapay zekâ analiz servisi (sürüyor)
+- "Analizi başlat", bekleme ekranı, durum sorgusu ve "Tekrar dene" çalışıyor. **Şu an yalnızca sahte (mock) sağlayıcıyla ve yerelde**; gerçek sağlayıcı A-02 ve A-18 kararlarını bekliyor. **Yeni:** `docs/AI_SAGLAYICI_KARSILASTIRMA.md`, `/api/analyses/[id]/status`.
+- AI çıktısı şeması, prompt, zaman aşımı, sınırlı yeniden deneme, günlük sınır ve ücret kaydı eklendi.
+- Yeni migration (yalnızca yerelde): başlatma tek işlemde; silinmekte olan fotoğraf varken analiz başlamaz.
+- Yükleme ekranındaki gizlilik bilgisine motosiklet bilgileri ve not eklendi.
+- A-14, A-15 ve A-19 kapandı (K-32 – K-37). Yeni paket yok.
+
 ## 1.9 — 22.12.2026 · FAZ-06: fotoğraf yükleme ve depolama
 - Yeni analizde motosiklet seçilince taslak oluşuyor; `/analizler/[id]` ekranında en fazla 6 fotoğraf ekleniyor ve siliniyor. **Yeni:** `/api/analyses/[id]/images` ve `/api/analyses/[id]/images/[imageId]`.
 - Fotoğraf tarayıcıda 2048 piksele küçültülüyor; sunucu imzayı denetleyip yeniden kodluyor, EXIF/GPS siliniyor.

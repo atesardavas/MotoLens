@@ -154,6 +154,19 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-30 | Sunucu görseli `sharp` ile yeniden kodlar. Saklanan iki dosya da WebP'dir: tam boy (kalite 85) ve 640 px önizleme (kalite 70) | `sharp` zaten Next.js ile kuruluydu; doğrudan bağımlılık yapıldı, yeni dosya inmedi. Yalnızca sunucudadır, tarayıcıya inmez. Metadata'yı kendiliğinden yazmaz |
 | K-31 | "Yalnızca taslakta değişir" kuralı veritabanında da korunur (`require_draft_analysis` tetikleyicisi) | Yazmada RLS ikinci katman değildir (K-01). Yükleme sürerken analiz başlatılırsa da kayıt eklenmez |
 
+## K-32 – K-37 — Analiz servisi kararları
+
+**Dayanak (23.12.2026, FAZ-07):** K-22. Tek tek onaylanmadı; hepsi geri alınabilir. Sağlayıcı (A-18) ve bütçe (A-02) kullanıcının kararını bekliyor.
+
+| No | Karar | Neden ve uygulama |
+|---|---|---|
+| K-32 | Başlatmanın bütün kontrolleri tek veritabanı işlemindedir (`start_analysis`). Fotoğraf silinirken önce "siliniyor" işareti (`deleting_at`) yazılır | İki istekten biri başlatır; reddedilen istek günlük hakkı harcamaz. İşaretli fotoğraf varken analiz başlamaz, analiz başladıysa dosyaya dokunulmaz. Dosya silinemezse işaret kalır; kullanıcı silmeyi tamamlayınca başlatabilir |
+| K-33 (A-19) | Kullanıcı başına günde 5, aynı anda 1; bütün uygulamada günde 20 analiz. Çağrı başına 60 sn, en fazla 2 deneme, 8.000 çıkış token'ı. Takılma süresi 5 dakika, `maxDuration` 180 sn. Ayrıca 15 dakikada 30 başlatma denemesi | Değerler `src/lib/server/ai/limits.ts` içindedir. Gün UTC'ye göre döner (Türkiye'de 03.00). **Günde 20, A-02 yanıtlanınca yeniden hesaplanır:** analiz başına $0,10 ile ayda $60 eder |
+| K-34 (A-14) | `photo_index` 0'dan başlar. Kategoriler: `visible_damage`, `wear`, `corrosion`, `leak`, `tire`, `missing_or_modified_part`, `other`. Motosiklet görünmüyorsa `motorcycle_visible: false`; sonuç yalnızca bulgusuz "yetersiz kanıt" olabilir | "Motosiklet yok" geçerli bir sonuçtur; hata sayılsaydı kullanıcı aynı fotoğraflarla yeniden ücret doğururdu |
+| K-35 (A-15) | "Ekspertiz değildir" metni AI'dan istenmez, uygulamada sabittir. Motor içi, fren/ABS, elektronik, şasi ve kilometre "değerlendirilemez" listesine sunucuda eklenir | AI bu sınırları atlayamaz |
+| K-36 | Sağlayıcıya fotoğraflar, tür, marka, model, yıl, km, motor türü ve kullanıcının notu gider. Fiyat, ilan bağlantısı ve kimlik gitmez. Yükleme ekranındaki bilgi buna göre düzeltildi | En az veri. Not, talimat değil veri olarak gönderilir (T-08) |
+| K-37 | Sahte sağlayıcı (`AI_PROVIDER=mock`) yalnızca yerel veritabanıyla çalışır; sonucunda "SAHTE SONUÇ (mock)" yazar. Sağlayıcı ayarlı değilse "Analizi başlat" kapalıdır | Sahte rapor yayına giremez |
+
 **K-17'ye ek:** Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
 
 **K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).

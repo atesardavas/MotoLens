@@ -2,14 +2,14 @@
 
 Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdür; kullanıcı onaylamadan uygulanmaz. 22.12.2026'dan beri geri alınabilir konularda öneri doğrudan uygulanır ve karar kaydına yazılır (K-22). Karar verilince madde `docs/KARAR_KAYITLARI.md` dosyasına taşınır ve burada "Kapandı → K-XX" yazılır.
 
-**Son güncelleme:** 22.12.2026 (FAZ-06)
+**Son güncelleme:** 23.12.2026 (FAZ-07)
 
 ## Kullanıcının veya hocanın yanıtlaması gerekenler
 
 | No | Soru | Kim yanıtlar? | En geç | Neden önemli? |
 |---|---|---|---|---|
 | A-01 | Teslim tarihi nedir? | Kullanıcı | – | **Kapandı → 5 Ocak 2027** (kullanıcı "5 Ocak" dedi) |
-| A-02 | Aylık AI bütçesi en fazla kaç TL/USD? | Kullanıcı | FAZ-07 öncesi | Günlük maliyet sınırı bu sayı olmadan belirlenemez |
+| A-02 | Aylık AI bütçesi en fazla kaç TL/USD? | Kullanıcı | **Bekliyor**; gerçek sağlayıcı bağlanmadan önce | Günlük maliyet sınırı bu sayı olmadan belirlenemez. Geçici sınır günde 20 analizdir (K-33) |
 | A-03 | Okulun "alan adı yönlendirilmiş" şartı için ücretsiz `*.vercel.app` adresi yeterli mi? | Hoca | FAZ-11 öncesi, tercihen hemen | Yetmezse alan adı satın almak gerekir. A-17 (e-posta) kararını da etkiler |
 
 ## Faz planı
@@ -38,14 +38,14 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 
 | No | Konu | Öneri | En geç |
 |---|---|---|---|
-| A-14 | AI şeması: `category` değerleri, `photo_index` başlangıcı (0 mı 1 mi) ve "fotoğraf motosiklet değil" durumu | `photo_index` 0'dan başlasın, ekranda +1 gösterilsin; "motosiklet değil" için ayrı alan. `category` listesi FAZ-07 prototipinde | FAZ-07 öncesi |
-| A-15 | "Ekspertiz değildir" metni AI yerine uygulamada sabit mi olsun? | Evet; AI bu metni atlayamaz veya değiştiremez | FAZ-07 öncesi |
-| A-16 | İzinli fotoğraflardan AI kalite test seti oluşturulsun mu? | Evet, küçük bir set; fotoğraflar repoya konmaz | FAZ-07 başı |
-| A-18 | AI sağlayıcısı, modeli, analiz başına maliyet, fotoğraf başına çözünürlük/token sınırı | FAZ-07 prototipinde ölçülecek | FAZ-07 başı |
+| A-14 | AI şeması: `category` değerleri, `photo_index` başlangıcı (0 mı 1 mi) ve "fotoğraf motosiklet değil" durumu | **Kapandı → K-34** | – |
+| A-15 | "Ekspertiz değildir" metni AI yerine uygulamada sabit mi olsun? | **Kapandı → K-35** (evet) | – |
+| A-16 | İzinli fotoğraflardan AI kalite test seti oluşturulsun mu? | Evet, küçük bir set; fotoğraflar repoya konmaz. **Kullanıcının fotoğraflarını bekliyor** | FAZ-07 kapanmadan |
+| A-18 | AI sağlayıcısı, modeli, analiz başına maliyet, fotoğraf başına çözünürlük/token sınırı | Claude Sonnet 5.6; karşılaştırma: `docs/AI_SAGLAYICI_KARSILASTIRMA.md`. **Kullanıcının kararını bekliyor** | FAZ-07 kapanmadan |
 
 ## Rate limit ve AI maliyeti için başlangıç değerleri (A-19)
 
-Hepsi **öneridir**. Ölçüme değil, küçük bir MVP için temkinli tahmine dayanır. En geç FAZ-07 öncesinde onaylanır; giriş ve şifre sıfırlama satırı FAZ-04 öncesinde.
+**Kapandı → K-17, K-28, K-33.** Değerler ölçüme değil, küçük bir MVP için temkinli tahmine dayanır. Uygulama toplamı A-02 ile yeniden hesaplanır.
 
 | İşlem | Önerilen başlangıç değeri |
 |---|---|

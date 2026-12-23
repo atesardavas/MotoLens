@@ -12,6 +12,7 @@
 | `20261222003748_rate_limits.sql` | İstek sınırı sayacı (K-09) |
 | `20261223084505_draft_only_photos.sql` | Fotoğraf kaydı yalnızca taslakta değişir (K-31) |
 | `20261223084533_one_draft_per_motorcycle.sql` | Bir motosikletin en fazla bir taslağı olur (K-27). Aynı motosikletin birden fazla taslağı varsa uygulanamaz ve hata verir; önce kontrol edilir |
+| `20261223150000_start_analysis.sql` | `start_analysis()`, `analysis_images.deleting_at`, `analyses.ai_duration_ms` (K-32). **Buluta uygulanmadı**; denetimden sonra uygulanır |
 
 Dosya adındaki sayı, buluttaki migration geçmişindeki sürüm numarasıyla aynı olmalıdır; değilse aynı dosya ikinci kez uygulanmaya çalışılır.
 
@@ -38,6 +39,7 @@ RLS (Row Level Security), her satır için "bu kişi bunu görebilir mi?" kural�
 | Analizde en fazla 6 fotoğraf, eşzamanlı istekte de | `sort_order` 0–5 ve analiz içinde benzersiz |
 | Fotoğraf kaydı yalnızca `draft` analizde eklenir, değişir, silinir; analizin kendisi silinirken engel olmaz | `require_draft_analysis` tetikleyicisi, hata kodu `55000` (K-31) |
 | Bir motosikletin en fazla bir `draft` analizi olur; başlatılmış analizler sayılmaz | Koşullu benzersiz indeks, hata kodu `23505` (K-27) |
+| Analiz yalnızca `draft`/`failed` iken, fotoğrafı varken, silinen fotoğrafı yokken ve günlük sınır içinde başlar; kullanıcının aynı anda bir analizi çalışır | `start_analysis()`; tek işlem, yalnızca sunucu çağırabilir (K-32) |
 | Dosya yolu `sahip/analiz/…` biçimindedir | Check kısıtı (`storage_path`, `preview_path`) |
 | Rapor yalnızca `completed`, hata kodu yalnızca `failed` kaydındadır | Check kısıtı |
 | Analizi olan motosiklet silinemez | `on delete restrict` (K-13) |

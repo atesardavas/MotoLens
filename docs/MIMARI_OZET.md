@@ -72,13 +72,15 @@ stateDiagram-v2
 | `completed` | Rapor hazır | Rapor |
 | `failed` | Olmadı; rapor yok | Anlaşılır neden ve "Tekrar dene" |
 
-**Kurallar (FAZ-07'de uygulanır):**
+**Kurallar (FAZ-07'de uygulandı):**
 1. **Çift başlatma engeli:** Durum tek bir koşullu güncellemeyle değişir: "durum hâlâ `draft` veya `failed` ise `pending` yap". İki istek aynı anda gelirse yalnızca biri başarılı olur; AI'a iki kez ödeme yapılmaz.
 2. **Takılan iş:** Durum sorgusu, geçmiş veya rapor sayfası okunurken sunucu kaydın `updated_at` zamanına bakar. Süresi geçen `pending` veya `processing` kaydı `failed` yapılır. Ayrı bir zamanlayıcı gerekmez.
-3. **Geç gelen sonuç:** AI işi sonucu yalnızca kayıt hâlâ aynı denemenin `processing` durumundaysa yazar. Süresi dolmuş veya silinmiş kaydı değiştirmez. Yöntem: işin başındaki `updated_at` değeri sonuç yazılırken karşılaştırılır (K-10); FAZ-07'de gerçek akışta doğrulanır.
+3. **Geç gelen sonuç:** AI işi sonucu yalnızca kayıt hâlâ aynı denemenin `processing` durumundaysa yazar. Süresi dolmuş veya silinmiş kaydı değiştirmez. Yöntem: işin başındaki `updated_at` değeri sonuç yazılırken karşılaştırılır (K-10; `tests/db/analysis.test.ts`).
 4. **Durum sorgusu:** Tarayıcı 2 saniyeden başlayıp en fazla 10 saniyeye çıkan aralıkla sorar; sayfa görünmezken durur.
 
-Süre değerleri açık karardır (A-19).
+5. **Fotoğraf silme ile başlatma sıraya girer** (K-32): silinmekte olan fotoğraf varken analiz başlamaz.
+
+Süre değerleri: K-33, `src/lib/server/ai/limits.ts`.
 
 ## 5. Fotoğrafın yolu
 

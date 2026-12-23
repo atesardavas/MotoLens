@@ -8,4 +8,4 @@ import "server-only";
 
 Bu satır olduğunda, modül yanlışlıkla tarayıcı koduna eklenirse `npm run build` hata verir. Böylece anahtar tarayıcıya ulaşmaz.
 
-Klasör FAZ-01'de hazırlandı. İlk modüller FAZ-03'te eklenecek.
+`ai/`: sağlayıcı arayüzü, prompt, çıktı şeması ve sınırlar. Sağlayıcıya özel kod yalnızca oradadır.
