@@ -19,8 +19,12 @@ if (!process.env.E2E_MAIL_URL) {
   process.env.E2E_MAIL_URL = local.mailUrl;
 }
 
+// MOCK sağlayıcı: ücretli servise bağlanmaz ve yalnızca yerel veritabanıyla açılır.
+process.env.AI_PROVIDER = "mock";
+
 export default defineConfig({
   testDir: "./tests/e2e",
+  globalSetup: "./tests/e2e/global-setup.ts",
   fullyParallel: true,
   forbidOnly: isCI,
   reporter: isCI ? [["list"], ["html", { open: "never" }]] : "list",

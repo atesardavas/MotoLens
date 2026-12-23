@@ -8,11 +8,12 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { unstable_rethrow, useRouter } from "next/navigation";
 import {
   useEffect,
   useRef,
   useState,
+  useTransition,
   type DragEvent,
   type ReactNode,
 } from "react";
@@ -20,7 +21,7 @@ import {
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";
-import type { FormState } from "@/lib/form-state";
+import type { FormAction, FormState } from "@/lib/form-state";
 import {
   getPhotoErrorMessage,
   isRetryable,
@@ -70,6 +71,8 @@ type Rejection = { name: string; reason: string };
 type PhotoUploaderProps = {
   analysisId: string;
   initialPhotos: AnalysisPhoto[];
+  /** Server action. Yoksa analiz servisi ayarlı değildir ve düğme kapalıdır. */
+  onStart?: FormAction;
 };
 
 function describe(upload: Upload): string {
@@ -90,6 +93,7 @@ function describe(upload: Upload): string {
 export function PhotoUploader({
   analysisId,
   initialPhotos,
+  onStart,
 }: PhotoUploaderProps) {
   const [added, setAdded] = useState<AnalysisPhoto[]>([]);
   const [removedIds, setRemovedIds] = useState<string[]>([]);
@@ -104,6 +108,8 @@ export function PhotoUploader({
   const localUrls = useRef(new Map<string, string>());
   const focused = useRef<HTMLElement>(null);
   const router = useRouter();
+  const [startError, setStartError] = useState<FormState["error"]>();
+  const [starting, startTransition] = useTransition();
   // Yalnızca geri veya ileri tuşuyla dönülünce doludur.
   const [restored] = useState(() => {
     const shown = lastShown.get(initialPhotos);
@@ -124,6 +130,16 @@ export function PhotoUploader({
   const failedCount = uploads.filter(
     ({ status }) => status === "failed",
   ).length;
+  const isUploading = uploads.length > failedCount;
+  const startNote = !onStart
+    ? "Analiz henüz kullanıma açık değil. Fotoğrafların bu taslakta durur."
+    : isUploading
+      ? "Yükleme bitince başlatabilirsin."
+      : photos.length === 0
+        ? "Önce en az bir fotoğraf ekle."
+        : failedCount > 0
+          ? "Yüklenemeyen fotoğraf analize girmez. Başlattıktan sonra fotoğraflar değiştirilemez."
+          : "Başlattıktan sonra fotoğraflar değiştirilemez.";
   const failedTakesPlace = failedCount > 0 && photos.length < PHOTO_MAX_COUNT;
 
   useEffect(() => {
@@ -287,6 +303,19 @@ export function PhotoUploader({
     return {};
   }
 
+  function start(action: FormAction) {
+    setStartError(undefined);
+    startTransition(async () => {
+      try {
+        // Başarıda sunucu bu sayfayı durum ekranıyla değiştirir.
+        setStartError((await action({}, new FormData())).error);
+      } catch (cause) {
+        unstable_rethrow(cause);
+        setStartError(getPhotoErrorMessage({ error: "network" }));
+      }
+    });
+  }
+
   function handleDrop(event: DragEvent) {
     event.preventDefault();
     setDragging(false);
@@ -317,10 +346,11 @@ export function PhotoUploader({
         title="Fotoğrafların nereye gidiyor?"
       >
         <p>
-          Diğer kullanıcılar göremez ve konum bilgisi silinir. Analiz için yurt
-          dışında olabilecek bir yapay zekâ servisine gönderilir. Plaka, yüz
-          veya adres görünmemesine dikkat et; yalnızca kendi çektiğin veya
-          izinli fotoğrafları ekle.
+          Diğer kullanıcılar göremez ve konum bilgisi silinir. Analizi
+          başlatınca motosiklet bilgilerin ve notunla birlikte yurt dışında
+          olabilecek bir yapay zekâ servisine gönderilir. Plaka, yüz veya adres
+          görünmemesine dikkat et; yalnızca kendi çektiğin veya izinli
+          fotoğrafları ekle.
         </p>
       </Alert>
 
@@ -432,14 +462,26 @@ export function PhotoUploader({
       </section>
 
       <div className="grid justify-items-start gap-2">
-        <Button disabled aria-describedby="baslatma-notu">
-          Analizi başlat
+        {startError ? (
+          <Alert
+            tone="danger"
+            live="alert"
+            icon={<TriangleAlert className="size-5" />}
+            title={startError.title}
+          >
+            <p>{startError.description}</p>
+          </Alert>
+        ) : null}
+        <Button
+          disabled={!onStart || isUploading || photos.length === 0}
+          pending={starting}
+          aria-describedby="baslatma-notu"
+          onClick={onStart ? () => start(onStart) : undefined}
+        >
+          {starting ? "Başlatılıyor…" : "Analizi başlat"}
         </Button>
-        {/* Başlatma FAZ-07'de bağlanır. */}
         <p id="baslatma-notu" className="text-muted-foreground text-sm">
-          {photos.length === 0
-            ? "Önce en az bir fotoğraf ekle."
-            : "Analiz başlatma henüz hazır değil. Fotoğrafların bu taslakta durur."}
+          {startNote}
         </p>
       </div>
     </div>
