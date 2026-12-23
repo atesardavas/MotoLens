@@ -1,6 +1,6 @@
 # FAZ-06 — Fotoğraf yükleme ve depolama
 
-**Durum:** Denetimde  
+**Durum:** Tamamlandı  
 **Ön koşul:** FAZ-03, FAZ-05  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -46,7 +46,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 ### (iii) Kullanıcı Deneyimi (UX)
 - [x] **Ana odak.** Yükleme öncesi format, boyut, adet ve gizlilik açıklaması gösterilsin; fotoğrafın AI servisine gönderileceği ve plaka/yüz/adres uyarısı yer alsın (K-05).
 - [x] Dosya başına ilerleme, iptal, hata ve yeniden deneme; bir dosyanın hatası diğerlerini durdurmasın.
-- [ ] Mobilde kamera ve galeri seçimi gerçek cihazda denensin. *(Gerçek telefon yok; yalnızca 360 px dokunmatik taklidiyle denendi.)*
+- [ ] Mobilde kamera ve galeri seçimi gerçek cihazda denensin. *(Yapılmadı; kullanıcı onayıyla 23.12.2026'da FAZ-11'e taşındı. Yalnızca 360 px dokunmatik taklidiyle denendi.)*
 
 ### (iv) Front-End Tasarım Kalitesi
 - [x] Fotoğraf ızgarası sabit en-boy oranlı, tutarlı boşluklu; seçili/hatalı/yükleniyor durumları aynı görsel dilde.
@@ -75,10 +75,10 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: Uygulama ve denetim düzeltmesi 22.12.2026; faz kapanmadı, ikinci denetim bekliyor
+- Tamamlanma tarihi: 23.12.2026 (uygulama ve denetim düzeltmesi 22.12.2026)
 - Dal: `faz-06`; denetim düzeltmesi `775a67f` – `22a99fd`
 - Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 184/184, veritabanı testleri 99/99, Playwright 129/129 (yerel Supabase; `22a99fd`); veritabanı tipleri şemayla aynı; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya.
-- Claude denetimi: İlk denetim (ayrı oturum, `65f0443`): `BLOKE`. İkinci denetim bekliyor. Bulgular ve düzeltmeler (her biri için önce başarısız olan test yazıldı):
+- Claude denetimi: İlk denetim (ayrı oturum, `65f0443`): `BLOKE`. İkinci denetim (ayrı oturum, `dbf0213`): `GEÇİŞE HAZIR`; aşağıdaki bulguların hepsi kapandı. İkinci denetimde Playwright ilk koşuda 128/129, ikinci koşuda 129/129 geçti; kalan test (`hesap.spec.ts`, 5 yanlış şifre) FAZ-06'dan önce vardı ve FAZ-10'a yazıldı. İlk denetimin bulguları ve düzeltmeleri (her biri için önce başarısız olan test yazıldı):
 
   | Öncelik | Bulgu | Düzeltme | Test |
   |---|---|---|---|
@@ -102,9 +102,10 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - CSP dış görsele kapalıydı. Yalnızca fotoğraf bucket'ının imzalı bağlantı yolu açıldı; Supabase'in tamamı değil (Güvenlik > Performans).
   - Dosya sunucuya ulaştıktan sonra "İptal et" kapanır; fotoğraf bitince silinebilir. Böylece iptal edildi sanılan fotoğraf kaydedilmez (Güvenlik > UX).
   - Yenileme yalnızca geri dönülünce yapılır, her yüklemeden sonra değil: `router.refresh()` ağ hatası alırsa Next.js sayfayı baştan açar ve süren yüklemeler kaybolurdu (UX).
-- Migration: `20261222141500_draft_only_photos.sql` ve `20261222223000_one_draft_per_motorcycle.sql` yerelde uygulandı. **Buluttaki Supabase'e uygulanmadı;** denetimden sonra uygulanmalı ve dosya adındaki sayı buluttaki sürümle eşitlenmelidir (`docs/VERITABANI.md`).
+- Migration: `20261223084505_draft_only_photos.sql` ve `20261223084533_one_draft_per_motorcycle.sql` 23.12.2026'da buluttaki Supabase'e uygulandı. Öncesinde bulutta çift taslak olmadığı görüldü; dosya adları buluttaki sürümlerle aynıdır. Fotoğraf yükleme bulutta denenmedi (yayında giriş FAZ-11'e kadar çalışmaz).
 - Açık riskler:
-  - Gerçek telefonda kamera/galeri denemesi eksik. Telafi: yayın çalışınca (FAZ-11) veya aynı ağdaki telefondan yerelde denenir.
+  - Gerçek telefonda kamera/galeri denemesi eksik. Telafi: FAZ-11'de HTTPS'li yayında denenir. Yereldeki `http://<yerel IP>` adresinden denenemez; tarayıcı orada yüklemenin kullandığı `crypto.randomUUID` işlevini sunmaz.
+  - 6 dosya daha yüklenirken kısa süre "6 fotoğraf sınırına ulaştın" ve "Yer açmak için bir fotoğrafı sil" yazar; yükleme bitince doğrudur.
   - "Analizi başlat" FAZ-07'ye kadar kapalıdır ve nedeni yazar.
   - Taslağı olan motosiklet silinemez (K-13); taslak silme FAZ-09'dadır. Kullanıcı o zamana kadar taslağı kaldıramaz.
   - Sunucu dosya yazımı ile kayıt arasında durursa sahipsiz dosya kalabilir; FAZ-09 görevine yazıldı.

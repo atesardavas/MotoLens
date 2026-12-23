@@ -16,6 +16,7 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
   - [ ] Özel e-posta servisi (SMTP), sonra iki e-posta şablonu
   - [ ] Vercel'de `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`
   - [ ] Yayında kayıt, doğrulama, giriş ve şifre sıfırlama denemesi
+- [ ] **FAZ-06'dan taşındı (kullanıcı kararı, 23.12.2026):** Gerçek telefonda kamera ve galeriden fotoğraf seçip yüklemeyi dene. HTTPS'li yayın gerekir; yerel IP adresinde çalışmaz.
 - [ ] Domain, HTTPS, hata izleme ve temel log yaklaşımını belirle.
 - [ ] PWA manifest ve uygun ikonları ekle; servis worker önbelleğini dikkatli tasarla.
 - [ ] Kullanıcıya özel raporları ve API yanıtlarını herkese açık cache etme.

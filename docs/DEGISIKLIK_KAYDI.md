@@ -3,11 +3,16 @@
 ## 1.9 — 22.12.2026 · FAZ-06: fotoğraf yükleme ve depolama
 - Yeni analizde motosiklet seçilince taslak oluşuyor; `/analizler/[id]` ekranında en fazla 6 fotoğraf ekleniyor ve siliniyor. **Yeni:** `/api/analyses/[id]/images` ve `/api/analyses/[id]/images/[imageId]`.
 - Fotoğraf tarayıcıda 2048 piksele küçültülüyor; sunucu imzayı denetleyip yeniden kodluyor, EXIF/GPS siliniyor.
-- Yeni migration: fotoğraf kaydı yalnızca taslakta değişir. Buluttaki Supabase'e henüz uygulanmadı.
+- Yeni migration: fotoğraf kaydı yalnızca taslakta değişir.
 - `sharp` doğrudan bağımlılık oldu. CSP yalnızca fotoğraf bucket'ının imzalı bağlantılarına açıldı.
 - A-13, A-26 ve A-19'un fotoğraf satırı kapandı (K-27 – K-31). `PrototypeForm` silindi.
 - Testte bulunup düzeltildi: yavaş ağda sayfa hazır olmadan seçilen fotoğraf kayboluyordu.
-- Denetim düzeltmeleri (`BLOKE`, `65f0443`): geri ve ileri tuşundan sonra fotoğraf listesi sunucuyla aynı; bozuk dosya yer kaplarken doğru mesaj; kaybolan düğmedeki focus başlığa geçiyor; aynı yükleme kimliği aynı anda gelince aynı fotoğraf dönüyor; bir motosiklete aynı anda tek taslak açılıyor (yeni migration, buluta uygulanmadı). FAZ-07 ve FAZ-10'a birer görev eklendi.
+- Denetim düzeltmeleri (`BLOKE`, `65f0443`): geri ve ileri tuşundan sonra fotoğraf listesi sunucuyla aynı; bozuk dosya yer kaplarken doğru mesaj; kaybolan düğmedeki focus başlığa geçiyor; aynı yükleme kimliği aynı anda gelince aynı fotoğraf dönüyor; bir motosiklete aynı anda tek taslak açılıyor (yeni migration). FAZ-07 ve FAZ-10'a birer görev eklendi.
+
+### FAZ-06 kapanışı (23.12.2026)
+- Ayrı oturumdaki ikinci denetim `dbf0213` commit'i için `GEÇİŞE HAZIR` kararı verdi.
+- İki migration buluttaki Supabase'e uygulandı; dosya adları buluttaki sürümlerle eşitlendi.
+- Gerçek telefonda kamera ve galeri denemesi kullanıcı onayıyla FAZ-11'e taşındı.
 
 ## 1.8 — 22.12.2026 · FAZ-05: motosiklet kayıt yönetimi
 - Motosiklet ve scooter kaydı ekleme, listeleme, görüntüleme, düzenleme ve silme gerçek veriyle çalışıyor (`/motosikletler`). Menüye "Motosikletler" eklendi.
