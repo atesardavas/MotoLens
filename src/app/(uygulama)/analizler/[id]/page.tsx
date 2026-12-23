@@ -1,16 +1,24 @@
-import { CloudOff } from "lucide-react";
+import { CloudOff, Info } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { PhotoTips } from "@/components/analysis/photo-tips";
 import { PhotoUploader } from "@/components/analysis/photo-uploader";
 import { ReportScreen } from "@/components/analysis/report-screen";
+import { StatusPoller } from "@/components/analysis/status-poller";
 import { StatusScreen } from "@/components/analysis/status-screen";
 import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
 import { RetryLink } from "@/components/layout/retry-link";
+import { ActionForm } from "@/components/ui/action-form";
+import { Alert } from "@/components/ui/alert";
+import { getAnalysisErrorText } from "@/lib/analysis";
 import { getMotorcycleName } from "@/lib/motorcycle";
-import { getAnalysis } from "@/lib/server/analysis-service";
+import { getAnalysisProvider } from "@/lib/server/ai/provider";
+import {
+  getAnalysis,
+  type AnalysisDetail,
+} from "@/lib/server/analysis-service";
 import { requireUser } from "@/lib/server/session";
 import {
   mockAnalyses,
@@ -22,7 +30,16 @@ import {
 import { PrototypeBar } from "@/mocks/prototype-bar";
 import { parseScreenState } from "@/mocks/screen-state";
 
+import { startAnalysisAction } from "../actions";
+
 export const metadata: Metadata = { title: "Analiz" };
+
+/**
+ * Bu sayfanın server action'ı ve after() ile süren AI işi için üst süre (saniye).
+ * İki AI denemesinden uzun, takılma süresinden (STALE_SECONDS) kısa olmalıdır;
+ * tests/unit/analysis-limits.test.ts denetler. Next.js sabit bir sayı ister.
+ */
+export const maxDuration = 180;
 
 const REPORT_STATES = [
   "dolu",
@@ -53,7 +70,7 @@ export default async function AnalysisPage({
   const user = await requireUser(`/analizler/${encodeURIComponent(id)}`);
   const { durum } = await searchParams;
   const analysis = mockAnalyses.find((item) => item.id === id);
-  if (!analysis) return <DraftPage ownerId={user.id} id={id} />;
+  if (!analysis) return <SavedAnalysisPage ownerId={user.id} id={id} />;
 
   const path = `/analizler/${analysis.id}`;
 
@@ -103,25 +120,31 @@ export default async function AnalysisPage({
   );
 }
 
-/** Gerçek kayıt. Taslak dışındaki durumların gerçek ekranı FAZ-07 ve FAZ-08'dedir. */
-async function DraftPage({ ownerId, id }: { ownerId: string; id: string }) {
+/** Gerçek kayıt: taslak veya analizin durumu. Raporun kendisi FAZ-08'dedir. */
+async function SavedAnalysisPage({
+  ownerId,
+  id,
+}: {
+  ownerId: string;
+  id: string;
+}) {
   const { data, error } = await getAnalysis(ownerId, id);
   // Olmayan ve başkasına ait kayıt aynı 404'ü verir.
   if (error === "not_found" || error === "forbidden") notFound();
   if (error) {
     return (
       <>
-        <PageHeader title="Fotoğraf ekle" />
+        <PageHeader title="Analiz" />
         <MessagePanel
           icon={CloudOff}
-          title="Taslağın yüklenemedi"
+          title="Analizin yüklenemedi"
           description="Bağlantı kesilmiş olabilir. Fotoğrafların silinmedi; sayfayı yeniden dene."
           action={<RetryLink href={`/analizler/${encodeURIComponent(id)}`} />}
         />
       </>
     );
   }
-  if (data.status !== "draft") notFound();
+  if (data.status !== "draft") return <StartedAnalysis analysis={data} />;
 
   return (
     <>
@@ -136,12 +159,59 @@ async function DraftPage({ ownerId, id }: { ownerId: string; id: string }) {
       />
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-8">
-          <PhotoUploader analysisId={data.id} initialPhotos={data.photos} />
+          <PhotoUploader
+            analysisId={data.id}
+            initialPhotos={data.photos}
+            // Sağlayıcı ayarlı değilse düğme kapalıdır ve nedeni yazılır.
+            onStart={
+              getAnalysisProvider()
+                ? startAnalysisAction.bind(null, data.id)
+                : undefined
+            }
+          />
         </div>
         <div className="md:col-span-4">
           <PhotoTips />
         </div>
       </div>
+    </>
+  );
+}
+
+function StartedAnalysis({ analysis }: { analysis: AnalysisDetail }) {
+  const { id, status, errorCode, motorcycle } = analysis;
+  if (status === "draft") return null;
+  return (
+    <>
+      <StatusScreen
+        motorcycleName={getMotorcycleName(motorcycle)}
+        status={status}
+        errorText={getAnalysisErrorText(errorCode)}
+        action={
+          status === "failed" ? (
+            <ActionForm
+              action={startAnalysisAction.bind(null, id)}
+              label="Analizi yeniden başlat"
+              submitLabel="Tekrar dene"
+              pendingLabel="Başlatılıyor…"
+            >
+              {null}
+            </ActionForm>
+          ) : status === "completed" ? (
+            <Alert
+              icon={<Info className="size-5" />}
+              title="Rapor ekranı henüz hazır değil"
+            >
+              <p>
+                Sonucun kaydedildi; rapor sayfası açılınca burada görünecek.
+              </p>
+            </Alert>
+          ) : undefined
+        }
+      />
+      {status === "pending" || status === "processing" ? (
+        <StatusPoller analysisId={id} status={status} />
+      ) : null}
     </>
   );
 }
