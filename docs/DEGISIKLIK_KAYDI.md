@@ -10,7 +10,7 @@
 - Denetim düzeltmeleri (`BLOKE`, `65f0443`): geri ve ileri tuşundan sonra fotoğraf listesi sunucuyla aynı; bozuk dosya yer kaplarken doğru mesaj; kaybolan düğmedeki focus başlığa geçiyor; aynı yükleme kimliği aynı anda gelince aynı fotoğraf dönüyor; bir motosiklete aynı anda tek taslak açılıyor (yeni migration). FAZ-07 ve FAZ-10'a birer görev eklendi.
 
 ### FAZ-06 kapanışı (23.12.2026)
-- Ayrı oturumdaki ikinci denetim `dbf0213` commit'i için `GEÇİŞE HAZIR` kararı verdi.
+- Ayrı oturumdaki ikinci denetim `dbf0213` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-06, PR 8 ile `main`'e birleştirilir (https://github.com/atesardavas/MotoLens/pull/8).
 - İki migration buluttaki Supabase'e uygulandı; dosya adları buluttaki sürümlerle eşitlendi.
 - Gerçek telefonda kamera ve galeri denemesi kullanıcı onayıyla FAZ-11'e taşındı.
 

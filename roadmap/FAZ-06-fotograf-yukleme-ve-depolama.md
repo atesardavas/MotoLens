@@ -76,6 +76,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 ## Faz sonu notu
 
 - Tamamlanma tarihi: 23.12.2026 (uygulama ve denetim düzeltmesi 22.12.2026)
+- PR: https://github.com/atesardavas/MotoLens/pull/8
 - Dal: `faz-06`; denetim düzeltmesi `775a67f` – `22a99fd`
 - Test sonucu: `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 184/184, veritabanı testleri 99/99, Playwright 129/129 (yerel Supabase; `22a99fd`); veritabanı tipleri şemayla aynı; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya.
 - Claude denetimi: İlk denetim (ayrı oturum, `65f0443`): `BLOKE`. İkinci denetim (ayrı oturum, `dbf0213`): `GEÇİŞE HAZIR`; aşağıdaki bulguların hepsi kapandı. İkinci denetimde Playwright ilk koşuda 128/129, ikinci koşuda 129/129 geçti; kalan test (`hesap.spec.ts`, 5 yanlış şifre) FAZ-06'dan önce vardı ve FAZ-10'a yazıldı. İlk denetimin bulguları ve düzeltmeleri (her biri için önce başarısız olan test yazıldı):
