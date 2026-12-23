@@ -20,7 +20,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 04 | Tamamlandı | 22.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `975070c`) | Kayıt, giriş, şifre sıfırlama, profil, oturum koruması · PR 6: https://github.com/atesardavas/MotoLens/pull/6 |
 | 05 | Tamamlandı | 22.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `6038ec5`) | Motosiklet kaydı: ekle, listele, gör, düzenle, sil · PR 7: https://github.com/atesardavas/MotoLens/pull/7 |
 | 06 | Tamamlandı | 23.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `dbf0213`) | Fotoğraf yükleme, silme ve taslak akışı · PR 8: https://github.com/atesardavas/MotoLens/pull/8 |
-| 07 | Devam ediyor | 23.12.2026: sahte sağlayıcıyla çalışan bölüm | – | Gerçek sağlayıcı A-02, A-16, A-18 ve API anahtarını bekliyor |
+| 07 | Devam ediyor | 23.12.2026: sahte sağlayıcıyla çalışan bölüm | – | Gemini kodu yazıldı (K-39); gerçek deneme anahtarı ve fotoğrafları (A-16) bekliyor |
 | 08–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
@@ -91,7 +91,7 @@ Ayrıntı: `roadmap/FAZ-06-fotograf-yukleme-ve-depolama.md`; kararlar K-27 – K
 
 ## FAZ-07'de şimdiye kadar ne yapıldı?
 
-- "Analizi başlat", bekleme ekranı ve "Tekrar dene" yerelde **sahte (mock) sağlayıcıyla** çalışıyor. Gerçek AI henüz bağlı değil; yayında düğme kapalıdır.
+- "Analizi başlat", bekleme ekranı ve "Tekrar dene" yerelde **sahte (mock) sağlayıcıyla** çalışıyor. Gemini bağlantı kodu yazıldı ama gerçek istekle denenmedi; anahtar girilene kadar yayında düğme kapalıdır.
 - AI çıktısı doğrulanmadan rapor olmuyor. Çift başlatma, günlük sınır, zaman aşımı, takılan iş ve silme ile başlatma çakışması testli.
 - Yeni migration yalnızca yerelde. Buluta, denetim ve onaydan sonra, kod `main`'e birleşmeden önce uygulanmalıdır.
 
@@ -99,7 +99,7 @@ Ayrıntı: `roadmap/FAZ-07-yapay-zeka-analiz-servisi.md`, `docs/AI_SAGLAYICI_KAR
 
 ## Yanıt bekleyenler
 
-**FAZ-07 için gerekli:** aylık AI bütçesi (A-02), sağlayıcı ve model (A-18), API anahtarı, izinli deneme fotoğrafları (A-16).
+**FAZ-07 için gerekli:** ücretsiz Gemini API anahtarı (K-39) ve izinli deneme fotoğrafları (A-16).
 
 **ERTELENDİ, UNUTMA (kullanıcı kararı, 22.12.2026):** Supabase panel ayarları, e-posta şablonları ve Vercel değişkenleri. En geç FAZ-11 başında kullanıcıya hatırlatılır; görev listesi `roadmap/FAZ-11-yayinlama-ve-pwa.md` içindedir. O zamana kadar yayında giriş ve kayıt çalışmaz; yerelde çalışır.
 

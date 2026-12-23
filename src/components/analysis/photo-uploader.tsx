@@ -347,10 +347,10 @@ export function PhotoUploader({
       >
         <p>
           Diğer kullanıcılar göremez ve konum bilgisi silinir. Analizi
-          başlatınca motosiklet bilgilerin ve notunla birlikte yurt dışında
-          olabilecek bir yapay zekâ servisine gönderilir. Plaka, yüz veya adres
-          görünmemesine dikkat et; yalnızca kendi çektiğin veya izinli
-          fotoğrafları ekle.
+          başlatınca motosikletin bilgileriyle (notun hariç) Google’ın yurt
+          dışındaki yapay zekâ servisine gönderilir; Google çalışanları
+          inceleyebilir. Plaka, yüz veya adres görünen fotoğraf ekleme; yalnızca
+          kendi çektiğin veya izinli fotoğrafları kullan.
         </p>
       </Alert>
 

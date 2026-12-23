@@ -1,6 +1,6 @@
 # AI Sağlayıcı Karşılaştırması (A-18)
 
-**Durum:** Açık karar. Kullanıcı onaylamadan sağlayıcı bağlanmaz ve ücretli çağrı yapılmaz.
+**Durum:** Kapandı → K-39: Google Gemini, ücretsiz katman. Aşağıdaki öneri ödev kapsamından (K-38) öncedir.
 **Tarih:** 23.12.2026
 
 Token, AI'ın metin ve görseli böldüğü küçük parçadır; ücret token sayısına göre alınır.

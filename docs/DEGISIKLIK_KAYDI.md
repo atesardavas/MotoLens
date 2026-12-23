@@ -1,7 +1,7 @@
 # Değişiklik Kaydı
 
 ## 1.10 — 23.12.2026 · FAZ-07: yapay zekâ analiz servisi (sürüyor)
-- "Analizi başlat", bekleme ekranı, durum sorgusu ve "Tekrar dene" çalışıyor. **Şu an yalnızca sahte (mock) sağlayıcıyla ve yerelde**; gerçek sağlayıcı A-02 ve A-18 kararlarını bekliyor. **Yeni:** `docs/AI_SAGLAYICI_KARSILASTIRMA.md`, `/api/analyses/[id]/status`.
+- "Analizi başlat", bekleme ekranı, durum sorgusu ve "Tekrar dene" çalışıyor. **Şu an yalnızca sahte (mock) sağlayıcıyla ve yerelde**; Google Gemini ücretsiz katman bağlantısı yazıldı (K-39) ama gerçek istekle denenmedi. **Yeni:** `docs/AI_SAGLAYICI_KARSILASTIRMA.md`, `/api/analyses/[id]/status`.
 - AI çıktısı şeması, prompt, zaman aşımı, sınırlı yeniden deneme, günlük sınır ve ücret kaydı eklendi.
 - Yeni migration (yalnızca yerelde): başlatma tek işlemde; silinmekte olan fotoğraf varken analiz başlamaz.
 - Yükleme ekranındaki gizlilik bilgisine motosiklet bilgileri ve not eklendi.

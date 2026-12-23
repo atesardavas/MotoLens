@@ -15,8 +15,11 @@ export const STALE_SECONDS = 5 * 60;
 
 /** "Tekrar dene" dahil, kullanıcı başına */
 export const DAILY_ANALYSES_PER_USER = 5;
-/** Bütün uygulama. A-02 (bütçe) yanıtlanınca yeniden hesaplanır. */
-export const DAILY_ANALYSES_TOTAL = 20;
+/**
+ * Bütün uygulama. Ücretsiz katmanın günde yaklaşık 20 istek verdiği bildiriliyor;
+ * bir analiz en fazla 2 istek yapar (K-39).
+ */
+export const DAILY_ANALYSES_TOTAL = 10;
 
 /** İstek başına maliyet sınırı: fotoğraf adedi PHOTO_MAX_COUNT ile ayrıca sınırlıdır. */
 export const AI_MAX_OUTPUT_TOKENS = 8_000;

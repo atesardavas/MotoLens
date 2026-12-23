@@ -9,7 +9,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 | No | Soru | Kim yanıtlar? | En geç | Neden önemli? |
 |---|---|---|---|---|
 | A-01 | Teslim tarihi nedir? | Kullanıcı | – | **Kapandı → 5 Ocak 2027** (kullanıcı "5 Ocak" dedi) |
-| A-02 | Aylık AI bütçesi en fazla kaç TL/USD? | Kullanıcı | **Bekliyor**; gerçek sağlayıcı bağlanmadan önce | Günlük maliyet sınırı bu sayı olmadan belirlenemez. Geçici sınır günde 20 analizdir (K-33) |
+| A-02 | Aylık AI bütçesi en fazla kaç TL/USD? | Kullanıcı | – | **Kapandı → K-39** (0; ücretsiz katman) |
 | A-03 | Okulun "alan adı yönlendirilmiş" şartı için ücretsiz `*.vercel.app` adresi yeterli mi? | Hoca | FAZ-11 öncesi, tercihen hemen | Yetmezse alan adı satın almak gerekir. A-17 (e-posta) kararını da etkiler |
 
 ## Faz planı
@@ -41,7 +41,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 | A-14 | AI şeması: `category` değerleri, `photo_index` başlangıcı (0 mı 1 mi) ve "fotoğraf motosiklet değil" durumu | **Kapandı → K-34** | – |
 | A-15 | "Ekspertiz değildir" metni AI yerine uygulamada sabit mi olsun? | **Kapandı → K-35** (evet) | – |
 | A-16 | İzinli fotoğraflardan AI kalite test seti oluşturulsun mu? | Evet, küçük bir set; fotoğraflar repoya konmaz. **Kullanıcının fotoğraflarını bekliyor** | FAZ-07 kapanmadan |
-| A-18 | AI sağlayıcısı, modeli, analiz başına maliyet, fotoğraf başına çözünürlük/token sınırı | Claude Sonnet 5.6; karşılaştırma: `docs/AI_SAGLAYICI_KARSILASTIRMA.md`. **Kullanıcının kararını bekliyor** | FAZ-07 kapanmadan |
+| A-18 | AI sağlayıcısı ve modeli | **Kapandı → K-39** (Google Gemini, ücretsiz katman) | – |
 
 ## Rate limit ve AI maliyeti için başlangıç değerleri (A-19)
 

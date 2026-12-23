@@ -17,6 +17,7 @@ export type AnalysisStatus = "pending" | "processing" | "completed" | "failed";
 export type AnalysisErrorCode =
   | "timeout"
   | "provider_error"
+  | "provider_busy"
   | "refused"
   | "invalid_output"
   | "photo_missing"
@@ -29,6 +30,8 @@ const DEFAULT_ERROR = `Beklenmeyen bir sorun oluştu. ${RETRY}`;
 const analysisErrorTexts: Record<AnalysisErrorCode, string> = {
   timeout: `İnceleme servisi zamanında yanıt vermedi. ${RETRY}`,
   provider_error: `İnceleme servisine ulaşılamadı. ${RETRY}`,
+  provider_busy:
+    "İnceleme servisinin ücretsiz kullanım sınırı dolmuş olabilir. Fotoğrafların duruyor; daha sonra yeniden dene.",
   refused:
     "İnceleme servisi bu fotoğrafları incelemeyi kabul etmedi. Başka fotoğraflarla yeni bir analiz başlatabilirsin.",
   invalid_output: `İnceleme servisinden geçerli bir sonuç gelmedi. ${RETRY}`,

@@ -42,7 +42,6 @@ export function buildVehicleText({ vehicle, photos }: AnalysisInput): string {
     yil_beyani: vehicle.modelYear,
     km_beyani: vehicle.mileageKm,
     motor: engineTypeLabels[vehicle.engineType],
-    not: vehicle.notes,
   }).replaceAll("<", "\\u003c");
   return `<alici_bilgileri>${data}</alici_bilgileri>\nFotoğraf sayısı: ${photos.length}. Sıraları 0 ile ${photos.length - 1} arasındadır.`;
 }

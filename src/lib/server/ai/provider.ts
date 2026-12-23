@@ -2,12 +2,13 @@ import "server-only";
 
 import type { EngineType, VehicleType } from "@/lib/motorcycle";
 
+import { createGeminiProvider } from "./gemini-provider";
 import { createMockProvider } from "./mock-provider";
 
 export type AnalysisInput = {
   /** Sırası rapordaki photo_index değeridir. */
   photos: { data: Buffer; mimeType: string }[];
-  /** Kullanıcının beyanı: talimat değil, veridir (T-08). */
+  /** Kullanıcının beyanı: talimat değil, veridir (T-08). Notu gönderilmez (K-39). */
   vehicle: {
     vehicleType: VehicleType;
     make: string;
@@ -15,7 +16,6 @@ export type AnalysisInput = {
     modelYear: number;
     mileageKm: number | null;
     engineType: EngineType;
-    notes: string | null;
   };
 };
 
@@ -31,7 +31,8 @@ export type ProviderResponse = {
   usage: AnalysisUsage;
 };
 
-export type ProviderErrorCode = "timeout" | "provider_error" | "refused";
+export type ProviderErrorCode =
+  "timeout" | "provider_error" | "provider_busy" | "refused";
 
 /** Sağlayıcının kendi mesajı taşınmaz; yalnızca kontrollü kod. */
 export class ProviderError extends Error {
@@ -66,11 +67,19 @@ function isLocalDatabase(): boolean {
   );
 }
 
+const DEFAULT_MODEL = "gemini-3.8-flash";
+
 /**
- * null: sağlayıcı ayarlı değil; analiz başlatılamaz. Gerçek sağlayıcı A-18 kararını
- * bekliyor. MOCK yalnızca yerel veritabanıyla çalışır; yayında açılamaz.
+ * null: sağlayıcı veya anahtarı ayarlı değil; analiz başlatılamaz. MOCK yalnızca yerel veritabanıyla çalışır; yayında açılamaz.
  */
 export function getAnalysisProvider(): AIAnalysisProvider | null {
+  const apiKey = process.env.AI_API_KEY?.trim();
+  if (process.env.AI_PROVIDER === "gemini" && apiKey) {
+    return createGeminiProvider(
+      apiKey,
+      process.env.AI_MODEL?.trim() || DEFAULT_MODEL,
+    );
+  }
   if (
     process.env.AI_PROVIDER === "mock" &&
     !process.env.VERCEL &&

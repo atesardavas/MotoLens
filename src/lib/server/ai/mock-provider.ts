@@ -31,14 +31,14 @@ const report: ReportOutput = {
 
 /**
  * MOCK — hiçbir servise bağlanmaz, ücret doğurmaz ve fotoğrafa bakmaz. Motosikletin
- * notundaki işaret davranışı seçer: [mock:hata], [mock:bozuk], [mock:yavas].
+ * model adındaki işaret davranışı seçer: [mock:hata], [mock:bozuk], [mock:yavas].
  */
 export function createMockProvider(): AIAnalysisProvider {
   return {
     name: "mock",
     model: "mock",
     async analyze({ vehicle }, { signal }) {
-      const mode = /\[mock:(\w+)\]/.exec(vehicle.notes ?? "")?.[1];
+      const mode = /\[mock:(\w+)\]/.exec(vehicle.model)?.[1];
       await wait(mode === "yavas" ? 4_000 : 200, undefined, { signal });
       if (mode === "hata") throw new ProviderError("provider_error", false);
       if (mode === "bozuk") return { text: '{"summary": "yarım', usage: USAGE };

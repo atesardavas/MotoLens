@@ -154,9 +154,9 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-30 | Sunucu görseli `sharp` ile yeniden kodlar. Saklanan iki dosya da WebP'dir: tam boy (kalite 85) ve 640 px önizleme (kalite 70) | `sharp` zaten Next.js ile kuruluydu; doğrudan bağımlılık yapıldı, yeni dosya inmedi. Yalnızca sunucudadır, tarayıcıya inmez. Metadata'yı kendiliğinden yazmaz |
 | K-31 | "Yalnızca taslakta değişir" kuralı veritabanında da korunur (`require_draft_analysis` tetikleyicisi) | Yazmada RLS ikinci katman değildir (K-01). Yükleme sürerken analiz başlatılırsa da kayıt eklenmez |
 
-## K-32 – K-38 — Analiz servisi kararları
+## K-32 – K-39 — Analiz servisi kararları
 
-**Dayanak (23.12.2026, FAZ-07):** K-22. Tek tek onaylanmadı; hepsi geri alınabilir. Sağlayıcı (A-18) ve bütçe (A-02) kullanıcının kararını bekliyor.
+**Dayanak (23.12.2026, FAZ-07):** K-22. Tek tek onaylanmadı; hepsi geri alınabilir. Sağlayıcı ve bütçeyi kullanıcı seçti (K-39).
 
 | No | Karar | Neden ve uygulama |
 |---|---|---|
@@ -167,6 +167,7 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-36 | Sağlayıcıya fotoğraflar, tür, marka, model, yıl, km, motor türü ve kullanıcının notu gider. Fiyat, ilan bağlantısı ve kimlik gitmez. Yükleme ekranındaki bilgi buna göre düzeltildi | En az veri. Not, talimat değil veri olarak gönderilir (T-08) |
 | K-37 | Sahte sağlayıcı (`AI_PROVIDER=mock`) yalnızca yerel veritabanıyla çalışır; sonucunda "SAHTE SONUÇ (mock)" yazar. Sağlayıcı ayarlı değilse "Analizi başlat" kapalıdır | Sahte rapor yayına giremez |
 | K-38 | Kapsam ödev teslimine göre daraltıldı: `docs/ODEV_PLANI.md`. FAZ-12, özel e-posta servisi, service worker ve KVKK uzman görüşü ödevden sonraya kaldı | Kullanıcı 23.12.2026'da uygulamayı yayımlamayacağını, yalnızca hocaya göstereceğini söyledi. Hangi işin erteleneceği Claude'un seçimidir. Gerçek kullanıcı kabul edilmez (K-05 sürer) |
+| K-39 (A-02, A-18) | Sağlayıcı: Google Gemini, ücretsiz katman, `gemini-3.8-flash` (`AI_MODEL` ile değişir). Bütçe 0; projede faturalandırma açılmaz | Kullanıcı 23.12.2026'da "gemini ücretsiz bağla" dedi. Ücretsiz katmanda gönderilenleri Google çalışanları inceleyebilir: motosiklet notu gönderilmez (K-36 değişti), ekranda yazar, yalnızca kendi fotoğrafları kullanılır. Başkalarına açılırsa ücretli katman gerekir. Günlük uygulama sınırı 20 yerine 10 (K-33 değişti): forumda günde yaklaşık 20 istek yazıyor, bir analiz en fazla 2 istek yapar. Resmi paket kurulmadı; tek HTTPS isteği yetti |
 
 **K-17'ye ek:** Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
 

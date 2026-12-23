@@ -19,10 +19,10 @@ const startButton = (page: Page) =>
 const heading = (page: Page, name: string) =>
   page.getByRole("heading", { level: 1, name });
 
-/** Notu sahte sağlayıcının davranışını seçen, tek fotoğraflı taslak */
-async function openDraft(page: Page, account: Account, notes = "") {
+/** Model adı sahte sağlayıcının davranışını seçen, tek fotoğraflı taslak */
+async function openDraft(page: Page, account: Account, mode = "") {
   const [motorcycleId] = await addMotorcycles(account, [
-    { ...sampleMotorcycle, notes: notes || null },
+    { ...sampleMotorcycle, model: `N250 ${mode}`.trim() },
   ]);
   const { data } = await admin
     .from("analyses")

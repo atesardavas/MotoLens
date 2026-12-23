@@ -159,7 +159,7 @@ async function loadInput(
     admin
       .from("motorcycles")
       .select(
-        "vehicleType:vehicle_type, make, model, modelYear:model_year, mileageKm:mileage_km, engineType:engine_type, notes",
+        "vehicleType:vehicle_type, make, model, modelYear:model_year, mileageKm:mileage_km, engineType:engine_type",
       )
       .eq("id", motorcycleId)
       .eq("owner_id", ownerId)

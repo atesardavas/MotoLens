@@ -9,14 +9,14 @@ Bu fazın amacı: yapay zekâ analiz servisi adımını kontrollü ve test edile
 
 ## Yapılacaklar
 - [ ] Görsel AI sağlayıcılarını kalite, fiyat, veri işleme ve Türkçe çıktı bakımından karşılaştır. — **fiyat ve veri işleme yazıldı; kalite ve Türkçe çıktı KANIT YOK**
-- [ ] Seçilen sağlayıcıyı `AIAnalysisProvider` arayüzü arkasında uygula. — **arayüz hazır; sağlayıcı seçilmedi (A-18)**
+- [ ] Seçilen sağlayıcıyı `AIAnalysisProvider` arayüzü arkasında uygula. — **Gemini kodu yazıldı (K-39); gerçek istekle denenmedi**
 - [ ] API key yalnızca sunucu ortam değişkeninde bulunmalı. — **henüz anahtar yok**
 - [x] Analiz oluşturma endpointinde oturum, sahiplik, dosya ve rate limit kontrolü yap.
 - [ ] Prompt: yalnızca görünür bulgular; mekanik kesin hüküm yok; belirsizlik açık. — **yazıldı; gerçek AI üzerindeki etkisi KANIT YOK**
 - [x] AI JSON çıktısını `AI_ANALIZ_CIKTISI.md` şeması ile doğrula.
 - [x] AI işini `after()` ile çalıştır; süresi geçen `pending`/`processing` kaydını `failed` say (K-03, `docs/MIMARI_OZET.md` → Bölüm 4).
 - [x] Timeout, sağlayıcı hatası, geçersiz JSON ve tekrar deneme davranışını tanımla.
-- [ ] İstek başına fotoğraf sayısı/token/maliyet sınırı koy. — **fotoğraf ve token sınırı var; maliyet sınırı A-02 bekliyor**
+- [ ] İstek başına fotoğraf sayısı/token/maliyet sınırı koy. — **fotoğraf ve token sınırı var; bütçe 0 (K-39); ücretsiz sınır gerçek istekle denenmedi**
 
 - [x] Taslak ekranındaki kapalı "Analizi başlat" düğmesini bağla (`src/components/analysis/photo-uploader.tsx`); en az bir fotoğraf koşulunu sunucuda da denetle.
 - [x] Fotoğraf silinirken analiz başlatılırsa dosyasız kayıt kalmasın. Bugün silme önce dosyaları, sonra kaydı siler (`deletePhoto`, T-14). Arada durum `pending` olursa `require_draft_analysis` kaydın silinmesini reddeder ve dosyası olmayan fotoğraf analize girer. Silme ile başlatmayı veritabanında sıraya koy veya başlatırken dosyaların varlığını denetle; ikisini aynı anda çalıştıran bir test yaz.
@@ -41,7 +41,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 - [ ] **Ana odak.** AI anahtarı yalnızca server-only modülde; tarayıcı ağında görünmez. — **henüz anahtar yok**
 - [ ] Prompt injection: fotoğraftaki yazılar ve kullanıcı notları veri olarak gönderilir; sistem promptu ayrı. — **not için test var; fotoğraftaki yazı gerçek AI ile denenmedi**
 - [x] AI çıktısı Zod ile doğrulanır; geçersizse `completed` yazılmaz.
-- [ ] Kullanıcı başına rate limit, istek başına fotoğraf/token sınırı ve günlük maliyet sınırı. — **maliyet sınırı A-02 bekliyor**
+- [ ] Kullanıcı başına rate limit, istek başına fotoğraf/token sınırı ve günlük maliyet sınırı. — **bütçe 0 (K-39); ücretsiz sınır gerçek istekle denenmedi**
 - [ ] Yalnızca kendi veya izinli fotoğraflar kullanılsın; sağlayıcının veri saklama ve yurt dışı aktarım koşulları yazılsın (K-05). — **sağlayıcı seçilince kesinleşir; karşılaştırma yazıldı**
 - [x] Negatif testler: başka kullanıcının analizini başlatma, bozuk JSON, sınır dışı değer.
 
@@ -83,6 +83,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Tamamlanma tarihi: – (faz sürüyor)
 - Dal: `faz-07`; kod `71333d6` – `0c7ec85`
 - Test sonucu (`0c7ec85`, yerel Supabase): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 219/219, veritabanı testleri 124/124, Playwright 141/141; veritabanı tipleri şemayla aynı; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya. FAZ-06 denetiminde kararsız davranan `hesap.spec.ts` testi bu koşuda geçti.
+- Gemini eklendikten sonra yeniden: Vitest 226/226, veritabanı 124/124, Playwright 141/141 (sahte sağlayıcı ve sahte Gemini yanıtlarıyla).
 - Claude denetimi: Bekliyor. Gerçek sağlayıcı bağlanmadan denetime hazır değildir.
 - Kanıtlar:
   - Yalnızca kendi analizi, çift başlatma, günlük sınır, zaman aşımı, bozuk JSON, geç gelen sonuç, takılan kayıt: `tests/db/analysis.test.ts`
@@ -96,8 +97,8 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - Tasarım: karşılandı — yeni token ve temel bileşen yok; 360/768/1280 görüntüleri güncellendi.
 - İlke çatışması ve seçilen çözüm: Dosya silinemezse analiz, kullanıcı silmeyi tamamlayana kadar başlamaz (Güvenlik > UX); ekran ne yapılacağını yazar.
 - Açık riskler:
-  - A-02, A-16, A-18 ve API anahtarı kullanıcıyı bekliyor. O zamana kadar yayında "Analizi başlat" kapalıdır.
+  - API anahtarı ve deneme fotoğrafları (A-16) kullanıcıyı bekliyor. Anahtar yokken "Analizi başlat" kapalıdır.
+  - Gemini'nin ücretsiz sınırı ve kalitesi KANIT YOK; sınır sayısı forumdan alındı.
   - Yeni migration buluta uygulanmadı. Kod `main`'e birleşmeden önce uygulanmalıdır; yoksa buluttaki veritabanıyla fotoğraf silme ve analiz başlatma hata verir.
-  - Günde 20 analiz sınırı bütçeye göre hesaplanmadı.
   - Tamamlanan analizin raporu FAZ-08'e kadar gösterilmez; ekranda yazar. Panel ve geçmiş hâlâ örnek veridir.
   - JS payı 3,2 KB kaldı (FAZ-08 için).

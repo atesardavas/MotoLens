@@ -415,14 +415,13 @@ describe("AI işi", () => {
       "tam",
       "ikinci",
     ]);
-    // Fiyat ve ilan bağlantısı sağlayıcıya gitmez (en az veri).
+    // Not, fiyat ve ilan bağlantısı sağlayıcıya gitmez (en az veri).
     expect(Object.keys(input.vehicle).sort()).toEqual([
       "engineType",
       "make",
       "mileageKm",
       "model",
       "modelYear",
-      "notes",
       "vehicleType",
     ]);
   });

@@ -33,7 +33,7 @@ Güvenlik kuralları gevşetilmez: sahiplik, RLS, sır yönetimi ve istek sını
 
 | Ne? | Ne zaman? |
 |---|---|
-| AI sağlayıcısı, bütçe ve anahtar (A-02, A-18); 5–10 kendi fotoğrafı (A-16) | Şimdi |
+| Google AI Studio'dan ücretsiz Gemini anahtarı (K-39); 5–10 kendi fotoğrafı (A-16) | Şimdi |
 | Kapak sayfasındaki bilgiler (README künyesi, A aşaması) | En geç 2 Ocak |
 | Hocaya soru: `*.vercel.app` adresi alan adı şartı için yeterli mi? (A-03) | Bu hafta |
 | Supabase ve Vercel panel ayarları | FAZ-11; adım adım anlatılır |
