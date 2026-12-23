@@ -1,7 +1,10 @@
 /**
  * Analiz ekranlarının ortak tipleri ve Türkçe etiketleri.
- * Kaynak: AI_ANALIZ_CIKTISI.md ve docs/MIMARI_OZET.md. Zod şeması FAZ-07'dedir.
+ * Kaynak: AI_ANALIZ_CIKTISI.md ve docs/MIMARI_OZET.md. Zod şeması:
+ * src/lib/server/ai/report-schema.ts
  */
+import type { Message } from "@/lib/form-state";
+
 export type RiskLevel = "low" | "medium" | "high" | "insufficient_evidence";
 export type EvidenceQuality = "good" | "limited" | "poor";
 export type Severity = "low" | "medium" | "high" | "unknown";
@@ -10,13 +13,86 @@ export type Confidence = "low" | "medium" | "high";
 // "draft" ekranı (fotoğraf ekleme) FAZ-06'dadır.
 export type AnalysisStatus = "pending" | "processing" | "completed" | "failed";
 
+/** analyses.error_code değerleri. Sağlayıcının kendi mesajı saklanmaz. */
+export type AnalysisErrorCode =
+  | "timeout"
+  | "provider_error"
+  | "refused"
+  | "invalid_output"
+  | "photo_missing"
+  | "stalled"
+  | "internal";
+
+const RETRY = "Fotoğrafların duruyor; yeniden deneyebilirsin.";
+const DEFAULT_ERROR = `Beklenmeyen bir sorun oluştu. ${RETRY}`;
+
+const analysisErrorTexts: Record<AnalysisErrorCode, string> = {
+  timeout: `İnceleme servisi zamanında yanıt vermedi. ${RETRY}`,
+  provider_error: `İnceleme servisine ulaşılamadı. ${RETRY}`,
+  refused:
+    "İnceleme servisi bu fotoğrafları incelemeyi kabul etmedi. Başka fotoğraflarla yeni bir analiz başlatabilirsin.",
+  invalid_output: `İnceleme servisinden geçerli bir sonuç gelmedi. ${RETRY}`,
+  photo_missing:
+    "Fotoğraflardan birinin dosyası bulunamadı. Fotoğrafları yeniden ekleyerek yeni bir analiz başlat.",
+  stalled: `İnceleme yarıda kesildi. ${RETRY}`,
+  internal: DEFAULT_ERROR,
+};
+
+export function getAnalysisErrorText(code: string | null): string {
+  return code !== null && Object.hasOwn(analysisErrorTexts, code)
+    ? analysisErrorTexts[code as AnalysisErrorCode]
+    : DEFAULT_ERROR;
+}
+
+/** Analizin başlamama nedenleri (start_analysis fonksiyonu ve sunucu ayarı) */
+export type StartErrorCode =
+  | "already_started"
+  | "no_photos"
+  | "photo_deleting"
+  | "busy"
+  | "user_limit"
+  | "app_limit"
+  | "not_configured";
+
+export const startErrorMessages: Record<StartErrorCode, Message> = {
+  already_started: {
+    title: "Analiz zaten başlatılmış",
+    description: "Durumunu görmek için sayfayı yenile.",
+  },
+  no_photos: {
+    title: "Analiz başlatılamadı",
+    description: "Taslakta fotoğraf yok. Önce en az bir fotoğraf ekle.",
+  },
+  photo_deleting: {
+    title: "Analiz başlatılamadı",
+    description:
+      "Bir fotoğrafın silinmesi tamamlanmadı. Sayfayı yenile, önizlemesi açılmayan fotoğrafı yeniden sil ve tekrar dene.",
+  },
+  busy: {
+    title: "Başka bir analizin sürüyor",
+    description: "Aynı anda bir analiz çalışır. O bitince yeniden dene.",
+  },
+  user_limit: {
+    title: "Bugünkü analiz sınırına ulaştın",
+    description: "Fotoğrafların duruyor. Yarın yeniden deneyebilirsin.",
+  },
+  app_limit: {
+    title: "Bugün için analiz kapasitesi doldu",
+    description: "Fotoğrafların duruyor. Yarın yeniden deneyebilirsin.",
+  },
+  not_configured: {
+    title: "Analiz henüz kullanıma açık değil",
+    description: "Fotoğrafların bu taslakta durur.",
+  },
+};
+
 export type Finding = {
   title: string;
   location: string;
   description: string;
   severity: Severity;
   confidence: Confidence;
-  /** 0'dan başlar; ekranda +1 gösterilir. Kesin karar: A-14 */
+  /** 0'dan başlar; ekranda +1 gösterilir (A-14). */
   photoIndex: number;
   recommendedCheck: string;
 };
