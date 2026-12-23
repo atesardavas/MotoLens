@@ -2,7 +2,7 @@
 
 Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdür; kullanıcı onaylamadan uygulanmaz. 22.12.2026'dan beri geri alınabilir konularda öneri doğrudan uygulanır ve karar kaydına yazılır (K-22). Karar verilince madde `docs/KARAR_KAYITLARI.md` dosyasına taşınır ve burada "Kapandı → K-XX" yazılır.
 
-**Son güncelleme:** 22.12.2026 (FAZ-05)
+**Son güncelleme:** 22.12.2026 (FAZ-06)
 
 ## Kullanıcının veya hocanın yanıtlaması gerekenler
 
@@ -31,8 +31,8 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 | A-10 | AI maliyeti ve token sayısı kaydedilsin mi? | **Kapandı → K-11** (evet) | – |
 | A-11 | Küçük önizlemenin yolu ayrı sütunda mı tutulsun? | **Kapandı → K-12** (evet, `preview_path`) | – |
 | A-12 | Motosiklet silinince bağlı analizler ve Storage fotoğrafları ne olsun? | **Kapandı → K-13** (`on delete restrict` + sunucuda sıralı silme) | – |
-| A-13 | Yarım bırakılan taslaklar (`draft`) ne zaman silinsin? | Geçmişte "Devam et / Sil" ile göster; otomatik silme sonraya | FAZ-06 öncesi |
-| A-26 | Fotoğraf tarayıcıda küçültüldükten sonra hâlâ 4 MB'ı aşarsa ne olsun? | Bir kez daha düşük kaliteyle sıkıştır; yine aşarsa dosyayı göndermeden reddet ve nedenini yaz | En geç FAZ-06 |
+| A-13 | Yarım bırakılan taslaklar (`draft`) ne zaman silinsin? | **Kapandı → K-27** (otomatik silinmez; aynı motosiklette yeniden açılır, "Devam et / Sil" FAZ-09'da) | – |
+| A-26 | Fotoğraf tarayıcıda küçültüldükten sonra hâlâ 4 MB'ı aşarsa ne olsun? | **Kapandı → K-29** (bir kez daha sıkıştırılır, olmazsa reddedilir) | – |
 
 ## AI
 
@@ -52,7 +52,7 @@ Hepsi **öneridir**. Ölçüme değil, küçük bir MVP için temkinli tahmine d
 | Analiz başlatma ("Tekrar dene" dahil) | Kullanıcı başına günde 5 |
 | Aynı anda çalışan analiz | Kullanıcı başına 1 |
 | Tüm uygulamada günlük analiz | 20 (A-02 yanıtlanınca yeniden hesaplanır) |
-| Fotoğraf yükleme | Kullanıcı başına saatte 30 dosya |
+| Fotoğraf yükleme | **Kapandı → K-28** (saatte 30 dosya) |
 | Giriş ve şifre sıfırlama | **Kapandı → K-17** (15 dakikada 5 deneme) |
 | AI çağrısı timeout ve deneme | 60 sn, en fazla 2 deneme |
 | Takılı kalan analizin `failed` sayılması | Son durum değişiminden 5 dakika sonra |

@@ -1,15 +1,28 @@
 export type SecurityHeader = { key: string; value: string };
 
-type CspOptions = { isDevelopment: boolean; nonce: string };
+type CspOptions = {
+  isDevelopment: boolean;
+  nonce: string;
+  /** Kısa ömürlü fotoğraf bağlantılarının geldiği Supabase adresi */
+  supabaseUrl?: string;
+};
+
+/** Yalnızca fotoğraf bucket'ının imzalı bağlantıları; Supabase'in tamamı değil. */
+function getPhotoSource(supabaseUrl: string | undefined): string[] {
+  if (!supabaseUrl || !URL.canParse(supabaseUrl)) return [];
+  const { origin } = new URL(supabaseUrl);
+  return [`${origin}/storage/v1/object/sign/analysis-images/`];
+}
 
 /**
  * İçerik Güvenlik Politikası (CSP): tarayıcıya hangi kaynaklardan dosya
  * yükleyebileceğini söyler. Her istekte yeniden üretildiği için src/proxy.ts ekler.
- * Supabase'e yalnızca sunucudan gidilir; bu yüzden dış alan adı yoktur.
+ * Supabase'e yalnızca sunucudan gidilir; tek dış adres fotoğraf bağlantılarıdır.
  */
 export function buildContentSecurityPolicy({
   isDevelopment,
   nonce,
+  supabaseUrl,
 }: CspOptions): string {
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
@@ -17,7 +30,7 @@ export function buildContentSecurityPolicy({
     // satır içi script çalışmaz (K-19). "strict-dynamic": Next.js parçalarını yükleyebilir.
     "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'"],
     "style-src": ["'self'", "'unsafe-inline'"],
-    "img-src": ["'self'", "blob:", "data:"],
+    "img-src": ["'self'", "blob:", "data:", ...getPhotoSource(supabaseUrl)],
     "font-src": ["'self'"],
     "connect-src": ["'self'"],
     "object-src": ["'none'"],

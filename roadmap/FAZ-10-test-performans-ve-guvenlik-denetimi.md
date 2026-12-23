@@ -14,6 +14,8 @@ Bu fazın amacı: test, performans ve güvenlik denetimi adımını kontrollü v
 - [ ] Dosya upload kötüye kullanım senaryolarını test et.
 - [ ] Rate limit, timeout, retry ve hata ekranlarını doğrula.
 - [ ] `docs/PERFORMANS_VE_UX_HEDEFLERI.md` içindeki mobil/masaüstü hedeflerine göre Lighthouse ve Web Vitals ölçümü yap; AI yanıt süresini ayrı raporla.
+- [ ] `/analizler/yeni` LCP aşımının nedenini bul ve düzelt. Ölçümlerin yaklaşık üçte biri 2,5 sn'yi aşıyor (`faz-06`: 4/13, `main`: 3/8; 2,93–3,07 sn). Aralıklı olduğu için en az 10 ölçüm al ve aşan ölçüm sayısını yaz (`docs/PERFORMANS_VE_UX_HEDEFLERI.md`).
+- [ ] Kararsız testi incele: `tests/e2e/hesap.spec.ts`, "5 yanlış denemeden sonra doğru şifre de bekletilir". FAZ-06 ikinci denetiminde bir kez başarısız oldu, sonraki 8 tekrarda geçti. Olası neden (kanıtlanmadı): giriş sayacının 15 dakikalık penceresi test sürerken yenileniyor.
 - [ ] Yeterli gerçek kullanıcı verisi yoksa saha Core Web Vitals sonucu varmış gibi sunma; laboratuvar ölçümünü açıkça etiketle.
 - [ ] Bağımlılık ve gizli anahtar taraması yap; loglarda PII bulunmadığını kontrol et.
 - [ ] `lint`, `typecheck`, test ve production build komutlarını çalıştır.

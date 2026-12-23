@@ -1,7 +1,10 @@
 import type { Page } from "@playwright/test";
 
+import sharp from "sharp";
+
 import {
   addMotorcycles,
+  admin,
   expect,
   sampleMotorcycle,
   signedInTest,
@@ -64,6 +67,19 @@ const motorcycleScreens = [
   },
 ];
 
+async function saveFullPage(page: Page, file: string) {
+  // Pencere sayfa boyuna uzatılır; sabit alt menü görüntünün ortasında kalmaz.
+  const width = page.viewportSize()?.width ?? 0;
+  const height = await page.evaluate(
+    () => document.documentElement.scrollHeight,
+  );
+  await page.setViewportSize({ width, height });
+  await page.screenshot({
+    path: `tests/visual/ekranlar/${file}.png`,
+    fullPage: true,
+  });
+}
+
 async function capture(
   page: Page,
   { name, path }: { name: string; path: string },
@@ -83,16 +99,7 @@ async function capture(
   await page.locator("main").evaluate((main) => {
     main.style.minHeight = getComputedStyle(main).minHeight;
   });
-  // Pencere sayfa boyuna uzatılır; sabit alt menü görüntünün ortasında kalmaz.
-  const width = page.viewportSize()?.width ?? 0;
-  const height = await page.evaluate(
-    () => document.documentElement.scrollHeight,
-  );
-  await page.setViewportSize({ width, height });
-  await page.screenshot({
-    path: `tests/visual/ekranlar/${name}-${project}.png`,
-    fullPage: true,
-  });
+  await saveFullPage(page, `${name}-${project}`);
 }
 
 for (const screen of publicScreens) {
@@ -119,4 +126,40 @@ anonymousTest("motosikletler-bos", async ({ page, account }, { project }) => {
   await expect(page).toHaveURL("/panel");
   const screen = { name: "motosikletler-bos", path: "/motosikletler" };
   await capture(page, screen, project.name);
+});
+
+/** Fotoğraf yerine geçen uydurma renkli görseller; biri bozuktur. */
+anonymousTest("fotograf-ekle", async ({ page, account }, { project }) => {
+  const [motorcycleId] = await addMotorcycles(account, [motorcycles[2]]);
+  const { data } = await admin
+    .from("analyses")
+    .insert({ owner_id: account.id, motorcycle_id: motorcycleId })
+    .select("id")
+    .single()
+    .throwOnError();
+  await signIn(page, account);
+  await expect(page).toHaveURL("/panel");
+  const path = `/analizler/${data.id}`;
+  await capture(page, { name: "fotograf-ekle-bos", path }, project.name);
+
+  const files = await Promise.all(
+    ["#5b7f8a", "#a9743f", "#6f8f62"].map(async (background, index) => ({
+      name: `ornek-${index + 1}.jpg`,
+      mimeType: "image/jpeg",
+      buffer: await sharp({
+        create: { width: 1200, height: 900, channels: 3, background },
+      })
+        .jpeg()
+        .toBuffer(),
+    })),
+  );
+  const picker = page.locator("input[type=file]");
+  await picker.setInputFiles(files);
+  await expect(page.getByText("Fotoğrafların (3/6)")).toBeVisible();
+  await picker.setInputFiles([
+    { name: "bozuk.jpg", mimeType: "image/jpeg", buffer: Buffer.from("x") },
+    { name: "video.mp4", mimeType: "video/mp4", buffer: Buffer.from("x") },
+  ]);
+  await expect(page.getByText("Fotoğraf açılamadı")).toBeVisible();
+  await saveFullPage(page, `fotograf-ekle-${project.name}`);
 });

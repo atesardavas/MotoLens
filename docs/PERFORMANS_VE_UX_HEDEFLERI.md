@@ -186,3 +186,36 @@ Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi 
 
 - Liste sayfası bir veritabanı sorgusu yapar ve en çok 20 kayıt gösterir (`motorcycles.test.ts`).
 - INP ve yayındaki süre ölçülmedi.
+
+### FAZ-06 ölçümü — fotoğraf ekleme
+
+- **Tarih / commit:** 22.12.2026 / `464339c` üzerine ikon düzeltmesi (sonraki commit). Ardından eklenen erken seçim düzeltmesi birkaç satırdır; ölçüm yinelenmedi.
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase). Taslakta 6 fotoğraf vardı.
+
+| Route | Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Accessibility |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `/analizler/[id]` taslak | 1 | 99 | 0,68 sn | 0 | 149 ms | 163,9 KB | 100 |
+| `/analizler/[id]` taslak | 2 | 100 | 0,62 sn | 0 | 65 ms | 163,9 KB | 100 |
+| `/analizler/[id]` taslak | 3 | 100 | 0,62 sn | 0 | 85 ms | 163,9 KB | 100 |
+| `/analizler/yeni` | 1 | 98 | 0,77 sn | 0 | 150 ms | 155,0 KB | 100 |
+| `/analizler/yeni` | 2 | 98 | 0,77 sn | 0 | 170 ms | 155,0 KB | 100 |
+| `/analizler/yeni` | 3 | 94 | **2,91 sn** | 0 | 134 ms | 155,0 KB | 100 |
+
+- `/analizler/yeni` üçüncü ölçümde LCP bütçesini (2,5 sn) aştı; diğer ikisi 0,77 sn. **Bu bir kerelik değildir.** Denetim (`65f0443`) `faz-06`'da 13 ölçümün 4'ünde, `main`'de 8 ölçümün 3'ünde 2,93–3,07 sn ölçtü. Sorun FAZ-06'dan önce de vardı; nedeni araştırılmadı. Görev FAZ-10 listesindedir.
+- En dar JS payı 6,1 KB idi (taslak sayfası); güncel değer aşağıdadır.
+- **Yükleme:** 4000×3000, 2,1 MB'lık 6 yapay fotoğraf, ikişer ikişer. İsteğin gönderilmesinden yanıta kadar 489–618 ms (yerel; yayında ağ süresi eklenir).
+
+### FAZ-06 denetim düzeltmesi — taslak sayfası
+
+- **Tarih / commit:** 22.12.2026 / `22a99fd`
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase). Taslakta 6 fotoğraf vardı.
+
+| Route | Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Accessibility |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `/analizler/[id]` taslak | 1 | 99 | 0,64 sn | 0 | 102 ms | 164,2 KB | 100 |
+| `/analizler/[id]` taslak | 2 | 99 | 0,64 sn | 0 | 137 ms | 164,2 KB | 100 |
+| `/analizler/[id]` taslak | 3 | 97 | 0,71 sn | 0 | 193 ms | 164,2 KB | 100 |
+| `/analizler/yeni` | 1 | 89 | **3,03 sn** | 0 | 252 ms | 155,0 KB | 100 |
+
+- Düzeltme taslak sayfasına 0,3 KB JS ekledi. **En dar JS payı artık 5,8 KB.**
+- `/analizler/yeni` yalnızca JS karşılaştırması için bir kez ölçüldü; LCP bütçesini yine aştı. Bu düzeltme o sayfanın kodunu değiştirmedi (FAZ-10 görevi).

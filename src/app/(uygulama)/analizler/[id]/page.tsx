@@ -1,8 +1,16 @@
+import { CloudOff } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { PhotoTips } from "@/components/analysis/photo-tips";
+import { PhotoUploader } from "@/components/analysis/photo-uploader";
 import { ReportScreen } from "@/components/analysis/report-screen";
 import { StatusScreen } from "@/components/analysis/status-screen";
+import { MessagePanel } from "@/components/layout/message-panel";
+import { PageHeader } from "@/components/layout/page-header";
+import { RetryLink } from "@/components/layout/retry-link";
+import { getMotorcycleName } from "@/lib/motorcycle";
+import { getAnalysis } from "@/lib/server/analysis-service";
 import { requireUser } from "@/lib/server/session";
 import {
   mockAnalyses,
@@ -42,10 +50,10 @@ export default async function AnalysisPage({
   searchParams,
 }: PageProps<"/analizler/[id]">) {
   const { id } = await params;
-  await requireUser(`/analizler/${encodeURIComponent(id)}`);
+  const user = await requireUser(`/analizler/${encodeURIComponent(id)}`);
   const { durum } = await searchParams;
   const analysis = mockAnalyses.find((item) => item.id === id);
-  if (!analysis) notFound();
+  if (!analysis) return <DraftPage ownerId={user.id} id={id} />;
 
   const path = `/analizler/${analysis.id}`;
 
@@ -91,6 +99,49 @@ export default async function AnalysisPage({
         }
         reportHref="/analizler/ornek-rapor"
       />
+    </>
+  );
+}
+
+/** Gerçek kayıt. Taslak dışındaki durumların gerçek ekranı FAZ-07 ve FAZ-08'dedir. */
+async function DraftPage({ ownerId, id }: { ownerId: string; id: string }) {
+  const { data, error } = await getAnalysis(ownerId, id);
+  // Olmayan ve başkasına ait kayıt aynı 404'ü verir.
+  if (error === "not_found" || error === "forbidden") notFound();
+  if (error) {
+    return (
+      <>
+        <PageHeader title="Fotoğraf ekle" />
+        <MessagePanel
+          icon={CloudOff}
+          title="Taslağın yüklenemedi"
+          description="Bağlantı kesilmiş olabilir. Fotoğrafların silinmedi; sayfayı yeniden dene."
+          action={<RetryLink href={`/analizler/${encodeURIComponent(id)}`} />}
+        />
+      </>
+    );
+  }
+  if (data.status !== "draft") notFound();
+
+  return (
+    <>
+      <PageHeader
+        title="Fotoğraf ekle"
+        description={
+          <p className="wrap-anywhere">
+            {getMotorcycleName(data.motorcycle)} için taslak. Yüklenen
+            fotoğraflar kaydedilir; sonra buradan devam edebilirsin.
+          </p>
+        }
+      />
+      <div className="grid gap-10 md:grid-cols-12">
+        <div className="md:col-span-8">
+          <PhotoUploader analysisId={data.id} initialPhotos={data.photos} />
+        </div>
+        <div className="md:col-span-4">
+          <PhotoTips />
+        </div>
+      </div>
     </>
   );
 }
