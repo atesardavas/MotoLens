@@ -10,8 +10,8 @@
 | `20261222003609_row_level_security.sql` | RLS policy'leri ve tablo izinleri |
 | `20261222003736_storage.sql` | Private `analysis-images` bucket'ı ve okuma policy'si |
 | `20261222003748_rate_limits.sql` | İstek sınırı sayacı (K-09) |
-| `20261222141500_draft_only_photos.sql` | Fotoğraf kaydı yalnızca taslakta değişir (K-31). **Buluta henüz uygulanmadı** |
-| `20261222223000_one_draft_per_motorcycle.sql` | Bir motosikletin en fazla bir taslağı olur (K-27). **Buluta henüz uygulanmadı.** Aynı motosikletin birden fazla taslağı varsa uygulanamaz ve hata verir; önce kontrol edilir |
+| `20261223084505_draft_only_photos.sql` | Fotoğraf kaydı yalnızca taslakta değişir (K-31) |
+| `20261223084533_one_draft_per_motorcycle.sql` | Bir motosikletin en fazla bir taslağı olur (K-27). Aynı motosikletin birden fazla taslağı varsa uygulanamaz ve hata verir; önce kontrol edilir |
 
 Dosya adındaki sayı, buluttaki migration geçmişindeki sürüm numarasıyla aynı olmalıdır; değilse aynı dosya ikinci kez uygulanmaya çalışılır.
 
