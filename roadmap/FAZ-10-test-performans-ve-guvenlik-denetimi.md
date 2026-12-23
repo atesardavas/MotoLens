@@ -4,6 +4,8 @@
 **Ön koşul:** FAZ-04, FAZ-05, FAZ-06, FAZ-07, FAZ-08, FAZ-09  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
+> **Ödev kapsamı (K-38):** Bu fazın hangi işlerinin ödevden sonraya kaldığı `docs/ODEV_PLANI.md` içindedir. Ertelenen madde fazın kapanmasını engellemez; faz sonu notuna "ertelendi" yazılır.
+
 ## Amaç
 Bu fazın amacı: test, performans ve güvenlik denetimi adımını kontrollü ve test edilebilir şekilde tamamlamak.
 

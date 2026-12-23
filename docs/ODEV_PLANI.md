@@ -1,0 +1,45 @@
+# Ödev Planı
+
+**Dayanak (23.12.2026):** Kullanıcı projeyi ödev olarak teslim edecek, herkese açık bir uygulama olarak çıkarmayacak, ama ödevden sonra da saklamak istiyor. Karar kaydı: K-38.
+
+**Hedef:** Hocanın D, E ve F şartları (`docs/OKUL_SARTLARI.md`) eksiksiz karşılansın; bunların istemediği işler ertelensin. Ertelenen iş silinmez, aşağıdaki listede durur.
+
+## Takvim (teslim: 5 Ocak 2027)
+
+| Tarih | Faz | Yapılacak en az iş |
+|---|---|---|
+| 25 Aralık | 07 | Gerçek AI bağlanır, birkaç izinli fotoğrafla denenir |
+| 27 Aralık | 08 | Rapor ekranı gerçek sonuçla |
+| 29 Aralık | 09 | Geçmiş, analiz silme, hesap silme |
+| 31 Aralık | 10 | Bütün testler tek turda, test raporu |
+| 2 Ocak | 11 | Yayın: HTTPS adresi, bulut ayarları, canlı deneme |
+| 3–5 Ocak | – | Pay: künye, ekran görüntüleri, hocaya gösterim |
+
+Her faz yine ayrı oturumda uygulanır ve ayrı oturumda denetlenir (D-a şartı).
+
+## Ödevde yapılmayacaklar (ödevden sonraya)
+
+| İş | Neden ertelenebilir? |
+|---|---|
+| FAZ-12'nin tamamı: karşılaştırma, topluluk, piyasa | Hocanın şartlarında yok (A-27) |
+| Özel e-posta servisi (SMTP) | Hocaya e-postası önceden doğrulanmış bir deneme hesabı verilir. Yayında yeni kişinin kayıt e-postası gelmeyebilir; bu sınır hocaya söylenir |
+| Çevrimdışı çalışma (service worker) | Yalnızca ad ve ikonla ana ekrana ekleme yapılır |
+| KVKK uzman görüşü, saklama süresi (A-24) | Gerçek kullanıcı kabul edilmeyecek. **Uygulama başkalarına açılacaksa önce bu yapılır** (K-05) |
+| Hata izleme servisi, görsel regresyon testi, tam ekran okuyucu denemesi | Hocanın şartlarında yok; var olan testler sürer |
+
+Güvenlik kuralları gevşetilmez: sahiplik, RLS, sır yönetimi ve istek sınırları aynen kalır.
+
+## Kullanıcıdan gerekenler
+
+| Ne? | Ne zaman? |
+|---|---|
+| AI sağlayıcısı, bütçe ve anahtar (A-02, A-18); 5–10 kendi fotoğrafı (A-16) | Şimdi |
+| Kapak sayfasındaki bilgiler (README künyesi, A aşaması) | En geç 2 Ocak |
+| Hocaya soru: `*.vercel.app` adresi alan adı şartı için yeterli mi? (A-03) | Bu hafta |
+| Supabase ve Vercel panel ayarları | FAZ-11; adım adım anlatılır |
+
+## Ödevden sonra saklamak için
+
+- Kod, veritabanı dosyaları ve belgeler GitHub'da durur; proje bunlardan yeniden kurulabilir.
+- AI anahtarı teslimden sonra iptal edilir. Anahtar yokken analiz başlatma kendiliğinden kapanır, uygulamanın kalanı çalışır.
+- Ücretsiz Supabase projesi kullanılmayınca durdurulabilir. **Doğrulanmadı**; süresi FAZ-11'de resmi sayfadan kontrol edilir. Gösterimden bir gün önce canlı adres denenir.

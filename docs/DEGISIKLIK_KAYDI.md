@@ -6,6 +6,7 @@
 - Yeni migration (yalnızca yerelde): başlatma tek işlemde; silinmekte olan fotoğraf varken analiz başlamaz.
 - Yükleme ekranındaki gizlilik bilgisine motosiklet bilgileri ve not eklendi.
 - A-14, A-15 ve A-19 kapandı (K-32 – K-37). Yeni paket yok.
+- Kapsam ödev teslimine göre daraltıldı (K-38, A-27). **Yeni:** `docs/ODEV_PLANI.md`.
 
 ## 1.9 — 22.12.2026 · FAZ-06: fotoğraf yükleme ve depolama
 - Yeni analizde motosiklet seçilince taslak oluşuyor; `/analizler/[id]` ekranında en fazla 6 fotoğraf ekleniyor ve siliniyor. **Yeni:** `/api/analyses/[id]/images` ve `/api/analyses/[id]/images/[imageId]`.

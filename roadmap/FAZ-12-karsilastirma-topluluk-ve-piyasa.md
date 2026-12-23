@@ -4,6 +4,8 @@
 **Ön koşul:** FAZ-11  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
+> **Ödev kapsamı (K-38):** Bu fazın hangi işlerinin ödevden sonraya kaldığı `docs/ODEV_PLANI.md` içindedir. Ertelenen madde fazın kapanmasını engellemez; faz sonu notuna "ertelendi" yazılır.
+
 ## Amaç
 Bu fazın amacı: karşılaştırma, topluluk ve piyasa adımını kontrollü ve test edilebilir şekilde tamamlamak.
 

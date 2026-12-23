@@ -7,6 +7,8 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 **Teslim tarihi:** 5 Ocak 2027  
 **Dal:** `faz-07`
 
+**Kapsam:** Ödev teslimi (K-38). Kalan takvim ve ertelenen işler: `docs/ODEV_PLANI.md`
+
 ## Durum tablosu
 
 | Faz | Durum | Uygulama | Denetim | Not |
@@ -113,7 +115,7 @@ Açık kararlar: `docs/ACIK_KARARLAR.md`
 - JS bütçesinde en dar sayfada (analiz) 3,2 KB pay var (K-20).
 - `/analizler/yeni` sayfasının LCP değeri ölçümlerin yaklaşık üçte birinde 2,5 sn'yi aşıyor; FAZ-10'da çözülecek.
 - Yayında giriş ve kayıt, panel ayarları girilene kadar çalışmaz.
-- Teslime 13 gün var (23.12.2026'dan 5 Ocak 2027'ye) ve 5 faz (07–11) sırada. FAZ-12'nin teslime girip girmeyeceği açık (A-27).
+- Teslime 13 gün var (23.12.2026'dan 5 Ocak 2027'ye) ve 5 faz (07–11) sırada. FAZ-12 teslime girmeyecek (K-38).
 - ESLint 9'un resmi desteği bitti (A-21).
 - Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; özel e-posta servisi FAZ-11'de kurulur (K-15).
 - Supabase İrlanda'da, Vercel fonksiyonları ABD'de çalışıyor; bölgeler yakınlaştırılmalı (A-20).
