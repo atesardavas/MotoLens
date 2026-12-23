@@ -198,8 +198,10 @@ export async function savePhoto(
 }
 
 /**
- * Önce dosyalar, sonra kayıt silinir (T-14). Dosyalar silinemezse kayıt kalır ve
- * kullanıcı yeniden deneyebilir; sahipsiz dosya oluşmaz.
+ * Önce "siliniyor" işareti, sonra dosyalar, en son kayıt silinir (T-14). Dosyalar
+ * silinemezse kayıt kalır ve kullanıcı yeniden deneyebilir; sahipsiz dosya oluşmaz.
+ * İşaret başlatmayla veritabanında sıraya girer (K-32): analiz başladıysa işaret
+ * reddedilir ve dosyaya dokunulmaz; işaret yazıldıysa analiz başlamaz.
  */
 export async function deletePhoto(
   ownerId: string,
@@ -211,9 +213,20 @@ export async function deletePhoto(
   const image = draft.data.images.find(({ id }) => id === photoId);
   if (!image) return fail("not_found");
 
+  const admin = createAdminClient();
+  const marked = await admin
+    .from("analysis_images")
+    .update({ deleting_at: new Date().toISOString() })
+    .eq("id", image.id)
+    .eq("analysis_id", analysisId)
+    .eq("owner_id", ownerId)
+    .select("id");
+  if (marked.error) return fail(toPhotoError(marked.error.code));
+  if (marked.data.length === 0) return fail("not_found");
+
   if (!(await removeFiles([image.fullPath, image.previewPath])))
     return fail("server");
-  const { error } = await createAdminClient()
+  const { error } = await admin
     .from("analysis_images")
     .delete()
     .eq("id", image.id)
