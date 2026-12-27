@@ -40,7 +40,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 |---|---|---|---|
 | A-14 | AI şeması: `category` değerleri, `photo_index` başlangıcı (0 mı 1 mi) ve "fotoğraf motosiklet değil" durumu | **Kapandı → K-34** | – |
 | A-15 | "Ekspertiz değildir" metni AI yerine uygulamada sabit mi olsun? | **Kapandı → K-35** (evet) | – |
-| A-16 | İzinli fotoğraflardan AI kalite test seti oluşturulsun mu? | Evet, küçük bir set; fotoğraflar repoya konmaz. **Kullanıcının fotoğraflarını bekliyor** | FAZ-07 kapanmadan |
+| A-16 | İzinli fotoğraflardan AI kalite denemesi | **Kapandı.** Kullanıcının fotoğrafı yok; serbest lisanslı fotoğraflarla denendi: `docs/AI_DENEME_SONUCU.md` | – |
 | A-18 | AI sağlayıcısı ve modeli | **Kapandı → K-39** (Google Gemini, ücretsiz katman) | – |
 
 ## Rate limit ve AI maliyeti için başlangıç değerleri (A-19)

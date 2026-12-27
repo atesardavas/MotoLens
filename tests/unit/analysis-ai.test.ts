@@ -345,7 +345,7 @@ describe("süreler ve sağlayıcı seçimi", () => {
     vi.stubEnv("AI_API_KEY", " ");
     expect(getAnalysisProvider()).toBeNull();
     vi.stubEnv("AI_API_KEY", "x");
-    expect(getAnalysisProvider()?.model).toBe("gemini-3.5-flash");
+    expect(getAnalysisProvider()?.model).toBe("gemini-3.5-flash-lite");
   });
 
   it("MOCK yalnızca yerel veritabanıyla açılır; yayında ve ayarsızken kapalıdır", () => {

@@ -8,12 +8,12 @@
 
 | Tarih | Faz | Yapılacak en az iş |
 |---|---|---|
-| 25 Aralık | 07 | Gerçek AI bağlanır, birkaç izinli fotoğrafla denenir |
-| 27 Aralık | 08 | Rapor ekranı gerçek sonuçla |
-| 29 Aralık | 09 | Geçmiş, analiz silme, hesap silme |
-| 31 Aralık | 10 | Bütün testler tek turda, test raporu |
-| 2 Ocak | 11 | Yayın: HTTPS adresi, bulut ayarları, canlı deneme |
-| 3–5 Ocak | – | Pay: künye, ekran görüntüleri, hocaya gösterim |
+| 28 Aralık (gecikti; plan 25 Aralık'tı) | 07 | Gerçek AI bağlanır, birkaç izinli fotoğrafla denenir |
+| 29 Aralık | 08 | Rapor ekranı gerçek sonuçla |
+| 31 Aralık | 09 | Geçmiş, analiz silme, hesap silme |
+| 1–2 Ocak | 10 | Bütün testler tek turda, test raporu |
+| 3 Ocak | 11 | Yayın: HTTPS adresi, bulut ayarları, canlı deneme |
+| 4–5 Ocak | – | Pay: künye, ekran görüntüleri, hocaya gösterim |
 
 Her faz yine ayrı oturumda uygulanır ve ayrı oturumda denetlenir (D-a şartı).
 
@@ -33,7 +33,6 @@ Güvenlik kuralları gevşetilmez: sahiplik, RLS, sır yönetimi ve istek sını
 
 | Ne? | Ne zaman? |
 |---|---|
-| 5–10 kendi fotoğrafı (A-16) | Şimdi |
 | Kapak sayfasındaki bilgiler (README künyesi, A aşaması) | En geç 2 Ocak |
 | Hocaya soru: `*.vercel.app` adresi alan adı şartı için yeterli mi? (A-03) | Bu hafta |
 | Supabase ve Vercel panel ayarları | FAZ-11; adım adım anlatılır |

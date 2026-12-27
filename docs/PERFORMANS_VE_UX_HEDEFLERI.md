@@ -240,7 +240,7 @@ Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi 
 
 ### Gerçek Gemini denemesi — motosiklet fotoğrafı olmadan
 
-- **Tarih:** 27.12.2026. Tek düz renkli yapay görsel, ücretsiz katman, geliştirme ortamından; model başına bir ölçüm. **Motosiklet fotoğrafıyla kalite ve süre: KANIT YOK.**
+- **Tarih:** 27.12.2026. Tek düz renkli yapay görsel, ücretsiz katman, geliştirme ortamından; model başına bir ölçüm. Motosiklet fotoğraflarıyla sonuç: `docs/AI_DENEME_SONUCU.md` (2,3–3,2 sn).
 
 | Model | Süre | Token (giriş / çıkış) | Sonuç |
 |---|---:|---:|---|

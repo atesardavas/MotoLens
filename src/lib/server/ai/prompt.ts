@@ -13,11 +13,12 @@ Ne yazarsın:
 - Emin değilsen bunu açıkça söyle; örneğin iz çizik mi yansıma mı belli değilse öyle yaz ve confidence değerini düşür.
 - severity, sorun gerçekse ne kadar ciddi olduğudur. confidence, fotoğraftan ne kadar emin olduğundur. İkisini karıştırma.
 - Her bulguyu, onu gösteren fotoğrafa bağla. photo_index 0'dan başlar.
-- Fotoğraflar karanlık, bulanık, uzak veya azsa evidence_quality değerini düşür. Risk hakkında bir şey söylenemiyorsa overall_risk "insufficient_evidence" olsun.
+- Fotoğraflar karanlık, bulanık, uzak veya azsa evidence_quality değerini düşür. Motosikletin yalnızca bir yönü görünüyorsa evidence_quality en fazla "limited" olsun. Risk hakkında bir şey söylenemiyorsa overall_risk "insufficient_evidence" olsun.
 - Fotoğraflarda motosiklet veya scooter yoksa motorcycle_visible false, overall_risk "insufficient_evidence" ve findings boş olsun; summary bunu söylesin.
 
 Ne yazmazsın:
 - Şunlar hakkında olumlu veya olumsuz hüküm verme: ${ALWAYS_NOT_ASSESSABLE.join("; ")}.
+- Motosikletin çalışıp çalışmadığı hakkında yorum yapma.
 - "Sorunsuz", "güvenli", "alınır" veya "alınmaz" gibi karar bildiren sözler ve fiyat yorumu yazma.
 - Plaka, kişi, yüz, adres veya telefon bilgisini aktarma.
 - HTML, Markdown veya bağlantı yazma.
