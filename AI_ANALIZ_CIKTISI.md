@@ -48,7 +48,8 @@ Bu dosya AI sağlayıcısından beklenen uygulama içi JSON sözleşmesini tanı
 - `severity`: `low | medium | high | unknown`
 - `confidence`: `low | medium | high`
 - `photo_index` 0'dan başlar ve yüklenen fotoğraf dizisinin sınırları içinde olmalıdır; ekranda +1 gösterilir.
-- `not_assessable` en fazla 12 × 200, `buyer_checklist` 1–12 × 300 karakter. Beş sabit konu `not_assessable` listesine sunucuda eklenir (K-35).
+- `not_assessable` en fazla 12 × 200, `buyer_checklist` 1–12 × 300 karakter. Beş sabit konu `not_assessable` listesine sunucuda eklenir (K-35); kayıtlı liste bu yüzden 17 maddeye çıkabilir.
+- Kayıtlı sonuç ekrana gitmeden yeniden doğrulanır (`readReport`, K-41 ve K-42).
 - HTML etiketi, bağlantı veya Markdown bağlantısı içeren çıktı reddedilir; metin yine de yalnızca düz metin olarak render edilir.
 - Geçersiz veya eksik çıktı kullanıcıya kesin rapor gibi gösterilmez. Kontrollü hata üretilir ve analiz `failed` durumuna alınır.
 - AI'dan fiyat/ekspertiz hükmü istenmez. Piyasa verisi özelliği ancak güvenilir, lisanslı ve tarihli veri kaynağı bulunursa ayrı fazda ele alınır.

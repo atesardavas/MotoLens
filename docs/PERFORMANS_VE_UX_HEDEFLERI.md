@@ -238,6 +238,21 @@ Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi 
 - **Başlatma yanıtı** (tıklamadan sonraki isteğin yanıtı, 5 ölçüm): 74 · 29 · 25 · 27 · 31 ms; bütçe 1 sn. Yerel sunucu ve sahte sağlayıcı; yayında ağ süresi eklenir.
 - Gerçek AI süresi kayıtta `ai_duration_ms` olarak ayrı tutulur.
 
+### FAZ-08 ölçümü — rapor
+
+- **Tarih / commit:** 27.12.2026 / `5894994`
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase). Raporda 6 bulgu ve 6 fotoğraf vardı; önizleme başına yaklaşık 90 KB yapay görsel.
+
+| Route | Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Accessibility |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `/analizler/[id]` rapor | 1 | 99 | 0,81 sn | 0 | 130 ms | 167,6 KB | 100 |
+| `/analizler/[id]` rapor | 2 | 99 | 0,82 sn | 0 | 100 ms | 167,6 KB | 100 |
+| `/analizler/[id]` rapor | 3 | 99 | 0,83 sn | 0 | 114 ms | 167,6 KB | 100 |
+| `/analizler/[id]` taslak | 1 | 99 | 0,62 sn | 0 | 129 ms | 167,6 KB | 100 |
+
+- Sayfaya 0,8 KB JS eklendi; büyütme penceresi `next/dynamic` ile ayrı iner. **En dar JS payı artık 2,4 KB.**
+- Tam boy fotoğraf (yaklaşık 410 KB) sayfa açılırken inmez; testle denetlenir (`rapor.spec.ts`).
+
 ### Gerçek Gemini denemesi — motosiklet fotoğrafı olmadan
 
 - **Tarih:** 27.12.2026. Tek düz renkli yapay görsel, ücretsiz katman, geliştirme ortamından; model başına bir ölçüm. Motosiklet fotoğraflarıyla sonuç: `docs/AI_DENEME_SONUCU.md` (2,3–3,2 sn).

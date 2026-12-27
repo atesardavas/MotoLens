@@ -1,5 +1,11 @@
 # Değişiklik Kaydı
 
+## 1.11 — 27.12.2026 · FAZ-08: analiz raporu ve risk gösterimi
+- Tamamlanan analizin raporu `/analizler/[id]` ekranında gerçek sonuçla açılıyor: genel sonuç, kanıt kalitesi, bulgular, fotoğraflar, değerlendirilemeyenler, kontrol listesi ve etiket sözlüğü.
+- Kayıtlı sonuç okunurken yeniden doğrulanıyor; bozuk kayıt gösterilmiyor.
+- **Yeni:** tam boy fotoğraf için `GET /api/analyses/[id]/images/[imageId]`; yalnızca tıklanınca açılır.
+- A-07 kapandı (K-40 – K-43). Yeni paket ve migration yok.
+
 ## 1.10 — 23.12.2026 · FAZ-07: yapay zekâ analiz servisi
 - "Analizi başlat", bekleme ekranı, durum sorgusu ve "Tekrar dene" çalışıyor. Sağlayıcı Google Gemini ücretsiz katmanıdır (K-39); yerelde gerçek istekle denendi (`docs/AI_DENEME_SONUCU.md`). Otomatik testler sahte sağlayıcı kullanır. **Yeni:** `docs/AI_SAGLAYICI_KARSILASTIRMA.md`, `/api/analyses/[id]/status`.
 - AI çıktısı şeması, prompt, zaman aşımı, sınırlı yeniden deneme, günlük sınır ve ücret kaydı eklendi.

@@ -28,7 +28,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | `/profil` | Profil ve hesap | Sahibi | Form, hesap silme onayı | Profili kaydet | 02, 04, 09 |
 | `not-found`, `error` | Hata sayfaları | Herkes | `error` için küçük parça | Ana sayfaya dön | 01 |
 
-\* Rapordaki mevcut kontrol listesine kaydırır, veri kaydetmez. "Kontrol listesini kaydet" açık karardır (A-07).
+\* Rapordaki mevcut kontrol listesine kaydırır, veri kaydetmez. Liste kaydedilmez (K-40).
 
 **Sayfa olmayan adresler (route handler):**
 

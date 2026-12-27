@@ -34,11 +34,11 @@ Hex değerleri açık temaya aittir ve bilgi içindir; kaynak `oklch` değerleri
 | `input` | `#6b7e85` | Form alanı ve ikincil buton çerçevesi |
 | `primary` / `primary-hover` | `#005161` / `#003d4b` | Ana renk / üzerine gelince |
 | `primary-foreground` | `#f6fbfc` | Ana renk üzerindeki yazı |
-| `hero` / `hero-foreground` / `hero-muted` | `#005161` / `#f6fbfc` / `#b5d4db` | Ana sayfanın petrol alanı; karanlık temada da koyu kalır |
+| `hero` / `hero-foreground` / `hero-muted` | `#005161` / `#f6fbfc` / `#b5d4db` | Ana sayfanın petrol alanı ve rapordaki genel sonuç; karanlık temada da koyu kalır |
 | `overlay` | – | İletişim kutusunun arkasındaki karartma |
 | `ring` | `#0074a6` | Focus çizgisi (petrol zeminde beyaza döner) |
 | `success`, `warning`, `danger`, `info` | `#1a613a`, `#794d0b`, `#a92321`, `#185a89` | Uyarı ve durumlar; her birinin `-soft` zemini var |
-| `risk-low`, `risk-medium`, `risk-high`, `risk-unknown` | `#13604c`, `#794d0b`, `#a92321`, `#3d5157` | Yalnızca risk rozeti; her birinin `-soft` zemini var |
+| `risk-low`, `risk-medium`, `risk-high`, `risk-unknown` | `#13604c`, `#794d0b`, `#a92321`, `#3d5157` | Risk ve önem rozeti; her birinin `-soft` zemini var |
 
 ### Kontrast
 
@@ -92,7 +92,7 @@ Var (K-08). Cihazın ayarını izler; uygulama içinde düğme yoktur. Yalnızca
 | `Form` | – | İlk hatalı alana gider, hata sayısını duyurur |
 | `ActionForm` | – | Server action sonucu, bekleme ve bağlantı hatası; yazılanlar silinmez |
 | `Card` | `solid`, `unseen` | `unseen` kesik çizgilidir |
-| `Badge` | `neutral`, `info`, `success`, `danger`, `risk-*` | İkon zorunludur |
+| `Badge` | `neutral`, `info`, `success`, `danger`, `risk-*` · `md`, `lg` | İkon zorunludur; `lg` yalnızca raporun genel sonucu |
 | `Alert` | `info`, `success`, `warning`, `danger` | – |
 | `ConfirmDialog` | – | İlk focus "Vazgeç"te; Esc ile kapanır. Beklerken düğme metni değişir, hata pencerede yazılır |
 | `Skeleton` | – | Hareketsiz |
@@ -117,7 +117,7 @@ shadcn/ui 21.12.2026'da CLI 4.24.1 ile kuruldu (`components.json`). Yapısı ve 
 | `/analizler/yeni` | Devam et | İskelet | Motosiklet yok | Tekrar dene | Fotoğraf ekranına geçiş | Çok fazla deneme |
 | `/analizler/[id]` taslak | Analizi başlat | Dosya başına ilerleme | Henüz fotoğraf yok | Dosyanın yanında neden + Tekrar dene / Kaldır | Fotoğraf ızgarada | 6 fotoğrafta seçici; fotoğraf yokken, yükleme sürerken veya servis ayarlı değilken başlatma kapalı |
 | `/analizler/[id]` durum | Geçmişe git / Tekrar dene / Raporu aç | Adım listesi | – | Analiz tamamlanamadı | Raporun hazır | "Tekrar dene" kapalı |
-| `/analizler/[id]` rapor | Kontrol listesine git | İskelet | Görünür bulgu yok | Tekrar dene | Rapor; ayrıca "yetersiz kanıt" | Fotoğraf bağlantıları kapalı |
+| `/analizler/[id]` rapor | Kontrol listesine git | Yok: gerçek 404 için | Görünür bulgu yok | Tekrar dene; bozuk kayıtta "Yeni analiz başlat" | Rapor; ayrıca "yetersiz kanıt" | Önizleme açılamazsa "Sayfayı yenile" |
 | `/profil` | Profili kaydet | İskelet | Ad boş | Tekrar dene | Profil kaydedildi | Kaydedilirken buton kapalı |
 
 **Kırılımlar:** 360 px tek sütun ve altta sabit menü · 768 px üst menü, listeler tek satır, seçim ekranı iki sütun · 1280 px panel ve rapor iki sütunlu bölümler, ana sayfada metin + çizim.
@@ -139,6 +139,15 @@ Sade, "sen" dili, abartısız. Butonda ne olacağı yazar ("Gönder" değil, "Pr
 
 **Risk dili:** "Düşük risk" yanında onay işareti kullanılmaz; "alabilirsin" demek değildir. Önem ("Sorun gerçekse ne kadar ciddi?") ve güven ("Fotoğraftan ne kadar emin?") ayrı sorulardır.
 
+**Rapor sözlüğü** (ekranda "Bu etiketler ne demek?" altında açılır; `report-glossary.tsx`, `risk-legend.tsx`)
+
+| Kavram | Etiketler | Anlamı |
+|---|---|---|
+| Genel risk | Düşük, Orta, Yüksek risk, Yetersiz kanıt | Yalnızca fotoğrafta görünenlere göre. "Yetersiz kanıt" düşük risk değildir |
+| Kanıt kalitesi | İyi, Sınırlı, Zayıf | Fotoğraflar bir bütün olarak ne kadar net ve yeterli? |
+| Önem (bulgu başına) | Düşük, Orta, Yüksek önem, Önemi belirsiz | Sorun gerçekse ne kadar ciddi? |
+| Güven (bulgu başına) | Az, Kısmen, Oldukça emin | Fotoğraf bunu ne kadar açık gösteriyor? |
+
 ## 6. Erişilebilirlik
 
 - "İçeriğe geç" bağlantısı, görünür focus çizgisi, sayfa değişince focus başlıkta.
@@ -152,4 +161,4 @@ Sade, "sen" dili, abartısız. Butonda ne olacağı yazar ("Gönder" değil, "Pr
 - **FAZ-05 (yapıldı):** Menüde "Motosikletler"; liste mobilde kart, 768 px'ten itibaren sütunları hizalı panel. Yeni analizdeki motosikletler gerçek kayıttır; "Devam et" sonrası hâlâ mock'tur ve ekranda yazar.
 - **FAZ-06 (yapıldı):** Fotoğraf ızgarası 4:3 oranlı; mobilde 2, 768 px'ten itibaren 3 sütun. Yüklenen, süren ve hatalı fotoğraf aynı kutuyu kullanır, hatalıda çerçeve kırmızıdır. Seçim alanının tamamı dokunma hedefidir, masaüstünde sürükle-bırak da alır. Yeni token yok.
 - **FAZ-07:** Bekleme metni "En çok 5 dakika içinde sonuç veya hata burada yazar" der; bu, takılma süresidir (K-33), ölçüm değildir. Gerçek süre ölçülünce tipik süre yazılabilir. Yeni token ve temel bileşen yok; `StatusPoller` görünmez, durum değişince sayfayı yeniler.
-- **FAZ-08:** Kayıt kontrolü `<Suspense>` dışında yapılmalı; yoksa bulunamayan rapor 404 yerine 200 döner.
+- **FAZ-08 (yapıldı):** Genel sonuç petrol zeminde, yetersiz kanıtta zemin boş ve çerçeve kesik çizgili. Önem rozetle, güven çubukla gösterilir. Bulgu ↔ fotoğraf bağlantısı iki yönlüdür. 1024 px'ten itibaren fotoğraflar bulguların yanında sabit durur. Yeni renk tokenı yok.
