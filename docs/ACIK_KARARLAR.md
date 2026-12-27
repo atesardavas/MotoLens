@@ -2,14 +2,14 @@
 
 Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdür; kullanıcı onaylamadan uygulanmaz. 22.12.2026'dan beri geri alınabilir konularda öneri doğrudan uygulanır ve karar kaydına yazılır (K-22). Karar verilince madde `docs/KARAR_KAYITLARI.md` dosyasına taşınır ve burada "Kapandı → K-XX" yazılır.
 
-**Son güncelleme:** 22.12.2026 (FAZ-06)
+**Son güncelleme:** 23.12.2026 (FAZ-07)
 
 ## Kullanıcının veya hocanın yanıtlaması gerekenler
 
 | No | Soru | Kim yanıtlar? | En geç | Neden önemli? |
 |---|---|---|---|---|
 | A-01 | Teslim tarihi nedir? | Kullanıcı | – | **Kapandı → 5 Ocak 2027** (kullanıcı "5 Ocak" dedi) |
-| A-02 | Aylık AI bütçesi en fazla kaç TL/USD? | Kullanıcı | FAZ-07 öncesi | Günlük maliyet sınırı bu sayı olmadan belirlenemez |
+| A-02 | Aylık AI bütçesi en fazla kaç TL/USD? | Kullanıcı | – | **Kapandı → K-39** (0; ücretsiz katman) |
 | A-03 | Okulun "alan adı yönlendirilmiş" şartı için ücretsiz `*.vercel.app` adresi yeterli mi? | Hoca | FAZ-11 öncesi, tercihen hemen | Yetmezse alan adı satın almak gerekir. A-17 (e-posta) kararını da etkiler |
 
 ## Faz planı
@@ -20,7 +20,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 | A-05 | Vitest/Playwright kurulumu ve CI FAZ-01'e eklensin mi? | – | – | **Kapandı → K-07** (evet) |
 | A-06 | Backend kuralı server action dosyalarında da yüklensin mi? | – | – | **Kapandı → K-14** (evet) |
 | A-07 | FAZ-08'deki "Kontrol listesini kaydet" MVP'de mi? | MVP dışı; listeyi göstermek yeterli. Kaydetmek yeni veri alanı ister | FAZ-08 öncesi | Rapor listeyi gösterir, kaydetme yapılmaz |
-| A-27 | FAZ-12 teslime girecek mi? (A-01 kapanınca açıldı; 21.12.2026'dan teslime 15 gün var) | Hayır; FAZ-12 MVP dışıdır | FAZ-11 öncesi | FAZ-12 teslimden sonraya kalır |
+| A-27 | FAZ-12 teslime girecek mi? (A-01 kapanınca açıldı; 21.12.2026'dan teslime 15 gün var) | **Kapandı → K-38** (hayır) | – | – |
 
 ## Veri modeli
 
@@ -38,14 +38,14 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 
 | No | Konu | Öneri | En geç |
 |---|---|---|---|
-| A-14 | AI şeması: `category` değerleri, `photo_index` başlangıcı (0 mı 1 mi) ve "fotoğraf motosiklet değil" durumu | `photo_index` 0'dan başlasın, ekranda +1 gösterilsin; "motosiklet değil" için ayrı alan. `category` listesi FAZ-07 prototipinde | FAZ-07 öncesi |
-| A-15 | "Ekspertiz değildir" metni AI yerine uygulamada sabit mi olsun? | Evet; AI bu metni atlayamaz veya değiştiremez | FAZ-07 öncesi |
-| A-16 | İzinli fotoğraflardan AI kalite test seti oluşturulsun mu? | Evet, küçük bir set; fotoğraflar repoya konmaz | FAZ-07 başı |
-| A-18 | AI sağlayıcısı, modeli, analiz başına maliyet, fotoğraf başına çözünürlük/token sınırı | FAZ-07 prototipinde ölçülecek | FAZ-07 başı |
+| A-14 | AI şeması: `category` değerleri, `photo_index` başlangıcı (0 mı 1 mi) ve "fotoğraf motosiklet değil" durumu | **Kapandı → K-34** | – |
+| A-15 | "Ekspertiz değildir" metni AI yerine uygulamada sabit mi olsun? | **Kapandı → K-35** (evet) | – |
+| A-16 | İzinli fotoğraflardan AI kalite denemesi | **Kapandı.** Kullanıcının fotoğrafı yok; serbest lisanslı fotoğraflarla denendi: `docs/AI_DENEME_SONUCU.md` | – |
+| A-18 | AI sağlayıcısı ve modeli | **Kapandı → K-39** (Google Gemini, ücretsiz katman) | – |
 
 ## Rate limit ve AI maliyeti için başlangıç değerleri (A-19)
 
-Hepsi **öneridir**. Ölçüme değil, küçük bir MVP için temkinli tahmine dayanır. En geç FAZ-07 öncesinde onaylanır; giriş ve şifre sıfırlama satırı FAZ-04 öncesinde.
+**Kapandı → K-17, K-28, K-33.** Değerler ölçüme değil, küçük bir MVP için temkinli tahmine dayanır. Uygulama toplamı A-02 ile yeniden hesaplanır.
 
 | İşlem | Önerilen başlangıç değeri |
 |---|---|

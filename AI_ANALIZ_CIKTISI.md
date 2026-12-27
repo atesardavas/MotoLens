@@ -1,12 +1,13 @@
 
-# AI Analiz Çıktısı — Önerilen Sözleşme
+# AI Analiz Çıktısı — Sözleşme
 
-Bu dosya AI sağlayıcısından beklenen uygulama içi JSON sözleşmesini tanımlar. Gerçek sağlayıcı formatına doğrudan güvenilmez; cevap sunucuda parse edilir ve Zod ile doğrulanır.
+Bu dosya AI sağlayıcısından beklenen uygulama içi JSON sözleşmesini tanımlar. Gerçek sağlayıcı formatına doğrudan güvenilmez; cevap sunucuda parse edilir ve Zod ile doğrulanır. Şema: `src/lib/server/ai/report-schema.ts`.
 
 ## Örnek JSON
 
 ```json
 {
+  "motorcycle_visible": true,
   "summary": "Fotoğraflarda sağ grenaj bölgesinde çizik olabileceğine dair görsel bulgu var. Görüntüler mekanik durumu değerlendirmek için yeterli değil.",
   "overall_risk": "medium",
   "evidence_quality": "limited",
@@ -31,22 +32,23 @@ Bu dosya AI sağlayıcısından beklenen uygulama içi JSON sözleşmesini tanı
   "buyer_checklist": [
     "Bağımsız bir motosiklet ustasına fiziksel kontrol yaptırın.",
     "Şasi ve motor numaralarını resmi kayıtlarla karşılaştırın."
-  ],
-  "disclaimer": "Bu rapor yalnızca yüklenen fotoğraflarda görülebilen bulgulara dayalı ön değerlendirmedir; ekspertiz veya mekanik güvenlik raporu değildir."
+  ]
 }
 ```
 
-> **Açık kararlar:** `category` değerleri, `photo_index` başlangıcı (0/1) ve "motosiklet değil" durumu (A-14); `disclaimer` metninin AI yerine uygulamada sabit olması (A-15). Örnekteki değerler bu kararlar verilene kadar kesin değildir. Liste: `docs/ACIK_KARARLAR.md`.
+> `disclaimer` alanı yoktur: "ekspertiz değildir" metni uygulamada sabittir (K-35).
 
 ## Doğrulama kuralları
 
+- `motorcycle_visible`: `false` ise `overall_risk` yalnızca `insufficient_evidence`, `findings` boş olabilir (K-34)
+- `category`: `visible_damage | wear | corrosion | leak | tire | missing_or_modified_part | other`
 - `overall_risk`: `low | medium | high | insufficient_evidence`
 - `evidence_quality`: `good | limited | poor`
-- `findings` eleman sayısı ve metin uzunluğu sınırlandırılır.
+- `findings` en fazla 12. Metin sınırları: özet 1000, açıklama 600, öneri 400, başlık ve bölge 120 karakter.
 - `severity`: `low | medium | high | unknown`
 - `confidence`: `low | medium | high`
-- `photo_index`, yüklenen fotoğraf dizisinin sınırları içinde olmalıdır.
-- `not_assessable` ve `buyer_checklist` alanlarının boyutu sınırlanır.
-- Modelin döndürdüğü HTML, Markdown linki veya script çalıştırılmaz; metin güvenli biçimde render edilir.
+- `photo_index` 0'dan başlar ve yüklenen fotoğraf dizisinin sınırları içinde olmalıdır; ekranda +1 gösterilir.
+- `not_assessable` en fazla 12 × 200, `buyer_checklist` 1–12 × 300 karakter. Beş sabit konu `not_assessable` listesine sunucuda eklenir (K-35).
+- HTML etiketi, bağlantı veya Markdown bağlantısı içeren çıktı reddedilir; metin yine de yalnızca düz metin olarak render edilir.
 - Geçersiz veya eksik çıktı kullanıcıya kesin rapor gibi gösterilmez. Kontrollü hata üretilir ve analiz `failed` durumuna alınır.
 - AI'dan fiyat/ekspertiz hükmü istenmez. Piyasa verisi özelliği ancak güvenilir, lisanslı ve tarihli veri kaynağı bulunursa ayrı fazda ele alınır.

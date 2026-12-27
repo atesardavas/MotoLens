@@ -2,13 +2,20 @@ import "server-only";
 
 import { z } from "zod";
 
+import type { StartErrorCode } from "@/lib/analysis";
 import { getDbErrorKind, type DbErrorKind } from "@/lib/db-errors";
 import type { AnalysisPhoto } from "@/lib/photo";
 import type { Enums } from "@/lib/supabase/database.types";
 import { createUserClient } from "@/lib/supabase/server";
 
+import {
+  DAILY_ANALYSES_PER_USER,
+  DAILY_ANALYSES_TOTAL,
+  STALE_SECONDS,
+} from "./ai/limits";
 import { getMotorcycle } from "./motorcycle-service";
 import { signPreviews } from "./photo-service";
+import { hashUserId } from "./rate-limit";
 import { createAdminClient } from "./supabase-admin";
 
 type Result<T> = { data: T; error: null } | { data: null; error: DbErrorKind };
@@ -56,9 +63,101 @@ export async function openDraft(
   return { data: null, error: kind };
 }
 
+export type AnalysisState = {
+  status: Enums<"analysis_status">;
+  errorCode: string | null;
+};
+
+/**
+ * Süresi geçen "pending"/"processing" kaydını "failed" yapar (K-03). Ayrı zamanlayıcı
+ * yoktur; kayıt okunurken bakılır. Bu arada değişen kayda dokunmaz.
+ */
+async function expireIfStalled(
+  ownerId: string,
+  row: { id: string; updated_at: string } & AnalysisState,
+): Promise<AnalysisState> {
+  const { id, status, errorCode, updated_at } = row;
+  const isActive = status === "pending" || status === "processing";
+  const age = Date.now() - Date.parse(updated_at);
+  if (!isActive || age <= STALE_SECONDS * 1000) return { status, errorCode };
+
+  const { data } = await createAdminClient()
+    .from("analyses")
+    .update({ status: "failed", error_code: "stalled" })
+    .eq("id", id)
+    .eq("owner_id", ownerId)
+    .eq("status", status)
+    .eq("updated_at", updated_at)
+    .select("status, errorCode:error_code")
+    .maybeSingle();
+  return data ?? { status, errorCode };
+}
+
+/** Durum sorgusu: kullanıcının oturumuyla, tek kayıt. */
+export async function getAnalysisState(
+  ownerId: string,
+  id: string,
+): Promise<Result<AnalysisState>> {
+  if (!z.uuid().safeParse(id).success) {
+    return { data: null, error: "not_found" };
+  }
+  const client = await createUserClient();
+  const { data, error } = await client
+    .from("analyses")
+    .select("id, status, errorCode:error_code, updated_at")
+    .eq("id", id)
+    .eq("owner_id", ownerId)
+    .single();
+  if (error) return { data: null, error: getDbErrorKind(error.code) };
+  return { data: await expireIfStalled(ownerId, data), error: null };
+}
+
+const START_ERRORS: Record<string, StartErrorCode | "not_found"> = {
+  not_found: "not_found",
+  already_started: "already_started",
+  no_photos: "no_photos",
+  photo_deleting: "photo_deleting",
+  busy: "busy",
+  user_limit: "user_limit",
+  app_limit: "app_limit",
+};
+
+/**
+ * draft/failed → pending. Sahiplik burada kullanıcının oturumuyla, sonra fonksiyonda
+ * bir kez daha denetlenir. Fotoğraf, eşzamanlılık, günlük sınır ve durum geçişi
+ * veritabanında tek işlemdir: iki istekten yalnızca biri başlatır (K-32).
+ */
+export async function startAnalysis(
+  ownerId: string,
+  id: string,
+): Promise<
+  | { data: { attempt: string }; error: null }
+  | { data: null; error: DbErrorKind | StartErrorCode }
+> {
+  const owned = await getAnalysisState(ownerId, id);
+  if (owned.error) return owned;
+
+  const { data, error } = await createAdminClient()
+    .rpc("start_analysis", {
+      p_owner_id: ownerId,
+      p_analysis_id: id,
+      p_subject: hashUserId(ownerId),
+      p_user_daily_limit: DAILY_ANALYSES_PER_USER,
+      p_app_daily_limit: DAILY_ANALYSES_TOTAL,
+      p_stale_seconds: STALE_SECONDS,
+    })
+    .single();
+  if (error) return { data: null, error: getDbErrorKind(error.code) };
+  if (data.outcome === "started") {
+    return { data: { attempt: data.attempt }, error: null };
+  }
+  return { data: null, error: START_ERRORS[data.outcome] ?? "unknown" };
+}
+
 export type AnalysisDetail = {
   id: string;
   status: Enums<"analysis_status">;
+  errorCode: string | null;
   motorcycle: { make: string; model: string };
   photos: AnalysisPhoto[];
 };
@@ -75,7 +174,7 @@ export async function getAnalysis(
   const { data, error } = await client
     .from("analyses")
     .select(
-      "id, status, motorcycle:motorcycles(make, model), images:analysis_images(id, sort_order, preview_path)",
+      "id, status, errorCode:error_code, updated_at, motorcycle:motorcycles(make, model), images:analysis_images(id, sort_order, preview_path)",
     )
     .eq("id", id)
     .eq("owner_id", ownerId)
@@ -83,14 +182,20 @@ export async function getAnalysis(
     .single();
   if (error) return { data: null, error: getDbErrorKind(error.code) };
 
-  const urls = await signPreviews(
-    client,
-    data.images.map((image) => image.preview_path),
-  );
+  // Önizleme yalnızca taslak ekranında gösterilir.
+  const [state, urls] = await Promise.all([
+    expireIfStalled(ownerId, data),
+    signPreviews(
+      client,
+      data.status === "draft"
+        ? data.images.map((image) => image.preview_path)
+        : [],
+    ),
+  ]);
   return {
     data: {
       id: data.id,
-      status: data.status,
+      ...state,
       motorcycle: data.motorcycle,
       photos: data.images.map((image) => ({
         id: image.id,

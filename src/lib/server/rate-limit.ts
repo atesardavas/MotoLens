@@ -20,6 +20,9 @@ export type RateLimitResult =
 const UPLOAD_WINDOW_SECONDS = 60 * 60;
 const UPLOADS = 30;
 
+/** Günlük analiz sayaçları start_analysis içinde artar; kimlik orada da özetlenir. */
+export const hashUserId = (userId: string) => hashSubject(userId);
+
 type Counter = { action: string; subject: string; limit: number };
 
 /** E-posta ve IP adresi veritabanına açık yazılmaz; anahtarlı özeti yazılır. */
@@ -104,7 +107,12 @@ export async function limitPhotoUpload(
 /** Oturumu açık kullanıcının küçük işlemleri */
 export async function limitUserAction(
   action:
-    "new-password" | "profile" | "motorcycle" | "analysis" | "photo-delete",
+    | "new-password"
+    | "profile"
+    | "motorcycle"
+    | "analysis"
+    | "analysis-attempt"
+    | "photo-delete",
   userId: string,
 ): Promise<RateLimitResult> {
   return consume([{ action, subject: userId, limit: WIDE_ATTEMPTS }]);

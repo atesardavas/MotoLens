@@ -16,6 +16,8 @@ Bu fazın amacı: analiz raporu ve risk gösterimi adımını kontrollü ve test
 - [ ] AI metnini güvenli biçimde render et; HTML çalıştırma.
 - [ ] Küçük ekranda kart/accordion düzeni kullan.
 
+> **FAZ-07 denetiminden not:** Kaydedilen `not_assessable` listesi 17 maddeye çıkabilir (AI'dan en fazla 12 + sunucunun eklediği 5 sabit konu). Rapor veritabanından okunurken 12 sınırı uygulanmamalıdır; yoksa geçerli rapor reddedilir.
+
 ## Üretilecek çıktılar
 - Rapor bileşenleri ve sayfası
 - Risk/kanıt gösterim sözlüğü

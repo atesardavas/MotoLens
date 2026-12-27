@@ -219,3 +219,32 @@ Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi 
 
 - Düzeltme taslak sayfasına 0,3 KB JS ekledi. **En dar JS payı artık 5,8 KB.**
 - `/analizler/yeni` yalnızca JS karşılaştırması için bir kez ölçüldü; LCP bütçesini yine aştı. Bu düzeltme o sayfanın kodunu değiştirmedi (FAZ-10 görevi).
+
+### FAZ-07 ölçümü — analizi başlatma ve durum ekranı
+
+- **Tarih / commit:** 23.12.2026 / `0c7ec85`
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase). Taslakta 6 fotoğraf vardı.
+
+| Route | Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Accessibility |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `/analizler/[id]` taslak | 1 | 100 | 0,67 sn | 0 | 82 ms | 166,8 KB | 100 |
+| `/analizler/[id]` taslak | 2 | 99 | 0,67 sn | 0 | 105 ms | 166,8 KB | 100 |
+| `/analizler/[id]` taslak | 3 | 99 | 0,63 sn | 0 | 105 ms | 166,8 KB | 100 |
+| `/analizler/[id]` başarısız | 1 | 98 | 0,68 sn | 0 | 170 ms | 166,8 KB | 100 |
+| `/analizler/[id]` başarısız | 2 | 98 | 0,68 sn | 0 | 150 ms | 166,8 KB | 100 |
+| `/analizler/[id]` başarısız | 3 | 93 | 0,65 sn | 0 | 312 ms | 166,8 KB | 100 |
+
+- Sayfaya 2,6 KB JS eklendi. **En dar JS payı artık 3,2 KB**; FAZ-08 raporu aynı sayfaya ekleyeceği için dikkat etmelidir.
+- **Başlatma yanıtı** (tıklamadan sonraki isteğin yanıtı, 5 ölçüm): 74 · 29 · 25 · 27 · 31 ms; bütçe 1 sn. Yerel sunucu ve sahte sağlayıcı; yayında ağ süresi eklenir.
+- Gerçek AI süresi kayıtta `ai_duration_ms` olarak ayrı tutulur.
+
+### Gerçek Gemini denemesi — motosiklet fotoğrafı olmadan
+
+- **Tarih:** 27.12.2026. Tek düz renkli yapay görsel, ücretsiz katman, geliştirme ortamından; model başına bir ölçüm. Motosiklet fotoğraflarıyla sonuç: `docs/AI_DENEME_SONUCU.md` (2,3–3,2 sn).
+
+| Model | Süre | Token (giriş / çıkış) | Sonuç |
+|---|---:|---:|---|
+| `gemini-3.5-flash` | 24,5 sn | 1.799 / 966 | Şemadan geçti; "motosiklet görünmüyor" dedi |
+| `gemini-3.5-flash-lite` | 1,5 sn | 1.799 / 155 | Aynı |
+| `gemini-3.1-flash-lite` | 2,1 sn | 1.799 / 233 | Aynı |
+| `gemini-3.8-flash` | 1,7 sn | – | Hata; önceki üç istek de 60–90 sn'de yanıtsız kaldı |

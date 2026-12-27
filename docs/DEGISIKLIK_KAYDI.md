@@ -1,5 +1,17 @@
 # Değişiklik Kaydı
 
+## 1.10 — 23.12.2026 · FAZ-07: yapay zekâ analiz servisi
+- "Analizi başlat", bekleme ekranı, durum sorgusu ve "Tekrar dene" çalışıyor. Sağlayıcı Google Gemini ücretsiz katmanıdır (K-39); yerelde gerçek istekle denendi (`docs/AI_DENEME_SONUCU.md`). Otomatik testler sahte sağlayıcı kullanır. **Yeni:** `docs/AI_SAGLAYICI_KARSILASTIRMA.md`, `/api/analyses/[id]/status`.
+- AI çıktısı şeması, prompt, zaman aşımı, sınırlı yeniden deneme, günlük sınır ve ücret kaydı eklendi.
+- Yeni migration: başlatma tek işlemde; silinmekte olan fotoğraf varken analiz başlamaz.
+- Yükleme ekranındaki gizlilik bilgisine motosiklet bilgileri ve not eklendi.
+- A-14, A-15 ve A-19 kapandı (K-32 – K-37). Yeni paket yok.
+- Kapsam ödev teslimine göre daraltıldı (K-38, A-27). **Yeni:** `docs/ODEV_PLANI.md`.
+
+### FAZ-07 kapanışı (27.12.2026)
+- Ayrı oturumdaki denetim `940e980` commit'i için `GEÇİŞE HAZIR` kararı verdi; K-05 maddesi kabul edilen risk olarak açık kaldı. FAZ-07, PR 9 ile `main`'e birleştirilir (https://github.com/atesardavas/MotoLens/pull/9).
+- `start_analysis` migration'ı buluttaki Supabase'e uygulandı; dosya adı buluttaki sürümle eşitlendi.
+
 ## 1.9 — 22.12.2026 · FAZ-06: fotoğraf yükleme ve depolama
 - Yeni analizde motosiklet seçilince taslak oluşuyor; `/analizler/[id]` ekranında en fazla 6 fotoğraf ekleniyor ve siliniyor. **Yeni:** `/api/analyses/[id]/images` ve `/api/analyses/[id]/images/[imageId]`.
 - Fotoğraf tarayıcıda 2048 piksele küçültülüyor; sunucu imzayı denetleyip yeniden kodluyor, EXIF/GPS siliniyor.

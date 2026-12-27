@@ -11,6 +11,7 @@ export type Database = {
     Tables: {
       analyses: {
         Row: {
+          ai_duration_ms: number | null;
           completed_at: string | null;
           cost_usd: number | null;
           created_at: string;
@@ -28,6 +29,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          ai_duration_ms?: number | null;
           completed_at?: string | null;
           cost_usd?: number | null;
           created_at?: string;
@@ -44,6 +46,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          ai_duration_ms?: number | null;
           completed_at?: string | null;
           cost_usd?: number | null;
           created_at?: string;
@@ -80,6 +83,7 @@ export type Database = {
         Row: {
           analysis_id: string;
           created_at: string;
+          deleting_at: string | null;
           id: string;
           mime_type: string;
           owner_id: string;
@@ -92,6 +96,7 @@ export type Database = {
         Insert: {
           analysis_id: string;
           created_at?: string;
+          deleting_at?: string | null;
           id?: string;
           mime_type: string;
           owner_id: string;
@@ -103,6 +108,7 @@ export type Database = {
         Update: {
           analysis_id?: string;
           created_at?: string;
+          deleting_at?: string | null;
           id?: string;
           mime_type?: string;
           owner_id?: string;
@@ -216,6 +222,20 @@ export type Database = {
           p_window_seconds: number;
         };
         Returns: boolean;
+      };
+      start_analysis: {
+        Args: {
+          p_analysis_id: string;
+          p_app_daily_limit: number;
+          p_owner_id: string;
+          p_stale_seconds: number;
+          p_subject: string;
+          p_user_daily_limit: number;
+        };
+        Returns: {
+          attempt: string;
+          outcome: string;
+        }[];
       };
     };
     Enums: {

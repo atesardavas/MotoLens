@@ -115,7 +115,7 @@ shadcn/ui 21.12.2026'da CLI 4.24.1 ile kuruldu (`components.json`). Yapısı ve 
 | `/motosikletler/[id]` | Bu motosikleti analiz et | Yok: gerçek 404 için | "Yazılmadı" | Tekrar dene; bulunamadı | Kayıt | Silinirken buton kapalı |
 | `/analizler` | Yeni analiz başlat | İskelet liste | Yeni analiz başlat | Tekrar dene | Liste | Günlük sınır |
 | `/analizler/yeni` | Devam et | İskelet | Motosiklet yok | Tekrar dene | Fotoğraf ekranına geçiş | Çok fazla deneme |
-| `/analizler/[id]` taslak | Analizi başlat (FAZ-07'ye kadar kapalı) | Dosya başına ilerleme | Henüz fotoğraf yok | Dosyanın yanında neden + Tekrar dene / Kaldır | Fotoğraf ızgarada | 6 fotoğrafta seçici, fotoğraf yokken başlatma kapalı |
+| `/analizler/[id]` taslak | Analizi başlat | Dosya başına ilerleme | Henüz fotoğraf yok | Dosyanın yanında neden + Tekrar dene / Kaldır | Fotoğraf ızgarada | 6 fotoğrafta seçici; fotoğraf yokken, yükleme sürerken veya servis ayarlı değilken başlatma kapalı |
 | `/analizler/[id]` durum | Geçmişe git / Tekrar dene / Raporu aç | Adım listesi | – | Analiz tamamlanamadı | Raporun hazır | "Tekrar dene" kapalı |
 | `/analizler/[id]` rapor | Kontrol listesine git | İskelet | Görünür bulgu yok | Tekrar dene | Rapor; ayrıca "yetersiz kanıt" | Fotoğraf bağlantıları kapalı |
 | `/profil` | Profili kaydet | İskelet | Ad boş | Tekrar dene | Profil kaydedildi | Kaydedilirken buton kapalı |
@@ -151,5 +151,5 @@ Sade, "sen" dili, abartısız. Butonda ne olacağı yazar ("Gönder" değil, "Pr
 - **FAZ-04 (yapıldı):** Hesap sayfaları ortada tek kartta; şifrede "Göster/Gizle"; çıkış üst menüde. `ActionForm` server action'lı formların ortak bileşenidir. Panel ve analiz ekranlarının verisi hâlâ mock'tur.
 - **FAZ-05 (yapıldı):** Menüde "Motosikletler"; liste mobilde kart, 768 px'ten itibaren sütunları hizalı panel. Yeni analizdeki motosikletler gerçek kayıttır; "Devam et" sonrası hâlâ mock'tur ve ekranda yazar.
 - **FAZ-06 (yapıldı):** Fotoğraf ızgarası 4:3 oranlı; mobilde 2, 768 px'ten itibaren 3 sütun. Yüklenen, süren ve hatalı fotoğraf aynı kutuyu kullanır, hatalıda çerçeve kırmızıdır. Seçim alanının tamamı dokunma hedefidir, masaüstünde sürükle-bırak da alır. Yeni token yok.
-- **FAZ-07:** "Genellikle birkaç dakika sürer" varsayımdır; ölçümden sonra düzeltilmeli.
+- **FAZ-07:** Bekleme metni "En çok 5 dakika içinde sonuç veya hata burada yazar" der; bu, takılma süresidir (K-33), ölçüm değildir. Gerçek süre ölçülünce tipik süre yazılabilir. Yeni token ve temel bileşen yok; `StatusPoller` görünmez, durum değişince sayfayı yeniler.
 - **FAZ-08:** Kayıt kontrolü `<Suspense>` dışında yapılmalı; yoksa bulunamayan rapor 404 yerine 200 döner.
