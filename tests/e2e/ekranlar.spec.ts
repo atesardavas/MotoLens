@@ -30,13 +30,7 @@ const mockScreens: Record<string, string[]> = {
   "/analizler": ["bos", "yukleniyor", "hata", "devre-disi"],
   "/analizler/ornek-bekleyen": ["hata", "basarili", "devre-disi"],
   "/analizler/ornek-hatali": ["yukleniyor", "basarili", "devre-disi"],
-  "/analizler/ornek-rapor": [
-    "bos",
-    "yetersiz",
-    "yukleniyor",
-    "hata",
-    "devre-disi",
-  ],
+  "/analizler/ornek-rapor": ["bos", "yetersiz", "hata", "devre-disi"],
 };
 
 anonymousTest("herkese açık ekranlar düzgün açılır", async ({ page }) => {
@@ -201,7 +195,7 @@ anonymousTest(
         name: "Fotoğraf ekle",
       }),
     ).toBeFocused();
-    // Geçmiş ve rapor hâlâ örnek veridir (FAZ-08, FAZ-09).
+    // Geçmiş ve bağlandığı rapor hâlâ örnek veridir (FAZ-09).
     await page
       .getByRole("navigation", { name: "Ana menü" })
       .getByRole("link", { name: "Analizler" })
