@@ -38,7 +38,7 @@ export function PhotoViewer({ src, title, onClose }: PhotoViewerProps) {
             Kapat
           </Button>
         </div>
-        <div className="bg-muted relative grid h-[75svh] place-items-center rounded-md">
+        <div className="bg-muted relative grid h-96 place-items-center rounded-md md:h-160">
           {status === "failed" ? null : (
             <Image
               src={src}
