@@ -20,7 +20,7 @@ type Result<T> =
 
 export const PHOTO_BUCKET = "analysis-images";
 /** Güvenlik kuralı: en fazla 10 dakika */
-export const PREVIEW_URL_SECONDS = 10 * 60;
+export const PHOTO_URL_SECONDS = 10 * 60;
 
 const UNIQUE_VIOLATION = "23505";
 /** Kimlik kısıtı; aynı kodu veren sıra (sort_order) kısıtından adıyla ayrılır. */
@@ -41,14 +41,14 @@ function toPhotoError(code: string): PhotoErrorCode {
 }
 
 /** Kısa ömürlü bağlantılar. Kullanıcının oturumuyla üretilir; Storage policy'si de denetler. */
-export async function signPreviews(
+export async function signPhotos(
   client: UserClient,
   paths: string[],
 ): Promise<Map<string, string>> {
   if (paths.length === 0) return new Map();
   const { data } = await client.storage
     .from(PHOTO_BUCKET)
-    .createSignedUrls(paths, PREVIEW_URL_SECONDS);
+    .createSignedUrls(paths, PHOTO_URL_SECONDS);
   return new Map(
     (data ?? []).flatMap(({ path, signedUrl }) =>
       path && signedUrl ? [[path, signedUrl] as const] : [],
@@ -92,8 +92,31 @@ export async function toPhoto({
   sortOrder,
   previewPath,
 }: Omit<DraftImage, "fullPath">): Promise<AnalysisPhoto> {
-  const urls = await signPreviews(await createUserClient(), [previewPath]);
+  const urls = await signPhotos(await createUserClient(), [previewPath]);
   return { id, sortOrder, previewUrl: urls.get(previewPath) ?? null };
+}
+
+/** Tam boy fotoğrafın kısa ömürlü bağlantısı; yalnızca kullanıcı isteyince üretilir. */
+export async function getFullPhotoUrl(
+  ownerId: string,
+  analysisId: string,
+  photoId: string,
+): Promise<Result<string>> {
+  if (![analysisId, photoId].every((id) => z.uuid().safeParse(id).success)) {
+    return fail("not_found");
+  }
+  const client = await createUserClient();
+  const { data, error } = await client
+    .from("analysis_images")
+    .select("fullPath:storage_path")
+    .eq("id", photoId)
+    .eq("analysis_id", analysisId)
+    .eq("owner_id", ownerId)
+    .single();
+  if (error) return fail(toPhotoError(error.code));
+  const urls = await signPhotos(client, [data.fullPath]);
+  const url = urls.get(data.fullPath);
+  return url ? { data: url, error: null } : fail("server");
 }
 
 /** Dosyaları siler; olmayan dosya hata değildir, bu yüzden güvenle tekrar denenir. */

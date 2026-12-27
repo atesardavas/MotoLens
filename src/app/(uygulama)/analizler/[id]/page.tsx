@@ -1,5 +1,6 @@
-import { CloudOff, Info } from "lucide-react";
+import { CloudOff, FileX } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PhotoTips } from "@/components/analysis/photo-tips";
@@ -11,7 +12,7 @@ import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
 import { RetryLink } from "@/components/layout/retry-link";
 import { ActionForm } from "@/components/ui/action-form";
-import { Alert } from "@/components/ui/alert";
+import { buttonVariants } from "@/components/ui/button";
 import { getAnalysisErrorText } from "@/lib/analysis";
 import { getMotorcycleName } from "@/lib/motorcycle";
 import { getAnalysisProvider } from "@/lib/server/ai/provider";
@@ -23,7 +24,7 @@ import { requireUser } from "@/lib/server/session";
 import {
   mockAnalyses,
   mockInsufficientReport,
-  mockPhotoCount,
+  mockPhotos,
   mockReport,
   mockReportWithoutFindings,
 } from "@/mocks/data";
@@ -45,7 +46,6 @@ const REPORT_STATES = [
   "dolu",
   "bos",
   "yetersiz",
-  "yukleniyor",
   "hata",
   "devre-disi",
 ] as const;
@@ -56,7 +56,6 @@ const reportByState = {
   dolu: mockReport,
   bos: mockReportWithoutFindings,
   yetersiz: mockInsufficientReport,
-  yukleniyor: null,
   hata: null,
   "devre-disi": mockReport,
 } as const;
@@ -76,18 +75,25 @@ export default async function AnalysisPage({
 
   if (analysis.status === "completed") {
     const state = parseScreenState(durum, REPORT_STATES);
+    const report = reportByState[state];
     return (
       <>
         <PrototypeBar path={path} states={REPORT_STATES} current={state} />
-        <ReportScreen
-          motorcycleName={analysis.motorcycleName}
-          createdAt={analysis.createdAt}
-          report={reportByState[state]}
-          loadFailed={state === "hata"}
-          retryHref={path}
-          photoCount={mockPhotoCount}
-          photosAvailable={state !== "devre-disi"}
-        />
+        {report ? (
+          <ReportScreen
+            motorcycleName={analysis.motorcycleName}
+            date={analysis.createdAt}
+            report={report}
+            photos={
+              state === "devre-disi"
+                ? mockPhotos.map((photo) => ({ ...photo, previewUrl: null }))
+                : mockPhotos
+            }
+            newAnalysisHref="/analizler/yeni"
+          />
+        ) : (
+          <LoadError path={path} />
+        )}
       </>
     );
   }
@@ -120,7 +126,21 @@ export default async function AnalysisPage({
   );
 }
 
-/** Gerçek kayıt: taslak veya analizin durumu. Raporun kendisi FAZ-08'dedir. */
+function LoadError({ path }: { path: string }) {
+  return (
+    <>
+      <PageHeader title="Analiz" />
+      <MessagePanel
+        icon={CloudOff}
+        title="Analizin yüklenemedi"
+        description="Bağlantı kesilmiş olabilir. Kaydın ve fotoğrafların silinmedi; sayfayı yeniden dene."
+        action={<RetryLink href={path} />}
+      />
+    </>
+  );
+}
+
+/** Gerçek kayıt: taslak, analizin durumu veya rapor. */
 async function SavedAnalysisPage({
   ownerId,
   id,
@@ -132,18 +152,9 @@ async function SavedAnalysisPage({
   // Olmayan ve başkasına ait kayıt aynı 404'ü verir.
   if (error === "not_found" || error === "forbidden") notFound();
   if (error) {
-    return (
-      <>
-        <PageHeader title="Analiz" />
-        <MessagePanel
-          icon={CloudOff}
-          title="Analizin yüklenemedi"
-          description="Bağlantı kesilmiş olabilir. Fotoğrafların silinmedi; sayfayı yeniden dene."
-          action={<RetryLink href={`/analizler/${encodeURIComponent(id)}`} />}
-        />
-      </>
-    );
+    return <LoadError path={`/analizler/${encodeURIComponent(id)}`} />;
   }
+  if (data.status === "completed") return <SavedReport analysis={data} />;
   if (data.status !== "draft") return <StartedAnalysis analysis={data} />;
 
   return (
@@ -178,9 +189,44 @@ async function SavedAnalysisPage({
   );
 }
 
+function SavedReport({ analysis }: { analysis: AnalysisDetail }) {
+  const { id, motorcycle, report, photos, completedAt } = analysis;
+  const newAnalysisHref = `/analizler/yeni?motosiklet=${motorcycle.id}`;
+  if (!report || !completedAt) {
+    return (
+      <>
+        <PageHeader title={`${getMotorcycleName(motorcycle)} raporu`} />
+        <MessagePanel
+          icon={FileX}
+          title="Bu rapor gösterilemiyor"
+          description="Kaydedilen sonuç eksik veya bozuk, bu yüzden sana yanlış bilgi vermemek için açmadık. Aynı motosiklet için yeni bir analiz başlatabilirsin."
+          action={
+            <Link href={newAnalysisHref} className={buttonVariants()}>
+              Yeni analiz başlat
+            </Link>
+          }
+        />
+      </>
+    );
+  }
+  return (
+    <ReportScreen
+      motorcycleName={getMotorcycleName(motorcycle)}
+      date={completedAt}
+      report={report}
+      photos={photos.map((photo) => ({
+        id: photo.id,
+        previewUrl: photo.previewUrl,
+        fullUrl: `/api/analyses/${id}/images/${photo.id}`,
+      }))}
+      newAnalysisHref={newAnalysisHref}
+    />
+  );
+}
+
 function StartedAnalysis({ analysis }: { analysis: AnalysisDetail }) {
   const { id, status, errorCode, motorcycle } = analysis;
-  if (status === "draft") return null;
+  if (status === "draft" || status === "completed") return null;
   return (
     <>
       <StatusScreen
@@ -197,15 +243,6 @@ function StartedAnalysis({ analysis }: { analysis: AnalysisDetail }) {
             >
               {null}
             </ActionForm>
-          ) : status === "completed" ? (
-            <Alert
-              icon={<Info className="size-5" />}
-              title="Rapor ekranı henüz hazır değil"
-            >
-              <p>
-                Sonucun kaydedildi; rapor sayfası açılınca burada görünecek.
-              </p>
-            </Alert>
           ) : undefined
         }
       />

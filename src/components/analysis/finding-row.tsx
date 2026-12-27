@@ -1,9 +1,11 @@
 import {
   confidenceLabels,
-  severityLabels,
   type Confidence,
   type Finding,
 } from "@/lib/analysis";
+
+import { PhotoPreview } from "./photo-preview";
+import { SeverityBadge } from "./risk-badge";
 
 const confidenceSteps: Record<Confidence, number> = {
   low: 1,
@@ -13,73 +15,86 @@ const confidenceSteps: Record<Confidence, number> = {
 
 type FindingRowProps = {
   finding: Finding;
+  /** Fotoğraftan bulguya dönen bağlantının hedefi */
+  id?: string;
   /** Verilirse bulgu ilgili fotoğrafa bağlanır. */
-  photoHref?: string;
-  photoNote?: string;
+  photo?: { href: string; previewUrl: string | null };
 };
 
-/** Kontrol formunun bir satırı: solda bölge, ortada görülen, altında yapılacak. */
-export function FindingRow({ finding, photoHref, photoNote }: FindingRowProps) {
+/** Kontrol formunun bir satırı: bölge ve kanıt fotoğrafı, görülen, yapılacak. */
+export function FindingRow({ finding, id, photo }: FindingRowProps) {
   const photoLabel = `Fotoğraf ${finding.photoIndex + 1}`;
 
+  // Mobilde yalnızca başlık, geniş ekranda bütün metin fotoğrafın yanındadır.
+  const body = photo
+    ? "col-span-full md:col-span-3 md:col-start-2"
+    : "col-span-full";
+
   return (
-    <article className="grid gap-4 p-4 md:grid-cols-12 md:gap-6 md:p-6">
-      <div className="md:col-span-4">
+    <article
+      id={id}
+      tabIndex={id ? -1 : undefined}
+      className="grid grid-cols-3 gap-4 p-4 wrap-anywhere md:grid-cols-4 md:p-6"
+    >
+      {photo ? (
+        <a
+          href={photo.href}
+          className="text-primary grid gap-1 self-start text-sm underline underline-offset-4 md:row-span-4"
+        >
+          <span className="bg-muted relative grid aspect-4/3 place-items-center overflow-hidden rounded-md border">
+            <PhotoPreview src={photo.previewUrl} alt="" compact />
+          </span>
+          {photoLabel}
+        </a>
+      ) : null}
+      <div
+        className={`grid content-start gap-1 ${photo ? "col-span-2 md:col-span-3" : body}`}
+      >
         <h3 className="font-heading text-xl">{finding.location}</h3>
-        {photoHref ? (
-          <a
-            href={photoHref}
-            className="text-primary inline-flex min-h-11 items-center underline underline-offset-4"
-          >
-            {photoLabel}
-          </a>
-        ) : (
-          <p className="text-muted-foreground">{photoNote ?? photoLabel}</p>
+        <p className="font-semibold">{finding.title}</p>
+        {photo ? null : (
+          <p className="text-muted-foreground text-sm">{photoLabel}</p>
         )}
       </div>
 
-      <div className="grid gap-4 md:col-span-8">
-        <div>
-          <p className="font-semibold">{finding.title}</p>
-          <p className="max-w-prose">{finding.description}</p>
+      <p className={`max-w-prose ${body}`}>{finding.description}</p>
+
+      {/* İki ayrı soru, iki ayrı görünüm: önem rozetle, güven çubukla. */}
+      <dl className={`grid gap-3 md:grid-cols-2 ${body}`}>
+        <div className="grid content-start gap-1">
+          <dt className="text-muted-foreground text-sm">
+            Sorun gerçekse ne kadar ciddi?
+          </dt>
+          <dd>
+            <SeverityBadge severity={finding.severity} />
+          </dd>
         </div>
+        <div className="grid content-start gap-1">
+          <dt className="text-muted-foreground text-sm">
+            Fotoğraftan ne kadar emin?
+          </dt>
+          <dd className="flex items-center gap-2 font-semibold">
+            {confidenceLabels[finding.confidence]}
+            <span aria-hidden className="flex gap-1">
+              {[1, 2, 3].map((step) => (
+                <span
+                  key={step}
+                  className={`border-primary h-2 w-5 rounded-sm border ${
+                    step <= confidenceSteps[finding.confidence]
+                      ? "bg-primary"
+                      : ""
+                  }`}
+                />
+              ))}
+            </span>
+          </dd>
+        </div>
+      </dl>
 
-        <dl className="grid gap-3 md:grid-cols-2">
-          <div>
-            <dt className="text-muted-foreground text-sm">
-              Sorun gerçekse ne kadar ciddi?
-            </dt>
-            <dd className="font-semibold">
-              {severityLabels[finding.severity]}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground text-sm">
-              Fotoğraftan ne kadar emin?
-            </dt>
-            <dd className="flex items-center gap-2 font-semibold">
-              {confidenceLabels[finding.confidence]}
-              <span aria-hidden className="flex gap-1">
-                {[1, 2, 3].map((step) => (
-                  <span
-                    key={step}
-                    className={`border-primary h-2 w-5 rounded-sm border ${
-                      step <= confidenceSteps[finding.confidence]
-                        ? "bg-primary"
-                        : ""
-                    }`}
-                  />
-                ))}
-              </span>
-            </dd>
-          </div>
-        </dl>
-
-        <p className="bg-muted rounded-md p-3">
-          <span className="font-semibold">Kontrol et: </span>
-          {finding.recommendedCheck}
-        </p>
-      </div>
+      <p className={`bg-muted rounded-md p-3 ${body}`}>
+        <span className="font-semibold">Kontrol et: </span>
+        {finding.recommendedCheck}
+      </p>
     </article>
   );
 }

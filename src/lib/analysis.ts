@@ -101,12 +101,22 @@ export type Finding = {
 };
 
 export type AnalysisReport = {
+  motorcycleVisible: boolean;
   summary: string;
   overallRisk: RiskLevel;
   evidenceQuality: EvidenceQuality;
   findings: Finding[];
   notAssessable: string[];
   buyerChecklist: string[];
+};
+
+/** Raporun fotoğrafı. Dizideki yeri, bulgunun `photoIndex` değeridir. */
+export type ReportPhoto = {
+  id: string;
+  /** Kısa ömürlü küçük önizleme. null: bağlantı üretilemedi. */
+  previewUrl: string | null;
+  /** Tam boy; yalnızca istenince açılır. null: örnek veri (mock). */
+  fullUrl: string | null;
 };
 
 export type AnalysisListItem = {
@@ -125,10 +135,10 @@ export const evidenceLabels: Record<EvidenceQuality, string> = {
 };
 
 export const severityLabels: Record<Severity, string> = {
-  low: "Düşük",
-  medium: "Orta",
-  high: "Yüksek",
-  unknown: "Belirsiz",
+  low: "Düşük önem",
+  medium: "Orta önem",
+  high: "Yüksek önem",
+  unknown: "Önemi belirsiz",
 };
 
 export const confidenceLabels: Record<Confidence, string> = {

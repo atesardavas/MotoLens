@@ -4,13 +4,29 @@ import {
   privateJson,
   rateLimitError,
 } from "@/lib/server/photo-request";
-import { deletePhoto, getOwnDraft } from "@/lib/server/photo-service";
+import {
+  deletePhoto,
+  getFullPhotoUrl,
+  getOwnDraft,
+} from "@/lib/server/photo-service";
 import { limitUserAction } from "@/lib/server/rate-limit";
 
-export async function DELETE(
-  _request: Request,
-  { params }: RouteContext<"/api/analyses/[id]/images/[imageId]">,
-) {
+type Context = RouteContext<"/api/analyses/[id]/images/[imageId]">;
+
+/** Tam boy fotoğraf: kısa ömürlü bağlantıya yönlendirir. */
+export async function GET(_request: Request, { params }: Context) {
+  return handlePhotoRequest(async (user) => {
+    const { id, imageId } = await params;
+    const url = await getFullPhotoUrl(user.id, id, imageId);
+    if (url.error) return photoError(url.error);
+    return new Response(null, {
+      status: 302,
+      headers: { Location: url.data, "Cache-Control": "private, no-store" },
+    });
+  });
+}
+
+export async function DELETE(_request: Request, { params }: Context) {
   return handlePhotoRequest(async (user) => {
     const { id, imageId } = await params;
     const draft = await getOwnDraft(user.id, id);
