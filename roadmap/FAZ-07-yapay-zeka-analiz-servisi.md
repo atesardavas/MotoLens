@@ -1,6 +1,6 @@
 # FAZ-07 — Yapay zekâ analiz servisi
 
-**Durum:** Denetimde  
+**Durum:** Tamamlandı  
 **Ön koşul:** FAZ-06  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -80,7 +80,8 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: uygulama 27.12.2026; denetim bekliyor
+- Tamamlanma tarihi: 27.12.2026
+- PR: https://github.com/atesardavas/MotoLens/pull/9
 - Dal: `faz-07`
 - Test sonucu (yerel Supabase): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 226/226, veritabanı testleri 124/124, Playwright 141/141; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya. Otomatik testler sahte sağlayıcı ve sahte Gemini yanıtları kullanır.
 - Gerçek AI: tarayıcıdan üç analiz tamamlandı, 2,3–3,2 sn (`docs/AI_DENEME_SONUCU.md`).
@@ -96,11 +97,11 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - UX: karşılandı — adımlar, üst süre, sayfadan ayrılma, neden ve "Tekrar dene".
   - Tasarım: karşılandı — yeni token ve temel bileşen yok; 360/768/1280 görüntüleri güncellendi.
 - İlke çatışması ve seçilen çözüm: Dosya silinemezse analiz, kullanıcı silmeyi tamamlayana kadar başlamaz (Güvenlik > UX); ekran ne yapılacağını yazar.
+- Migration: `20261227223100_start_analysis.sql` 27.12.2026'da buluttaki Supabase'e uygulandı. Fonksiyon metni dosyayla aynı, yalnızca sunucu çağırabiliyor; dosya adı buluttaki sürümle eşitlendi (önceki adı `20261223150000`).
 - Açık riskler:
   - **Kabul edilen risk (K-05):** Google ücretsiz katmanının saklama süresi ve kullanım koşulları doğrulanmadı. Kullanıcı riski kabul etti; uygulamayı yalnızca kendisi, kendi fotoğraflarıyla kullanacak. Uygulama başkalarına açılmadan önce tamamlanmalıdır.
   - AI az sayıda ve belirgin hasarlı fotoğrafla denendi. Temiz motosiklette yanlış bulgu denenmedi.
   - Ücretsiz katmanda gönderilenleri Google çalışanları inceleyebilir; ekranda yazar. Uygulama başkalarına açılırsa ücretli katman gerekir (K-39).
   - Google yoğunken `503` verebilir; kullanıcı "Tekrar dene" görür.
-  - Yeni migration buluta uygulanmadı. Kod `main`'e birleşmeden önce uygulanmalıdır; yoksa buluttaki veritabanıyla fotoğraf silme ve analiz başlatma hata verir.
   - Tamamlanan analizin raporu FAZ-08'e kadar gösterilmez; ekranda yazar. Panel ve geçmiş hâlâ örnek veridir.
   - JS payı 3,2 KB kaldı (FAZ-08 için).

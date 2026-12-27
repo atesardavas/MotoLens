@@ -3,9 +3,9 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 27.12.2026  
-**Aktif faz:** FAZ-07 — denetimden geçti, birleştiriliyor  
+**Aktif faz:** FAZ-08 — başlamadı  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `faz-07`
+**Dal:** `faz-08` (`main`'den açılacak)
 
 **Kapsam:** Ödev teslimi (K-38). Kalan takvim ve ertelenen işler: `docs/ODEV_PLANI.md`
 
@@ -20,7 +20,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 04 | Tamamlandı | 22.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `975070c`) | Kayıt, giriş, şifre sıfırlama, profil, oturum koruması · PR 6: https://github.com/atesardavas/MotoLens/pull/6 |
 | 05 | Tamamlandı | 22.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `6038ec5`) | Motosiklet kaydı: ekle, listele, gör, düzenle, sil · PR 7: https://github.com/atesardavas/MotoLens/pull/7 |
 | 06 | Tamamlandı | 23.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `dbf0213`) | Fotoğraf yükleme, silme ve taslak akışı · PR 8: https://github.com/atesardavas/MotoLens/pull/8 |
-| 07 | Denetimde | 27.12.2026 | `GEÇİŞE HAZIR`, kabul edilen riskle (`940e980`) | Gemini ile analiz, bekleme ekranı, "Tekrar dene"; rapor ekranı FAZ-08'de |
+| 07 | Tamamlandı | 27.12.2026 | `GEÇİŞE HAZIR`, kabul edilen riskle (`940e980`) | Gemini ile analiz, bekleme ekranı, "Tekrar dene"; rapor ekranı FAZ-08'de · PR 9: https://github.com/atesardavas/MotoLens/pull/9 |
 | 08–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
@@ -89,11 +89,11 @@ Ayrıntı: `roadmap/FAZ-05-motosiklet-kayit-yonetimi.md`; kararlar K-23 – K-26
 
 Ayrıntı: `roadmap/FAZ-06-fotograf-yukleme-ve-depolama.md`; kararlar K-27 – K-31
 
-## FAZ-07'de şimdiye kadar ne yapıldı?
+## FAZ-07'de ne yapıldı?
 
 - "Analizi başlat", bekleme ekranı ve "Tekrar dene" yerelde çalışıyor. Gerçek Gemini ile üç analiz tarayıcıdan tamamlandı (`docs/AI_DENEME_SONUCU.md`); otomatik testler sahte (mock) sağlayıcı kullanır. Yayında anahtar girilene kadar düğme kapalıdır.
 - AI çıktısı doğrulanmadan rapor olmuyor. Çift başlatma, günlük sınır, zaman aşımı, takılan iş ve silme ile başlatma çakışması testli.
-- Yeni migration yalnızca yerelde. Buluta, denetim ve onaydan sonra, kod `main`'e birleşmeden önce uygulanmalıdır.
+- Yeni migration buluttaki Supabase'e uygulandı (27.12.2026).
 
 Ayrıntı: `roadmap/FAZ-07-yapay-zeka-analiz-servisi.md`, `docs/AI_SAGLAYICI_KARSILASTIRMA.md`; kararlar K-32 – K-37
 

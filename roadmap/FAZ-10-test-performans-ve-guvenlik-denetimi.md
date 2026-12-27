@@ -21,6 +21,7 @@ Bu fazın amacı: test, performans ve güvenlik denetimi adımını kontrollü v
 - [ ] Yeterli gerçek kullanıcı verisi yoksa saha Core Web Vitals sonucu varmış gibi sunma; laboratuvar ölçümünü açıkça etiketle.
 - [ ] Bağımlılık ve gizli anahtar taraması yap; loglarda PII bulunmadığını kontrol et.
 - [ ] `lint`, `typecheck`, test ve production build komutlarını çalıştır.
+- [ ] Supabase güvenlik uyarılarını incele (27.12.2026): `public.rls_auto_enable()` API rollerine açık görünüyor. Bu fonksiyon migration dosyalarımızda yok. Sızdırılmış şifre koruması da kapalı.
 
 ## Üretilecek çıktılar
 - Test raporu
