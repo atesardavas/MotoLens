@@ -243,18 +243,9 @@ describe("Gemini bağlantısı", () => {
     vi
       .spyOn(globalThis, "fetch")
       .mockImplementation(async () => Response.json(body, { status }));
-  const candidate = (text: string, finishReason = "STOP") => ({
-    candidates: [
-      {
-        content: { parts: [{ text: "düşünce", thought: true }, { text }] },
-        finishReason,
-      },
-    ],
-    usageMetadata: {
-      promptTokenCount: 50,
-      candidatesTokenCount: 7,
-      thoughtsTokenCount: 3,
-    },
+  const answer = (content: string, finish_reason = "stop") => ({
+    choices: [{ message: { content }, finish_reason }],
+    usage: { prompt_tokens: 50, completion_tokens: 7, total_tokens: 60 },
   });
   const ai = createGeminiProvider("test-anahtari", "gemini-test");
   const realInput = async () => ({
@@ -273,29 +264,30 @@ describe("Gemini bağlantısı", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("fotoğrafı küçültür, talimatı ayrı gönderir, anahtarı yalnızca başlıkta taşır", async () => {
-    const call = reply(candidate(JSON.stringify(report)));
+    const call = reply(answer(JSON.stringify(report)));
     expect(await ai.analyze(await realInput(), options)).toEqual({
       text: JSON.stringify(report),
       usage: { inputTokens: 50, outputTokens: 10, costUsd: 0 },
     });
     const [url, init] = call.mock.calls[0];
     expect(url).toBe(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-test:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
     );
-    expect(new Headers(init?.headers).get("x-goog-api-key")).toBe(
-      "test-anahtari",
+    expect(new Headers(init?.headers).get("authorization")).toBe(
+      "Bearer test-anahtari",
     );
     expect(init?.body).not.toContain("test-anahtari");
     const body = JSON.parse(String(init?.body));
-    expect(body.systemInstruction.parts[0].text).toBe(SYSTEM_PROMPT);
-    expect(body.generationConfig.maxOutputTokens).toBe(123);
-    const { inlineData } = body.contents[0].parts[1];
-    const size = await sharp(Buffer.from(inlineData.data, "base64")).metadata();
+    expect(body).toMatchObject({ model: "gemini-test", max_tokens: 123 });
+    const [system, user] = body.messages;
+    expect(system).toEqual({ role: "system", content: SYSTEM_PROMPT });
+    const [, data] = user.content[1].image_url.url.split("base64,");
+    const size = await sharp(Buffer.from(data, "base64")).metadata();
     expect([size.width, size.height]).toEqual([1536, 768]);
     // Google'ın desteklemediği anahtarlar şemada yoktur.
-    expect(
-      JSON.stringify(body.generationConfig.responseJsonSchema),
-    ).not.toMatch(/maxLength|minLength|\$schema/);
+    expect(JSON.stringify(body.response_format)).not.toMatch(
+      /maxLength|minLength|\$schema/,
+    );
   });
 
   it.each([
@@ -313,19 +305,15 @@ describe("Gemini bağlantısı", () => {
   });
 
   it("engellenen istek 'refused' olur ve yeniden denenmez", async () => {
-    for (const body of [
-      { promptFeedback: { blockReason: "SAFETY" } },
-      candidate("", "PROHIBITED_CONTENT"),
-    ]) {
-      reply(body);
-      await expect(
-        ai.analyze(await realInput(), options),
-      ).rejects.toMatchObject({ code: "refused", retryable: false });
-    }
+    reply(answer("", "content_filter: SAFETY"));
+    await expect(ai.analyze(await realInput(), options)).rejects.toMatchObject({
+      code: "refused",
+      retryable: false,
+    });
   });
 
   it("yarıda kesilen veya boş yanıt rapor olmaz", async () => {
-    for (const body of [candidate('{"summary": "ya', "MAX_TOKENS"), {}]) {
+    for (const body of [answer('{"summary": "ya', "length"), answer("")]) {
       reply(body);
       const outcome = await requestReport(ai, await realInput(), {
         retryDelayMs: 0,
@@ -357,7 +345,7 @@ describe("süreler ve sağlayıcı seçimi", () => {
     vi.stubEnv("AI_API_KEY", " ");
     expect(getAnalysisProvider()).toBeNull();
     vi.stubEnv("AI_API_KEY", "x");
-    expect(getAnalysisProvider()?.model).toBe("gemini-3.8-flash");
+    expect(getAnalysisProvider()?.model).toBe("gemini-3.5-flash");
   });
 
   it("MOCK yalnızca yerel veritabanıyla açılır; yayında ve ayarsızken kapalıdır", () => {

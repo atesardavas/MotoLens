@@ -9,7 +9,7 @@ Bu fazın amacı: yapay zekâ analiz servisi adımını kontrollü ve test edile
 
 ## Yapılacaklar
 - [ ] Görsel AI sağlayıcılarını kalite, fiyat, veri işleme ve Türkçe çıktı bakımından karşılaştır. — **fiyat ve veri işleme yazıldı; kalite ve Türkçe çıktı KANIT YOK**
-- [ ] Seçilen sağlayıcıyı `AIAnalysisProvider` arayüzü arkasında uygula. — **Gemini kodu yazıldı (K-39); gerçek istekle denenmedi**
+- [ ] Seçilen sağlayıcıyı `AIAnalysisProvider` arayüzü arkasında uygula. — **Gemini gerçek istekle yanıt verdi (27.12.2026); motosiklet fotoğrafıyla denenecek**
 - [ ] API key yalnızca sunucu ortam değişkeninde bulunmalı. — **henüz anahtar yok**
 - [x] Analiz oluşturma endpointinde oturum, sahiplik, dosya ve rate limit kontrolü yap.
 - [ ] Prompt: yalnızca görünür bulgular; mekanik kesin hüküm yok; belirsizlik açık. — **yazıldı; gerçek AI üzerindeki etkisi KANIT YOK**
@@ -97,7 +97,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - Tasarım: karşılandı — yeni token ve temel bileşen yok; 360/768/1280 görüntüleri güncellendi.
 - İlke çatışması ve seçilen çözüm: Dosya silinemezse analiz, kullanıcı silmeyi tamamlayana kadar başlamaz (Güvenlik > UX); ekran ne yapılacağını yazar.
 - Açık riskler:
-  - API anahtarı ve deneme fotoğrafları (A-16) kullanıcıyı bekliyor. Anahtar yokken "Analizi başlat" kapalıdır.
+  - Deneme fotoğrafları (A-16) kullanıcıyı bekliyor. Google'ın ücretsiz modelleri yoğunlukta `503` verebilir. Anahtar yokken "Analizi başlat" kapalıdır.
   - Gemini'nin ücretsiz sınırı ve kalitesi KANIT YOK; sınır sayısı forumdan alındı.
   - Yeni migration buluta uygulanmadı. Kod `main`'e birleşmeden önce uygulanmalıdır; yoksa buluttaki veritabanıyla fotoğraf silme ve analiz başlatma hata verir.
   - Tamamlanan analizin raporu FAZ-08'e kadar gösterilmez; ekranda yazar. Panel ve geçmiş hâlâ örnek veridir.

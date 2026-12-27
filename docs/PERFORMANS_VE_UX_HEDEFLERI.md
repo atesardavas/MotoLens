@@ -236,4 +236,15 @@ Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi 
 
 - Sayfaya 2,6 KB JS eklendi. **En dar JS payı artık 3,2 KB**; FAZ-08 raporu aynı sayfaya ekleyeceği için dikkat etmelidir.
 - **Başlatma yanıtı** (tıklamadan sonraki isteğin yanıtı, 5 ölçüm): 74 · 29 · 25 · 27 · 31 ms; bütçe 1 sn. Yerel sunucu ve sahte sağlayıcı; yayında ağ süresi eklenir.
-- **Gerçek AI yanıt süresi: KANIT YOK.** Kayıtta `ai_duration_ms` olarak ayrı tutulur.
+- Gerçek AI süresi kayıtta `ai_duration_ms` olarak ayrı tutulur.
+
+### Gerçek Gemini denemesi — motosiklet fotoğrafı olmadan
+
+- **Tarih:** 27.12.2026. Tek düz renkli yapay görsel, ücretsiz katman, geliştirme ortamından; model başına bir ölçüm. **Motosiklet fotoğrafıyla kalite ve süre: KANIT YOK.**
+
+| Model | Süre | Token (giriş / çıkış) | Sonuç |
+|---|---:|---:|---|
+| `gemini-3.5-flash` | 24,5 sn | 1.799 / 966 | Şemadan geçti; "motosiklet görünmüyor" dedi |
+| `gemini-3.5-flash-lite` | 1,5 sn | 1.799 / 155 | Aynı |
+| `gemini-3.1-flash-lite` | 2,1 sn | 1.799 / 233 | Aynı |
+| `gemini-3.8-flash` | 1,7 sn | – | Hata; önceki üç istek de 60–90 sn'de yanıtsız kaldı |

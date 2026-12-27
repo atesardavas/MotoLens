@@ -7,7 +7,9 @@ import { buildVehicleText, SYSTEM_PROMPT } from "./prompt";
 import { ProviderError, type AIAnalysisProvider } from "./provider";
 import { reportSchema } from "./report-schema";
 
-const API_URL = "https://generativelanguage.googleapis.com/v1beta/models";
+/** Google'ın standart "Bearer" anahtarını kabul eden adresi (OpenAI uyumlu biçim). */
+const API_URL =
+  "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 
 /** İstek boyutu sınırlı kalsın; saklanan fotoğraf değişmez. */
 const PHOTO_EDGE = 1536;
@@ -25,45 +27,20 @@ const responseSchema: Record<string, unknown> = z.toJSONSchema(reportSchema, {
 
 /** Yanıtın kullanılan alanları */
 const replySchema = z.object({
-  candidates: z
+  choices: z
     .array(
       z.object({
-        content: z
-          .object({
-            parts: z
-              .array(
-                z.object({
-                  text: z.string().optional(),
-                  thought: z.boolean().optional(),
-                }),
-              )
-              .optional(),
-          })
-          .optional(),
-        finishReason: z.string().optional(),
+        message: z.object({ content: z.string().nullish() }).optional(),
+        finish_reason: z.string().nullish(),
       }),
     )
-    .optional(),
-  promptFeedback: z.object({ blockReason: z.string().optional() }).optional(),
-  usageMetadata: z
-    .object({
-      promptTokenCount: z.number().optional(),
-      candidatesTokenCount: z.number().optional(),
-      thoughtsTokenCount: z.number().optional(),
-    })
+    .min(1),
+  usage: z
+    .object({ prompt_tokens: z.number(), total_tokens: z.number() })
     .optional(),
 });
 
 delete responseSchema.$schema;
-
-const REFUSALS = [
-  "SAFETY",
-  "RECITATION",
-  "BLOCKLIST",
-  "PROHIBITED_CONTENT",
-  "SPII",
-  "IMAGE_SAFETY",
-];
 
 function toHttpError(status: number): ProviderError {
   // Yalnızca durum kodu; yanıt gövdesi istek içeriği taşıyabilir.
@@ -94,43 +71,39 @@ export function createGeminiProvider(
             })
             .webp({ quality: 80 })
             .toBuffer();
-          return {
-            inlineData: {
-              mimeType: "image/webp",
-              data: small.toString("base64"),
-            },
-          };
+          return `data:image/webp;base64,${small.toString("base64")}`;
         }),
       );
 
       let response: Response;
       try {
-        response = await fetch(`${API_URL}/${model}:generateContent`, {
+        response = await fetch(API_URL, {
           method: "POST",
           signal,
           headers: {
             "Content-Type": "application/json",
-            "x-goog-api-key": apiKey,
+            Authorization: `Bearer ${apiKey}`,
           },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-            contents: [
+            model,
+            max_tokens: maxOutputTokens,
+            messages: [
+              { role: "system", content: SYSTEM_PROMPT },
               {
                 role: "user",
                 // Her fotoğraftan önce sırası yazılır: photo_index karışmasın.
-                parts: [
-                  ...photos.flatMap((photo, index) => [
-                    { text: `photo_index ${index}:` },
-                    photo,
+                content: [
+                  ...photos.flatMap((url, index) => [
+                    { type: "text", text: `photo_index ${index}:` },
+                    { type: "image_url", image_url: { url } },
                   ]),
-                  { text: buildVehicleText(input) },
+                  { type: "text", text: buildVehicleText(input) },
                 ],
               },
             ],
-            generationConfig: {
-              responseMimeType: "application/json",
-              responseJsonSchema: responseSchema,
-              maxOutputTokens,
+            response_format: {
+              type: "json_schema",
+              json_schema: { name: "rapor", schema: responseSchema },
             },
           }),
         });
@@ -143,26 +116,18 @@ export function createGeminiProvider(
         await response.json().catch(() => null),
       );
       if (!reply.success) throw new ProviderError("provider_error", true);
-      const { candidates, promptFeedback, usageMetadata } = reply.data;
+      const [choice] = reply.data.choices;
+      const inputTokens = reply.data.usage?.prompt_tokens ?? 0;
       const usage = {
-        inputTokens: usageMetadata?.promptTokenCount ?? 0,
-        outputTokens:
-          (usageMetadata?.candidatesTokenCount ?? 0) +
-          (usageMetadata?.thoughtsTokenCount ?? 0),
+        inputTokens,
+        // Toplamda, metinde görünmeyen düşünme token'ları da vardır.
+        outputTokens: (reply.data.usage?.total_tokens ?? 0) - inputTokens,
         costUsd: 0, // Ücretsiz katman; faturalandırma açılırsa hesaplanmalıdır.
       };
-      const candidate = candidates?.[0];
-      if (
-        promptFeedback?.blockReason ||
-        REFUSALS.includes(candidate?.finishReason ?? "")
-      ) {
+      if (choice.finish_reason?.startsWith("content_filter")) {
         throw new ProviderError("refused", false, usage);
       }
-      const text = (candidate?.content?.parts ?? [])
-        .filter(({ thought }) => !thought)
-        .map((part) => part.text ?? "")
-        .join("");
-      return { text, usage };
+      return { text: choice.message?.content ?? "", usage };
     },
   };
 }

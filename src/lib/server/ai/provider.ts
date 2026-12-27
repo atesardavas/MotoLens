@@ -67,7 +67,7 @@ function isLocalDatabase(): boolean {
   );
 }
 
-const DEFAULT_MODEL = "gemini-3.8-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash";
 
 /**
  * null: sağlayıcı veya anahtarı ayarlı değil; analiz başlatılamaz. MOCK yalnızca yerel veritabanıyla çalışır; yayında açılamaz.
