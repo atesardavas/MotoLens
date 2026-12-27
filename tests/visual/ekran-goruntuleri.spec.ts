@@ -4,9 +4,11 @@ import sharp from "sharp";
 
 import {
   addMotorcycles,
+  addReport,
   admin,
   expect,
   sampleMotorcycle,
+  sampleReport,
   signedInTest,
   signIn,
   test as anonymousTest,
@@ -27,7 +29,6 @@ const signedInScreens = [
   { name: "yeni-analiz", path: "/analizler/yeni" },
   { name: "analiz-durumu", path: "/analizler/ornek-bekleyen" },
   { name: "analiz-hatasi", path: "/analizler/ornek-hatali" },
-  { name: "rapor", path: "/analizler/ornek-rapor" },
   { name: "motosiklet-ekle", path: "/motosikletler/yeni" },
   { name: "profil", path: "/profil" },
 ];
@@ -127,6 +128,30 @@ anonymousTest("motosikletler-bos", async ({ page, account }, { project }) => {
   const screen = { name: "motosikletler-bos", path: "/motosikletler" };
   await capture(page, screen, project.name);
 });
+
+/** Kayıtlı rapor; fotoğraflar uydurma renkli görsellerdir. */
+for (const [name, result, photoCount] of [
+  ["rapor", sampleReport, 4],
+  [
+    "rapor-yetersiz",
+    {
+      ...sampleReport,
+      summary:
+        "Fotoğraflar karanlık ve uzaktan çekilmiş. Motosikletin durumu hakkında bir şey söylemek mümkün değil.",
+      overall_risk: "insufficient_evidence",
+      evidence_quality: "poor",
+      findings: [],
+    },
+    2,
+  ],
+] as const) {
+  anonymousTest(name, async ({ page, account }, { project }) => {
+    const { path } = await addReport(account, result, photoCount);
+    await signIn(page, account);
+    await expect(page).toHaveURL("/panel");
+    await capture(page, { name, path }, project.name);
+  });
+}
 
 /** Fotoğraf yerine geçen uydurma renkli görseller; biri bozuktur. */
 anonymousTest("fotograf-ekle", async ({ page, account }, { project }) => {
