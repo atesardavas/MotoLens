@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 type SiteFooterProps = { className?: string };
 
 export function SiteFooter({ className = "" }: SiteFooterProps) {
@@ -8,6 +10,14 @@ export function SiteFooter({ className = "" }: SiteFooterProps) {
           Motolens yalnızca fotoğrafta görülebilenleri değerlendirir. Ekspertiz
           veya mekanik muayene yerine geçmez.
         </p>
+        {/* prefetch kapalı: her sayfa bu sayfanın kodunu da indirmesin. */}
+        <Link
+          href="/gizlilik"
+          prefetch={false}
+          className="text-primary inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+        >
+          Gizlilik
+        </Link>
       </div>
     </footer>
   );

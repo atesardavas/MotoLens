@@ -1,9 +1,17 @@
 # Değişiklik Kaydı
 
+## 1.14 — 28.12.2026 · FAZ-11: yayınlama ve ana ekrana ekleme
+- **Yeni:** manifest ve ikonlar, `/gizlilik` sayfası, `docs/YAYINLAMA.md` (ayarlar, kontrol listesi, geri alma), `npm run test:canli` (yayındaki siteyi dener).
+- Ana sayfadaki "gerçek analiz yapılamıyor" uyarısı artık yalnızca AI anahtarı yokken görünür.
+- FAZ-10 denetiminin iki P2 bulgusu giderildi: yavaş veritabanı testi `/profil` sayfasını, JS bütçesi testi kalan sayfaları da denetliyor.
+- Denetim düzeltmesi: canlı deneme testi hata olunca şifre ve e-postayı dosyaya yazmıyor; gizlilik metni ve geri alma adımları netleşti.
+- Kullanıcı onayıyla: Vercel bölgesi İrlanda yapıldı (K-59), FAZ-10 migration'ı buluta uygulandı.
+- Yeni paket ve migration yok. Kararlar: K-55 – K-59.
+
 ## 1.13 — 28.12.2026 · FAZ-10: test, performans ve güvenlik denetimi
 - **Yeni:** `docs/TEST_RAPORU.md`, kayıttan hesap silmeye yalnızca klavyeyle tam akış testi.
 - Kişisel sayfalarda başlık ve sabit bilgi artık veritabanını beklemiyor; 3 sn'yi aşan ana içerik (LCP) ölçümlerinin nedeni bulundu ve giderildi (K-53).
-- Silinmeye başlayan analizi veritabanı da yeniden başlatmıyor (K-52). Yeni migration; buluta henüz uygulanmadı.
+- Silinmeye başlayan analizi veritabanı da yeniden başlatmıyor (K-52). Yeni migration; FAZ-11'de buluta uygulandı.
 - Kararsız istek sınırı testinin nedenleri giderildi (K-54). Yeni paket yok.
 
 ### FAZ-10 kapanışı (28.12.2026)

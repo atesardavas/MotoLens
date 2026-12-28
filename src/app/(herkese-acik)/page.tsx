@@ -5,6 +5,7 @@ import { FindingRow } from "@/components/analysis/finding-row";
 import { MotorcycleDrawing } from "@/components/layout/motorcycle-drawing";
 import { PageTitle } from "@/components/layout/page-title";
 import { Alert } from "@/components/ui/alert";
+import { getAnalysisProvider } from "@/lib/server/ai/provider";
 import { mockFinding } from "@/mocks/data";
 
 // Numara ve harfler çizimdeki işaretlerle aynıdır.
@@ -149,9 +150,11 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           title="Motolens ekspertiz değildir"
         >
           <p>
-            Uygulama yapım aşamasında; henüz gerçek analiz yapılamıyor. Rapor
-            yalnızca ön değerlendirmedir ve bir ustanın kontrolünün yerine
+            Rapor yalnızca ön değerlendirmedir ve bir ustanın kontrolünün yerine
             geçmez.
+            {getAnalysisProvider()
+              ? null
+              : " Analiz servisi şu an kapalı; yeni analiz başlatılamıyor."}
           </p>
         </Alert>
       </div>

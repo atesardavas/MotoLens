@@ -93,6 +93,7 @@ function next(request: NextRequest): NextResponse {
 }
 
 export const config = {
-  // Derlenmiş dosyalar ve simge dışında her istek
-  matcher: "/((?!_next/static|_next/image|icon.svg).*)",
+  // Derlenmiş dosyalar, simgeler ve manifest dışında her istek
+  matcher:
+    "/((?!_next/static|_next/image|icons/|icon.svg|apple-icon.png|manifest.webmanifest).*)",
 };
