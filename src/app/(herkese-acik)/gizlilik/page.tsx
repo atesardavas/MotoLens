@@ -21,13 +21,13 @@ const sections = [
     title: "Kim görebilir?",
     items: [
       "Diğer kullanıcılar kayıtlarını, fotoğraflarını ve raporlarını göremez.",
-      "Veriler, uygulamanın çalıştığı servislerde durur: Supabase (veritabanı ve fotoğraflar, İrlanda) ve Vercel (uygulama sunucusu). Projenin sahibi bu servislerin yöneticisidir ve verilere teknik olarak erişebilir.",
+      "Veriler, uygulamanın çalıştığı servislerde durur: Supabase (veritabanı ve fotoğraflar, İrlanda) ve Vercel (uygulama sunucusu, İrlanda). Projenin sahibi bu servislerin yöneticisidir ve verilere teknik olarak erişebilir.",
     ],
   },
   {
     title: "Fotoğrafların ne zaman yurt dışına gider?",
     items: [
-      "Fotoğraf, yüklediğin anda Vercel’in ABD’deki sunucusundan geçer ve İrlanda’daki Supabase’e kaydedilir.",
+      "Fotoğraf, yüklediğin anda Vercel’in İrlanda’daki sunucusundan geçer ve İrlanda’daki Supabase’e kaydedilir.",
       "“Analizi başlat” dediğinde fotoğrafların ve motosikletin bilgileri (notun hariç) Google’ın yapay zekâ servisi Gemini’ye gönderilir. Ücretsiz sürüm kullanıldığı için Google çalışanları gönderilenleri inceleyebilir.",
       "Bu yüzden plaka, yüz veya adres görünen fotoğraf ekleme.",
     ],
