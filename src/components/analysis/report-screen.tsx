@@ -6,7 +6,7 @@ import { Alert } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
-  evidenceLabels,
+  getEvidenceText,
   type AnalysisReport,
   type Finding,
   type ReportPhoto,
@@ -188,9 +188,7 @@ function Summary({ report, newAnalysisHref }: SummaryProps) {
       <div className="grid content-start gap-4 lg:col-span-5">
         <dl className="grid gap-1">
           <dt className={`text-sm ${quiet}`}>Kanıt kalitesi</dt>
-          <dd className="font-semibold">
-            {evidenceLabels[report.evidenceQuality]}
-          </dd>
+          <dd className="font-semibold">{getEvidenceText(report)}</dd>
         </dl>
         {/* Düz çizgi görüleni, kesik çizgi görülemeyeni anlatır (UI_UX_NOTES). */}
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
@@ -234,10 +232,13 @@ function CountLink({ href, count, label, line }: CountLinkProps) {
 
 type PhotosProps = { photos: ReportPhoto[]; findings: Finding[] };
 
-/** Geniş ekranda bulguların yanında durur; bulgudaki bağlantı fotoğrafı işaretler. */
+/**
+ * Geniş ekranda bulguların yanındadır. Kaydırırken sabitlenmez: ekrandan uzun
+ * sütunda, bulgudan gidilen fotoğraf ekran dışında kalırdı.
+ */
 function Photos({ photos, findings }: PhotosProps) {
   return (
-    <section className="grid content-start gap-3 lg:sticky lg:top-6 lg:col-span-4 lg:self-start">
+    <section className="grid content-start gap-3 lg:col-span-4">
       <h2 className="text-xl">Fotoğraflar</h2>
       <ul className="grid grid-cols-2 gap-3 md:max-lg:grid-cols-3">
         {photos.map(({ id, previewUrl, fullUrl }, index) => {

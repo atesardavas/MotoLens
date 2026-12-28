@@ -128,11 +128,25 @@ export type AnalysisListItem = {
   | { status: Exclude<AnalysisStatus, "completed"> }
 );
 
-export const evidenceLabels: Record<EvidenceQuality, string> = {
+const evidenceLabels: Record<EvidenceQuality, string> = {
   good: "İyi: fotoğraflar net ve yeterli",
   limited: "Sınırlı: bazı bölgeler seçilemiyor",
   poor: "Zayıf: fotoğraflar değerlendirmeye yetmiyor",
 };
+
+/** Net fotoğraf da yetersiz kalabilir; "iyi ve yeterli" o zaman sonuçla çelişir (K-44). */
+export function getEvidenceText({
+  evidenceQuality,
+  overallRisk,
+  motorcycleVisible,
+}: AnalysisReport): string {
+  if (evidenceQuality !== "good" || overallRisk !== "insufficient_evidence") {
+    return evidenceLabels[evidenceQuality];
+  }
+  return motorcycleVisible
+    ? "Fotoğraflar net, ama genel sonuç için yetmiyor"
+    : "Fotoğraflar net, ama motosiklet görünmüyor";
+}
 
 export const severityLabels: Record<Severity, string> = {
   low: "Düşük önem",

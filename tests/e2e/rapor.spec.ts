@@ -96,6 +96,50 @@ test("bulgudan doğru fotoğrafa, fotoğraftan bulguya klavyeyle gidilir", async
   await expect(finding).toBeInViewport();
 });
 
+// Denetim bulgusu: fotoğraf sütunu ekrandan uzunken son fotoğraf görünmüyordu.
+for (const viewport of [
+  { width: 1024, height: 700 },
+  { width: 1280, height: 800 },
+  { width: 1366, height: 650 },
+]) {
+  test(`${viewport.width}×${viewport.height}: 12 bulgu ve 6 fotoğrafta gidilen fotoğraf tam görünür`, async ({
+    page,
+    account,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Yalnızca iki sütunlu geniş ekran");
+    await page.setViewportSize(viewport);
+    const { path } = await addReport(
+      account,
+      {
+        ...sampleReport,
+        findings: [5, 5, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2].map((photo_index) => ({
+          ...sampleReport.findings[0],
+          photo_index,
+        })),
+      },
+      6,
+    );
+    await open(page, account, path);
+
+    const finding = page.locator("#bulgu-1");
+    await finding.getByRole("link", { name: "Fotoğraf 6" }).focus();
+    await page.keyboard.press("Enter");
+    const tile = page.locator("#fotograf-6");
+    await expect(tile).toBeFocused();
+    await expect(tile.locator("img")).toBeInViewport({ ratio: 1 });
+    await expect(tile.getByText("Fotoğraf 6")).toBeInViewport({ ratio: 1 });
+
+    await page.keyboard.press("Tab"); // Büyüt
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(finding).toBeFocused();
+    await expect(
+      finding.getByRole("heading", { name: "Sağ yan grenaj" }),
+    ).toBeInViewport({ ratio: 1 });
+  });
+}
+
 test("tam boy fotoğraf yalnızca istenince iner; Esc ile kapanır", async ({
   page,
   account,

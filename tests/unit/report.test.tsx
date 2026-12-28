@@ -170,6 +170,25 @@ describe("rapor ekranı", () => {
     ).toContain("Bu, riskin düşük olduğu anlamına gelmez");
   });
 
+  it.each([
+    [true, "Fotoğraflar net, ama genel sonuç için yetmiyor"],
+    [false, "Fotoğraflar net, ama motosiklet görünmüyor"],
+  ])(
+    "yetersiz kanıtın yanında 'net ve yeterli' yazmaz (motosiklet görünüyor: %s)",
+    (motorcycle_visible, expected) => {
+      const text = visibleText(
+        show({
+          findings: [],
+          overall_risk: "insufficient_evidence",
+          evidence_quality: "good",
+          motorcycle_visible,
+        }),
+      );
+      expect(text).toContain(expected);
+      expect(text).not.toContain("İyi: fotoğraflar net ve yeterli");
+    },
+  );
+
   it("motosiklet görünmüyorsa bunu açıkça yazar", () => {
     const text = visibleText(
       show({

@@ -140,7 +140,8 @@ export const FULL_WIDTH = 1200;
 const photoColors = ["#5b7f8a", "#a9743f", "#6f8f62", "#77698f"];
 
 /**
- * Tamamlanmış analiz. Sıra değerleri 0'dan başlamaz: aradan fotoğraf silinmiş gibi.
+ * Tamamlanmış analiz. 6'dan az fotoğrafta sıra değerleri 0'dan başlamaz: aradan
+ * fotoğraf silinmiş gibi. Veritabanı yalnızca 0–5 kabul eder.
  * Fotoğraflar uydurma renkli görsellerdir.
  */
 export async function addReport(
@@ -156,6 +157,7 @@ export async function addReport(
     .single()
     .throwOnError();
   const id = data.id as string;
+  const firstOrder = photoCount < 6 ? 1 : 0;
   const photos: { id: string; previewPath: string }[] = [];
   for (let index = 0; index < photoCount; index++) {
     const folder = `${account.id}/${id}`;
@@ -189,7 +191,7 @@ export async function addReport(
         preview_path: preview,
         mime_type: "image/webp",
         size_bytes: 1000,
-        sort_order: index + 1,
+        sort_order: firstOrder + index,
       })
       .select("id")
       .single()
