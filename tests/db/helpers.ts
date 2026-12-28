@@ -100,3 +100,39 @@ export function sql(query: string): Rows {
   const output = JSON.parse(runSql(query)) as Rows | { rows: Rows };
   return Array.isArray(output) ? output : output.rows;
 }
+
+/** Kullanıcının Storage'daki bütün dosyaları; kaydı olmayanlar dahil. */
+export const storedFiles = (userId: string) =>
+  sql(
+    `select name from storage.objects where bucket_id = '${BUCKET}' and name like '${userId}/%'`,
+  ).map(({ name }) => String(name));
+
+/** Test kullanıcısını dosyalarıyla birlikte siler. */
+export async function removeTestUser(user: TestUser) {
+  const files = storedFiles(user.id);
+  if (files.length > 0) await admin.storage.from(BUCKET).remove(files);
+  await admin.auth.admin.deleteUser(user.id);
+}
+
+export const sampleReport = {
+  motorcycle_visible: true,
+  summary: "Sağ grenajda çizik olabilir.",
+  overall_risk: "medium",
+  evidence_quality: "limited",
+  findings: [],
+  not_assessable: [],
+  buyer_checklist: ["Bir ustaya göster."],
+};
+
+/** Kaydı AI çağırmadan tamamlar. */
+export async function completeAnalysis(id: string, result: object = {}) {
+  await admin
+    .from("analyses")
+    .update({
+      status: "completed",
+      completed_at: new Date().toISOString(),
+      result: { ...sampleReport, ...result },
+    })
+    .eq("id", id)
+    .throwOnError();
+}

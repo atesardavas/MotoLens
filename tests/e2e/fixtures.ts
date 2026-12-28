@@ -36,6 +36,13 @@ export async function createAccount(): Promise<Account> {
   return { ...account, id: data.user.id };
 }
 
+/** Storage'da kullanıcının fotoğraf klasörleri; dosyası kalmayan klasör görünmez. */
+export async function listFolders({ id }: Account): Promise<string[]> {
+  const { data, error } = await admin.storage.from("analysis-images").list(id);
+  if (error) throw error;
+  return data.map(({ name }) => name);
+}
+
 /** Hesabı siler. Fotoğraf dosyaları kayıtlarla birlikte silinmez; önce onlar gider. */
 export async function deleteAccount({ id }: Account) {
   const bucket = admin.storage.from("analysis-images");

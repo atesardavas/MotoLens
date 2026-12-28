@@ -3,15 +3,16 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { deletionErrorMessages } from "@/lib/analysis";
 import { loginPath } from "@/lib/auth/routes";
 import { dbErrorMessages, type DbErrorKind } from "@/lib/db-errors";
 import { parseForm, type FormState } from "@/lib/form-state";
 import type { MotorcycleField } from "@/lib/motorcycle";
 import { motorcycleSchema } from "@/lib/motorcycle-schema";
+import { deleteMotorcycle } from "@/lib/server/deletion-service";
 import { guardAction, tooManyAttempts } from "@/lib/server/form-action";
 import {
   createMotorcycle,
-  deleteMotorcycle,
   updateMotorcycle,
 } from "@/lib/server/motorcycle-service";
 import { limitUserAction } from "@/lib/server/rate-limit";
@@ -89,10 +90,14 @@ export async function deleteMotorcycleAction(id: string): Promise<FormState> {
     const limit = await limitUserAction("motorcycle", user.id);
     if (!limit.allowed) return tooManyAttempts(limit.retryMinutes);
 
-    const { data, error } = await deleteMotorcycle(user.id, id);
-    if (error) return failure(error, returnTo);
+    const { error } = await deleteMotorcycle(user.id, id);
+    if (error && error !== "incomplete") return failure(error, returnTo);
 
-    refresh(data.id);
+    refresh(id);
+    // Analizleri de silinmiş veya silinmeye başlamış olabilir.
+    revalidatePath("/panel");
+    revalidatePath("/analizler", "layout");
+    if (error) return { error: deletionErrorMessages.motorcycle };
     redirect(`${LIST_PATH}?bildirim=silindi`);
   });
 }

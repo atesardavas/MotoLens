@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { PageHeader } from "@/components/layout/page-header";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import type { AnalysisStatus } from "@/lib/analysis";
 
 type StepState = "done" | "active" | "waiting" | "failed";
@@ -59,11 +59,8 @@ type StatusScreenProps = {
   status: AnalysisStatus;
   /** "failed" için neden; yoksa genel açıklama yazılır. */
   errorText?: string;
-  /** Durumun eylemi. Verilirse aşağıdaki bağlantıların yerine geçer. */
+  /** Durumun eylemi. Verilirse aşağıdaki bağlantının yerine geçer. */
   action?: ReactNode;
-  /** Yalnızca örnek ekranlar (mock). Yoksa "Tekrar dene" kapalıdır ve nedeni yazılır. */
-  retryHref?: string;
-  reportHref?: string;
 };
 
 export function StatusScreen({
@@ -71,8 +68,6 @@ export function StatusScreen({
   status,
   errorText,
   action,
-  retryHref,
-  reportHref,
 }: StatusScreenProps) {
   const { title, text } = headings[status];
 
@@ -107,26 +102,6 @@ export function StatusScreen({
         <Link href="/analizler" className={buttonVariants()}>
           Geçmişe git
         </Link>
-      ) : null}
-      {!action && status === "completed" && reportHref ? (
-        <Link href={reportHref} className={buttonVariants()}>
-          Raporu aç
-        </Link>
-      ) : null}
-      {!action && status === "failed" && retryHref ? (
-        <Link href={retryHref} className={buttonVariants()}>
-          Tekrar dene
-        </Link>
-      ) : null}
-      {!action && status === "failed" && !retryHref ? (
-        <div className="grid justify-items-start gap-2">
-          <Button disabled aria-describedby="tekrar-notu">
-            Tekrar dene
-          </Button>
-          <p id="tekrar-notu">
-            Bugünkü analiz sınırına ulaştın. Yarın yeniden deneyebilirsin.
-          </p>
-        </div>
       ) : null}
     </div>
   );

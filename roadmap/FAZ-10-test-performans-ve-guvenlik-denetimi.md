@@ -17,6 +17,8 @@ Bu fazın amacı: test, performans ve güvenlik denetimi adımını kontrollü v
 - [ ] Rate limit, timeout, retry ve hata ekranlarını doğrula.
 - [ ] `docs/PERFORMANS_VE_UX_HEDEFLERI.md` içindeki mobil/masaüstü hedeflerine göre Lighthouse ve Web Vitals ölçümü yap; AI yanıt süresini ayrı raporla.
 - [ ] `/analizler/yeni` LCP aşımının nedenini bul ve düzelt. Ölçümlerin yaklaşık üçte biri 2,5 sn'yi aşıyor (`faz-06`: 4/13, `main`: 3/8; 2,93–3,07 sn). Aralıklı olduğu için en az 10 ölçüm al ve aşan ölçüm sayısını yaz (`docs/PERFORMANS_VE_UX_HEDEFLERI.md`).
+- [ ] Aynı LCP aşımı FAZ-09'da `/panel`, `/analizler` ve `/profil` sayfalarında da görüldü (uygulama: 12 ölçümün 4'ü; denetim: 16 ölçümün 2'si; 3,08–3,39 sn). Denetimin "devtools" yavaşlatmasıyla aldığı ölçümler 1,90–2,33 sn idi. Dört sayfa birlikte incelensin.
+- [ ] FAZ-09 denetimi (P2): `start_analysis`, `error_code = 'deleting'` olan kaydı reddetsin. Şu an denetim yalnızca `startAnalysis` servisindedir; silme ile "Tekrar dene" aynı ana denk gelirse işaret kalkabilir. Migration ister; buluta uygulamadan önce kullanıcıya sorulur (K-46).
 - [ ] Kararsız testi incele: `tests/e2e/hesap.spec.ts`, "5 yanlış denemeden sonra doğru şifre de bekletilir". FAZ-06 ikinci denetiminde bir kez başarısız oldu, sonraki 8 tekrarda geçti. Olası neden (kanıtlanmadı): giriş sayacının 15 dakikalık penceresi test sürerken yenileniyor.
 - [ ] Yeterli gerçek kullanıcı verisi yoksa saha Core Web Vitals sonucu varmış gibi sunma; laboratuvar ölçümünü açıkça etiketle.
 - [ ] Bağımlılık ve gizli anahtar taraması yap; loglarda PII bulunmadığını kontrol et.

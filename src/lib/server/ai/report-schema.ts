@@ -2,7 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 
-import type { AnalysisReport, Severity } from "@/lib/analysis";
+import type { AnalysisReport, RiskLevel, Severity } from "@/lib/analysis";
 
 import { AI_MAX_OUTPUT_CHARS } from "./limits";
 
@@ -49,6 +49,11 @@ const findingSchema = z.object({
   recommended_check: text(400),
 });
 
+const riskFields = {
+  overall_risk: z.enum(["low", "medium", "high", "insufficient_evidence"]),
+  evidence_quality: z.enum(["good", "limited", "poor"]),
+};
+
 const AI_MAX_NOT_ASSESSABLE = 12;
 
 const buildReportSchema = (maxNotAssessable: number) =>
@@ -57,8 +62,7 @@ const buildReportSchema = (maxNotAssessable: number) =>
       /** Fotoğraflarda motosiklet veya scooter var mı? (A-14) */
       motorcycle_visible: z.boolean(),
       summary: text(1000),
-      overall_risk: z.enum(["low", "medium", "high", "insufficient_evidence"]),
-      evidence_quality: z.enum(["good", "limited", "poor"]),
+      ...riskFields,
       findings: z.array(findingSchema).max(12),
       not_assessable: z.array(text(200)).max(maxNotAssessable),
       buyer_checklist: z.array(text(300)).min(1).max(12),
@@ -109,6 +113,32 @@ export function parseReport(
 /** "Belirsiz", düşükten önce gelir: ciddi olabilir. */
 const severityOrder: Severity[] = ["high", "medium", "unknown", "low"];
 
+const storedRiskSchema = z.object(riskFields);
+
+/** Yetersiz fotoğrafla verilen "düşük risk" güven vermesin (K-41). */
+const getShownRisk = ({
+  overall_risk,
+  evidence_quality,
+}: z.infer<typeof storedRiskSchema>) =>
+  overall_risk === "low" && evidence_quality === "poor"
+    ? "insufficient_evidence"
+    : overall_risk;
+
+/**
+ * Listedeki risk: raporun tamamı okunmadan, raporda görünenle aynı değer. null: alanlar
+ * geçersiz.
+ */
+export function readRisk(
+  overallRisk: unknown,
+  evidenceQuality: unknown,
+): RiskLevel | null {
+  const { success, data } = storedRiskSchema.safeParse({
+    overall_risk: overallRisk,
+    evidence_quality: evidenceQuality,
+  });
+  return success ? getShownRisk(data) : null;
+}
+
 /**
  * Veritabanındaki raporu yeniden doğrulayıp ekran biçimine çevirir. null: kayıt
  * bozuk; rapor olarak gösterilemez.
@@ -119,13 +149,10 @@ export function readReport(
 ): AnalysisReport | null {
   const { success, data } = storedReportSchema.safeParse(stored);
   if (!success || refersToMissingPhoto(data, photoCount)) return null;
-  // Yetersiz fotoğrafla verilen "düşük risk" güven vermesin (K-41).
-  const isUnfounded =
-    data.overall_risk === "low" && data.evidence_quality === "poor";
   return {
     motorcycleVisible: data.motorcycle_visible,
     summary: data.summary,
-    overallRisk: isUnfounded ? "insufficient_evidence" : data.overall_risk,
+    overallRisk: getShownRisk(data),
     evidenceQuality: data.evidence_quality,
     findings: data.findings
       .map((finding) => ({

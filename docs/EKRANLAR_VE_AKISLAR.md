@@ -79,7 +79,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | Mantıksız yıl/km/fiyat | Alan bazlı hata; diğer bilgiler korunur |
 | Ağ hatası | "Tekrar dene"; form silinmez |
 | Kayıt başkasına ait veya yok | "Bulunamadı" sayfası |
-| Bağlı analizi olan kaydı silme | Kayıt silinmez; önce bağlı analizlerin silinmesi gerektiği yazılır (K-13) |
+| Bağlı analizi olan kaydı silme | Onay penceresi analizlerin ve fotoğrafların da silineceğini yazar; bir analiz silinemezse motosiklet kalır (K-13, K-49) |
 
 ### 2.4 Yeni analiz
 **Başlangıç:** Panel → **Sonuç:** Rapor hazır olur veya anlaşılır bir hata görünür.
@@ -95,7 +95,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | Küçültülen fotoğraf hâlâ 4 MB'tan büyük | Bir kez daha sıkıştırılır (K-29). Yine büyükse gönderilmez; neden yazılır ve diğer fotoğraflar sürer |
 | Bir fotoğraf yüklenemedi | O dosyada "Tekrar dene"; diğerleri sürer |
 | Hiç fotoğraf yok | "Analizi başlat" kapalıdır ve nedeni yazılıdır |
-| Kullanıcı yarıda bıraktı | Aynı motosikleti seçince taslağı açılır (K-27); geçmişte FAZ-09'da görünür |
+| Kullanıcı yarıda bıraktı | Aynı motosikleti seçince taslağı açılır (K-27); geçmişte "Devam et / Sil" ile görünür |
 | Günlük sınır doldu | Ne zaman yeniden deneyebileceği yazılır |
 | AI hatası, timeout, geçersiz çıktı veya takılan iş | `failed`; "Tekrar dene". Yarım rapor gösterilmez |
 
@@ -114,7 +114,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 ### 2.6 Geçmiş
 **Başlangıç:** Panel veya menü → **Sonuç:** Eski rapor açılır.
 1. Analizler yeniden eskiye, sayfa başına en fazla 20 kayıtla listelenir.
-2. Kullanıcı durumuna göre raporu açar, taslağa devam eder veya tekrar dener.
+2. Kullanıcı durumuna göre raporu açar, taslağa devam eder veya tekrar dener. Süren analiz bitince liste kendiliğinden yenilenir.
 
 | Hata dalı | Ekranda ne olur? |
 |---|---|
@@ -124,11 +124,11 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 ### 2.7 Analiz silme
 **Başlangıç:** Geçmiş veya rapor → **Sonuç:** Rapor ve fotoğraflar kalıcı olarak silinir.
 1. Onay penceresi neyin silineceğini yazar; varsayılan seçim "Vazgeç".
-2. Önce fotoğraflar, sonra kayıt silinir; kayıt listeden kalkar.
+2. Önce fotoğraflar, sonra kayıt silinir; kayıt listeden kalkar. Çalışan analiz de silinebilir; günlük hak geri gelmez.
 
 | Hata dalı | Ekranda ne olur? |
 |---|---|
-| Fotoğraflar silinemedi | Kayıt kalır; "Silme tamamlanamadı, tekrar dene" |
+| Fotoğraflar silinemedi | Kayıt kalır; "Silme tamamlanamadı". Tamamlanmamış analiz geçmişte "Silme yarım kaldı" diye görünür (K-47) |
 | Kayıt zaten silinmiş | "Bulunamadı"; geçmişe dönüş |
 
 ### 2.8 Hesap silme
@@ -139,7 +139,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 
 | Hata dalı | Ekranda ne olur? |
 |---|---|
-| Şifre yanlış | Hiçbir şey silinmez |
+| Şifre yanlış | Hiçbir şey silinmez; 15 dakikada 5 deneme (K-50) |
 | Fotoğraflar silinemedi | Hesap silinmez; "Tekrar dene" |
 
 ## 3. Kullanıcının kafasını karıştıracak 3 nokta

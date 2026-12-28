@@ -16,7 +16,7 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 
 | No | Tehdit | Önlem | Kanıtlanacağı faz ve test |
 |---|---|---|---|
-| T-01 | **Çapraz erişim:** A kullanıcısı B'nin kayıt kimliğini dener | Servis katmanında sahiplik + RLS; kayıt yokmuş gibi yanıt | 03, 05 (`motorcycles.test.ts`, `motosiklet.spec.ts`), 08 (`report.test.ts`, `rapor.spec.ts`), 09: iki kullanıcılı test |
+| T-01 | **Çapraz erişim:** A kullanıcısı B'nin kayıt kimliğini dener | Servis katmanında sahiplik + RLS; kayıt yokmuş gibi yanıt | 03, 05 (`motorcycles.test.ts`, `motosiklet.spec.ts`), 08 (`report.test.ts`, `rapor.spec.ts`), 09 (`history.test.ts`, `deletion.test.ts`, `gecmis.spec.ts`): iki kullanıcılı test |
 | T-02 | **Sahte rapor:** Kullanıcı publishable anahtarla kendi raporunu değiştirir | `analyses` ve `analysis_images` salt okunur (K-01) | 03: sahibi bile `update` yapamaz |
 | T-03 | **Başkasının analizine fotoğraf bağlama** | Bileşik foreign key + servis kontrolü | 03: uyuşmayan `owner_id` reddedilir |
 | T-04 | **Kontrolsüz dosya:** Storage'a doğrudan yazma | Kullanıcıya Storage yazma/silme izni yok (K-01) | 03, 06: doğrudan yükleme reddedilir |
@@ -29,14 +29,17 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 | T-11 | **Hesap tespiti:** giriş, kayıt veya şifre sıfırlama mesajı e-postanın kayıtlı olduğunu söyler | Her durumda aynı mesaj | 04: iki durumda aynı yanıt (`hesap.spec.ts`, `auth.test.ts`) |
 | T-12 | **Açık yönlendirme:** `?next=` ile başka siteye gönderme | Yalnızca uygulama içi göreli yol | 04: dış adres denemesi (`auth-routes.test.ts`, `hesap.spec.ts`) |
 | T-13 | **Oturum çalınması** | `HttpOnly`, `Secure`, `SameSite=Lax`; CSP | 04 (`hesap.spec.ts`, `temel-sayfalar.spec.ts`), 10: çerez ve başlık kontrolü |
-| T-14 | **Yarım silme:** kayıt gider, fotoğraf kalır | Önce Storage, sonra DB; hatada tekrar deneme | 06 (`photos.test.ts`), 09: Storage hatası senaryosu |
+| T-14 | **Yarım silme:** kayıt gider, fotoğraf kalır | Önce Storage, sonra DB; hatada tekrar deneme | 06 (`photos.test.ts`), 09 (`deletion.test.ts`): listeleme, dosya, kayıt ve hesap silme hatası |
 | T-15 | **Önbellekten sızıntı:** özel fotoğraf veya rapor cache'te kalır | `unoptimized`, public cache yok, service worker özel veri tutmaz | 08: sayfa ve tam boy fotoğraf yanıtı `no-store` (`rapor.spec.ts`, `report.test.ts`); 11 |
 | T-16 | **Yurt dışına aktarım:** fotoğraf AI servisine gider | Yüklemeden önce açık bilgi, izinli fotoğraf, uzman görüşü (K-05) | 06, 07, 11 |
 | T-17 | **İlan bağlantısı kötüye kullanımı** (SSRF: sunucuya istenmeyen adres açtırma) | Bağlantı sunucudan hiç açılmaz; yalnızca `http/https` kabul edilir | 05: `javascript:` ve iç adres denemesi (`motorcycle-schema.test.ts`); sunucunun adresi açmadığı (`motorcycles.test.ts`) |
 
 **Kalan riskler:**
 - `analyses` yazımlarında RLS ikinci katman değildir (K-01). Bir serviste sahiplik kontrolü unutulursa açık oluşur. Bu yüzden her yazma işlemine negatif test zorunludur.
-- Analizi olan motosiklet silinemez (K-13). Sıralı silme servisi yazılana kadar kullanıcı önce analizlerini silmelidir; analiz silme ekranı FAZ-09'dadır.
+- Hesap silinince başka cihazlarda açık kalan oturum belgesi en fazla 1 saat daha geçerli sayılır (`docs/KIMLIK_DOGRULAMA.md`). Veri kalmadığı için o cihaz yalnızca boş ekran görür; yeni kayıt da ekleyemez.
+- Hesap silinse de istek sınırı sayaçları süreleri dolana kadar (en fazla 1 gün) kalır. Kimlik, e-posta ve IP yerine yalnızca anahtarlı özetleri yazılıdır.
+- Silme ile "Tekrar dene" çok dar bir anda çakışır ve dosyalar da silinemezse, "siliniyor" işareti kalkıp analiz yeniden başlayabilir (günlük hak harcanır). Veri sızmaz; yeniden silinince temizlenir. Düzeltme migration ister, FAZ-10'a yazıldı.
+- Silme sürerken bir yükleme kaydını ekleyip hemen ardından son temizlik de başarısız olursa sahipsiz dosya kalabilir. Loga kişisel bilgi olmadan yazılır (`[silme] son temizlik yapılamadı`).
 - Kullanıcı kendi analizini silerse maliyet kaydı da silinir. Günlük sınır bu yüzden istek sayacıyla (K-09) tutulur; silme hakkı geri vermez (`analysis.test.ts`).
 - Durum sorgusunda istek sınırı yoktur: tek satır okur, ücretli iş başlatmaz ve oturum ile sahiplik ister. Sınır, her soruda ek bir veritabanı yazımı olurdu.
 - Tam boy fotoğraf adresinde (`GET /api/analyses/[id]/images/[imageId]`) istek sınırı yoktur: yalnızca okur, ücretli iş başlatmaz, oturum ile sahiplik ister ve bir analizde en fazla 6 fotoğraf vardır. Sınır, her büyütmede ek bir veritabanı yazımı olurdu. Oturumu açık biri kendi fotoğrafını çok kez isteyerek trafik harcayabilir.
@@ -45,7 +48,7 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 - Saldırgan en az 6 farklı ağdan dener ve 15 dakikada 30 denemeye ulaşırsa hesaba giriş o dilimin sonuna kadar kapanır; doğru şifre de bekler. Sınır, çok ağdan şifre denemeyi durdurmak için bilerek tutuldu (K-17).
 - Biri, tek ağdan bile, bir adres için 5 e-posta isteği yaparsa adresin sahibi o dilimin sonuna kadar (en çok 15 dakika) sıfırlama, kayıt ve doğrulama e-postası isteyemez. Sınır, posta kutusunun doldurulmasını önlemek için bilerek tutuldu (K-17); giriş etkilenmez.
 - E-postadaki bağlantı tek tıkla oturum açar; bağlantıyı önceden açan e-posta güvenlik taraması onu harcayabilir. Yalnızca `HEAD` yoklaması engellendi.
-- Sunucu, dosyayı yazdıktan sonra kayıt eklenmeden durursa Storage'da sahipsiz dosya kalır. FAZ-09'daki silme, dosyaları kayıttan değil klasörden (`sahip/analiz/`) bulmalıdır.
+- Sunucu, dosyayı yazdıktan sonra kayıt eklenmeden durursa Storage'da sahipsiz dosya kalır. Silme, dosyaları kayıttan değil klasörden (`sahip/analiz/`) bulduğu için analiz veya hesap silinince o da gider (`deletion.test.ts`).
 - İmzalı önizleme bağlantısını ele geçiren biri, bağlantının süresi (en fazla 10 dakika) dolana kadar fotoğrafı görebilir.
 - Plaka ve yüz otomatik gizlenmez. Kullanıcı yalnızca uyarılır.
 
@@ -66,8 +69,8 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 | Analizi başlatma / tekrar deneme | ✗ 401 | ✗ 404 | ✓ rate limit içinde |
 | Durum sorgusu | ✗ 401 | ✗ 404 | ✓ |
 | Rapor ve fotoğraf görüntüleme | Girişe yönlenir | ✗ "Bulunamadı" | ✓ |
-| Analiz silme | ✗ 401 | ✗ 404 | ✓ |
-| Profil ve hesap silme | Girişe yönlenir | ✗ | ✓ yalnızca kendi hesabı |
+| Analiz silme | Girişe yönlenir | ✗ "Bulunamadı" | ✓ |
+| Profil ve hesap silme | Girişe yönlenir | ✗ | ✓ yalnızca kendi hesabı, şifresiyle |
 
 Başkasının kaydı için "yetkin yok" yerine "bulunamadı" denir. Böylece kaydın var olduğu bilgisi verilmez.
 

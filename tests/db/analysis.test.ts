@@ -23,7 +23,9 @@ import {
   startAnalysis,
 } from "@/lib/server/analysis-service";
 import { signIn } from "@/lib/server/auth-service";
+import { deleteAnalysis } from "@/lib/server/deletion-service";
 import { deletePhoto, savePhoto } from "@/lib/server/photo-service";
+import { hashUserId } from "@/lib/server/rate-limit";
 
 import {
   addAnalysis,
@@ -33,6 +35,7 @@ import {
   createTestUser,
   runSql,
   sql,
+  storedFiles,
   type TestUser,
 } from "./helpers";
 
@@ -389,6 +392,86 @@ describe("fotoğraf silme ile başlatma aynı anda", () => {
         "pending:not_draft",
       ]).toContain(outcome);
     }
+  });
+});
+
+describe("analiz silme ile AI işi aynı anda", () => {
+  beforeAll(resetAppCounter);
+  const exists = async (analysisId: string) =>
+    (
+      await admin
+        .from("analyses")
+        .select("id")
+        .eq("id", analysisId)
+        .throwOnError()
+    ).data.length > 0;
+
+  it("çalışan analiz silinince geç gelen sonuç yazılmaz", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    const slow = provider(async () => {
+      await held;
+      return { text: JSON.stringify(report), usage };
+    });
+    const job = runAnalysis(await start(), slow);
+    await vi.waitFor(() => expect(slow.analyze).toHaveBeenCalled());
+
+    // Silme yarıda kalsa bile sonuç bu kayda yazılmaz.
+    const real = globalThis.fetch;
+    const broken = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation((input, init) =>
+        init?.method === "DELETE" && String(input).includes("/storage/v1/")
+          ? Promise.resolve(Response.json({ message: "test" }, { status: 500 }))
+          : real(input, init),
+      );
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect((await deleteAnalysis(owner.id, id)).error).toBe("incomplete");
+    broken.mockRestore();
+    answer();
+    await job;
+    expect(warn).toHaveBeenCalledWith("[analiz] geç gelen sonuç yazılmadı");
+    expect(await read()).toMatchObject({ status: "failed", result: null });
+
+    expect((await deleteAnalysis(owner.id, id)).error).toBeNull();
+    expect(await exists(id)).toBe(false);
+  });
+
+  it("silme ile başlatma çakışırsa kayıt ve dosya kalmaz", async () => {
+    for (let round = 0; round < 5; round++) {
+      const target = await addDraft(owner);
+      const [deleted, started] = await Promise.all([
+        deleteAnalysis(owner.id, target),
+        startAnalysis(owner.id, target),
+      ]);
+      expect(deleted.error).toBeNull();
+      expect(await exists(target)).toBe(false);
+      if (started.error === null) {
+        const analyze = vi.fn();
+        await runAnalysis(
+          {
+            ownerId: owner.id,
+            analysisId: target,
+            attempt: started.data.attempt,
+          },
+          { name: "test", model: "test-1", analyze },
+        );
+        expect(analyze).not.toHaveBeenCalled();
+      }
+    }
+    expect(storedFiles(owner.id).every((name) => name.includes(id))).toBe(true);
+  });
+
+  it("silinen analiz günlük hakkı geri vermez", async () => {
+    const used = () =>
+      sql(
+        `select request_count as count from private.rate_limits where action = 'analysis-start' and subject = '${hashUserId(owner.id)}'`,
+      )[0].count;
+    expect((await startAnalysis(owner.id, id)).error).toBeNull();
+    expect(used()).toBe(1);
+    expect((await deleteAnalysis(owner.id, id)).error).toBeNull();
+    expect(used()).toBe(1);
   });
 });
 

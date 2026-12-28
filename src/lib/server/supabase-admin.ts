@@ -10,7 +10,7 @@ import { readSupabaseEnv } from "./supabase-env";
 /**
  * DİKKAT: Secret anahtar kullanır ve RLS'i ATLAR (K-01).
  * Yalnızca oturum ve sahiplik kontrolünden SONRA, analyses, analysis_images,
- * Storage yazımı ve istek sınırı için kullanılır. Her sorguya owner_id koşulu eklenir.
+ * Storage yazımı, istek sınırı ve hesap silme için kullanılır. Her sorguya owner_id koşulu eklenir.
  */
 export function createAdminClient() {
   return createClient<Database>(

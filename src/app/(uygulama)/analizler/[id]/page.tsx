@@ -1,8 +1,9 @@
-import { CloudOff, FileX } from "lucide-react";
+import { CloudOff, FileX, Trash2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { DeleteAnalysis } from "@/components/analysis/delete-analysis";
 import { PhotoTips } from "@/components/analysis/photo-tips";
 import { PhotoUploader } from "@/components/analysis/photo-uploader";
 import { ReportScreen } from "@/components/analysis/report-screen";
@@ -13,7 +14,11 @@ import { PageHeader } from "@/components/layout/page-header";
 import { RetryLink } from "@/components/layout/retry-link";
 import { ActionForm } from "@/components/ui/action-form";
 import { buttonVariants } from "@/components/ui/button";
-import { getAnalysisErrorText } from "@/lib/analysis";
+import {
+  DELETING,
+  getAnalysisErrorText,
+  type AnalysisStatus,
+} from "@/lib/analysis";
 import { getMotorcycleName } from "@/lib/motorcycle";
 import { getAnalysisProvider } from "@/lib/server/ai/provider";
 import {
@@ -21,15 +26,6 @@ import {
   type AnalysisDetail,
 } from "@/lib/server/analysis-service";
 import { requireUser } from "@/lib/server/session";
-import {
-  mockAnalyses,
-  mockInsufficientReport,
-  mockPhotos,
-  mockReport,
-  mockReportWithoutFindings,
-} from "@/mocks/data";
-import { PrototypeBar } from "@/mocks/prototype-bar";
-import { parseScreenState } from "@/mocks/screen-state";
 
 import { startAnalysisAction } from "../actions";
 
@@ -42,86 +38,35 @@ export const metadata: Metadata = { title: "Analiz" };
  */
 export const maxDuration = 180;
 
-const REPORT_STATES = [
-  "dolu",
-  "bos",
-  "yetersiz",
-  "hata",
-  "devre-disi",
-] as const;
-
-const STATUS_STATES = ["yukleniyor", "hata", "basarili", "devre-disi"] as const;
-
-const reportByState = {
-  dolu: mockReport,
-  bos: mockReportWithoutFindings,
-  yetersiz: mockInsufficientReport,
-  hata: null,
-  "devre-disi": mockReport,
-} as const;
-
 // Bu klasörde loading.tsx yoktur: kayıt bulunamazsa gerçek 404 dönebilsin.
+/** Taslak, analizin durumu veya rapor. */
 export default async function AnalysisPage({
   params,
-  searchParams,
 }: PageProps<"/analizler/[id]">) {
   const { id } = await params;
-  const user = await requireUser(`/analizler/${encodeURIComponent(id)}`);
-  const { durum } = await searchParams;
-  const analysis = mockAnalyses.find((item) => item.id === id);
-  if (!analysis) return <SavedAnalysisPage ownerId={user.id} id={id} />;
-
-  const path = `/analizler/${analysis.id}`;
-
-  if (analysis.status === "completed") {
-    const state = parseScreenState(durum, REPORT_STATES);
-    const report = reportByState[state];
-    return (
-      <>
-        <PrototypeBar path={path} states={REPORT_STATES} current={state} />
-        {report ? (
-          <ReportScreen
-            motorcycleName={analysis.motorcycleName}
-            date={analysis.createdAt}
-            report={report}
-            photos={
-              state === "devre-disi"
-                ? mockPhotos.map((photo) => ({ ...photo, previewUrl: null }))
-                : mockPhotos
-            }
-            newAnalysisHref="/analizler/yeni"
-          />
-        ) : (
-          <LoadError path={path} />
-        )}
-      </>
-    );
-  }
-
-  const states =
-    analysis.status === "failed"
-      ? (["hata", "yukleniyor", "basarili", "devre-disi"] as const)
-      : STATUS_STATES;
-  const state = parseScreenState(durum, states);
+  const path = `/analizler/${encodeURIComponent(id)}`;
+  const user = await requireUser(path);
+  const { data, error } = await getAnalysis(user.id, id);
+  // Olmayan ve başkasına ait kayıt aynı 404'ü verir.
+  if (error === "not_found" || error === "forbidden") notFound();
+  if (error) return <LoadError path={path} />;
 
   return (
     <>
-      <PrototypeBar path={path} states={states} current={state} />
-      <StatusScreen
-        motorcycleName={analysis.motorcycleName}
-        status={
-          state === "yukleniyor"
-            ? "processing"
-            : state === "basarili"
-              ? "completed"
-              : "failed"
-        }
-        // Prototipte "Tekrar dene" yalnızca bekleme ekranını gösterir.
-        retryHref={
-          state === "devre-disi" ? undefined : "/analizler/ornek-bekleyen"
-        }
-        reportHref="/analizler/ornek-rapor"
-      />
+      {data.status === "completed" ? (
+        <SavedReport analysis={data} />
+      ) : data.status === "draft" ? (
+        <Draft analysis={data} />
+      ) : (
+        <StartedAnalysis analysis={data} status={data.status} />
+      )}
+      <div className="mt-10">
+        <DeleteAnalysis
+          id={data.id}
+          motorcycleName={getMotorcycleName(data.motorcycle)}
+          isDraft={data.status === "draft"}
+        />
+      </div>
     </>
   );
 }
@@ -140,23 +85,7 @@ function LoadError({ path }: { path: string }) {
   );
 }
 
-/** Gerçek kayıt: taslak, analizin durumu veya rapor. */
-async function SavedAnalysisPage({
-  ownerId,
-  id,
-}: {
-  ownerId: string;
-  id: string;
-}) {
-  const { data, error } = await getAnalysis(ownerId, id);
-  // Olmayan ve başkasına ait kayıt aynı 404'ü verir.
-  if (error === "not_found" || error === "forbidden") notFound();
-  if (error) {
-    return <LoadError path={`/analizler/${encodeURIComponent(id)}`} />;
-  }
-  if (data.status === "completed") return <SavedReport analysis={data} />;
-  if (data.status !== "draft") return <StartedAnalysis analysis={data} />;
-
+function Draft({ analysis: data }: { analysis: AnalysisDetail }) {
   return (
     <>
       <PageHeader
@@ -224,9 +153,25 @@ function SavedReport({ analysis }: { analysis: AnalysisDetail }) {
   );
 }
 
-function StartedAnalysis({ analysis }: { analysis: AnalysisDetail }) {
-  const { id, status, errorCode, motorcycle } = analysis;
-  if (status === "draft" || status === "completed") return null;
+type StartedAnalysisProps = {
+  analysis: AnalysisDetail;
+  status: Exclude<AnalysisStatus, "completed">;
+};
+
+function StartedAnalysis({ analysis, status }: StartedAnalysisProps) {
+  const { id, errorCode, motorcycle } = analysis;
+  if (errorCode === DELETING) {
+    return (
+      <>
+        <PageHeader title={`${getMotorcycleName(motorcycle)} analizi`} />
+        <MessagePanel
+          icon={Trash2}
+          title="Silme tamamlanamadı"
+          description={getAnalysisErrorText(errorCode)}
+        />
+      </>
+    );
+  }
   return (
     <>
       <StatusScreen

@@ -1,4 +1,4 @@
-import { AnalysisListSkeleton } from "@/components/analysis/analysis-list";
+import { AnalysisListSkeleton } from "@/components/analysis/analysis-list-skeleton";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 
 export default function Loading() {

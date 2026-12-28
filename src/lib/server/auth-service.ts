@@ -10,6 +10,8 @@ import {
   createUserClient,
 } from "@/lib/supabase/server";
 
+import { createAdminClient } from "./supabase-admin";
+
 /** Supabase'e ulaşılamadı. Yanıt e-postaya bağlı olmadığı için kullanıcıya söylenebilir. */
 export class AuthUnavailableError extends Error {}
 
@@ -53,6 +55,40 @@ export async function signIn(
     throw new AuthUnavailableError();
   }
   return "invalid";
+}
+
+/**
+ * Geri alınamayan işlemden önce şifreyi yeniden sorar. Kullanıcının oturumuna dokunmaz;
+ * deneme için açılan oturum hemen kapatılır.
+ */
+export async function verifyPassword(
+  { id, email }: { id: string; email: string },
+  password: string,
+): Promise<boolean> {
+  const client = createSessionlessClient();
+  const { data, error } = await client.auth.signInWithPassword({
+    email,
+    password,
+  });
+  if (error?.code === "invalid_credentials") return false;
+  if (error) {
+    // Hizmet hatası "şifre yanlış" gibi gösterilmez.
+    logAuthError("verify-password", error);
+    throw new AuthUnavailableError();
+  }
+  const closed = await client.auth.signOut({ scope: "local" });
+  if (closed.error) logAuthError("verify-password-close", closed.error);
+  return data.user.id === id;
+}
+
+/**
+ * DİKKAT: geri alınamaz. Yalnızca oturum sahibinin kimliğiyle ve şifre doğrulandıktan
+ * sonra çağrılır (deletion-service). Bağlı kayıtlar zincirleme silinir (K-04).
+ */
+export async function deleteAuthUser(id: string): Promise<boolean> {
+  const { error } = await createAdminClient().auth.admin.deleteUser(id);
+  if (error) logAuthError("delete-user", error);
+  return error === null;
 }
 
 /** Bu oturumu kapatır; kullanıcının diğer cihazları açık kalır. */

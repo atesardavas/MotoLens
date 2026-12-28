@@ -1,5 +1,6 @@
 import {
   addMotorcycles,
+  addReport,
   expect,
   signedInTest,
   signIn,
@@ -22,16 +23,8 @@ const publicScreens = [
   "/dogrulama-gonder",
   "/dogrulama-gonder?durum=gecersiz",
   "/dogrulama-gonder?durum=gonderildi",
+  "/?bildirim=hesap-silindi",
 ];
-
-/** Verisi hâlâ örnek (mock) olan kişisel ekranlar ve durumları */
-const mockScreens: Record<string, string[]> = {
-  "/panel": ["bos", "yukleniyor", "hata", "devre-disi"],
-  "/analizler": ["bos", "yukleniyor", "hata", "devre-disi"],
-  "/analizler/ornek-bekleyen": ["hata", "basarili", "devre-disi"],
-  "/analizler/ornek-hatali": ["yukleniyor", "basarili", "devre-disi"],
-  "/analizler/ornek-rapor": ["bos", "yetersiz", "hata", "devre-disi"],
-};
 
 anonymousTest("herkese açık ekranlar düzgün açılır", async ({ page }) => {
   const problems = collectProblems(page);
@@ -51,6 +44,9 @@ signedInTest(
     const detail = `/motosikletler/${session.motorcycleId}`;
     for (const path of [
       "/profil",
+      "/panel",
+      "/analizler",
+      "/analizler?bildirim=silindi",
       "/panel?bildirim=sifre-yenilendi",
       "/motosikletler",
       "/motosikletler?bildirim=silindi",
@@ -66,21 +62,6 @@ signedInTest(
     expect(problems).toEqual([]);
   },
 );
-
-for (const [path, states] of Object.entries(mockScreens)) {
-  signedInTest(`${path}: bütün durumlar düzgün açılır`, async ({ page }) => {
-    const problems = collectProblems(page);
-    for (const state of [null, ...states]) {
-      await signedInTest.step(state ?? "varsayılan", async () => {
-        await page.goto(state ? `${path}?durum=${state}` : path);
-        // Örnek veri taşıyan her ekran bunu söyler.
-        await expect(page.locator("[data-mock]").first()).toBeVisible();
-        await expectSoundLayout(page);
-      });
-    }
-    expect(problems).toEqual([]);
-  });
-}
 
 signedInTest(
   "menü ve form klavyeyle kullanılır, focus yeni başlığa taşınır",
@@ -181,7 +162,7 @@ anonymousTest(
     await signIn(page, account);
     await expect(page).toHaveURL("/panel");
 
-    await page.getByRole("link", { name: "Yeni analiz başlat" }).click();
+    await page.getByRole("link", { name: "İlk analizini başlat" }).click();
     await page.getByRole("button", { name: "Devam et" }).click();
     await expect(
       page.getByText("Devam etmek için bir motosiklet seç."),
@@ -195,11 +176,14 @@ anonymousTest(
         name: "Fotoğraf ekle",
       }),
     ).toBeFocused();
-    // Geçmiş ve bağlandığı rapor hâlâ örnek veridir (FAZ-09).
     await page
       .getByRole("navigation", { name: "Ana menü" })
       .getByRole("link", { name: "Analizler" })
       .click();
+    await expect(page).toHaveURL("/analizler");
+    await expect(page.locator("main ul > li")).toContainText("Taslak");
+    await addReport(account);
+    await page.reload();
     await page.getByRole("link", { name: /^Raporu aç/ }).click();
     await expect(page.getByText("Bu rapor ekspertiz değildir")).toBeVisible();
     await page.getByRole("link", { name: "Kontrol listesine git" }).click();
@@ -219,9 +203,8 @@ signedInTest(
     const dialog = page.getByRole("dialog");
     await expect(dialog).toHaveAccessibleName("Hesabını silmek istiyor musun?");
     await expect(dialog.getByRole("button", { name: "Vazgeç" })).toBeFocused();
-    await expect(
-      dialog.getByRole("button", { name: "Hesabımı kalıcı olarak sil" }),
-    ).toBeDisabled();
+    await expect(dialog.getByLabel("Şifren", { exact: true })).toBeVisible();
+    await expectSoundLayout(page);
 
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
@@ -233,18 +216,9 @@ signedInTest("bilinmeyen analiz 404 döner", async ({ page }) => {
   const response = await page.goto("/analizler/baska-kullanicinin-kaydi");
   expect(response?.status()).toBe(404);
   await expect(
-    page.getByRole("heading", { level: 1, name: "Sayfa bulunamadı" }),
+    page.getByRole("heading", { level: 1, name: "Analiz bulunamadı" }),
   ).toBeVisible();
 });
-
-signedInTest(
-  "geçersiz durum değeri sayfaya yazılmaz, varsayılan ekran açılır",
-  async ({ page }) => {
-    await page.goto("/panel?durum=%3Cscript%3Ealert(1)%3C/script%3E");
-    await expect(page.getByRole("list").getByText("Rapor hazır")).toBeVisible();
-    await expect(page.getByText("alert(1)")).toHaveCount(0);
-  },
-);
 
 signedInTest.describe("karanlık tema", () => {
   signedInTest.use({ colorScheme: "dark" });

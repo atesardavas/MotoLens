@@ -243,11 +243,6 @@ function Photos({ photos, findings }: PhotosProps) {
       <ul className="grid grid-cols-2 gap-3 md:max-lg:grid-cols-3">
         {photos.map(({ id, previewUrl, fullUrl }, index) => {
           const title = `Fotoğraf ${index + 1}`;
-          const preview = (
-            <span className="bg-muted relative grid aspect-4/3 place-items-center">
-              <PhotoPreview src={previewUrl} alt="" />
-            </span>
-          );
           return (
             <li
               key={id}
@@ -255,23 +250,18 @@ function Photos({ photos, findings }: PhotosProps) {
               tabIndex={-1}
               className="bg-card target:outline-primary grid content-start overflow-hidden rounded-lg border target:outline-2 target:outline-offset-2"
             >
-              {fullUrl ? (
-                <PhotoZoom href={fullUrl} title={title}>
-                  {preview}
-                  <span className="flex min-h-11 items-center justify-between gap-2 px-3 font-semibold">
-                    <span>
-                      {title}
-                      <span className="sr-only"> büyüt</span>
-                    </span>
-                    <Maximize2 aria-hidden className="text-primary size-4" />
+              <PhotoZoom href={fullUrl} title={title}>
+                <span className="bg-muted relative grid aspect-4/3 place-items-center">
+                  <PhotoPreview src={previewUrl} alt="" />
+                </span>
+                <span className="flex min-h-11 items-center justify-between gap-2 px-3 font-semibold">
+                  <span>
+                    {title}
+                    <span className="sr-only"> büyüt</span>
                   </span>
-                </PhotoZoom>
-              ) : (
-                <>
-                  {preview}
-                  <p className="px-3 py-2 font-semibold">{title}</p>
-                </>
-              )}
+                  <Maximize2 aria-hidden className="text-primary size-4" />
+                </span>
+              </PhotoZoom>
               {findings.map((finding, findingIndex) =>
                 finding.photoIndex === index ? (
                   <a

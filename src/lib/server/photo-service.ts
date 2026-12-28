@@ -120,7 +120,7 @@ export async function getFullPhotoUrl(
 }
 
 /** Dosyaları siler; olmayan dosya hata değildir, bu yüzden güvenle tekrar denenir. */
-async function removeFiles(paths: string[]): Promise<boolean> {
+export async function removeFiles(paths: string[]): Promise<boolean> {
   const bucket = createAdminClient().storage.from(PHOTO_BUCKET);
   const { error } = await bucket.remove(paths);
   return error === null;
