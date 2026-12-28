@@ -17,6 +17,7 @@ import {
 
 const publicScreens = [
   { name: "ana-sayfa", path: "/" },
+  { name: "gizlilik", path: "/gizlilik" },
   { name: "giris", path: "/giris" },
   { name: "kayit", path: "/kayit" },
   { name: "kayit-gonderildi", path: "/kayit?durum=gonderildi" },

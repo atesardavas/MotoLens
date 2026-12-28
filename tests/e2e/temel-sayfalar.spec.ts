@@ -90,3 +90,37 @@ test("sayfaya sokulan satır içi script çalışmaz (K-19)", async ({ page }) =
   expect(await page.evaluate(() => "sokulan" in window)).toBe(false);
   expect(blocked).toHaveLength(2);
 });
+
+test("ana ekrana ekleme bilgisi ve ikonlar oturumsuz açılır, service worker yoktur", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const href = await page.locator("link[rel=manifest]").getAttribute("href");
+  const response = await page.request.get(href ?? "");
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["x-content-type-options"]).toBe("nosniff");
+
+  const manifest = (await response.json()) as { icons: { src: string }[] };
+  const appleIcon = await page
+    .locator("link[rel=apple-touch-icon]")
+    .getAttribute("href");
+  for (const src of [...manifest.icons.map((icon) => icon.src), appleIcon]) {
+    const icon = await page.request.get(src ?? "");
+    expect(icon.headers()["content-type"], src ?? "").toBe("image/png");
+  }
+  // Çevrimdışı önbellek yok: rapor ve fotoğraf cihazda saklanmaz (T-15).
+  expect(
+    await page.evaluate(async () => {
+      const workers = await navigator.serviceWorker.getRegistrations();
+      return workers.length;
+    }),
+  ).toBe(0);
+});
+
+test("gizlilik sayfasına alt bilgiden gidilir", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByRole("link", { name: "Gizlilik" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Gizlilik" }),
+  ).toBeFocused();
+});
