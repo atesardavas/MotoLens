@@ -182,6 +182,12 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-44 | Genel sonuç "Yetersiz kanıt" iken AI kanıt kalitesine "iyi" yazdıysa ekranda "Fotoğraflar net, ama genel sonuç için yetmiyor" görünür; motosiklet yoksa "Fotoğraflar net, ama motosiklet görünmüyor". Kayıt değiştirilmez | "Yetersiz kanıt" ile "net ve yeterli" yan yana çelişirdi (denetim bulgusu) |
 | K-45 | Geniş ekranda fotoğraf sütunu kaydırırken sabit durmaz | Sütun ekrandan uzunsa bulgudan gidilen fotoğraf ekran dışında kalıyordu (denetim bulgusu). Karşılığında bulgular okunurken fotoğraflar yukarıda kalır; her bulguda küçük önizleme vardır |
 
+## K-46 — Olağan adımlar sorulmadan yapılır
+
+**Karar (28.12.2026):** Kullanıcı şunu yazdı: "bana sürekli sorma otomatik olarak yapman gereken şeyleri yap ve devam et". Denetim oturumu açma, bulguları düzeltme, denetim `GEÇİŞE HAZIR` deyince PR açma, kontroller geçince `main`'e birleştirme ve sıradaki fazın oturumunu açma için ayrıca onay istenmez.
+
+**Sınır:** K-22'deki istisnalar sürer: kullanıcısız yapılamayan iş, para harcama, veri silme ve güvenliği gevşetme sorulur. Buluttaki veritabanı veya yayın ayarını değiştirmek de sorulur (Claude'un seçimi; kullanıcı isterse kaldırır). Denetim yine ayrı oturumda yapılır; denetimsiz kod birleştirilmez.
+
 **K-17'ye ek:** Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
 
 **K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).
