@@ -6,7 +6,7 @@ export const listClass =
 export const rowClass =
   "bg-card grid gap-x-6 gap-y-3 rounded-lg border p-4 md:grid-cols-12 md:items-center md:rounded-none md:border-x-0 md:border-t-0 md:bg-transparent md:px-6 md:last:border-b-0";
 export const thumbnailClass =
-  "w-20 shrink-0 aspect-4/3 overflow-hidden rounded-md";
+  "w-16 shrink-0 aspect-4/3 overflow-hidden rounded-md";
 
 /**
  * Ayrı dosyadadır: loading.tsx listeyi içeri alsaydı listenin tarayıcı kodu sayfaya iki

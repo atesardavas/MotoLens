@@ -22,6 +22,8 @@ export function PhotoPreview({ src, alt, compact = false }: PhotoPreviewProps) {
         fill
         // Özel fotoğraf Next.js önbelleğine girmez; dosya zaten küçüktür (K-06).
         unoptimized
+        // Süs niteliğindeki küçük resim, metnin ve kodun inmesini geciktirmez.
+        fetchPriority={compact ? "low" : undefined}
         className="object-cover"
         onError={() => setBrokenSrc(src)}
       />
