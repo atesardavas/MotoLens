@@ -12,7 +12,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { listAnalyses } from "@/lib/server/analysis-service";
 import { requireUser } from "@/lib/server/session";
 
-export const metadata: Metadata = { title: "Panel" };
+import { pageIntros } from "../page-intros";
+
+export const metadata: Metadata = { title: pageIntros.panel.title };
 
 const RECENT_COUNT = 5;
 
@@ -29,8 +31,7 @@ export default async function DashboardPage({
   return (
     <>
       <PageHeader
-        title="Panel"
-        description="Almayı düşündüğün motosikletlerin son durumu."
+        {...pageIntros.panel}
         // Boş ve hata durumunda eylem panelin içindedir; tek birincil buton kalır.
         action={
           data && !isEmpty ? (

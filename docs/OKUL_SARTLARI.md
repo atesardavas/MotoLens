@@ -6,7 +6,7 @@ Final Proje Dosyası aşamaları sırayla ve eksiksiz değerlendirir. Bu tablo h
 |---|---|---|
 | **D-a** Her faz ayrı sohbette | 00–12 | Her faz için ayrı uygulama ve denetim oturumu. `FAZ-DURUMU.md` tablosu, faz dalı veya commit kimliği |
 | **D-b** Fazlar sırayla çalıştırılır, sistem yerelde hatasız açılır | 01'den itibaren her faz, bütünü 10 | `npm run dev` ile açılan ekranın görüntüsü; `lint`, `typecheck` ve `build` çıktıları |
-| **D-c** Fonksiyonel testler ve uç durumlar | 03–09 kendi testleri, bütünü 10 | Vitest ve Playwright çıktıları; negatif testler (`docs/TEHDIT_MODELI.md` → Bölüm 2); FAZ-10 test raporu |
+| **D-c** Fonksiyonel testler ve uç durumlar | 03–09 kendi testleri, bütünü 10 | Vitest ve Playwright çıktıları; negatif testler (`docs/TEHDIT_MODELI.md` → Bölüm 2); FAZ-10 test raporu: `docs/TEST_RAPORU.md` (28.12.2026) |
 | **E** Production build hatasız | 01'den itibaren, son hali 10 ve 11 | `npm run build` çıktısı; Vercel build kaydı |
 | **E** `.env` ayarları tamam | 01 (`.env.example`), 03, 07, 11 | Değişken **adlarının** kontrol listesi. Değerler hiçbir belgeye veya ekran görüntüsüne konmaz |
 | **E** Migration sorunsuz | 03 (yerel), 11 (üretim) | Boş veritabanında tüm migration'ların hatasız çalıştığını gösteren çıktı |

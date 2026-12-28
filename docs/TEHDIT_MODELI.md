@@ -38,7 +38,8 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 - `analyses` yazımlarında RLS ikinci katman değildir (K-01). Bir serviste sahiplik kontrolü unutulursa açık oluşur. Bu yüzden her yazma işlemine negatif test zorunludur.
 - Hesap silinince başka cihazlarda açık kalan oturum belgesi en fazla 1 saat daha geçerli sayılır (`docs/KIMLIK_DOGRULAMA.md`). Veri kalmadığı için o cihaz yalnızca boş ekran görür; yeni kayıt da ekleyemez.
 - Hesap silinse de istek sınırı sayaçları süreleri dolana kadar (en fazla 1 gün) kalır. Kimlik, e-posta ve IP yerine yalnızca anahtarlı özetleri yazılıdır.
-- Silme ile "Tekrar dene" çok dar bir anda çakışır ve dosyalar da silinemezse, "siliniyor" işareti kalkıp analiz yeniden başlayabilir (günlük hak harcanır). Veri sızmaz; yeniden silinince temizlenir. Düzeltme migration ister, FAZ-10'a yazıldı.
+- Silinmeye başlayan analiz yeniden başlatılamaz; servis ve veritabanı ayrı ayrı denetler (K-52, `analysis.test.ts`). Migration buluta uygulanana kadar yayında yalnızca servis denetler.
+- Sızdırılmış şifre denetimi kapalıdır; Supabase bunu yalnızca ücretli planda sunar (`docs/TEST_RAPORU.md`).
 - Silme sürerken bir yükleme kaydını ekleyip hemen ardından son temizlik de başarısız olursa sahipsiz dosya kalabilir. Loga kişisel bilgi olmadan yazılır (`[silme] son temizlik yapılamadı`).
 - Kullanıcı kendi analizini silerse maliyet kaydı da silinir. Günlük sınır bu yüzden istek sayacıyla (K-09) tutulur; silme hakkı geri vermez (`analysis.test.ts`).
 - Durum sorgusunda istek sınırı yoktur: tek satır okur, ücretli iş başlatmaz ve oturum ile sahiplik ister. Sınır, her soruda ek bir veritabanı yazımı olurdu.

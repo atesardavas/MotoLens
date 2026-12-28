@@ -81,7 +81,7 @@ stateDiagram-v2
 4. **Durum sorgusu:** Tarayıcı 2 saniyeden başlayıp en fazla 10 saniyeye çıkan aralıkla sorar; sayfa görünmezken durur.
 
 5. **Fotoğraf silme ile başlatma sıraya girer** (K-32): silinmekte olan fotoğraf varken analiz başlamaz.
-6. **Analiz silme** (K-47): tamamlanmamış kayıt önce `failed` + `deleting` olur, sonra Storage klasörü, en son kayıt silinir. Kayıt gidince klasöre bir kez daha bakılır. Silme her durumda yapılabilir; yarım kalırsa baştan denenir.
+6. **Analiz silme** (K-47): tamamlanmamış kayıt önce `failed` + `deleting` olur, sonra Storage klasörü, en son kayıt silinir. Kayıt gidince klasöre bir kez daha bakılır. İşaretli kaydı `start_analysis` yeniden başlatmaz (K-52). Silme her durumda yapılabilir; yarım kalırsa baştan denenir.
 
 Süre değerleri: K-33, `src/lib/server/ai/limits.ts`.
 

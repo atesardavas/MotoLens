@@ -26,6 +26,8 @@ import {
 } from "@/lib/server/deletion-service";
 import { savePhoto } from "@/lib/server/photo-service";
 
+import { waitForFreshWindow } from "../rate-limit-window";
+
 import {
   addAnalysis,
   addMotorcycle,
@@ -384,19 +386,24 @@ describe("hesap silme (K-04)", () => {
     expect(rowCounts(owner.id).users).toBe(1);
   });
 
-  it("5 denemeden sonra doğru şifre de bekler", async () => {
-    for (let attempt = 0; attempt < 5; attempt++) {
-      const { fieldErrors } = await deleteAccountAction(
-        form({ password: "yanlis-sifre" }),
+  it(
+    "5 denemeden sonra doğru şifre de bekler",
+    { timeout: 60_000 },
+    async () => {
+      await waitForFreshWindow();
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const { fieldErrors } = await deleteAccountAction(
+          form({ password: "yanlis-sifre" }),
+        );
+        expect(fieldErrors?.password).toContain("Şifre hatalı");
+      }
+      const { error } = await deleteAccountAction(
+        form({ password: owner.password }),
       );
-      expect(fieldErrors?.password).toContain("Şifre hatalı");
-    }
-    const { error } = await deleteAccountAction(
-      form({ password: owner.password }),
-    );
-    expect(error?.title).toBe("Çok fazla deneme yapıldı");
-    expect(rowCounts(owner.id).users).toBe(1);
-  });
+      expect(error?.title).toBe("Çok fazla deneme yapıldı");
+      expect(rowCounts(owner.id).users).toBe(1);
+    },
+  );
 
   it.each([
     ["dosyalar listelenemezse", listing],

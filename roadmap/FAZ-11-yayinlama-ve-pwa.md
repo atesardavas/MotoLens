@@ -19,6 +19,11 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
   - [ ] Vercel'de `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`
   - [ ] Yayında kayıt, doğrulama, giriş ve şifre sıfırlama denemesi
 - [ ] **FAZ-06'dan taşındı (kullanıcı kararı, 23.12.2026):** Gerçek telefonda kamera ve galeriden fotoğraf seçip yüklemeyi dene. HTTPS'li yayın gerekir; yerel IP adresinde çalışmaz.
+- [ ] **FAZ-10'dan (kullanıcı onayı ister, K-46):** `20261228020000_start_analysis_rejects_deleting.sql` migration'ını buluttaki Supabase'e uygula; dosya adını buluttaki sürümle eşitle. Uygulanana kadar yayında yalnızca servis denetler (K-52).
+- [ ] **FAZ-10'dan (isteğe bağlı, kullanıcı onayı ister):** Buluttaki `public.rls_auto_enable()` fonksiyonunun tanımını oku; API rollerinin çağırma iznini kaldır (`docs/TEST_RAPORU.md` Bölüm 3).
+- [ ] FAZ-10 denetimi (P2, isteğe bağlı): `tests/slow-supabase.ts` `profiles` sorgusunu da geciktirsin ve `yavas-veritabani.spec.ts` `/profil` sayfasını da denesin.
+- [ ] FAZ-10 denetimi (P2, isteğe bağlı): `js-butcesi.spec.ts` taslak, motosiklet ayrıntı, düzenleme ve `/dogrulama-gonder` sayfalarını da ölçsün; açılan son adresi denetlesin.
+- [ ] Yayında LCP ölç: veritabanı uzaktayken de başlık hemen görünmeli (K-53).
 - [ ] Domain, HTTPS, hata izleme ve temel log yaklaşımını belirle.
 - [ ] PWA manifest ve uygun ikonları ekle; servis worker önbelleğini dikkatli tasarla.
 - [ ] Kullanıcıya özel raporları ve API yanıtlarını herkese açık cache etme.

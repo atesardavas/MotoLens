@@ -1,3 +1,4 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import type { RiskLevel } from "@/lib/analysis";
 
 import { RiskBadge } from "./risk-badge";
@@ -18,13 +19,19 @@ const meanings: { level: RiskLevel; text: string }[] = [
   },
 ];
 
-export function RiskMeanings({ className }: { className: string }) {
+type RiskMeaningsProps = { className: string; isLoading?: boolean };
+
+export function RiskMeanings({ className, isLoading }: RiskMeaningsProps) {
   return (
     <dl className={`grid gap-4 ${className}`}>
       {meanings.map(({ level, text }) => (
         <div key={level} className="grid content-start gap-1">
           <dt>
-            <RiskBadge level={level} />
+            {isLoading ? (
+              <Skeleton className="h-7 w-32" />
+            ) : (
+              <RiskBadge level={level} />
+            )}
           </dt>
           <dd>{text}</dd>
         </div>
@@ -33,13 +40,20 @@ export function RiskMeanings({ className }: { className: string }) {
   );
 }
 
-export function RiskLegend() {
+/**
+ * isLoading: etiketlerin yerini iskelet tutar. Menü, panelin yükleniyor ekranını önceden
+ * indirir; ikonlu etiket orada olsaydı her sayfaya 7 KB kod inerdi (ölçüldü).
+ */
+export function RiskLegend({ isLoading }: { isLoading?: boolean }) {
   return (
     <section className="grid gap-3">
       <h2 className="flex min-h-11 items-center text-xl">
         Risk etiketleri ne demek?
       </h2>
-      <RiskMeanings className="md:grid-cols-2 xl:grid-cols-1" />
+      <RiskMeanings
+        className="md:grid-cols-2 xl:grid-cols-1"
+        isLoading={isLoading}
+      />
     </section>
   );
 }

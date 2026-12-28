@@ -12,12 +12,12 @@ export const thumbnailClass =
  * Ayrı dosyadadır: loading.tsx listeyi içeri alsaydı listenin tarayıcı kodu sayfaya iki
  * kez inerdi (ölçüldü: yaklaşık 10 KB).
  */
-export function AnalysisListSkeleton() {
+export function AnalysisListSkeleton({ rows = 3 }: { rows?: number }) {
   return (
     <div role="status">
       <p className="sr-only">Analizler yükleniyor…</p>
       <div className={listClass}>
-        {["a", "b", "c"].map((key) => (
+        {Array.from({ length: rows }, (_, key) => (
           <div key={key} className={rowClass}>
             <div className="flex items-center gap-4 md:col-span-4">
               <Skeleton className={thumbnailClass} />

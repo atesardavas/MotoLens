@@ -4,7 +4,7 @@ import base from "./playwright.config";
 
 /**
  * Ana ekranların görüntüsünü tests/visual/ekranlar/ içine kaydeder.
- * CI'da çalışmaz; görüntü karşılaştırması (görsel regresyon) FAZ-10'dadır.
+ * CI'da çalışmaz. Değişiklik `git diff` ile görülür; otomatik karşılaştırma ertelendi (K-38).
  */
 export default defineConfig({
   ...base,

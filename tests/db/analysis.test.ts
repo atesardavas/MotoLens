@@ -27,6 +27,8 @@ import { deleteAnalysis } from "@/lib/server/deletion-service";
 import { deletePhoto, savePhoto } from "@/lib/server/photo-service";
 import { hashUserId } from "@/lib/server/rate-limit";
 
+import { waitForFreshWindow } from "../rate-limit-window";
+
 import {
   addAnalysis,
   admin,
@@ -246,16 +248,25 @@ describe("başlatma", () => {
     expect((await startAnalysis(owner.id, waiting)).error).toBeNull();
   });
 
-  it("günde 5'ten fazlası başlamaz; analiz silinince hak geri gelmez (T-09)", async () => {
-    for (let turn = 0; turn < 5; turn++) {
-      const analysisId = turn === 0 ? id : await addDraft(owner);
-      await runAnalysis(await start(analysisId), provider());
-      await admin.from("analyses").delete().eq("id", analysisId).throwOnError();
-    }
-    const extra = await addDraft(owner);
-    expect((await startAnalysis(owner.id, extra)).error).toBe("user_limit");
-    expect((await read(extra)).status).toBe("draft");
-  });
+  it(
+    "günde 5'ten fazlası başlamaz; analiz silinince hak geri gelmez (T-09)",
+    { timeout: 60_000 },
+    async () => {
+      await waitForFreshWindow();
+      for (let turn = 0; turn < 5; turn++) {
+        const analysisId = turn === 0 ? id : await addDraft(owner);
+        await runAnalysis(await start(analysisId), provider());
+        await admin
+          .from("analyses")
+          .delete()
+          .eq("id", analysisId)
+          .throwOnError();
+      }
+      const extra = await addDraft(owner);
+      expect((await startAnalysis(owner.id, extra)).error).toBe("user_limit");
+      expect((await read(extra)).status).toBe("draft");
+    },
+  );
 
   it("uygulama sınırı doluysa kullanıcının hakkı da harcanmaz", async () => {
     resetAppCounter();
@@ -461,6 +472,32 @@ describe("analiz silme ile AI işi aynı anda", () => {
       }
     }
     expect(storedFiles(owner.id).every((name) => name.includes(id))).toBe(true);
+  });
+
+  it("silme, durum okunduktan sonra başlarsa analiz yine başlamaz; hak harcanmaz", async () => {
+    // Silme işareti, servisin kontrolü ile veritabanı işlemi arasına düşer.
+    const real = globalThis.fetch;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (String(input).includes("/rpc/start_analysis")) {
+        vi.restoreAllMocks();
+        await admin
+          .from("analyses")
+          .update({ status: "failed", error_code: "deleting" })
+          .eq("id", id)
+          .throwOnError();
+      }
+      return real(input, init);
+    });
+    expect((await startAnalysis(owner.id, id)).error).toBe("deleting");
+    expect(await read()).toMatchObject({
+      status: "failed",
+      error_code: "deleting",
+    });
+    expect(
+      sql(
+        `select 1 from private.rate_limits where action = 'analysis-start' and subject = '${hashUserId(owner.id)}'`,
+      ),
+    ).toEqual([]);
   });
 
   it("silinen analiz günlük hakkı geri vermez", async () => {
