@@ -15,7 +15,9 @@ import { parsePageNumber } from "@/lib/page-number";
 import { listAnalyses } from "@/lib/server/analysis-service";
 import { requireUser } from "@/lib/server/session";
 
-export const metadata: Metadata = { title: "Analizler" };
+import { pageIntros } from "../../page-intros";
+
+export const metadata: Metadata = { title: pageIntros.analyses.title };
 
 export default async function AnalysesPage({
   searchParams,
@@ -36,8 +38,7 @@ export default async function AnalysesPage({
       <PageHeader
         // Silinen satırın düğmesi kaybolur; başlık yenilenir ve focus ona geçer.
         key={data?.items.map(({ id }) => id).join()}
-        title="Analizler"
-        description="En yeni analiz en üstte."
+        {...pageIntros.analyses}
         // Boş ve hata durumunda eylem panelin içindedir; tek birincil buton kalır.
         action={
           data && !isEmpty ? (

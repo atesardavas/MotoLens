@@ -11,9 +11,10 @@ import { DISPLAY_NAME_MAX_LENGTH } from "@/lib/auth/schemas";
 import { getProfile } from "@/lib/server/profile-service";
 import { requireUser } from "@/lib/server/session";
 
+import { accountDeletionIntro, pageIntros } from "../page-intros";
 import { deleteAccountAction, updateProfileAction } from "./actions";
 
-export const metadata: Metadata = { title: "Profil" };
+export const metadata: Metadata = { title: pageIntros.profile.title };
 
 export default async function ProfilePage() {
   const user = await requireUser("/profil");
@@ -21,10 +22,7 @@ export default async function ProfilePage() {
 
   return (
     <>
-      <PageHeader
-        title="Profil"
-        description="Bu bilgileri yalnızca sen görürsün."
-      />
+      <PageHeader {...pageIntros.profile} />
       {profile ? (
         <div className="grid gap-10 md:grid-cols-2 md:gap-12">
           <section className="max-w-form grid content-start gap-4">
@@ -52,11 +50,8 @@ export default async function ProfilePage() {
           </section>
 
           <section className="grid content-start justify-items-start gap-3">
-            <h2 className="text-xl">Hesabı sil</h2>
-            <p className="max-w-prose">
-              Hesabınla birlikte motosiklet kayıtların, raporların ve
-              fotoğrafların kalıcı olarak silinir.
-            </p>
+            <h2 className="text-xl">{accountDeletionIntro.title}</h2>
+            <p className="max-w-prose">{accountDeletionIntro.description}</p>
             <ConfirmDialog
               triggerLabel="Hesabı sil"
               title="Hesabını silmek istiyor musun?"

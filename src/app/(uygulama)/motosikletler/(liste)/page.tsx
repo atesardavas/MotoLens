@@ -14,7 +14,9 @@ import { parsePageNumber } from "@/lib/page-number";
 import { listMotorcycles } from "@/lib/server/motorcycle-service";
 import { requireUser } from "@/lib/server/session";
 
-export const metadata: Metadata = { title: "Motosikletler" };
+import { pageIntros } from "../../page-intros";
+
+export const metadata: Metadata = { title: pageIntros.motorcycles.title };
 
 export default async function MotorcyclesPage({
   searchParams,
@@ -30,8 +32,7 @@ export default async function MotorcyclesPage({
   return (
     <>
       <PageHeader
-        title="Motosikletler"
-        description="Almayı düşündüğün araçlar. En son eklediğin en üstte."
+        {...pageIntros.motorcycles}
         // Boş ve hata durumunda eylem panelin içindedir; tek birincil buton kalır.
         action={
           data && !isEmpty ? (

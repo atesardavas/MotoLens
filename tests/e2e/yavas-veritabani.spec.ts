@@ -18,10 +18,10 @@ const viewports = [
   { width: 1280, height: 800 },
 ];
 
-type ShiftWindow = Window & { layoutShift: number };
+type ShiftWindow = Window & { layoutShift: number; mainPaint: number };
 
-/** Kaymaları toplar. Toplam, CLS'ye eşit veya ondan büyüktür; ölçü iyimser olmaz. */
-async function recordLayoutShift(page: Page) {
+/** Ana içeriğin son boyanma anını (LCP) ve kaymaları toplar. Toplam, CLS'ye eşit veya ondan büyüktür; ölçü iyimser olmaz. */
+async function recordPaint(page: Page) {
   await page.addInitScript(() => {
     const target = window as unknown as ShiftWindow;
     target.layoutShift = 0;
@@ -30,11 +30,14 @@ async function recordLayoutShift(page: Page) {
         target.layoutShift += (entry as unknown as { value: number }).value;
       }
     }).observe({ type: "layout-shift", buffered: true });
+    new PerformanceObserver((list) => {
+      target.mainPaint = list.getEntries().at(-1)?.startTime ?? 0;
+    }).observe({ type: "largest-contentful-paint", buffered: true });
   });
 }
 
-for (const count of [0, 3, 20]) {
-  test(`iskeletten içeriğe geçince sayfa kaymaz: ${count} kayıt`, async ({
+for (const count of [0, 1, 3, 20]) {
+  test(`iskeletten içeriğe geçince sayfa kaymaz, başlık beklemez: ${count} kayıt`, async ({
     page,
     account,
   }) => {
@@ -56,7 +59,7 @@ for (const count of [0, 3, 20]) {
     }
     await signIn(page, account);
     await expect(page).toHaveURL("/panel");
-    await recordLayoutShift(page);
+    await recordPaint(page);
 
     const loadingMotorcycles = "Motosikletlerin yükleniyor…";
     const loadingAnalyses = "Analizler yükleniyor…";
@@ -96,9 +99,23 @@ for (const count of [0, 3, 20]) {
         else await expect(items).toHaveCount(shown);
         await page.waitForLoadState("networkidle");
 
-        const shift = await page.evaluate(
-          () => (window as unknown as ShiftWindow).layoutShift,
-        );
+        const { shift, mainPaint } = await page.evaluate(() => {
+          const { layoutShift, mainPaint } = window as unknown as ShiftWindow;
+          const [entry] = performance.getEntriesByType(
+            "navigation",
+          ) as PerformanceNavigationTiming[];
+          return {
+            shift: layoutShift,
+            mainPaint: mainPaint - entry.responseStart,
+          };
+        });
+        // Başlık iskeletle birlikte gelir; ana içerik veritabanını (1 sn) beklemez.
+        // Boş hesapta en büyük metin, sorgudan sonra gelen boş durum mesajıdır.
+        if (count > 0) {
+          expect
+            .soft(mainPaint, `${path}, ${viewport.width} px, ana içerik (ms)`)
+            .toBeLessThan(1_000);
+        }
         expect
           .soft(shift, `${path}, ${viewport.width} px`)
           .toBeLessThanOrEqual(MAX_CLS);

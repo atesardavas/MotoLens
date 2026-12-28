@@ -18,9 +18,10 @@ import {
 } from "@/lib/server/motorcycle-service";
 import { requireUser } from "@/lib/server/session";
 
+import { pageIntros } from "../../page-intros";
 import { openDraftAction } from "../actions";
 
-export const metadata: Metadata = { title: "Yeni analiz" };
+export const metadata: Metadata = { title: pageIntros.newAnalysis.title };
 
 export default async function NewAnalysisPage({
   searchParams,
@@ -48,10 +49,7 @@ export default async function NewAnalysisPage({
 
   return (
     <>
-      <PageHeader
-        title="Yeni analiz"
-        description="Önce motosikleti seç. Sonraki adımda fotoğraflarını eklersin."
-      />
+      <PageHeader {...pageIntros.newAnalysis} />
       <div className="grid gap-10 md:grid-cols-12">
         <div className="md:col-span-7">
           {data === null ? (
