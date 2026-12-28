@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { requireEmailLinkUser, requireUser } from "@/lib/server/session";
-import { proxy } from "@/proxy";
+import { config, proxy } from "@/proxy";
 
 vi.mock("next/headers", () => ({
   cookies: async () => ({ getAll: () => [], set: () => undefined }),
@@ -38,6 +38,23 @@ describe("proxy, oturumsuz istek", () => {
   it("form gönderimini yönlendirmez; kontrolü server action yapar", async () => {
     const response = await visit("/profil", "POST");
     expect(response.headers.get("location")).toBeNull();
+  });
+});
+
+describe("proxy'nin çalıştığı adresler", () => {
+  const matches = (path: string) =>
+    new RegExp(`^${config.matcher}$`).test(path);
+
+  it("kişisel sayfa ve API'de çalışır, simge ve manifestte çalışmaz", () => {
+    for (const path of [
+      "/",
+      "/panel",
+      "/analizler/1",
+      "/api/analyses/1/status",
+    ])
+      expect(matches(path), path).toBe(true);
+    for (const path of ["/icons/icon-192.png", "/manifest.webmanifest"])
+      expect(matches(path), path).toBe(false);
   });
 });
 
