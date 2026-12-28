@@ -55,7 +55,8 @@ CANLI_EPOSTA=... CANLI_SIFRE=... npm run test:canli
 ```
 
 - Ekran genişliği başına (360 ve 1280 px) bir motosiklet ekler, düz renkli uydurma bir görseli analiz ettirir ve eklediği motosikleti siler. Hesaptaki başka kayda dokunmaz.
-- Her çalıştırma günlük 10 analiz hakkının 2'sini kullanır.
+- Her çalıştırma 2 analiz yapar. Sınır hesap başına günde 5, bütün uygulamada 10'dur (K-33, K-39); aynı hesapla günde en fazla 2 kez çalıştırılır.
+- Hata olursa e-posta ve şifre terminale veya `test-results/` klasörüne yazılmaz.
 - `CANLI_ADRES` ile başka adres denenir.
 
 ## 4. Geri alma (rollback)
@@ -63,9 +64,10 @@ CANLI_EPOSTA=... CANLI_SIFRE=... npm run test:canli
 **Kod bozuksa:**
 1. Vercel → Deployments → önceki yeşil yayın → `…` → **Instant Rollback**. Saniyeler içinde geçerli olur. Ücretsiz planda yalnızca bir önceki yayına dönülebilir ([kaynak](https://vercel.com/docs/deployments/rollback-production-deployment)).
 2. Geri aldıktan sonra yeni `main` yayınları kendiliğinden canlıya çıkmaz. Düzeltme hazır olunca o yayında **Promote to Production** seçilir ([kaynak](https://vercel.com/docs/instant-rollback)).
-3. GitHub'da hatalı birleştirme, PR sayfasındaki **Revert** ile geri alınır. Geçmiş silinmez.
+3. **Dikkat:** Eski yayın, kendi oluşturulduğu andaki ortam değişkenleriyle çalışır. Değişkenler girilmeden önceki yayına dönülürse giriş ve analiz kapanır; sonradan iptal edilen anahtar da eski değeriyle gelir. Bu durumda geri almak yerine düzeltme yayınlanır.
+4. GitHub'da hatalı birleştirme, PR sayfasındaki **Revert** ile geri alınır. Geçmiş silinmez.
 
-**Veritabanı:** Kod geri alınınca migration geri gelmez. Şimdiye kadarki migration'lar eski kodla uyumludur. Bir migration'ı geri almak için yeni bir migration yazılır; `20261228020000` için bu, `20261227223100_start_analysis.sql` içindeki `start_analysis()` tanımını yeniden uygulamaktır. Ücretsiz planda indirilebilir yedek yoktur ([kaynak](https://supabase.com/docs/guides/deployment/going-into-prod)); veri silen migration yazılmaz.
+**Veritabanı:** Kod geri alınınca migration geri gelmez. Şimdiye kadarki migration'lar eski kodla uyumludur. Bir migration'ı geri almak için yeni bir migration yazılır; `20261228020000` için bu, `20261227223100_start_analysis.sql` içindeki `start_analysis()` tanımını, başındaki `create function` ifadesini `create or replace function` yaparak yeniden uygulamaktır; aynen uygulanırsa `already exists` hatası verir. Ücretsiz planda indirilebilir yedek yoktur ([kaynak](https://supabase.com/docs/guides/deployment/going-into-prod)); veri silen migration yazılmaz.
 
 **AI sorun çıkarırsa veya ödev bitince:** Vercel'de `AI_API_KEY` silinir ve yeniden yayınlanır. Analiz başlatma kapanır, uygulamanın kalanı çalışır. Anahtar Google AI Studio'dan da iptal edilir.
 
@@ -88,7 +90,7 @@ CANLI_EPOSTA=... CANLI_SIFRE=... npm run test:canli
 
 - Özel e-posta servisi (SMTP) yok: Supabase yalnızca proje ekibinin adreslerine e-posta yollar. Yeni kişi yayında kaydını tamamlayamaz; hocaya e-postası doğrulanmış deneme hesabı verilir.
 - Ücretsiz Supabase projesi, 7 günlük düşük kullanımda durdurulabilir. Önce uyarı e-postası gelir; panelden **Resume project** ile açılır, bir yıl içinde açılmalıdır ([kaynak](https://supabase.com/docs/guides/platform/free-project-pausing)). Gösterimden bir gün önce canlı adres denenir.
-- Vercel fonksiyonları ABD'de (`iad1`), Supabase İrlanda'dadır (A-20).
+- Vercel fonksiyonları ABD'de (`iad1`), Supabase İrlanda'dadır (A-20). Bölge değişirse `/gizlilik` sayfasındaki "ABD'deki sunucusundan" ifadesi de değişir.
 - Gerçek kullanıcı kabul edilmez; önce KVKK uzman görüşü gerekir (K-05).
 
 ## 8. Telefonda ana ekrana ekleme

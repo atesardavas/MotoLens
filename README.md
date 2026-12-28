@@ -2,8 +2,8 @@
 
 > **Ödev türü:** Yazılım projesi yol haritası ve geliştirme kuralları  
 > **Proje:** Motolens — motosiklet ve scooter satın alma karar destek platformu  
-> **Belge sürümü:** 1.9 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 27.12.2026 (FAZ-07: yapay zekâ analizi)  
-> **Durum:** Tasarım, veritabanı, hesap işlemleri, motosiklet kaydı ve fotoğraf yükleme ve yapay zekâ analizi (FAZ-02 – FAZ-07) tamamlandı. Rapor ekranı henüz yok. Güncel durum: `FAZ-DURUMU.md`  
+> **Belge sürümü:** 1.9 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 28.12.2026 (FAZ-11: yayınlama)  
+> **Durum:** Hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş ve silme (FAZ-01 – FAZ-10) tamamlandı. Yayın ayarları (FAZ-11) sürüyor. Güncel durum: `FAZ-DURUMU.md`  
 > **GitHub:** https://github.com/atesardavas/motolens · **Canlı demo:** https://motolens-gilt.vercel.app
 
 ## 1. Bu paket ne içeriyor?
