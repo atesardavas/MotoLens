@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test";
 
 import {
   addReport,
+  admin,
   expect,
   signedInTest,
   test as anonymousTest,
@@ -30,6 +31,8 @@ async function measureScripts(page: Page, path: string): Promise<number> {
 async function expectWithinBudget(page: Page, paths: string[]) {
   for (const path of paths) {
     const size = await measureScripts(page, path);
+    // Yönlendirildiyse başka sayfa ölçülmüştür.
+    expect.soft(new URL(page.url()).pathname).toBe(path);
     // 0 ise ölçüm çalışmamıştır.
     expect.soft(size, `${path} (KB)`).toBeGreaterThan(50);
     expect.soft(size, `${path} (KB)`).toBeLessThanOrEqual(MAX_JS_KB);
@@ -37,20 +40,36 @@ async function expectWithinBudget(page: Page, paths: string[]) {
 }
 
 anonymousTest("herkese açık sayfalar JS bütçesini aşmaz", async ({ page }) => {
-  await expectWithinBudget(page, ["/", "/giris", "/kayit", "/sifremi-unuttum"]);
+  await expectWithinBudget(page, [
+    "/",
+    "/gizlilik",
+    "/giris",
+    "/kayit",
+    "/sifremi-unuttum",
+    "/dogrulama-gonder",
+  ]);
 });
 
 signedInTest(
   "kişisel sayfalar JS bütçesini aşmaz",
   async ({ page, session }) => {
-    const { path } = await addReport(session.account);
+    const { path, motorcycleId } = await addReport(session.account);
+    const { data: draft } = await admin
+      .from("analyses")
+      .insert({ owner_id: session.account.id, motorcycle_id: motorcycleId })
+      .select("id")
+      .single()
+      .throwOnError();
     await expectWithinBudget(page, [
       "/panel",
       "/analizler",
       "/analizler/yeni",
       path,
+      `/analizler/${draft.id}`,
       "/motosikletler",
       "/motosikletler/yeni",
+      `/motosikletler/${motorcycleId}`,
+      `/motosikletler/${motorcycleId}/duzenle`,
       "/profil",
     ]);
   },

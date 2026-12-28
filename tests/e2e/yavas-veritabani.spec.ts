@@ -41,6 +41,7 @@ for (const count of [0, 1, 3, 20]) {
     page,
     account,
   }) => {
+    test.setTimeout(60_000);
     const motorcycleIds = await addMotorcycles(
       account,
       Array.from({ length: count }, () => sampleMotorcycle),
@@ -88,6 +89,14 @@ for (const count of [0, 1, 3, 20]) {
         loading: loadingMotorcycles,
         empty: "Kayıtlı motosikletin yok",
         items: page.getByRole("radio"),
+      },
+      {
+        // Kayıt sayısından etkilenmez; formun gelmesi beklenir.
+        path: "/profil",
+        loading: "Profil yükleniyor…",
+        empty: "Görünen ad",
+        items: page.getByRole("button", { name: "Profili kaydet" }),
+        shown: 1,
       },
     ]) {
       for (const viewport of viewports) {
