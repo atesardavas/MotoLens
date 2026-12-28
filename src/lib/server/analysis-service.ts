@@ -2,7 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 
-import type { StartErrorCode } from "@/lib/analysis";
+import type { AnalysisReport, StartErrorCode } from "@/lib/analysis";
 import { getDbErrorKind, type DbErrorKind } from "@/lib/db-errors";
 import type { AnalysisPhoto } from "@/lib/photo";
 import type { Enums } from "@/lib/supabase/database.types";
@@ -13,8 +13,9 @@ import {
   DAILY_ANALYSES_TOTAL,
   STALE_SECONDS,
 } from "./ai/limits";
+import { readReport } from "./ai/report-schema";
 import { getMotorcycle } from "./motorcycle-service";
-import { signPreviews } from "./photo-service";
+import { signPhotos } from "./photo-service";
 import { hashUserId } from "./rate-limit";
 import { createAdminClient } from "./supabase-admin";
 
@@ -158,8 +159,12 @@ export type AnalysisDetail = {
   id: string;
   status: Enums<"analysis_status">;
   errorCode: string | null;
-  motorcycle: { make: string; model: string };
+  motorcycle: { id: string; make: string; model: string };
+  /** `sort_order` sırasında; bulgunun `photoIndex` değeri bu dizideki yerdir. */
   photos: AnalysisPhoto[];
+  completedAt: string | null;
+  /** "completed" iken null: kayıt bozuk, rapor gösterilemez. */
+  report: AnalysisReport | null;
 };
 
 /** Kullanıcının oturumuyla, tek sorguda okur; önizleme bağlantıları tek istekte üretilir. */
@@ -174,7 +179,7 @@ export async function getAnalysis(
   const { data, error } = await client
     .from("analyses")
     .select(
-      "id, status, errorCode:error_code, updated_at, motorcycle:motorcycles(make, model), images:analysis_images(id, sort_order, preview_path)",
+      "id, status, errorCode:error_code, updated_at, completed_at, result, motorcycle:motorcycles(id, make, model), images:analysis_images(id, sort_order, preview_path)",
     )
     .eq("id", id)
     .eq("owner_id", ownerId)
@@ -182,20 +187,30 @@ export async function getAnalysis(
     .single();
   if (error) return { data: null, error: getDbErrorKind(error.code) };
 
-  // Önizleme yalnızca taslak ekranında gösterilir.
+  // Önizleme yalnızca taslak ve rapor ekranında gösterilir.
   const [state, urls] = await Promise.all([
     expireIfStalled(ownerId, data),
-    signPreviews(
+    signPhotos(
       client,
-      data.status === "draft"
+      data.status === "draft" || data.status === "completed"
         ? data.images.map((image) => image.preview_path)
         : [],
     ),
   ]);
+  const report =
+    data.status === "completed"
+      ? readReport(data.result, data.images.length)
+      : null;
+  if (data.status === "completed" && !report) {
+    // İçerik kişisel olabilir; loga yalnızca olay yazılır.
+    console.error("[rapor] kayıtlı sonuç doğrulanamadı");
+  }
   return {
     data: {
       id: data.id,
       ...state,
+      completedAt: data.completed_at,
+      report,
       motorcycle: data.motorcycle,
       photos: data.images.map((image) => ({
         id: image.id,

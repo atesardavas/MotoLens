@@ -19,7 +19,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 | A-04 | Vercel'e deneme yayını FAZ-01 sonuna alınsın mı? | – | – | **Kapandı → K-07** (evet) |
 | A-05 | Vitest/Playwright kurulumu ve CI FAZ-01'e eklensin mi? | – | – | **Kapandı → K-07** (evet) |
 | A-06 | Backend kuralı server action dosyalarında da yüklensin mi? | – | – | **Kapandı → K-14** (evet) |
-| A-07 | FAZ-08'deki "Kontrol listesini kaydet" MVP'de mi? | MVP dışı; listeyi göstermek yeterli. Kaydetmek yeni veri alanı ister | FAZ-08 öncesi | Rapor listeyi gösterir, kaydetme yapılmaz |
+| A-07 | FAZ-08'deki "Kontrol listesini kaydet" MVP'de mi? | **Kapandı → K-40** (hayır; liste yalnızca gösterilir) | – | – |
 | A-27 | FAZ-12 teslime girecek mi? (A-01 kapanınca açıldı; 21.12.2026'dan teslime 15 gün var) | **Kapandı → K-38** (hayır) | – | – |
 
 ## Veri modeli

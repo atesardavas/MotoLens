@@ -1,224 +1,292 @@
-import { CloudOff, Image as ImageIcon, ImageOff, Info } from "lucide-react";
+import { Info, Maximize2 } from "lucide-react";
 import Link from "next/link";
 
-import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
 import { Alert } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { evidenceLabels, type AnalysisReport } from "@/lib/analysis";
+import {
+  getEvidenceText,
+  type AnalysisReport,
+  type Finding,
+  type ReportPhoto,
+} from "@/lib/analysis";
 import { formatDate } from "@/lib/format";
 
 import { FindingRow } from "./finding-row";
+import { PhotoPreview } from "./photo-preview";
+import { PhotoZoom } from "./photo-zoom";
+import { ReportGlossary } from "./report-glossary";
 import { RiskBadge } from "./risk-badge";
+
+const photoId = (index: number) => `fotograf-${index + 1}`;
+const findingId = (index: number) => `bulgu-${index + 1}`;
 
 type ReportScreenProps = {
   motorcycleName: string;
-  createdAt: string;
-  /** null: yükleniyor veya yüklenemedi */
-  report: AnalysisReport | null;
-  loadFailed: boolean;
-  retryHref: string;
-  photoCount: number;
-  photosAvailable: boolean;
+  date: string;
+  report: AnalysisReport;
+  /** `sort_order` sırasında; bulgunun `photoIndex` değeri bu dizideki yerdir. */
+  photos: ReportPhoto[];
+  newAnalysisHref: string;
 };
 
+/** AI metinleri yalnızca düz metin olarak yazılır; HTML olarak çalışmaz (T-08). */
 export function ReportScreen({
   motorcycleName,
-  createdAt,
+  date,
   report,
-  loadFailed,
-  retryHref,
-  photoCount,
-  photosAvailable,
+  photos,
+  newAnalysisHref,
 }: ReportScreenProps) {
+  const { findings, notAssessable, buyerChecklist } = report;
   return (
     <>
       <PageHeader
-        title={motorcycleName}
-        description={<p>{formatDate(createdAt)} tarihli rapor</p>}
+        title={`${motorcycleName} raporu`}
+        description={
+          <p>
+            {formatDate(date)} tarihinde {photos.length} fotoğraf incelendi.
+          </p>
+        }
         action={
-          report ? (
-            <a href="#kontrol-listesi" className={buttonVariants()}>
-              Kontrol listesine git
-            </a>
-          ) : null
+          <a href="#kontrol-listesi" className={buttonVariants()}>
+            Kontrol listesine git
+          </a>
         }
       />
-      {loadFailed ? (
-        <MessagePanel
-          icon={CloudOff}
-          title="Rapor yüklenemedi"
-          description="Bağlantı kesilmiş olabilir. Raporun silinmedi; sayfayı yeniden dene."
-          action={
-            <Link href={retryHref} className={buttonVariants()}>
-              Tekrar dene
-            </Link>
-          }
-        />
-      ) : null}
-      {!loadFailed && !report ? <ReportSkeleton /> : null}
-      {report ? (
-        <ReportBody
-          report={report}
-          photoCount={photoCount}
-          photosAvailable={photosAvailable}
-        />
-      ) : null}
+      <div className="grid gap-10">
+        <div className="grid gap-4">
+          <Alert
+            tone="warning"
+            icon={<Info className="size-5" />}
+            title="Bu rapor ekspertiz değildir"
+          >
+            <p>
+              Yalnızca yüklediğin fotoğraflarda görülebilenlere dayanır. Mekanik
+              güvenlik hakkında sonuç vermez.
+            </p>
+          </Alert>
+          <Summary report={report} newAnalysisHref={newAnalysisHref} />
+          <ReportGlossary />
+        </div>
+
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <section className="grid content-start gap-3 lg:col-span-8">
+            <h2 id="bulgular" tabIndex={-1} className="text-xl">
+              Fotoğrafta görülenler
+            </h2>
+            {findings.length > 0 ? (
+              // Mobilde ayrı kartlar, geniş ekranda tek formun satırları
+              <ul className="md:bg-card grid gap-4 md:gap-0 md:divide-y md:rounded-lg md:border">
+                {findings.map((finding, index) => (
+                  <li
+                    key={index}
+                    className="max-md:bg-card max-md:rounded-lg max-md:border"
+                  >
+                    <FindingRow
+                      id={findingId(index)}
+                      finding={finding}
+                      photo={{
+                        href: `#${photoId(finding.photoIndex)}`,
+                        previewUrl:
+                          photos[finding.photoIndex]?.previewUrl ?? null,
+                      }}
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Card tone="unseen">
+                <p className="max-w-prose">
+                  {report.overallRisk === "insufficient_evidence"
+                    ? "Fotoğraflarda değerlendirilebilecek bir iz seçilemedi. Neyi kontrol ettireceğin aşağıda yazıyor."
+                    : "Görünür bulgu yok. Bu, sorun olmadığı anlamına gelmez; aşağıdaki listeyi yine de kontrol ettir."}
+                </p>
+              </Card>
+            )}
+          </section>
+          <Photos photos={photos} findings={findings} />
+        </div>
+
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-8">
+          <section className="grid content-start gap-3">
+            <h2 id="degerlendirilemeyenler" tabIndex={-1} className="text-xl">
+              Fotoğraftan değerlendirilemeyenler
+            </h2>
+            <Card tone="unseen">
+              <ul className="grid gap-2 wrap-anywhere">
+                {notAssessable.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Card>
+          </section>
+
+          <section className="grid content-start gap-3">
+            <h2 id="kontrol-listesi" tabIndex={-1} className="text-xl">
+              Almadan önce kontrol ettir
+            </h2>
+            <Card>
+              <ul className="grid gap-3">
+                {buyerChecklist.map((item, index) => (
+                  <li key={index} className="flex gap-3">
+                    {/* Kâğıttaki kutu gibi; ekranda işaretlenmez ve kaydedilmez (A-07). */}
+                    <span
+                      aria-hidden
+                      className="border-input mt-0.5 size-5 shrink-0 rounded-sm border-2"
+                    />
+                    <span className="min-w-0 wrap-anywhere">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </section>
+        </div>
+      </div>
     </>
   );
 }
 
-type ReportBodyProps = {
-  report: AnalysisReport;
-  photoCount: number;
-  photosAvailable: boolean;
-};
+type SummaryProps = { report: AnalysisReport; newAnalysisHref: string };
 
-function ReportBody({ report, photoCount, photosAvailable }: ReportBodyProps) {
+/** Sonuç petrol zeminde; kanıt yetmediyse zemin boş ve çerçeve kesik çizgilidir. */
+function Summary({ report, newAnalysisHref }: SummaryProps) {
+  const isInsufficient = report.overallRisk === "insufficient_evidence";
+  const quiet = isInsufficient ? "text-muted-foreground" : "text-hero-muted";
   return (
-    <div className="grid gap-10">
-      <Alert
-        tone="warning"
-        icon={<Info className="size-5" />}
-        title="Bu rapor ekspertiz değildir"
-      >
-        <p>
-          Yalnızca yüklediğin fotoğraflarda görülebilenlere dayanır. Mekanik
-          güvenlik hakkında sonuç vermez.
-        </p>
-      </Alert>
-
-      <Card
-        aria-labelledby="ozet"
-        className="grid gap-6 md:grid-cols-12 md:gap-8"
-      >
-        <div className="grid content-start gap-2 md:col-span-7">
-          <h2 id="ozet" className="text-xl">
-            Özet
-          </h2>
-          <p className="max-w-prose text-lg">{report.summary}</p>
-        </div>
-        <dl className="grid content-start gap-4 md:col-span-5 md:border-l md:pl-8">
-          <div className="grid gap-1">
-            <dt className="text-muted-foreground text-sm">
-              Genel risk, yalnızca fotoğrafta görünenlere göre
-            </dt>
-            <dd>
-              <RiskBadge level={report.overallRisk} />
-            </dd>
-          </div>
-          <div className="grid gap-1">
-            <dt className="text-muted-foreground text-sm">Kanıt kalitesi</dt>
-            <dd className="font-semibold">
-              {evidenceLabels[report.evidenceQuality]}
-            </dd>
-          </div>
-        </dl>
-      </Card>
-
-      <section className="grid gap-3">
-        <h2 className="text-xl">Fotoğrafta görülenler</h2>
-        {report.findings.length > 0 ? (
-          <div className="bg-card divide-y rounded-lg border">
-            {report.findings.map((finding) => (
-              <FindingRow
-                key={`${finding.location}-${finding.title}`}
-                finding={finding}
-                photoHref={
-                  photosAvailable
-                    ? `#fotograf-${finding.photoIndex + 1}`
-                    : undefined
-                }
-              />
-            ))}
-          </div>
-        ) : (
-          <Card tone="unseen">
-            <p className="max-w-prose">
-              {report.overallRisk === "insufficient_evidence"
-                ? "Fotoğraflar değerlendirmeye yetmedi. Bu, riskin düşük olduğu anlamına gelmez. Daha net fotoğraflarla yeni bir analiz başlatabilirsin."
-                : "Görünür bulgu yok. Bu, sorun olmadığı anlamına gelmez; aşağıdaki listeyi yine de kontrol ettir."}
-            </p>
-          </Card>
-        )}
-      </section>
-
-      <div className="grid gap-10 xl:grid-cols-2 xl:gap-8">
-        <section className="grid content-start gap-3">
-          <h2 className="text-xl">Fotoğraftan değerlendirilemeyenler</h2>
-          <Card tone="unseen">
-            <ul className="grid gap-2">
-              {report.notAssessable.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Card>
-        </section>
-
-        <section className="grid content-start gap-3">
-          <h2 id="kontrol-listesi" tabIndex={-1} className="text-xl">
-            Almadan önce kontrol ettir
-          </h2>
-          <Card>
-            <ul className="grid gap-3">
-              {report.buyerChecklist.map((item) => (
-                <li key={item} className="flex gap-3">
-                  {/* Elle işaretlenen form kutusu; ekranda kayıt yapmaz (A-07). */}
-                  <span
-                    aria-hidden
-                    className="border-input mt-0.5 size-5 shrink-0 rounded-sm border-2"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Card>
-        </section>
+    <section
+      aria-labelledby="ozet"
+      className={`grid gap-6 rounded-lg p-4 md:p-6 lg:grid-cols-12 lg:gap-8 ${
+        isInsufficient ? "border-input border-2 border-dashed" : "surface-hero"
+      }`}
+    >
+      <div className="grid content-start gap-4 lg:col-span-7">
+        <h2 id="ozet" className="text-xl">
+          Genel sonuç
+        </h2>
+        <RiskBadge level={report.overallRisk} size="lg" />
+        {isInsufficient ? (
+          <p className="max-w-prose font-semibold">
+            {report.motorcycleVisible
+              ? "Fotoğraflar genel bir sonuç için yetmedi. "
+              : "Fotoğraflarda motosiklet veya scooter seçilemedi. "}
+            Bu, riskin düşük olduğu anlamına gelmez.
+          </p>
+        ) : null}
+        <p className="max-w-prose text-lg wrap-anywhere">{report.summary}</p>
+        {isInsufficient ? (
+          <Link
+            href={newAnalysisHref}
+            className="text-primary inline-flex min-h-11 w-fit items-center underline underline-offset-4"
+          >
+            Daha net fotoğraflarla yeni analiz başlat
+          </Link>
+        ) : null}
       </div>
 
-      <section className="grid gap-3">
-        <h2 className="text-xl">Fotoğraflar</h2>
-        {photosAvailable ? null : (
-          <p>
-            Fotoğraflar şu an açılamıyor; bağlantının süresi dolmuş olabilir.
-            Sayfayı yenile.
-          </p>
-        )}
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {Array.from({ length: photoCount }, (_, index) => (
-            <li
-              key={index}
-              id={`fotograf-${index + 1}`}
-              tabIndex={-1}
-              className="bg-muted text-muted-foreground target:border-primary target:text-foreground flex aspect-4/3 flex-col items-center justify-center gap-1 rounded-md border target:border-2"
-            >
-              {photosAvailable ? (
-                <ImageIcon aria-hidden className="size-6" />
-              ) : (
-                <ImageOff aria-hidden className="size-6" />
-              )}
-              Fotoğraf {index + 1}
-            </li>
-          ))}
+      <div className="grid content-start gap-4 lg:col-span-5">
+        <dl className="grid gap-1">
+          <dt className={`text-sm ${quiet}`}>Kanıt kalitesi</dt>
+          <dd className="font-semibold">{getEvidenceText(report)}</dd>
+        </dl>
+        {/* Düz çizgi görüleni, kesik çizgi görülemeyeni anlatır (UI_UX_NOTES). */}
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
+          <CountLink
+            href="#bulgular"
+            count={report.findings.length}
+            label="bulgu fotoğrafta görüldü"
+            line="border-solid"
+          />
+          <CountLink
+            href="#degerlendirilemeyenler"
+            count={report.notAssessable.length}
+            label="konu fotoğraftan değerlendirilemez"
+            line="border-dashed"
+          />
         </ul>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
 
-function ReportSkeleton() {
+type CountLinkProps = {
+  href: string;
+  count: number;
+  label: string;
+  line: "border-solid" | "border-dashed";
+};
+
+function CountLink({ href, count, label, line }: CountLinkProps) {
   return (
-    <div role="status" className="grid gap-10">
-      <p className="sr-only">Rapor yükleniyor…</p>
-      <Skeleton className="h-24" />
-      <Skeleton className="h-40" />
-      <div className="grid gap-3">
-        <Skeleton className="h-7 w-56" />
-        <Skeleton className="h-52" />
-        <Skeleton className="h-52" />
-      </div>
-    </div>
+    <li className={`border-t-2 border-current pt-1 ${line}`}>
+      <a href={href} className="flex min-h-11 items-center gap-3">
+        <span className="font-heading text-2xl font-semibold tabular-nums">
+          {count}
+        </span>{" "}
+        <span className="underline underline-offset-4">{label}</span>
+      </a>
+    </li>
+  );
+}
+
+type PhotosProps = { photos: ReportPhoto[]; findings: Finding[] };
+
+/**
+ * Geniş ekranda bulguların yanındadır. Kaydırırken sabitlenmez: ekrandan uzun
+ * sütunda, bulgudan gidilen fotoğraf ekran dışında kalırdı.
+ */
+function Photos({ photos, findings }: PhotosProps) {
+  return (
+    <section className="grid content-start gap-3 lg:col-span-4">
+      <h2 className="text-xl">Fotoğraflar</h2>
+      <ul className="grid grid-cols-2 gap-3 md:max-lg:grid-cols-3">
+        {photos.map(({ id, previewUrl, fullUrl }, index) => {
+          const title = `Fotoğraf ${index + 1}`;
+          const preview = (
+            <span className="bg-muted relative grid aspect-4/3 place-items-center">
+              <PhotoPreview src={previewUrl} alt="" />
+            </span>
+          );
+          return (
+            <li
+              key={id}
+              id={photoId(index)}
+              tabIndex={-1}
+              className="bg-card target:outline-primary grid content-start overflow-hidden rounded-lg border target:outline-2 target:outline-offset-2"
+            >
+              {fullUrl ? (
+                <PhotoZoom href={fullUrl} title={title}>
+                  {preview}
+                  <span className="flex min-h-11 items-center justify-between gap-2 px-3 font-semibold">
+                    <span>
+                      {title}
+                      <span className="sr-only"> büyüt</span>
+                    </span>
+                    <Maximize2 aria-hidden className="text-primary size-4" />
+                  </span>
+                </PhotoZoom>
+              ) : (
+                <>
+                  {preview}
+                  <p className="px-3 py-2 font-semibold">{title}</p>
+                </>
+              )}
+              {findings.map((finding, findingIndex) =>
+                finding.photoIndex === index ? (
+                  <a
+                    key={findingIndex}
+                    href={`#${findingId(findingIndex)}`}
+                    className="text-primary flex min-h-11 items-center border-t focus-visible:-outline-offset-2 px-3 py-1 text-sm underline underline-offset-4 wrap-anywhere"
+                  >
+                    {finding.location}
+                  </a>
+                ) : null,
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

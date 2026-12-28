@@ -11,6 +11,8 @@ Bu fazın amacı: analiz geçmişi ve detay adımını kontrollü ve test edileb
 - [ ] Kullanıcının analizlerini tarih sırasıyla listele.
 - [ ] Durum, araç bilgisi ve oluşturulma tarihini göster.
 - [ ] Rapor detayına erişim ekle.
+- [ ] Geçmişteki risk rozeti raporla aynı olsun: zayıf fotoğrafla "düşük risk", "yetersiz kanıt" yazılır (K-41, `readReport`).
+- [ ] `/analizler/ornek-*` sayfalarını ve kalan mock raporu kaldır (FAZ-08'den devir).
 - [ ] Başarısız analizler için durum ve tekrar deneme akışı sun.
 - [ ] Kullanıcının analizini silmesini ve ilişkili fotoğrafların temizlenmesini sağla.
 - [ ] Taslakları geçmişte "Devam et / Sil" ile göster (K-27).

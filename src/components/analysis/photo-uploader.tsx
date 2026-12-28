@@ -7,7 +7,6 @@ import {
   ShieldCheck,
   TriangleAlert,
 } from "lucide-react";
-import Image from "next/image";
 import { unstable_rethrow, useRouter } from "next/navigation";
 import {
   useEffect,
@@ -38,6 +37,8 @@ import {
   shrinkPhoto,
   uploadPhoto,
 } from "@/lib/photo-client";
+
+import { PhotoPreview } from "./photo-preview";
 
 /**
  * Sunucunun gönderdiği liste → o listeyle ekranda en son görünen fotoğraflar.
@@ -497,27 +498,18 @@ type PhotoTileProps = {
 
 /** Bütün durumlar aynı kutuyu kullanır; durum değişince ızgara kaymaz. */
 function PhotoTile({ src, alt, failed = false, children }: PhotoTileProps) {
-  const [brokenSrc, setBrokenSrc] = useState<string>();
-  const EmptyIcon = src === undefined && !failed ? ImageUp : ImageOff;
+  const EmptyIcon = failed ? ImageOff : ImageUp;
   return (
     <li
       className={`bg-card grid content-start overflow-hidden rounded-lg border ${failed ? "border-danger" : ""}`}
     >
       <div className="bg-muted relative grid aspect-4/3 place-items-center">
-        {src && src !== brokenSrc ? (
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            // Özel fotoğraf Next.js önbelleğine girmez; dosya zaten küçüktür (K-06).
-            unoptimized
-            className="object-cover"
-            onError={() => setBrokenSrc(src)}
-          />
+        {src !== undefined ? (
+          <PhotoPreview src={src} alt={alt} />
         ) : (
           <span className="text-muted-foreground grid justify-items-center gap-1 p-3 text-center text-sm">
             <EmptyIcon aria-hidden className="size-6" />
-            {src === undefined ? alt : "Önizleme açılamadı. Sayfayı yenile."}
+            {alt}
           </span>
         )}
       </div>

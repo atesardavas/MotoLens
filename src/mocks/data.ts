@@ -1,8 +1,12 @@
 /**
  * MOCK — uydurma örnek veri. Gerçek kişi, araç, ilan veya marka içermez.
- * Üretim akışına bağlanmaz; FAZ-07, 08 ve 09'da gerçek veriyle değişir.
+ * Üretim akışına bağlanmaz; FAZ-09'da gerçek veriyle değişir.
  */
-import type { AnalysisListItem, AnalysisReport } from "@/lib/analysis";
+import type {
+  AnalysisListItem,
+  AnalysisReport,
+  ReportPhoto,
+} from "@/lib/analysis";
 
 export const mockAnalyses: AnalysisListItem[] = [
   {
@@ -40,9 +44,15 @@ const buyerChecklist = [
   "Zinciri, dişlileri ve lastik diş derinliğini yakından incelet.",
 ];
 
-export const mockPhotoCount = 4;
+/** Fotoğraf yerine uygulamanın simgesi görünür; büyütülemez. */
+export const mockPhotos: ReportPhoto[] = [1, 2, 3, 4].map((number) => ({
+  id: `ornek-${number}`,
+  previewUrl: "/icon.svg",
+  fullUrl: null,
+}));
 
 export const mockReport: AnalysisReport = {
+  motorcycleVisible: true,
   summary:
     "Sağ grenajda çizik olabilecek bir iz ve zincirde pas rengi görülüyor. Fotoğraflar mekanik durumu değerlendirmek için yeterli değil.",
   overallRisk: "medium",
@@ -87,6 +97,7 @@ export const mockReport: AnalysisReport = {
 };
 
 export const mockReportWithoutFindings: AnalysisReport = {
+  motorcycleVisible: true,
   summary: "Yüklenen fotoğraflarda dikkat çeken bir iz seçilemedi.",
   overallRisk: "low",
   evidenceQuality: "good",
@@ -96,6 +107,7 @@ export const mockReportWithoutFindings: AnalysisReport = {
 };
 
 export const mockInsufficientReport: AnalysisReport = {
+  motorcycleVisible: true,
   summary:
     "Fotoğraflar karanlık ve uzaktan çekilmiş. Motosikletin durumu hakkında bir şey söylemek mümkün değil.",
   overallRisk: "insufficient_evidence",

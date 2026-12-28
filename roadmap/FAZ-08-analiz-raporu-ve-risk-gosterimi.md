@@ -1,6 +1,6 @@
 # FAZ-08 — Analiz raporu ve risk gösterimi
 
-**Durum:** Bekliyor  
+**Durum:** Tamamlandı  
 **Ön koşul:** FAZ-07  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -8,13 +8,13 @@
 Bu fazın amacı: analiz raporu ve risk gösterimi adımını kontrollü ve test edilebilir şekilde tamamlamak.
 
 ## Yapılacaklar
-- [ ] AI raporu için okunabilir rapor sayfası oluştur.
-- [ ] Genel risk, kanıt kalitesi, bulgular, fotoğraf referansları ve önerileri göster.
-- [ ] Her bulguda önem ve güven seviyesini farklı kavramlar olarak sun.
-- [ ] “Değerlendirilemeyen konular” bölümünü görünür göster.
-- [ ] Raporun ekspertiz olmadığı uyarısını sonuçtan ayrı ve okunabilir sun.
-- [ ] AI metnini güvenli biçimde render et; HTML çalıştırma.
-- [ ] Küçük ekranda kart/accordion düzeni kullan.
+- [x] AI raporu için okunabilir rapor sayfası oluştur.
+- [x] Genel risk, kanıt kalitesi, bulgular, fotoğraf referansları ve önerileri göster.
+- [x] Her bulguda önem ve güven seviyesini farklı kavramlar olarak sun.
+- [x] “Değerlendirilemeyen konular” bölümünü görünür göster.
+- [x] Raporun ekspertiz olmadığı uyarısını sonuçtan ayrı ve okunabilir sun.
+- [x] AI metnini güvenli biçimde render et; HTML çalıştırma.
+- [x] Küçük ekranda kart/accordion düzeni kullan.
 
 > **FAZ-07 denetiminden not:** Kaydedilen `not_assessable` listesi 17 maddeye çıkabilir (AI'dan en fazla 12 + sunucunun eklediği 5 sabit konu). Rapor veritabanından okunurken 12 sınırı uygulanmamalıdır; yoksa geçerli rapor reddedilir.
 
@@ -24,32 +24,32 @@ Bu fazın amacı: analiz raporu ve risk gösterimi adımını kontrollü ve test
 - Rapor görüntüleme testleri
 
 ## Kabul kriterleri
-- [ ] Her raporda sınırlamalar ve değerlendirme dışı konular gösterilir.
-- [ ] Risk rengi tek başına anlam taşımaz; metin etiketi de vardır.
-- [ ] Bulgu fotoğraf referansı doğru görsele yönlendirir.
-- [ ] Yetersiz kanıt durumu yüksek güvenli sonuç gibi sunulmaz.
+- [x] Her raporda sınırlamalar ve değerlendirme dışı konular gösterilir.
+- [x] Risk rengi tek başına anlam taşımaz; metin etiketi de vardır.
+- [x] Bulgu fotoğraf referansı doğru görsele yönlendirir.
+- [x] Yetersiz kanıt durumu yüksek güvenli sonuç gibi sunulmaz.
 
 ## 4 Temel İlke Kontrolü (bu faza özel)
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
 
 ### (i) Güvenlik
-- [ ] AI metni yalnızca doğrulanmış alanlardan, düz metin olarak render edilsin; `dangerouslySetInnerHTML` yok.
-- [ ] Rapor görselleri signed URL ile; rapor sayfası public cache'e düşmesin.
+- [x] AI metni yalnızca doğrulanmış alanlardan, düz metin olarak render edilsin; `dangerouslySetInnerHTML` yok.
+- [x] Rapor görselleri signed URL ile; rapor sayfası public cache'e düşmesin.
 
 ### (ii) Performans ve Hız
-- [ ] Rapor görselleri küçük önizleme + istek üzerine büyütme (`next/dynamic` ile görsel büyütücü).
-- [ ] Rapor sayfası LCP ≤ 2,5 sn (mobil, laboratuvar) ölçülsün.
+- [x] Rapor görselleri küçük önizleme + istek üzerine büyütme (`next/dynamic` ile görsel büyütücü).
+- [x] Rapor sayfası LCP ≤ 2,5 sn (mobil, laboratuvar) ölçülsün.
 
 ### (iii) Kullanıcı Deneyimi (UX)
-- [ ] **Ana odak.** Genel risk, kanıt kalitesi, bulgular, öneriler ve “Fotoğraftan değerlendirilemez” bölümü net sırayla.
-- [ ] Önem ve güven ayrı kavramlar; “yetersiz kanıt” yüksek güvenli sonuç gibi görünmesin.
-- [ ] Bulgudan ilgili fotoğrafa geçiş klavyeyle de çalışsın; “ekspertiz değildir” uyarısı görünür.
+- [x] **Ana odak.** Genel risk, kanıt kalitesi, bulgular, öneriler ve “Fotoğraftan değerlendirilemez” bölümü net sırayla.
+- [x] Önem ve güven ayrı kavramlar; “yetersiz kanıt” yüksek güvenli sonuç gibi görünmesin.
+- [x] Bulgudan ilgili fotoğrafa geçiş klavyeyle de çalışsın; “ekspertiz değildir” uyarısı görünür.
 
 ### (iv) Front-End Tasarım Kalitesi
-- [ ] **Ana odak.** Risk rozetleri `risk-*` tokenlarıyla, ikon + metin etiketiyle.
-- [ ] Mobilde kart/accordion, masaüstünde iki sütunlu (bulgular + fotoğraflar) düzen.
-- [ ] Bilgi hiyerarşisi: özet en üstte, ayrıntı aşağıda; tek birincil eylem (“Kontrol listesine git”; “Kontrol listesini kaydet” açık karardır, A-07).
-- [ ] Ekran görüntüleri (360/768/1280) güncellensin.
+- [x] **Ana odak.** Risk rozetleri `risk-*` tokenlarıyla, ikon + metin etiketiyle.
+- [x] Mobilde kart/accordion, masaüstünde iki sütunlu (bulgular + fotoğraflar) düzen.
+- [x] Bilgi hiyerarşisi: özet en üstte, ayrıntı aşağıda; tek birincil eylem (“Kontrol listesine git”; “Kontrol listesini kaydet” açık karardır, A-07).
+- [x] Ekran görüntüleri (360/768/1280) güncellensin.
 
 **Gizlilik:** Gerçek kullanıcı verisi, parola, API anahtarı veya gizli token'ı kodda, logda veya örnek dosyada tutma.
 
@@ -74,9 +74,28 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: 
-- Test sonucu: 
-- Claude denetimi: Bekliyor
-- 4 ilke raporu (Güvenlik / Performans / UX / Tasarım): 
-- İlke çatışması ve seçilen çözüm: 
+- Tamamlanma tarihi: 28.12.2026
+- PR: https://github.com/atesardavas/MotoLens/pull/10
+- Dal: `faz-08`
+- Test sonucu (yerel Supabase): `lint`, `format:check`, `typecheck`, `build` geçti; denetim düzeltmesinden sonra Vitest 246/246, veritabanı testleri 130/130, Playwright 160 geçti, 3 atlandı (geniş ekran testinin mobil kopyası); `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya. Gerçek AI çağrısı yapılmadı; rapor ekranı kayıtlı örnek sonuç ve sahte sağlayıcıyla denendi.
+- Claude denetimi: Ayrı oturum, `377cadc`: `BLOKE` (1 P1, 4 P2). Düzeltmelerden sonra ikinci denetim, `3d6c4db`: `GEÇİŞE HAZIR`, yeni bulgu yok.
+- Denetim düzeltmeleri (28.12.2026):
+  - P1: geniş ekranda fotoğraf sütunu sabitlenmiyor; bulgudan gidilen fotoğraf tam görünüyor (K-45). Test düzeltmeden önce üç boyutta da (1024×700, 1280×800, 1366×650) görünürlük 0 ile başarısız oldu, sonra geçti.
+  - P2: "Yetersiz kanıt" yanında "İyi: net ve yeterli" yazmıyor (K-44); test verisi 6 fotoğrafı destekliyor; istek sınırı riski ve `GET` adresi belgelere yazıldı.
+- Kanıtlar:
+  - Sınırlamalar her raporda: `tests/unit/report.test.tsx` (4 sonuç türü), `tests/db/report.test.ts` (17 madde)
+  - Risk ve önem metni + ikon: `risk-badge.tsx`, `tests/unit/report.test.tsx`
+  - Bulgu doğru fotoğrafa gider (aradan fotoğraf silinmişken, AI'a giden dosyayla karşılaştırılarak): `tests/db/report.test.ts`; klavyeyle gidiş ve dönüş: `tests/e2e/rapor.spec.ts`
+  - Yetersiz kanıt ve motosiklet görünmeyen sonuç: `tests/unit/report.test.tsx`, `tests/e2e/rapor.spec.ts`
+  - Olumsuz testler (oturumsuz, başkasının raporu ve fotoğrafı, bozuk kayıt, HTML içeren metin, açılamayan fotoğraf, bağlantı kesikken büyütme): `tests/db/report.test.ts`, `tests/e2e/rapor.spec.ts`
+- 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
+  - Güvenlik: karşılandı — kayıt okunurken yeniden doğrulanır, metin düz metindir, bağlantılar en fazla 10 dakika geçerlidir, sayfa ve fotoğraf yanıtı `no-store`.
+  - Performans: karşılandı (yerel) — düzeltmeden sonra denetim oturumunun ölçümü: Lighthouse 99/99/100, LCP 0,78–0,86 sn, CLS 0, JS 167,6 KB. Yayında ölçülmedi.
+  - UX: karşılandı — uyarı, sonuç, bulgular, sınırlar ve kontrol listesi sırayla; ekran okuyucu denenmedi.
+  - Tasarım: karşılandı — yeni renk tokenı yok; mobilde kart, 1024 px'ten itibaren iki sütun; görüntüler `tests/visual/ekranlar/rapor*`.
+- İlke çatışması ve seçilen çözüm: "Ekspertiz değildir" uyarısı özetin üstündedir (dürüstlük, "özet en üstte" düzeninden önce gelir). Yükleniyor iskeleti yoktur; bulunamayan rapor gerçek 404 dönsün diye (Güvenlik > UX).
 - Açık riskler:
+  - JS payı 2,4 KB kaldı. FAZ-09 bu sayfaya silme düğmesi ekleyecek; gerekirse yükleme bileşeni `next/dynamic` ile ayrılmalı.
+  - Sayfa 10 dakikadan uzun açık kalırsa henüz inmemiş önizleme açılmaz; ekranda "Sayfayı yenile" yazar. Büyütme her seferinde yeni bağlantı alır.
+  - Panel, geçmiş ve onlardan açılan `/analizler/ornek-*` sayfaları hâlâ örnek veridir (FAZ-09).
+  - Yayında denenmedi.

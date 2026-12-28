@@ -1,6 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
 
 import { createClient } from "@supabase/supabase-js";
+import sharp from "sharp";
 import {
   expect,
   test as base,
@@ -85,6 +86,128 @@ export async function addMotorcycles(
     ids.push(data.id);
   }
   return ids;
+}
+
+/** Kayıtlı rapor (snake_case); AI çağrılmadan rapor ekranını denemek için */
+export const sampleReport = {
+  motorcycle_visible: true,
+  summary:
+    "Sağ grenajda çizik olabilecek bir iz ve zincirde pas rengi görülüyor. Fotoğraflar mekanik durumu değerlendirmek için yeterli değil.",
+  overall_risk: "medium",
+  evidence_quality: "limited",
+  findings: [
+    {
+      category: "visible_damage",
+      title: "Olası çizik",
+      location: "Sağ yan grenaj",
+      description:
+        "Bu bölümde yüzey boyunca uzanan bir iz var. Çizik mi, ışık yansıması mı olduğu kesin değil.",
+      severity: "low",
+      confidence: "medium",
+      photo_index: 0,
+      recommended_check:
+        "Parçaya gün ışığında yakından bak; boya ve plastik bütünlüğünü kontrol ettir.",
+    },
+    {
+      category: "corrosion",
+      title: "Pas rengi ve kuruluk",
+      location: "Zincir ve arka dişli",
+      description:
+        "Zincir baklalarında turuncuya dönen bir renk seçiliyor. Yağlama yapılmamış olabilir.",
+      severity: "medium",
+      confidence: "high",
+      photo_index: 1,
+      recommended_check:
+        "Zincir gerginliğini ve dişli uçlarının aşınmasını ustaya ölçtür.",
+    },
+  ],
+  not_assessable: [
+    "Motorun iç mekanik durumu",
+    "Fren ve ABS performansı",
+    "Elektronik sistemler",
+    "Şasi doğruluğu",
+    "Kilometre bilgisinin gerçekliği",
+    "Sol taraf ve arka lastik",
+  ],
+  buyer_checklist: [
+    "Bağımsız bir motosiklet ustasına fiziksel kontrol yaptır.",
+    "Şasi ve motor numarasını ruhsatla karşılaştır.",
+    "Motoru soğukken çalıştırıp sesini ve dumanını kontrol ettir.",
+  ],
+};
+
+export const FULL_WIDTH = 1200;
+const photoColors = ["#5b7f8a", "#a9743f", "#6f8f62", "#77698f"];
+
+/**
+ * Tamamlanmış analiz. 6'dan az fotoğrafta sıra değerleri 0'dan başlamaz: aradan
+ * fotoğraf silinmiş gibi. Veritabanı yalnızca 0–5 kabul eder.
+ * Fotoğraflar uydurma renkli görsellerdir.
+ */
+export async function addReport(
+  account: Account,
+  result: Record<string, unknown> = sampleReport,
+  photoCount = 3,
+) {
+  const [motorcycleId] = await addMotorcycles(account);
+  const { data } = await admin
+    .from("analyses")
+    .insert({ owner_id: account.id, motorcycle_id: motorcycleId })
+    .select("id")
+    .single()
+    .throwOnError();
+  const id = data.id as string;
+  const firstOrder = photoCount < 6 ? 1 : 0;
+  const photos: { id: string; previewPath: string }[] = [];
+  for (let index = 0; index < photoCount; index++) {
+    const folder = `${account.id}/${id}`;
+    const full = `${folder}/${randomUUID()}.webp`;
+    const preview = `${folder}/${randomUUID()}.webp`;
+    for (const [path, width] of [
+      [full, FULL_WIDTH],
+      [preview, 640],
+    ] as const) {
+      const file = await sharp({
+        create: {
+          width,
+          height: width * 0.75,
+          channels: 3,
+          background: photoColors[index % photoColors.length],
+        },
+      })
+        .webp()
+        .toBuffer();
+      const { error } = await admin.storage
+        .from("analysis-images")
+        .upload(path, file, { contentType: "image/webp" });
+      if (error) throw error;
+    }
+    const saved = await admin
+      .from("analysis_images")
+      .insert({
+        owner_id: account.id,
+        analysis_id: id,
+        storage_path: full,
+        preview_path: preview,
+        mime_type: "image/webp",
+        size_bytes: 1000,
+        sort_order: firstOrder + index,
+      })
+      .select("id")
+      .single()
+      .throwOnError();
+    photos.push({ id: saved.data.id as string, previewPath: preview });
+  }
+  await admin
+    .from("analyses")
+    .update({
+      status: "completed",
+      completed_at: "2026-12-27T10:00:00Z",
+      result,
+    })
+    .eq("id", id)
+    .throwOnError();
+  return { id, path: `/analizler/${id}`, photos, motorcycleId };
 }
 
 /** Her test ayrı bir ağdan geliyormuş gibi davranır; istek sınırları karışmaz. */

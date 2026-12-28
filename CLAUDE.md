@@ -18,6 +18,7 @@ Belgeler arasında çelişki bulursan kod veya prompt üretmeden önce çelişki
 - Bir fazın kapsamı dışındaki işleri sonraki faza not et, şimdiki faza ekleme.
 - Varsayımı gerçek gibi sunma. Bilinmeyenleri `Açık karar` olarak işaretle.
 - Belirsiz ama geri alınabilir konularda sorma: belgelerdeki öneriyi uygula ve karar kaydına yaz. Yalnızca kullanıcısız yapılamayan işleri, para harcamayı, veri silmeyi ve güvenliği gevşetmeyi sor (K-22).
+- Faz akışının olağan adımlarını sormadan yap ve devam et (K-46): düzeltme, commit, faz dalına push, denetim oturumunu açma, `GEÇİŞE HAZIR` kararından sonra PR açma, kontroller geçince `main`'e birleştirme ve sıradaki fazın oturumunu açma. "Yapayım mı?" diye sorup bekleme; yap ve sonucu bildir.
 - Kullanıcının başlangıç seviyesine göre teknik kavramı ilk geçtiği yerde kısa açıkla.
 - Uygulama oturumunda yalnızca aktif fazın kodunu yaz; denetim oturumunda kod yazma, yalnızca denetle ve gerekirse tek bir düzeltme promptu hazırla.
 - Test çalıştırılmadıysa başarılıymış gibi yazma. Kanıt olarak komut ve gerçek çıktıyı iste.

@@ -16,16 +16,32 @@ const tones = {
 
 export type BadgeTone = keyof typeof tones;
 
-type BadgeProps = { tone?: BadgeTone; icon: LucideIcon; children: ReactNode };
+const sizes = {
+  md: { badge: "gap-1.5 px-2 py-0.5 text-sm", icon: "size-4" },
+  /** Ekranın ana sonucu */
+  lg: { badge: "gap-2 px-3 py-1.5 text-xl", icon: "size-6" },
+} as const;
+
+type BadgeProps = {
+  tone?: BadgeTone;
+  size?: keyof typeof sizes;
+  icon: LucideIcon;
+  children: ReactNode;
+};
 
 // İkon zorunludur: anlam yalnızca renkle verilmez.
-export function Badge({ tone = "neutral", icon: Icon, children }: BadgeProps) {
+export function Badge({
+  tone = "neutral",
+  size = "md",
+  icon: Icon,
+  children,
+}: BadgeProps) {
   return (
     <span
       data-slot="badge"
-      className={`inline-flex w-fit items-center gap-1.5 rounded-sm border px-2 py-0.5 text-sm font-semibold ${tones[tone]}`}
+      className={`inline-flex w-fit items-center rounded-sm border font-semibold ${sizes[size].badge} ${tones[tone]}`}
     >
-      <Icon aria-hidden className="size-4 shrink-0" />
+      <Icon aria-hidden className={`shrink-0 ${sizes[size].icon}`} />
       {children}
     </span>
   );

@@ -86,10 +86,10 @@ test("analiz başlar, bekleme ekranı 1 saniyede gelir, sonuç kendiliğinden g�
   await expect(page).toHaveURL("/analizler");
   await page.goto(path);
 
-  await expect(heading(page, "Raporun hazır")).toBeFocused({
-    timeout: 15_000,
-  });
-  await expect(page.getByText("Rapor ekranı henüz hazır değil")).toBeVisible();
+  await expect(
+    heading(page, "Örnek Marka N250 [mock:yavas] raporu"),
+  ).toBeFocused({ timeout: 15_000 });
+  await expect(page.getByText("SAHTE SONUÇ (mock)")).toBeVisible();
   await expectSoundLayout(page);
   expect(await readStatus(id)).toMatchObject({
     status: "completed",
@@ -145,7 +145,7 @@ test("geçersiz AI yanıtı rapor olarak gösterilmez", async ({
   await expect(
     page.getByText("İnceleme servisinden geçerli bir sonuç gelmedi."),
   ).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByText("Raporun hazır")).toHaveCount(0);
+  await expect(page.getByText("Bu rapor ekspertiz değildir")).toHaveCount(0);
   expect(await readStatus(id)).toMatchObject({
     status: "failed",
     error_code: "invalid_output",

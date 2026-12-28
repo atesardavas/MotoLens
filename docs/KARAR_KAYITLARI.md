@@ -169,6 +169,25 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-38 | Kapsam ödev teslimine göre daraltıldı: `docs/ODEV_PLANI.md`. FAZ-12, özel e-posta servisi, service worker ve KVKK uzman görüşü ödevden sonraya kaldı | Kullanıcı 23.12.2026'da uygulamayı yayımlamayacağını, yalnızca hocaya göstereceğini söyledi. Hangi işin erteleneceği Claude'un seçimidir. Gerçek kullanıcı kabul edilmez (K-05 sürer) |
 | K-39 (A-02, A-18) | Sağlayıcı: Google Gemini, ücretsiz katman, `gemini-3.5-flash-lite` (`AI_MODEL` ile değişir). Neden: `docs/AI_DENEME_SONUCU.md`. 27.12.2026 denemesinde `gemini-3.8-flash` yanıt vermedi veya hata döndürdü. Bütçe 0; projede faturalandırma açılmaz | Kullanıcı 23.12.2026'da "gemini ücretsiz bağla" dedi. Ücretsiz katmanda gönderilenleri Google çalışanları inceleyebilir: motosiklet notu gönderilmez (K-36 değişti), ekranda yazar, yalnızca kendi fotoğrafları kullanılır. Başkalarına açılırsa ücretli katman gerekir. Günlük uygulama sınırı 20 yerine 10 (K-33 değişti): forumda günde yaklaşık 20 istek yazıyor, bir analiz en fazla 2 istek yapar. Resmi paket kurulmadı; Google'ın OpenAI uyumlu adresine tek HTTPS isteği yetti; bu adres anahtarı standart `Authorization: Bearer` başlığıyla kabul eder |
 
+## K-40 – K-45 — Rapor ekranı kararları
+
+**Dayanak (27.12.2026, FAZ-08):** K-22. Tek tek onaylanmadı; hepsi geri alınabilir.
+
+| No | Karar | Neden ve uygulama |
+|---|---|---|
+| K-40 (A-07) | Kontrol listesi yalnızca gösterilir; işaretlenmez ve kaydedilmez | Kaydetmek yeni veri alanı ister; ödev şartlarında yok |
+| K-41 | Fotoğraf kalitesi "zayıf" iken AI "düşük risk" yazdıysa ekranda "Yetersiz kanıt" görünür. Orta ve yüksek risk değişmez. Kayıt değiştirilmez | Yetmeyen fotoğraf güven vermesin; uyarı da gizlenmesin |
+| K-42 | Kayıtlı rapor her okunuşta yeniden doğrulanır; bozuksa gösterilmez ve yeni analiz önerilir. Sınır listesinde en fazla 17 madde (12 + 5 sabit) kabul edilir; sabit maddeler eksikse eklenir. Bulgular önem sırasıyla gösterilir, "belirsiz" düşükten önce gelir | Yarım veya HTML içeren kayıt ekrana ulaşmaz |
+| K-43 | Tam boy fotoğraf `GET /api/analyses/[id]/images/[imageId]` adresinden, yalnızca tıklanınca açılır; adres sahipliği denetleyip en fazla 10 dakikalık bağlantıya yönlendirir | Sayfaya tam boy bağlantı yazılmaz; sayfa uzun süre açık kalsa da büyütme çalışır |
+| K-44 | Genel sonuç "Yetersiz kanıt" iken AI kanıt kalitesine "iyi" yazdıysa ekranda "Fotoğraflar net, ama genel sonuç için yetmiyor" görünür; motosiklet yoksa "Fotoğraflar net, ama motosiklet görünmüyor". Kayıt değiştirilmez | "Yetersiz kanıt" ile "net ve yeterli" yan yana çelişirdi (denetim bulgusu) |
+| K-45 | Geniş ekranda fotoğraf sütunu kaydırırken sabit durmaz | Sütun ekrandan uzunsa bulgudan gidilen fotoğraf ekran dışında kalıyordu (denetim bulgusu). Karşılığında bulgular okunurken fotoğraflar yukarıda kalır; her bulguda küçük önizleme vardır |
+
+## K-46 — Olağan adımlar sorulmadan yapılır
+
+**Karar (28.12.2026):** Kullanıcı şunu yazdı: "bana sürekli sorma otomatik olarak yapman gereken şeyleri yap ve devam et". Denetim oturumu açma, bulguları düzeltme, denetim `GEÇİŞE HAZIR` deyince PR açma, kontroller geçince `main`'e birleştirme ve sıradaki fazın oturumunu açma için ayrıca onay istenmez.
+
+**Sınır:** K-22'deki istisnalar sürer: kullanıcısız yapılamayan iş, para harcama, veri silme ve güvenliği gevşetme sorulur. Buluttaki veritabanı veya yayın ayarını değiştirmek de sorulur (Claude'un seçimi; kullanıcı isterse kaldırır). Denetim yine ayrı oturumda yapılır; denetimsiz kod birleştirilmez.
+
 **K-17'ye ek:** Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
 
 **K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).

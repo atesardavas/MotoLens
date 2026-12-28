@@ -28,7 +28,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | `/profil` | Profil ve hesap | Sahibi | Form, hesap silme onayı | Profili kaydet | 02, 04, 09 |
 | `not-found`, `error` | Hata sayfaları | Herkes | `error` için küçük parça | Ana sayfaya dön | 01 |
 
-\* Rapordaki mevcut kontrol listesine kaydırır, veri kaydetmez. "Kontrol listesini kaydet" açık karardır (A-07).
+\* Rapordaki mevcut kontrol listesine kaydırır, veri kaydetmez. Liste kaydedilmez (K-40).
 
 **Sayfa olmayan adresler (route handler):**
 
@@ -36,7 +36,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 |---|---|---|
 | `/auth/confirm` | E-posta doğrulama ve şifre sıfırlama bağlantısını karşılar | 04 |
 | `/api/analyses/[id]/images` | Tek fotoğraf alır | 06 |
-| `/api/analyses/[id]/images/[imageId]` | Fotoğrafı siler | 06 |
+| `/api/analyses/[id]/images/[imageId]` | Fotoğrafı siler (`DELETE`); tam boy fotoğrafı açar (`GET`) | 06, 08 |
 | `/api/analyses/[id]/status` | Analiz durumunu döner | 07 |
 
 ## 2. Akışlar
