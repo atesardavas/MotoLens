@@ -57,8 +57,15 @@ export function ConfirmDialog({
   const formRef = useRef<HTMLFormElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
+  const [isOpen, setIsOpen] = useState(false);
   const [state, setState] = useState(INITIAL);
   const [pending, startTransition] = useTransition();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    dialogRef.current?.showModal();
+    cancelRef.current?.focus(); // Güvenli seçenek varsayılandır
+  }, [isOpen]);
 
   useEffect(() => {
     if (!state.fieldErrors) return;
@@ -81,56 +88,57 @@ export function ConfirmDialog({
       <Button
         variant="secondary"
         onClick={() => {
-          setState({});
-          dialogRef.current?.showModal();
-          cancelRef.current?.focus(); // Güvenli seçenek varsayılandır
+          setState(INITIAL);
+          setIsOpen(true);
         }}
       >
         {triggerLabel}
         {triggerContext ? (
-          <span className="sr-only">: {triggerContext}</span>
+          <span className="sr-only"> {triggerContext}</span>
         ) : null}
       </Button>
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        // Yazılan şifre kapanan pencerede kalmaz.
-        onClose={() => formRef.current?.reset()}
+        onClose={() => setIsOpen(false)}
         className="bg-card text-card-foreground shadow-overlay backdrop:bg-overlay/60 m-auto w-11/12 max-w-form rounded-lg p-6"
       >
-        <Form
-          ref={formRef}
-          label={title}
-          pending={pending}
-          onValidSubmit={confirm}
-        >
-          <h2 id={titleId} className="text-xl">
-            {title}
-          </h2>
-          <FieldStateContext value={state}>{children}</FieldStateContext>
-          {state.error && !pending ? (
-            <Alert
-              tone="danger"
-              live="alert"
-              icon={<TriangleAlert className="size-5" />}
-              title={state.error.title}
-            >
-              <p>{state.error.description}</p>
-            </Alert>
-          ) : null}
-          <div className="flex flex-wrap justify-end gap-3">
-            <Button
-              ref={cancelRef}
-              variant="secondary"
-              onClick={() => dialogRef.current?.close()}
-            >
-              Vazgeç
-            </Button>
-            <Button type="submit" variant="destructive" pending={pending}>
-              {pending ? pendingLabel : confirmLabel}
-            </Button>
-          </div>
-        </Form>
+        {/* İçerik yalnızca açıkken vardır: yazılan şifre kapanan pencerede kalmaz. */}
+        {isOpen ? (
+          <Form
+            ref={formRef}
+            label={title}
+            pending={pending}
+            onValidSubmit={confirm}
+          >
+            <h2 id={titleId} className="text-xl">
+              {title}
+            </h2>
+            <FieldStateContext value={state}>{children}</FieldStateContext>
+            {state.error && !pending ? (
+              <Alert
+                tone="danger"
+                live="alert"
+                icon={<TriangleAlert className="size-5" />}
+                title={state.error.title}
+              >
+                <p>{state.error.description}</p>
+              </Alert>
+            ) : null}
+            <div className="flex flex-wrap justify-end gap-3">
+              <Button
+                ref={cancelRef}
+                variant="secondary"
+                onClick={() => dialogRef.current?.close()}
+              >
+                Vazgeç
+              </Button>
+              <Button type="submit" variant="destructive" pending={pending}>
+                {pending ? pendingLabel : confirmLabel}
+              </Button>
+            </div>
+          </Form>
+        ) : null}
       </dialog>
     </>
   );
