@@ -94,7 +94,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Claude denetimi: Bekliyor
 - 4 ilke raporu:
   - Güvenlik: kısmen. Sırlar yalnızca Production'a girilecek (K-56), service worker yok, proxy kapsamı testli (`proxy.test.ts`). Canlı anahtarlar girilmedi.
-  - Performans: kısmen. JS bütçesi 18 sayfada denetleniyor ve geçiyor; `/profil` yavaş veritabanında da hedefte. Canlı LCP ölçülmedi.
+  - Performans: kısmen. JS bütçesi 16 sayfada denetleniyor ve geçiyor (`/sifre-yenile` ölçülmüyor); `/profil` yavaş veritabanında da hedefte. Canlı LCP ölçülmedi.
   - UX: kısmen. Telefonda kurulum ve kamera denenmedi; çevrimdışı ekran ertelendi.
   - Tasarım: karşılandı. İkon ve manifest renkleri tokenlarla aynı (`manifest.test.ts`).
 - İlke çatışması ve seçilen çözüm: Çevrimdışı ekran (UX) yerine özel verinin cihazda kalmaması (Güvenlik) seçildi; service worker eklenmedi.
