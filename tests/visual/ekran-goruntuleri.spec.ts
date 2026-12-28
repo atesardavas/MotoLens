@@ -12,6 +12,7 @@ import {
   signedInTest,
   signIn,
   test as anonymousTest,
+  type Account,
 } from "../e2e/fixtures";
 
 const publicScreens = [
@@ -23,12 +24,7 @@ const publicScreens = [
 ];
 
 const signedInScreens = [
-  { name: "panel", path: "/panel" },
-  { name: "panel-bos", path: "/panel?durum=bos" },
-  { name: "analizler", path: "/analizler" },
   { name: "yeni-analiz", path: "/analizler/yeni" },
-  { name: "analiz-durumu", path: "/analizler/ornek-bekleyen" },
-  { name: "analiz-hatasi", path: "/analizler/ornek-hatali" },
   { name: "motosiklet-ekle", path: "/motosikletler/yeni" },
   { name: "profil", path: "/profil" },
 ];
@@ -152,6 +148,76 @@ for (const [name, result, photoCount] of [
     await capture(page, { name, path }, project.name);
   });
 }
+
+/** Her durumdan bir kayıt; en üstteki rapor önizlemelidir. */
+async function addHistory(account: Account) {
+  const ids = await addMotorcycles(account, [
+    sampleMotorcycle,
+    motorcycles[1],
+    { ...sampleMotorcycle, model: "N125" },
+    motorcycles[0],
+  ]);
+  const { data } = await admin
+    .from("analyses")
+    .insert(
+      [
+        { status: "draft", error_code: null },
+        { status: "failed", error_code: "timeout" },
+        { status: "failed", error_code: "deleting" },
+        { status: "processing", error_code: null },
+      ].map((fields, index) => ({
+        ...fields,
+        owner_id: account.id,
+        motorcycle_id: ids[index],
+        created_at: `2026-12-2${index + 1}T09:00:00Z`,
+      })),
+    )
+    .select("id")
+    .throwOnError();
+  await addReport(account);
+  const [, failed, , running] = data.map(({ id }) => id as string);
+  return { failed, running };
+}
+
+anonymousTest("panel", async ({ page, account }, { project }) => {
+  const { failed, running } = await addHistory(account);
+  await signIn(page, account);
+  await expect(page).toHaveURL("/panel");
+  await capture(page, { name: "panel", path: "/panel" }, project.name);
+  if (project.name.endsWith("karanlik")) return;
+  for (const [name, path] of [
+    ["analizler", "/analizler"],
+    ["analiz-durumu", `/analizler/${running}`],
+    ["analiz-hatasi", `/analizler/${failed}`],
+  ]) {
+    await page.setViewportSize({ width: Number(project.name), height: 800 });
+    await capture(page, { name, path }, project.name);
+  }
+});
+
+anonymousTest("panel-bos", async ({ page, account }, { project }) => {
+  await signIn(page, account);
+  await expect(page).toHaveURL("/panel");
+  await capture(page, { name: "panel-bos", path: "/panel" }, project.name);
+});
+
+/** Pencereler ekran boyunda görüntülenir; arkadaki sayfa karartılıdır. */
+anonymousTest("silme-onayi", async ({ page, account }, { project }) => {
+  const { path } = await addReport(account);
+  await signIn(page, account);
+  await expect(page).toHaveURL("/panel");
+  for (const [name, target, trigger] of [
+    ["analiz-sil", path, "Analizi sil"],
+    ["hesap-sil", "/profil", "Hesabı sil"],
+  ]) {
+    await page.goto(target, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.getByRole("button", { name: trigger }).click();
+    await page.getByRole("dialog").screenshot({
+      path: `tests/visual/ekranlar/${name}-${project.name}.png`,
+    });
+  }
+});
 
 /** Fotoğraf yerine geçen uydurma renkli görseller; biri bozuktur. */
 anonymousTest("fotograf-ekle", async ({ page, account }, { project }) => {

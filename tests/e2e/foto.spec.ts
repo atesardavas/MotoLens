@@ -118,7 +118,7 @@ test("motosiklet seç, fotoğraf ekle, sil; taslak kaldığı yerden açılır",
   await page.getByRole("button", { name: "1. fotoğrafı sil" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("button", { name: "Vazgeç" })).toBeFocused();
-  await expect(dialog.getByRole("alert")).toHaveCount(0);
+  await expect(dialog.locator("[data-slot=alert]")).toHaveCount(0);
   await dialog.getByRole("button", { name: "Fotoğrafı sil" }).click();
   await count(page, 1);
   await expect(

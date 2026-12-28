@@ -2,9 +2,11 @@ import type { Page } from "@playwright/test";
 
 import {
   addMotorcycles,
+  addReport,
   admin,
   createAccount,
   expect,
+  listFolders,
   sampleMotorcycle,
   signedInTest,
   signIn,
@@ -218,25 +220,23 @@ test("başkasının kaydı 404 verir; istek değiştirilse de kayıt korunur (T-
   await admin.auth.admin.deleteUser(victim.id);
 });
 
-test("analizi olan motosiklet silinmez, nedeni yazılır (K-13)", async ({
+test("analizi olan motosiklet, analizleri ve fotoğraflarıyla silinir (K-13)", async ({
   page,
   account,
 }) => {
-  const [id] = await addMotorcycles(account);
-  await admin
-    .from("analyses")
-    .insert({ owner_id: account.id, motorcycle_id: id })
-    .throwOnError();
-  await openAs(page, account, `/motosikletler/${id}`);
+  const { motorcycleId } = await addReport(account);
+  await openAs(page, account, `/motosikletler/${motorcycleId}`);
   await page.getByRole("button", { name: "Motosikleti sil" }).click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "Motosikleti sil" }).click();
-  await expect(dialog.getByRole("alert")).toContainText(
-    "Önce bağlı analizleri sil",
+  await expect(dialog).toContainText(
+    "bütün analizleri, raporları ve fotoğrafları da silinir",
   );
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-  expect(await readRows(account.id)).toHaveLength(1);
+  await dialog.getByRole("button", { name: "Motosikleti sil" }).click();
+  await expect(page).toHaveURL("/motosikletler?bildirim=silindi");
+  expect(await readRows(account.id)).toHaveLength(0);
+  expect(await listFolders(account)).toEqual([]);
+  await page.goto("/analizler");
+  await expect(page.getByText("Geçmişin boş")).toBeVisible();
 });
 
 test("liste 20 kayıtta bir sayfalanır", async ({ page, account }) => {

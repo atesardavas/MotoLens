@@ -361,7 +361,7 @@ test("oturumsuz ziyaretçi hiçbir kişisel sayfayı göremez", async ({
     "/motosikletler/00000000-0000-4000-8000-000000000000/duzenle",
     "/analizler",
     "/analizler/yeni",
-    "/analizler/ornek-rapor",
+    "/analizler/00000000-0000-4000-8000-000000000000",
   ]) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status()).toBe(307);
