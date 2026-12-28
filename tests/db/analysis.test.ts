@@ -463,6 +463,32 @@ describe("analiz silme ile AI işi aynı anda", () => {
     expect(storedFiles(owner.id).every((name) => name.includes(id))).toBe(true);
   });
 
+  it("silme, durum okunduktan sonra başlarsa analiz yine başlamaz; hak harcanmaz", async () => {
+    // Silme işareti, servisin kontrolü ile veritabanı işlemi arasına düşer.
+    const real = globalThis.fetch;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      if (String(input).includes("/rpc/start_analysis")) {
+        vi.restoreAllMocks();
+        await admin
+          .from("analyses")
+          .update({ status: "failed", error_code: "deleting" })
+          .eq("id", id)
+          .throwOnError();
+      }
+      return real(input, init);
+    });
+    expect((await startAnalysis(owner.id, id)).error).toBe("deleting");
+    expect(await read()).toMatchObject({
+      status: "failed",
+      error_code: "deleting",
+    });
+    expect(
+      sql(
+        `select 1 from private.rate_limits where action = 'analysis-start' and subject = '${hashUserId(owner.id)}'`,
+      ),
+    ).toEqual([]);
+  });
+
   it("silinen analiz günlük hakkı geri vermez", async () => {
     const used = () =>
       sql(

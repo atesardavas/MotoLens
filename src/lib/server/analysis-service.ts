@@ -190,6 +190,7 @@ const START_ERRORS: Record<string, StartErrorCode | "not_found"> = {
   already_started: "already_started",
   no_photos: "no_photos",
   photo_deleting: "photo_deleting",
+  deleting: DELETING,
   busy: "busy",
   user_limit: "user_limit",
   app_limit: "app_limit",
