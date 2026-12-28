@@ -274,10 +274,82 @@ Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi 
 | `/profil` | 3 | 99 | 0,77 sn | 0 | 100 ms | 155,3 KB | 100 |
 | `/` | 1–3 | 98 | 0,76 sn | 0 | 150–171 ms | 156,5 KB | 100 |
 
-- **LCP hedefi her ölçümde tutmadı.** Bazı ölçümlerde LCP 3 sn'yi aşıyor; fotoğrafsız `/profil` sayfasında da oldu. `/analizler/yeni` için FAZ-06'da yazılan dalgalanmayla aynı görünüyor; nedeni kanıtlanmadı. FAZ-10'da bütün sayfalar için birlikte çözülecek.
+- **LCP hedefi her ölçümde tutmadı.** Bazı ölçümlerde LCP 3 sn'yi aşıyor; fotoğrafsız `/profil` sayfasında da oldu. `/analizler/yeni` için FAZ-06'da yazılan dalgalanmayla aynı görünüyor; nedeni kanıtlanmadı. FAZ-10'da çözüldü.
 - **Darboğaz ve düzeltme 1:** Panel ve geçmiş ilk halinde 171,5 KB'tı (sınır aşıldı). `loading.tsx`, iskelet için liste dosyasını içeri aldığından listenin kodu sayfaya iki kez iniyordu. İskelet ayrı dosyaya taşındı; silme penceresi panele inmiyor.
 - **Darboğaz ve düzeltme 2:** Geçmişte LCP üç ölçümde de 3,5–3,7 sn'ydi: en büyük öğe küçük resim sayılıyordu. Küçük resim 64 px oldu ve düşük öncelikle iniyor. Önizleme dosyası 640 px'tir; 20 kayıtta yaklaşık 1 MB iner. Ayrı, daha küçük bir dosya üretmek yeni işlem ister; gerekirse FAZ-10'da değerlendirilir.
 - Rapor sayfasına silme düğmesi 0,2 KB ekledi. En dar JS payı 2,2 KB.
+
+### FAZ-10 ölçümü — LCP dalgalanmasının nedeni ve düzeltmesi
+
+- **Tarih / commit:** 28.12.2026 / önce `c894337`, sonra `ca3c628`
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase). Hesapta 20 motosiklet ve 20 analiz vardı. Bunlar laboratuvar değerleridir; gerçek kullanıcı verisi yoktur, INP ölçülmedi.
+
+**Neden (kanıtlandı):** Bu sayfalarda yükleniyor iskeleti var. Veri, iskelet ekrana çizilmeden gelirse ana içerik ilk boyamada görünür. İskelet önce çizilirse React asıl içeriği yaklaşık 300 ms sonra açar (Next.js içindeki React kodu: `$RT+300-a`). O sırada JavaScript de iner; Lighthouse yavaş ağı hesaplarken onu da ana içeriğin önüne koyar ve sonuç 3 sn'yi aşar. Önceki 40 ölçümün 6'sında ana içerik ilk boyamadan 282–303 ms sonra geldi; hedefi aşanlar tam olarak bu 6 ölçümdü.
+
+**Düzeltme (K-53):** Başlık, açıklama ve veri istemeyen bölümler iskeletle birlikte gönderilir.
+
+Önce (10'ar ölçüm):
+
+| Route | LCP (sn) | 2,5 sn'yi aşan |
+|---|---|---:|
+| `/panel` | **3,22** · 0,92 · 0,92 · 0,92 · 0,92 · 0,92 · 0,92 · 0,92 · 0,92 · 0,92 | 1/10 |
+| `/analizler` | 0,92 · 0,92 · **3,43** · **3,42** · 0,92 · **3,40** · 0,91 · 0,92 · 0,93 · 0,92 | 3/10 |
+| `/profil` | 0,77 · 0,76 · 0,76 · 0,77 · **3,06** · 0,76 · 0,76 · 0,77 · **3,07** · 0,76 | 2/10 |
+| `/analizler/yeni` | 0,77 · 0,76 · 0,77 · 0,76 · 0,77 · 0,79 · 0,76 · 0,76 · 0,76 · 0,77 | 0/10 |
+
+Sonra (10'ar ölçüm):
+
+| Route | LCP (sn) | 2,5 sn'yi aşan |
+|---|---|---:|
+| `/panel` | 0,92 · 0,92 · 0,92 · 0,92 · 0,91 · 0,91 · 0,91 · 0,92 · 0,91 · 0,91 | 0/10 |
+| `/analizler` | 0,91 · 0,92 · 0,92 · 0,92 · 0,92 · 0,91 · 0,91 · 0,91 · 0,91 · 0,91 | 0/10 |
+| `/profil` | 0,76 · 0,76 · 0,76 · 0,77 · 0,76 · 0,76 · 0,77 · 0,76 · 0,76 · 0,76 | 0/10 |
+| `/analizler/yeni` | 0,76 · 0,76 · 0,77 · 0,76 · 0,76 · 0,77 · 0,76 · 0,78 · 0,78 · 0,77 | 0/10 |
+
+Aynı 40 ölçümün diğer değerleri (en az – en çok):
+
+| Route | Performance | CLS | TBT (ms) | JS (KB) | Accessibility |
+|---|---|---|---|---:|---:|
+| `/panel` | 100–100 | 0 | 60–82 | 157,2 | 100 |
+| `/analizler` | 99–100 | 0 | 53–99 | 160,7 | 100 |
+| `/profil` | 100–100 | 0 | 59–68 | 155,3 | 100 |
+| `/analizler/yeni` | 99–100 | 0 | 45–102 | 155,1 | 100 |
+
+`/analizler/yeni` önceki ölçümde bu kez hiç aşmadı; FAZ-06'da 13 ölçümün 4'ünde aşmıştı. Bu yüzden iskeletin **her seferinde** çizildiği durum da denendi: veritabanı yanıtı 1 sn geciktirilince (düzeltmenin ilk haliyle, birer ölçüm) LCP `/panel` ve `/analizler` 0,92, `/profil` ve `/analizler/yeni` 0,76, `/motosikletler` 0,77 sn. FAZ-05'te aynı gecikmeyle 3,12 ve 3,17 sn'ydi. Kalıcı test: `tests/e2e/yavas-veritabani.spec.ts` (360, 412 ve 1280 px; 1, 3 ve 20 kayıt). Kaydı olmayan hesapta en büyük metin boş durum mesajıdır ve veritabanını bekler; orada LCP veritabanının hızına bağlıdır.
+
+**Diğer sayfalar, mobil** (3'er ölçüm):
+
+| Route | Performance | LCP (sn) | CLS | TBT (ms) | JS (KB) | Accessibility |
+|---|---|---|---|---|---:|---|
+| `/motosikletler` | 99 · 99 · 99 | 0,76 · 0,76 · 0,76 | 0 | 125 · 127 · 123 | 150,9 | 100 · 100 · 100 |
+| `/analizler/[id]` rapor | 100 · 100 · 100 | 0,78 · 0,84 · 0,79 | 0 | 66 · 50 · 68 | 167,8 | 100 · 100 · 100 |
+| `/motosikletler/yeni` | 100 · 99 · 100 | 0,77 · 0,65 · 0,66 | 0 | 64 · 124 · 65 | 154,8 | 100 · 100 · 100 |
+| `/` | 99 · 99 · 99 | 0,76 · 0,76 · 0,76 | 0 | 114 · 115 · 122 | 156,5 | 100 · 100 · 100 |
+| `/giris` | 99 · 99 · 100 | 0,76 · 0,76 · 0,76 | 0 | 122 · 104 · 88 | 154,4 | 100 · 100 · 100 |
+| `/kayit` | 99 · 99 · 99 | 0,76 · 0,75 · 0,76 | 0 | 121 · 112 · 108 | 154,4 | 100 · 100 · 100 |
+
+**Masaüstü** (Lighthouse masaüstü profili: 1350×940, 40 ms RTT, 10 Mbps, işlemci yavaşlatması yok; 3'er ölçüm):
+
+| Route | Performance | LCP (sn) | CLS | TBT (ms) | JS (KB) | Accessibility |
+|---|---|---|---|---|---:|---|
+| `/panel` | 100 · 100 · 100 | 0,25 · 0,25 · 0,25 | 0 | 0 · 0 · 0 | 157,2 | 100 · 100 · 100 |
+| `/analizler` | 100 · 100 · 100 | 0,25 · 0,25 · 0,25 | 0 | 0 · 3 · 2 | 160,7 | 100 · 100 · 100 |
+| `/profil` | 100 · 100 · 100 | 0,21 · 0,21 · 0,21 | 0 | 0 · 0 · 0 | 155,3 | 100 · 100 · 100 |
+| `/analizler/yeni` | 100 · 100 · 100 | 0,21 · 0,21 · 0,21 | 0 | 0 · 0 · 0 | 155,1 | 100 · 100 · 100 |
+| `/analizler/[id]` rapor | 100 · 100 · 100 | 0,21 · 0,21 · 0,21 | 0 | 0 · 0 · 0 | 167,8 | 100 · 100 · 100 |
+
+**"devtools" yavaşlatması, mobil** (ağ ve işlemci hesaplanmaz, gerçekten yavaşlatılır; 3'er ölçüm):
+
+| Route | Performance | LCP (sn) | CLS | TBT (ms) | JS (KB) | Accessibility |
+|---|---|---|---|---|---:|---|
+| `/panel` | 98 · 98 · 97 | 1,61 · 1,58 · 1,62 | 0 | 146 · 145 · 152 | 157,2 | 100 · 100 · 100 |
+| `/analizler` | 97 · 97 · 98 | 1,62 · 1,61 · 1,63 | 0 | 155 · 153 · 149 | 160,7 | 100 · 100 · 100 |
+| `/profil` | 98 · 94 · 95 | 1,60 · 2,21 · 2,20 | 0 | 146 · 151 · 152 | 155,3 | 100 · 100 · 100 |
+| `/analizler/yeni` | 97 · 95 · 97 | 1,59 · 2,23 · 1,59 | 0 | 174 · 143 · 155 | 155,1 | 100 · 100 · 100 |
+
+- **JS:** en çok 167,8 KB (rapor sayfası); pay 2,2 KB. Bu fazda bir ara 175,2 KB'a çıktı ve düzeltildi (`docs/TEST_RAPORU.md` Bölüm 4). Sınır artık testlidir: `tests/e2e/js-butcesi.spec.ts`.
+- **AI süresi ayrıdır:** gerçek Gemini ile 2,3–3,2 sn (`docs/AI_DENEME_SONUCU.md`); sayfa hızına karıştırılmadı. Bu fazda gerçek AI çağrısı yapılmadı.
+- **Bilinen, yapılmayan:** geçmişteki 64 px küçük resimler 640 px'lik önizleme dosyasını indirir (20 kayıtta yaklaşık 1 MB). Düşük önceliklidir, LCP'yi etkilemiyor. Yayındaki hız FAZ-11'de ölçülecek.
 
 ### Gerçek Gemini denemesi — motosiklet fotoğrafı olmadan
 

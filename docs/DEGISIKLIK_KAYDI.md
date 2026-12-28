@@ -1,5 +1,11 @@
 # Değişiklik Kaydı
 
+## 1.13 — 28.12.2026 · FAZ-10: test, performans ve güvenlik denetimi
+- **Yeni:** `docs/TEST_RAPORU.md`, kayıttan hesap silmeye yalnızca klavyeyle tam akış testi.
+- Kişisel sayfalarda başlık ve sabit bilgi artık veritabanını beklemiyor; 3 sn'yi aşan ana içerik (LCP) ölçümlerinin nedeni bulundu ve giderildi (K-53).
+- Silinmeye başlayan analizi veritabanı da yeniden başlatmıyor (K-52). Yeni migration; buluta henüz uygulanmadı.
+- Kararsız istek sınırı testinin nedenleri giderildi (K-54). Yeni paket yok.
+
 ## 1.12 — 28.12.2026 · FAZ-09: analiz geçmişi, analiz ve hesap silme
 - Panel ve geçmiş gerçek kayıtları gösteriyor; örnek analizler ve prototip şeridi kaldırıldı.
 - Analiz (taslak, çalışan, tamamlanmış), analizleriyle birlikte motosiklet ve hesap kalıcı olarak silinebiliyor. Önce fotoğraflar, sonra kayıtlar; yarım kalan silme yeniden denenebiliyor.

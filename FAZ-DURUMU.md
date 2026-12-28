@@ -3,9 +3,9 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 28.12.2026  
-**Aktif faz:** FAZ-10 — başlamadı (önce PR 11 birleşmeli)  
+**Aktif faz:** FAZ-10 — denetimde  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `faz-10` (`main`'den açılacak)
+**Dal:** `faz-10`
 
 **Kapsam:** Ödev teslimi (K-38). Kalan takvim ve ertelenen işler: `docs/ODEV_PLANI.md`
 
@@ -23,7 +23,8 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 07 | Tamamlandı | 27.12.2026 | `GEÇİŞE HAZIR`, kabul edilen riskle (`940e980`) | Gemini ile analiz, bekleme ekranı, "Tekrar dene"; rapor ekranı FAZ-08'de · PR 9: https://github.com/atesardavas/MotoLens/pull/9 |
 | 08 | Tamamlandı | 28.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `3d6c4db`) | Rapor ekranı gerçek sonuçla · PR 10: https://github.com/atesardavas/MotoLens/pull/10 |
 | 09 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`1f8f2fc`) | Geçmiş, analiz, motosiklet ve hesap silme · PR 11: https://github.com/atesardavas/MotoLens/pull/11 |
-| 10–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
+| 10 | Denetimde | 28.12.2026 | Bekliyor | Test raporu, hız düzeltmesi, tam akış testi: `docs/TEST_RAPORU.md` |
+| 11–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -117,6 +118,15 @@ Ayrıntı: `roadmap/FAZ-08-analiz-raporu-ve-risk-gosterimi.md`; kararlar K-40 �
 
 Ayrıntı: `roadmap/FAZ-09-analiz-gecmisi-ve-detay.md`; kararlar K-47 – K-51
 
+## FAZ-10'da ne yapıldı?
+
+- Bütün testler tek turda geçti: Vitest 240/240, veritabanı 153/153, Playwright 175 geçti, 3 atlandı. Kayıttan hesap silmeye bütün akış yalnızca klavyeyle de çalışıyor.
+- Sayfaların bazen 3 sn'de açılmasının nedeni bulundu ve giderildi; 40 ölçümün 40'ı hedefin altında.
+- Silinmeye başlayan analizi veritabanı da yeniden başlatmıyor. **Yeni migration buluta uygulanmadı**; FAZ-11'de kullanıcı onayıyla uygulanacak.
+- Ekran okuyucuyla elle deneme ve CI'da görüntü karşılaştırma ertelendi (K-38).
+
+Ayrıntı: `docs/TEST_RAPORU.md`; kararlar K-52 – K-54
+
 ## Yanıt bekleyenler
 
 FAZ-07 için yanıt beklenmiyor. Yayındaki Gemini anahtarı FAZ-11'de Vercel'e girilir.
@@ -134,9 +144,9 @@ Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 - **Kabul edildi (FAZ-07):** Google ücretsiz katmanının saklama süresi ve koşulları doğrulanmadı. Uygulamayı yalnızca kullanıcı, kendi fotoğraflarıyla kullanacak; başkalarına açılmadan önce tamamlanmalı (K-05).
 - JS bütçesinde en dar sayfada (analiz) 2,2 KB pay var (K-20).
-- `/analizler/yeni`, `/panel`, `/analizler` ve `/profil` sayfalarında LCP bazı ölçümlerde 2,5 sn'yi aşıyor; nedeni kanıtlanmadı, FAZ-10'da çözülecek.
+- Yeni migration (`20261228020000`) buluta uygulanmadı; FAZ-11'de kullanıcı onayı ister.
 - Yayında giriş ve kayıt, panel ayarları girilene kadar çalışmaz.
-- Teslime 8 gün var (28.12.2026'dan 5 Ocak 2027'ye); FAZ-10 ve FAZ-11 sırada. FAZ-12 teslime girmeyecek (K-38).
+- Teslime 8 gün var (28.12.2026'dan 5 Ocak 2027'ye); FAZ-11 sırada. FAZ-12 teslime girmeyecek (K-38).
 - ESLint 9'un resmi desteği bitti (A-21).
 - Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; özel e-posta servisi FAZ-11'de kurulur (K-15).
 - Supabase İrlanda'da, Vercel fonksiyonları ABD'de çalışıyor; bölgeler yakınlaştırılmalı (A-20).
