@@ -66,14 +66,14 @@ Yönlendirme yanıtının gövdesinde sayfa olmadığı için CSP eksikliği ris
 
 ## 4. Bulunan ve düzeltilen sorunlar
 
-1. **Ana içerik bazen 3 sn'de geliyordu.** Neden: yükleniyor iskeleti ekrana çizilirse React asıl sayfayı yaklaşık 300 ms sonra açıyor. Aşan 6 ölçümün 6'sında bu gecikme vardı, aşmayan 34'ünde yoktu. Artık başlık ve sabit bilgiler iskeletle birlikte geliyor. Ölçümler: `docs/PERFORMANS_VE_UX_HEDEFLERI.md`. Kalıcı test: `yavas-veritabani.spec.ts`.
+1. **Ana içerik bazen 3 sn'de geliyordu.** Neden: yükleniyor iskeleti ekrana çizilirse React asıl sayfayı yaklaşık 300 ms sonra açıyor. Aşan 6 ölçümün 6'sında bu gecikme vardı, aşmayan 34'ünde yoktu. Artık başlık ve sabit bilgiler iskeletle birlikte geliyor. Ölçümler: `docs/PERFORMANS_VE_UX_HEDEFLERI.md`. Kalıcı test: `yavas-veritabani.spec.ts`; `/profil` bu testte yok, elle ölçüldü (FAZ-11 listesinde).
 2. **Silinmeye başlayan analiz çok dar bir anda yeniden başlayabiliyordu.** `start_analysis` artık reddediyor. Test önce başarısız oldu, düzeltmeden sonra geçti. Migration yereldedir; **buluta uygulanmadı**.
 3. **Kararsız test** (`5 yanlış denemeden sonra…`): uygulama hatası değildi, testte iki açık vardı.
    - Sayfanın kodu yüklenmeden düğmeye basılırsa form sayfayı yeniliyor ve şifre alanı boşalıyor; ikinci istek hiç gitmiyordu. Yavaşlatılmış ağla yeniden üretildi. Test şifreyi artık her turda yazıyor.
    - Sayaç 15 dakikalık dilimlerle çalışır; denemeler iki dilime bölünürse sınır dolmaz. Bu neden koddan çıkarıldı, ayrıca üretilmedi. Test, dilimin bitmesine az kaldıysa yenisini bekliyor (`tests/rate-limit-window.ts`). Sınırın kendisi değişmedi.
    - Düzeltmeden sonra 20 tekrarın 20'si geçti.
 
-4. **Bu fazda oluşan ve yakalanan sınır aşımı:** iskelete eklenen ikonlu etiketler, menünün önceden indirmesi yüzünden her sayfaya 7,4 KB kod ekledi; rapor sayfası 175,2 KB oldu (sınır 170). İskeletteki ikonlar kaldırıldı, değer 167,8 KB'a döndü. Kalıcı test: `tests/e2e/js-butcesi.spec.ts`.
+4. **Bu fazda oluşan ve yakalanan sınır aşımı:** iskelete eklenen ikonlu etiketler, menünün önceden indirmesi yüzünden her sayfaya 7,4 KB kod ekledi; rapor sayfası 175,2 KB oldu (sınır 170). İskeletteki ikonlar kaldırıldı, değer 167,8 KB'a döndü. Kalıcı test: `tests/e2e/js-butcesi.spec.ts` (11 sayfa). Denetim kalan sayfaları elle ölçtü: en çok 167,8 KB; `/sifre-yenile` ölçülmedi.
 
 ## 5. Kullanıcı deneyimi ve tasarım
 

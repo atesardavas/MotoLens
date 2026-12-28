@@ -6,6 +6,9 @@
 - Silinmeye başlayan analizi veritabanı da yeniden başlatmıyor (K-52). Yeni migration; buluta henüz uygulanmadı.
 - Kararsız istek sınırı testinin nedenleri giderildi (K-54). Yeni paket yok.
 
+### FAZ-10 kapanışı (28.12.2026)
+- Ayrı oturumdaki denetim `822dedc` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-10, PR 12 ile `main`'e birleştirilir (https://github.com/atesardavas/MotoLens/pull/12).
+
 ## 1.12 — 28.12.2026 · FAZ-09: analiz geçmişi, analiz ve hesap silme
 - Panel ve geçmiş gerçek kayıtları gösteriyor; örnek analizler ve prototip şeridi kaldırıldı.
 - Analiz (taslak, çalışan, tamamlanmış), analizleriyle birlikte motosiklet ve hesap kalıcı olarak silinebiliyor. Önce fotoğraflar, sonra kayıtlar; yarım kalan silme yeniden denenebiliyor.

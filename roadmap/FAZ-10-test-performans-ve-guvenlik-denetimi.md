@@ -1,6 +1,6 @@
 # FAZ-10 — Test, performans ve güvenlik denetimi
 
-**Durum:** Denetimde  
+**Durum:** Tamamlandı  
 **Ön koşul:** FAZ-04, FAZ-05, FAZ-06, FAZ-07, FAZ-08, FAZ-09  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -81,10 +81,11 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: 28.12.2026 (uygulama)
+- Tamamlanma tarihi: 28.12.2026
+- PR: https://github.com/atesardavas/MotoLens/pull/12
 - Dal: `faz-10`, kod: `ca3c628`
 - Test sonucu (yerel Supabase): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 240/240, veritabanı testleri 153/153, Playwright 175 geçti, 3 atlandı; `npm audit` 0 bulgu. GitHub kontrolleri `ca3c628` için geçti. Ayrıntı: `docs/TEST_RAPORU.md`.
-- Claude denetimi: Bekliyor
+- Claude denetimi: Ayrı oturum, `822dedc`: `GEÇİŞE HAZIR`. P0/P1 yok; test kapsamıyla ilgili 2 adet P2 FAZ-11 listesine yazıldı. Denetimin kendi LCP ölçümünde de 40 ölçümün 0'ı 2,5 sn'yi aştı
 - Kabul kriterlerinin kanıtı: akışlar ve erişim testleri `docs/TEST_RAPORU.md` Bölüm 2–3; sır taraması Bölüm 3; ölçümler `docs/PERFORMANS_VE_UX_HEDEFLERI.md` "FAZ-10 ölçümü".
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: karşılandı — iki kullanıcılı erişim, yükleme, istek sınırı ve AI testleri; sır ve log taramaları 0 bulgu; başlıklar gerçek yanıtta görüldü; `start_analysis` açığı kapatıldı (yerelde).

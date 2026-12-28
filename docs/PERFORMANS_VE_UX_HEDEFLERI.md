@@ -315,7 +315,7 @@ Aynı 40 ölçümün diğer değerleri (en az – en çok):
 | `/profil` | 100–100 | 0 | 59–68 | 155,3 | 100 |
 | `/analizler/yeni` | 99–100 | 0 | 45–102 | 155,1 | 100 |
 
-`/analizler/yeni` önceki ölçümde bu kez hiç aşmadı; FAZ-06'da 13 ölçümün 4'ünde aşmıştı. Bu yüzden iskeletin **her seferinde** çizildiği durum da denendi: veritabanı yanıtı 1 sn geciktirilince (düzeltmenin ilk haliyle, birer ölçüm) LCP `/panel` ve `/analizler` 0,92, `/profil` ve `/analizler/yeni` 0,76, `/motosikletler` 0,77 sn. FAZ-05'te aynı gecikmeyle 3,12 ve 3,17 sn'ydi. Kalıcı test: `tests/e2e/yavas-veritabani.spec.ts` (360, 412 ve 1280 px; 1, 3 ve 20 kayıt). Kaydı olmayan hesapta en büyük metin boş durum mesajıdır ve veritabanını bekler; orada LCP veritabanının hızına bağlıdır.
+`/analizler/yeni` önceki ölçümde bu kez hiç aşmadı; FAZ-06'da 13 ölçümün 4'ünde aşmıştı. Bu yüzden iskeletin **her seferinde** çizildiği durum da denendi: veritabanı yanıtı 1 sn geciktirilince (düzeltmenin ilk haliyle, birer ölçüm) LCP `/panel` ve `/analizler` 0,92, `/profil` ve `/analizler/yeni` 0,76, `/motosikletler` 0,77 sn. FAZ-05'te aynı gecikmeyle 3,12 ve 3,17 sn'ydi. Kalıcı test: `tests/e2e/yavas-veritabani.spec.ts` (360, 412 ve 1280 px; 1, 3 ve 20 kayıt; `/profil` dahil değil). Kaydı olmayan hesapta en büyük metin boş durum mesajıdır ve veritabanını bekler; orada LCP veritabanının hızına bağlıdır.
 
 **Diğer sayfalar, mobil** (3'er ölçüm):
 
