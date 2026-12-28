@@ -19,7 +19,7 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
   - [ ] Vercel'de `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`
   - [ ] Yayında kayıt, doğrulama, giriş ve şifre sıfırlama denemesi
 - [ ] **FAZ-06'dan taşındı (kullanıcı kararı, 23.12.2026):** Gerçek telefonda kamera ve galeriden fotoğraf seçip yüklemeyi dene. HTTPS'li yayın gerekir; yerel IP adresinde çalışmaz.
-- [ ] **FAZ-10'dan (kullanıcı onayı ister, K-46):** `20261228020000_start_analysis_rejects_deleting.sql` migration'ını buluttaki Supabase'e uygula; dosya adını buluttaki sürümle eşitle. Uygulanana kadar yayında yalnızca servis denetler (K-52).
+- [x] **FAZ-10'dan:** `start_analysis_rejects_deleting` migration'ı kullanıcı onayıyla 28.12.2026'da buluta uygulandı; dosya adı buluttaki sürümle aynı (`20261228232925`) (K-52).
 - [ ] **FAZ-10'dan (isteğe bağlı, kullanıcı onayı ister):** Buluttaki `public.rls_auto_enable()` fonksiyonunun tanımını oku; API rollerinin çağırma iznini kaldır (`docs/TEST_RAPORU.md` Bölüm 3).
 - [x] FAZ-10 denetimi (P2, isteğe bağlı): `tests/slow-supabase.ts` `profiles` sorgusunu da geciktirsin ve `yavas-veritabani.spec.ts` `/profil` sayfasını da denesin.
 - [x] FAZ-10 denetimi (P2, isteğe bağlı): `js-butcesi.spec.ts` taslak, motosiklet ayrıntı, düzenleme ve `/dogrulama-gonder` sayfalarını da ölçsün; açılan son adresi denetlesin.
@@ -91,7 +91,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Test sonucu (28.12.2026, yerel): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 246/246 (denetim düzeltmesinden sonra); veritabanı 153/153; Playwright 179 geçti, 3 atlandı; `test:canli` yerel üretim derlemesine karşı 8/8 (sahte AI). axe-core: `/` ve `/gizlilik`, 320/360/1280 px, iki tema, 12 taramada 0 ihlal. `npm audit` 0 bulgu; sır taraması (dosyalar, git geçmişi, `.next/static`) 0 bulgu.
 - Yayında görülen (yalnızca okuma): `/giris` HTTPS ile 200, CSP, HSTS ve `no-store` var; deneme yayınında manifest açılıyor; son 7 günde çalışma hatası kaydı yok. Vercel'de henüz hiç ortam değişkeni yok; bu yüzden giriş ve analiz yayında çalışmaz.
 - **Kullanıcıyı bekleyenler:** Supabase ve Vercel ayarları, canlı deneme ve LCP ölçümü, gerçek telefonda kamera/galeri.
-- Kullanıcı 28.12.2026'da bölge değişikliğini ve `20261228020000` migration'ını onayladı. Bölge `vercel.json` içinde (K-59), birleştirilince geçerli olur. Migration buluta henüz uygulanmadı.
+- Kullanıcı 28.12.2026'da bölge değişikliğini ve `start_analysis_rejects_deleting` migration'ını onayladı. Bölge `vercel.json` içinde (K-59), birleştirilince geçerli olur. Migration buluta uygulandı (sürüm `20261228232925`).
 - Claude denetimi: İlk denetim (`72687af`) `BLOKE`: canlı testte giriş başarısız olunca şifre `test-results/` içine yazılıyordu (P1). Düzeltildi; doğru şifre, yanlış şifre ve profil sayfasında yapay hata ile denendi, çıktı ve dosyalarda e-posta ile şifre 0 kez bulundu. P2 bulgularının tamamı da giderildi. İkinci denetim (`1413ab0`): birleştirme için `GEÇİŞE HAZIR`, faz kapanışı için `BLOKE` (yalnızca kullanıcı adımları). PR 13: https://github.com/atesardavas/MotoLens/pull/13
 - 4 ilke raporu:
   - Güvenlik: kısmen. Sırlar yalnızca Production'a girilecek (K-56), service worker yok, proxy kapsamı testli (`proxy.test.ts`). Canlı anahtarlar girilmedi.

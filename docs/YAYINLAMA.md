@@ -1,6 +1,6 @@
 # Yayınlama Talimatı
 
-**Canlı adres:** https://motolens-gilt.vercel.app · Kararlar: `docs/KARAR_KAYITLARI.md` K-55 – K-58
+**Canlı adres:** https://motolens-gilt.vercel.app · Kararlar: `docs/KARAR_KAYITLARI.md` K-55 – K-59
 
 ## 1. Yayın nasıl çalışır?
 
@@ -67,7 +67,7 @@ CANLI_EPOSTA=... CANLI_SIFRE=... npm run test:canli
 3. **Dikkat:** Eski yayın, kendi oluşturulduğu andaki ortam değişkenleriyle çalışır. Değişkenler girilmeden önceki yayına dönülürse giriş ve analiz kapanır; sonradan iptal edilen anahtar da eski değeriyle gelir. Bu durumda geri almak yerine düzeltme yayınlanır.
 4. GitHub'da hatalı birleştirme, PR sayfasındaki **Revert** ile geri alınır. Geçmiş silinmez.
 
-**Veritabanı:** Kod geri alınınca migration geri gelmez. Şimdiye kadarki migration'lar eski kodla uyumludur. Bir migration'ı geri almak için yeni bir migration yazılır; `20261228020000` için bu, `20261227223100_start_analysis.sql` içindeki `start_analysis()` tanımını, başındaki `create function` ifadesini `create or replace function` yaparak yeniden uygulamaktır; aynen uygulanırsa `already exists` hatası verir. Ücretsiz planda indirilebilir yedek yoktur ([kaynak](https://supabase.com/docs/guides/deployment/going-into-prod)); veri silen migration yazılmaz.
+**Veritabanı:** Kod geri alınınca migration geri gelmez. Şimdiye kadarki migration'lar eski kodla uyumludur. Bir migration'ı geri almak için yeni bir migration yazılır; `20261228232925` için bu, `20261227223100_start_analysis.sql` içindeki `start_analysis()` tanımını, başındaki `create function` ifadesini `create or replace function` yaparak yeniden uygulamaktır; aynen uygulanırsa `already exists` hatası verir. Ücretsiz planda indirilebilir yedek yoktur ([kaynak](https://supabase.com/docs/guides/deployment/going-into-prod)); veri silen migration yazılmaz.
 
 **AI sorun çıkarırsa veya ödev bitince:** Vercel'de `AI_API_KEY` silinir ve yeniden yayınlanır. Analiz başlatma kapanır, uygulamanın kalanı çalışır. Anahtar Google AI Studio'dan da iptal edilir.
 

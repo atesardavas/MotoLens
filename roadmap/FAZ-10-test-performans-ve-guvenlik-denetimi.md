@@ -94,7 +94,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - Tasarım: karşılandı — görüntülerde tasarım değişikliği yok, keyfi değer taraması boş; otomatik CI karşılaştırması ertelendi (K-38).
 - İlke çatışması ve seçilen çözüm: Panelin yükleniyor ekranında risk etiketlerinin ikonu yok; her sayfaya 7,4 KB kod indirtiyordu (Performans > Tasarım).
 - Açık riskler:
-  - `20261228020000_start_analysis_rejects_deleting.sql` buluta uygulanmadı; kullanıcı onayı ister (FAZ-11). O zamana kadar yayında yalnızca servis denetler.
+  - Kapandı (FAZ-11): `20261228232925_start_analysis_rejects_deleting.sql` 28.12.2026'da buluta uygulandı.
   - Buluttaki `public.rls_auto_enable()` tanımı okunmadı; düşük risk. Sızdırılmış şifre koruması ücretli plan ister.
   - Rapor sayfasında JS payı 2,2 KB.
   - Yayında ölçüm yapılmadı.

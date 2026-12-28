@@ -206,7 +206,7 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 | No | Karar | Neden ve uygulama |
 |---|---|---|
-| K-52 | `start_analysis`, `error_code = 'deleting'` olan kaydı reddeder; hak harcanmaz | Silme işareti, servisin kontrolü ile veritabanı işlemi arasına düşerse analiz yeniden başlıyordu (FAZ-09 denetimi). Migration buluta kullanıcı onayıyla uygulanır (K-46) |
+| K-52 | `start_analysis`, `error_code = 'deleting'` olan kaydı reddeder; hak harcanmaz | Silme işareti, servisin kontrolü ile veritabanı işlemi arasına düşerse analiz yeniden başlıyordu (FAZ-09 denetimi). Migration kullanıcı onayıyla 28.12.2026'da buluta uygulandı |
 | K-53 | Yükleniyor ekranında gerçek başlık, açıklama ve veri istemeyen bilgi bölümleri görünür; yalnızca veri yeri iskelettir. Buradaki başlık `h1` değildir | İskelet çizilince React asıl içeriği yaklaşık 300 ms bekletiyor; ana metin bu yüzden geç geliyordu. Metinler tek yerdedir: `src/app/(uygulama)/page-intros.ts` |
 | K-54 | İstek sınırı testleri, 15 dakikalık dilimin bitmesine 30 saniyeden az kaldıysa yeni dilimi bekler | Denemeler iki dilime bölünürse test yanlışlıkla başarısız olur. Uygulamadaki sınır değişmedi |
 

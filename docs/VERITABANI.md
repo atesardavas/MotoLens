@@ -13,7 +13,7 @@
 | `20261223084505_draft_only_photos.sql` | Fotoğraf kaydı yalnızca taslakta değişir (K-31) |
 | `20261223084533_one_draft_per_motorcycle.sql` | Bir motosikletin en fazla bir taslağı olur (K-27). Aynı motosikletin birden fazla taslağı varsa uygulanamaz ve hata verir; önce kontrol edilir |
 | `20261227223100_start_analysis.sql` | `start_analysis()`, `analysis_images.deleting_at`, `analyses.ai_duration_ms` (K-32). |
-| `20261228020000_start_analysis_rejects_deleting.sql` | `start_analysis()`, silinmeye başlayan analizi reddeder (K-52). **Buluta henüz uygulanmadı** |
+| `20261228232925_start_analysis_rejects_deleting.sql` | `start_analysis()`, silinmeye başlayan analizi reddeder (K-52) |
 
 Dosya adındaki sayı, buluttaki migration geçmişindeki sürüm numarasıyla aynı olmalıdır; değilse aynı dosya ikinci kez uygulanmaya çalışılır.
 

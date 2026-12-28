@@ -67,7 +67,7 @@ Yönlendirme yanıtının gövdesinde sayfa olmadığı için CSP eksikliği ris
 ## 4. Bulunan ve düzeltilen sorunlar
 
 1. **Ana içerik bazen 3 sn'de geliyordu.** Neden: yükleniyor iskeleti ekrana çizilirse React asıl sayfayı yaklaşık 300 ms sonra açıyor. Aşan 6 ölçümün 6'sında bu gecikme vardı, aşmayan 34'ünde yoktu. Artık başlık ve sabit bilgiler iskeletle birlikte geliyor. Ölçümler: `docs/PERFORMANS_VE_UX_HEDEFLERI.md`. Kalıcı test: `yavas-veritabani.spec.ts`; `/profil` bu testte yok, elle ölçüldü (FAZ-11 listesinde).
-2. **Silinmeye başlayan analiz çok dar bir anda yeniden başlayabiliyordu.** `start_analysis` artık reddediyor. Test önce başarısız oldu, düzeltmeden sonra geçti. Migration yereldedir; **buluta uygulanmadı**.
+2. **Silinmeye başlayan analiz çok dar bir anda yeniden başlayabiliyordu.** `start_analysis` artık reddediyor. Test önce başarısız oldu, düzeltmeden sonra geçti. Migration FAZ-11'de, 28.12.2026'da buluta uygulandı.
 3. **Kararsız test** (`5 yanlış denemeden sonra…`): uygulama hatası değildi, testte iki açık vardı.
    - Sayfanın kodu yüklenmeden düğmeye basılırsa form sayfayı yeniliyor ve şifre alanı boşalıyor; ikinci istek hiç gitmiyordu. Yavaşlatılmış ağla yeniden üretildi. Test şifreyi artık her turda yazıyor.
    - Sayaç 15 dakikalık dilimlerle çalışır; denemeler iki dilime bölünürse sınır dolmaz. Bu neden koddan çıkarıldı, ayrıca üretilmedi. Test, dilimin bitmesine az kaldıysa yenisini bekliyor (`tests/rate-limit-window.ts`). Sınırın kendisi değişmedi.

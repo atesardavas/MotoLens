@@ -123,7 +123,7 @@ Ayrıntı: `roadmap/FAZ-09-analiz-gecmisi-ve-detay.md`; kararlar K-47 – K-51
 
 - Bütün testler tek turda geçti: Vitest 240/240, veritabanı 153/153, Playwright 175 geçti, 3 atlandı. Kayıttan hesap silmeye bütün akış yalnızca klavyeyle de çalışıyor.
 - Sayfaların bazen 3 sn'de açılmasının nedeni bulundu ve giderildi; 40 ölçümün 40'ı hedefin altında.
-- Silinmeye başlayan analizi veritabanı da yeniden başlatmıyor. **Yeni migration buluta uygulanmadı**; FAZ-11'de kullanıcı onayıyla uygulanacak.
+- Silinmeye başlayan analizi veritabanı da yeniden başlatmıyor. Migration FAZ-11'de buluta uygulandı.
 - Ekran okuyucuyla elle deneme ve CI'da görüntü karşılaştırma ertelendi (K-38).
 
 Ayrıntı: `docs/TEST_RAPORU.md`; kararlar K-52 – K-54
@@ -153,7 +153,6 @@ Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 - **Kabul edildi (FAZ-07):** Google ücretsiz katmanının saklama süresi ve koşulları doğrulanmadı. Uygulamayı yalnızca kullanıcı, kendi fotoğraflarıyla kullanacak; başkalarına açılmadan önce tamamlanmalı (K-05).
 - JS bütçesinde en dar sayfada (analiz) 2,2 KB pay var (K-20).
-- Yeni migration (`20261228020000`) buluta uygulanmadı; FAZ-11'de kullanıcı onayı ister.
 - Yayında giriş ve kayıt, panel ayarları girilene kadar çalışmaz.
 - Teslime 8 gün var (28.12.2026'dan 5 Ocak 2027'ye); FAZ-11 sırada. FAZ-12 teslime girmeyecek (K-38).
 - ESLint 9'un resmi desteği bitti (A-21).
