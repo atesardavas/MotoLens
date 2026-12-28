@@ -30,7 +30,7 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 | T-12 | **Açık yönlendirme:** `?next=` ile başka siteye gönderme | Yalnızca uygulama içi göreli yol | 04: dış adres denemesi (`auth-routes.test.ts`, `hesap.spec.ts`) |
 | T-13 | **Oturum çalınması** | `HttpOnly`, `Secure`, `SameSite=Lax`; CSP | 04 (`hesap.spec.ts`, `temel-sayfalar.spec.ts`), 10: çerez ve başlık kontrolü |
 | T-14 | **Yarım silme:** kayıt gider, fotoğraf kalır | Önce Storage, sonra DB; hatada tekrar deneme | 06 (`photos.test.ts`), 09 (`deletion.test.ts`): listeleme, dosya, kayıt ve hesap silme hatası |
-| T-15 | **Önbellekten sızıntı:** özel fotoğraf veya rapor cache'te kalır | `unoptimized`, public cache yok, service worker özel veri tutmaz | 08: sayfa ve tam boy fotoğraf yanıtı `no-store` (`rapor.spec.ts`, `report.test.ts`); 11 |
+| T-15 | **Önbellekten sızıntı:** özel fotoğraf veya rapor cache'te kalır | `unoptimized`, public cache yok, service worker özel veri tutmaz | 08: sayfa ve tam boy fotoğraf yanıtı `no-store` (`rapor.spec.ts`, `report.test.ts`); 11: service worker yok (`temel-sayfalar.spec.ts`) |
 | T-16 | **Yurt dışına aktarım:** fotoğraf AI servisine gider | Yüklemeden önce açık bilgi, izinli fotoğraf, uzman görüşü (K-05) | 06, 07, 11 |
 | T-17 | **İlan bağlantısı kötüye kullanımı** (SSRF: sunucuya istenmeyen adres açtırma) | Bağlantı sunucudan hiç açılmaz; yalnızca `http/https` kabul edilir | 05: `javascript:` ve iç adres denemesi (`motorcycle-schema.test.ts`); sunucunun adresi açmadığı (`motorcycles.test.ts`) |
 

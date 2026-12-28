@@ -41,4 +41,4 @@ Güvenlik kuralları gevşetilmez: sahiplik, RLS, sır yönetimi ve istek sını
 
 - Kod, veritabanı dosyaları ve belgeler GitHub'da durur; proje bunlardan yeniden kurulabilir.
 - AI anahtarı teslimden sonra iptal edilir. Anahtar yokken analiz başlatma kendiliğinden kapanır, uygulamanın kalanı çalışır.
-- Ücretsiz Supabase projesi kullanılmayınca durdurulabilir. **Doğrulanmadı**; süresi FAZ-11'de resmi sayfadan kontrol edilir. Gösterimden bir gün önce canlı adres denenir.
+- Ücretsiz Supabase projesi kullanılmayınca durdurulabilir. Resmi belgeye göre 7 günlük düşük kullanımda durdurulur, bir yıl içinde panelden yeniden açılabilir (`docs/YAYINLAMA.md` Bölüm 7). Gösterimden bir gün önce canlı adres denenir.

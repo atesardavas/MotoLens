@@ -210,6 +210,17 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-53 | Yükleniyor ekranında gerçek başlık, açıklama ve veri istemeyen bilgi bölümleri görünür; yalnızca veri yeri iskelettir. Buradaki başlık `h1` değildir | İskelet çizilince React asıl içeriği yaklaşık 300 ms bekletiyor; ana metin bu yüzden geç geliyordu. Metinler tek yerdedir: `src/app/(uygulama)/page-intros.ts` |
 | K-54 | İstek sınırı testleri, 15 dakikalık dilimin bitmesine 30 saniyeden az kaldıysa yeni dilimi bekler | Denemeler iki dilime bölünürse test yanlışlıkla başarısız olur. Uygulamadaki sınır değişmedi |
 
+## K-55 – K-58 — Yayın kararları
+
+**Dayanak (28.12.2026, FAZ-11):** K-22. Tek tek onaylanmadı; hepsi geri alınabilir.
+
+| No | Karar | Neden ve uygulama |
+|---|---|---|
+| K-55 | Ana ekrana eklenen uygulama `/panel` ile açılır; service worker yoktur | Oturum yoksa panel girişe yönlendirir. Service worker olmadığı için özel veri cihazda önbelleğe düşmez (T-15); çevrimdışı ekran ertelendi (K-38) |
+| K-56 | Supabase ve AI değişkenleri Vercel'de yalnızca Production'a girilir | Deneme (preview) yayınları canlı veriye ve AI hakkına dokunmaz. Bedeli: preview adresinde giriş çalışmaz |
+| K-57 | `/gizlilik` sayfası verinin nereye gittiğini sade anlatır; hukuki aydınlatma metni olmadığını ve uzman görüşü alınmadığını kendisi yazar | Sayfa FAZ-00 ekran listesinde bu faza planlanmıştı. Uzman görüşü ertelendi, gerçek kullanıcı kabul edilmez (K-05, K-38) |
+| K-58 | Yayın denemesi ayrı komuttur (`npm run test:canli`), CI'da çalışmaz; hesap bilgisi yalnızca ortam değişkeninden okunur | Canlı hesap bilgisi depoya veya GitHub'a konmaz; her push AI hakkı harcamaz |
+
 **K-17'ye ek:** Analiz silme kullanıcı başına 15 dakikada 30 işlemdir. Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
 
 **K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).
