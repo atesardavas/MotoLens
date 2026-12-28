@@ -1,0 +1,57 @@
+import type { Page } from "@playwright/test";
+
+import {
+  addReport,
+  expect,
+  signedInTest,
+  test as anonymousTest,
+} from "./fixtures";
+
+const MAX_JS_KB = 170; // docs/PERFORMANS_VE_UX_HEDEFLERI.md
+
+/** Sayfa açılırken ağdan inen JavaScript (sıkıştırılmış); önceden indirilenler dahil. */
+async function measureScripts(page: Page, path: string): Promise<number> {
+  const session = await page.context().newCDPSession(page);
+  await session.send("Network.enable");
+  await session.send("Network.setCacheDisabled", { cacheDisabled: true });
+  const scripts = new Set<string>();
+  let bytes = 0;
+  session.on("Network.responseReceived", ({ requestId, type }) => {
+    if (type === "Script") scripts.add(requestId);
+  });
+  session.on("Network.loadingFinished", ({ requestId, encodedDataLength }) => {
+    if (scripts.has(requestId)) bytes += encodedDataLength;
+  });
+  await page.goto(path, { waitUntil: "networkidle" });
+  await session.detach();
+  return bytes / 1024;
+}
+
+async function expectWithinBudget(page: Page, paths: string[]) {
+  for (const path of paths) {
+    const size = await measureScripts(page, path);
+    // 0 ise ölçüm çalışmamıştır.
+    expect.soft(size, `${path} (KB)`).toBeGreaterThan(50);
+    expect.soft(size, `${path} (KB)`).toBeLessThanOrEqual(MAX_JS_KB);
+  }
+}
+
+anonymousTest("herkese açık sayfalar JS bütçesini aşmaz", async ({ page }) => {
+  await expectWithinBudget(page, ["/", "/giris", "/kayit", "/sifremi-unuttum"]);
+});
+
+signedInTest(
+  "kişisel sayfalar JS bütçesini aşmaz",
+  async ({ page, session }) => {
+    const { path } = await addReport(session.account);
+    await expectWithinBudget(page, [
+      "/panel",
+      "/analizler",
+      "/analizler/yeni",
+      path,
+      "/motosikletler",
+      "/motosikletler/yeni",
+      "/profil",
+    ]);
+  },
+);

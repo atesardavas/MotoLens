@@ -16,7 +16,7 @@ export default function Loading() {
         </div>
         {/* Sabit bilgi veri istemez; veritabanını beklemeden okunur. */}
         <div className="xl:col-span-4">
-          <RiskLegend />
+          <RiskLegend isLoading />
         </div>
       </div>
     </PageSkeleton>
