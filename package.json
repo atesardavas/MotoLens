@@ -15,6 +15,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:canli": "playwright test --config playwright.canli.config.ts",
     "test:visual": "playwright test --config playwright.visual.config.ts",
     "test:db": "vitest run --config vitest.db.config.ts",
     "db:start": "supabase start",
