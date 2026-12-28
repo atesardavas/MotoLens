@@ -253,6 +253,32 @@ Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi 
 - Sayfaya 0,8 KB JS eklendi; büyütme penceresi `next/dynamic` ile ayrı iner. **En dar JS payı artık 2,4 KB.**
 - Tam boy fotoğraf (yaklaşık 410 KB) sayfa açılırken inmez; testle denetlenir (`rapor.spec.ts`).
 
+### FAZ-09 ölçümü — geçmiş, panel, rapor, profil
+
+- **Tarih / commit:** 28.12.2026 / geçmiş ve panel `dcd5002`; rapor, profil ve ana sayfa ondan önceki iki düzeltme sırasında (sonraki değişiklik yalnızca küçük resimlerin boyutu ve önceliğidir)
+- **Araç, cihaz ve ağ profili:** FAZ-01 ile aynı (Lighthouse 13.9.1, mobil, "simulate" ağ, yerel üretim derlemesi ve yerel Supabase). Hesapta 20 analiz vardı; önizleme başına yaklaşık 50 KB yapay görsel.
+
+| Route | Ölçüm | Performance | LCP | CLS | TBT | JS (gzip) | Accessibility |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `/analizler` | 1 | 99 | 0,92 sn | 0 | 128 ms | 160,7 KB | 100 |
+| `/analizler` | 2 | 99 | 0,92 sn | 0 | 104 ms | 160,7 KB | 100 |
+| `/analizler` | 3 | 91 | **3,39 sn** | 0 | 75 ms | 160,7 KB | 100 |
+| `/panel` | 1 | 92 | **3,24 sn** | 0 | 72 ms | 157,2 KB | 100 |
+| `/panel` | 2 | 100 | 0,92 sn | 0 | 79 ms | 157,2 KB | 100 |
+| `/panel` | 3 | 91 | **3,33 sn** | 0 | 124 ms | 157,2 KB | 100 |
+| `/analizler/[id]` rapor | 1 | 99 | 0,85 sn | 0 | 107 ms | 167,8 KB | 100 |
+| `/analizler/[id]` rapor | 2 | 99 | 0,80 sn | 0 | 103 ms | 167,8 KB | 100 |
+| `/analizler/[id]` rapor | 3 | 100 | 0,77 sn | 0 | 82 ms | 167,8 KB | 100 |
+| `/profil` | 1 | 93 | **3,08 sn** | 0 | 149 ms | 155,3 KB | 100 |
+| `/profil` | 2 | 100 | 0,77 sn | 0 | 73 ms | 155,3 KB | 100 |
+| `/profil` | 3 | 99 | 0,77 sn | 0 | 100 ms | 155,3 KB | 100 |
+| `/` | 1–3 | 98 | 0,76 sn | 0 | 150–171 ms | 156,5 KB | 100 |
+
+- **LCP hedefi her ölçümde tutmadı.** Bazı ölçümlerde LCP 3 sn'yi aşıyor; fotoğrafsız `/profil` sayfasında da oldu. `/analizler/yeni` için FAZ-06'da yazılan dalgalanmayla aynı görünüyor; nedeni kanıtlanmadı. FAZ-10'da bütün sayfalar için birlikte çözülecek.
+- **Darboğaz ve düzeltme 1:** Panel ve geçmiş ilk halinde 171,5 KB'tı (sınır aşıldı). `loading.tsx`, iskelet için liste dosyasını içeri aldığından listenin kodu sayfaya iki kez iniyordu. İskelet ayrı dosyaya taşındı; silme penceresi panele inmiyor.
+- **Darboğaz ve düzeltme 2:** Geçmişte LCP üç ölçümde de 3,5–3,7 sn'ydi: en büyük öğe küçük resim sayılıyordu. Küçük resim 64 px oldu ve düşük öncelikle iniyor. Önizleme dosyası 640 px'tir; 20 kayıtta yaklaşık 1 MB iner. Ayrı, daha küçük bir dosya üretmek yeni işlem ister; gerekirse FAZ-10'da değerlendirilir.
+- Rapor sayfasına silme düğmesi 0,2 KB ekledi. En dar JS payı 2,2 KB.
+
 ### Gerçek Gemini denemesi — motosiklet fotoğrafı olmadan
 
 - **Tarih:** 27.12.2026. Tek düz renkli yapay görsel, ücretsiz katman, geliştirme ortamından; model başına bir ölçüm. Motosiklet fotoğraflarıyla sonuç: `docs/AI_DENEME_SONUCU.md` (2,3–3,2 sn).
