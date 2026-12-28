@@ -188,7 +188,19 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 **Sınır:** K-22'deki istisnalar sürer: kullanıcısız yapılamayan iş, para harcama, veri silme ve güvenliği gevşetme sorulur. Buluttaki veritabanı veya yayın ayarını değiştirmek de sorulur (Claude'un seçimi; kullanıcı isterse kaldırır). Denetim yine ayrı oturumda yapılır; denetimsiz kod birleştirilmez.
 
-**K-17'ye ek:** Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
+## K-47 – K-51 — Geçmiş ve silme kararları
+
+**Dayanak (28.12.2026, FAZ-09):** K-22. Tek tek onaylanmadı; hepsi geri alınabilir.
+
+| No | Karar | Neden ve uygulama |
+|---|---|---|
+| K-47 | Tamamlanmamış analiz silinirken önce `failed` + `deleting` olarak işaretlenir, sonra dosyalar, en son kayıt silinir. Çalışan analiz de silinebilir | İşaretli kayda fotoğraf eklenmez, geç gelen AI sonucu yazılmaz (K-10), "Tekrar dene" sunulmaz. Dosyalar silinemezse kayıt "Silme yarım kaldı" diye görünür ve yeniden silinir. Tamamlanmış rapor işaretlenmez: hiçbir işlem onu değiştirmez, silinemezse olduğu gibi kalır. Yeni sütun ve migration gerekmedi |
+| K-48 | "Sil" düğmesi geçmişte her satırda ve analizin kendi sayfasındadır; panelde yoktur | Akış 2.7 ikisini de ister. Motosiklette düğme yalnızca ayrıntıda kalır (K-26) |
+| K-49 | Motosiklet silinince varsa bütün analizleri de silinir; onay penceresi bunu yazar | K-13'teki sıralı silme. FAZ-05'teki "önce analizleri sil" engeli kalktı. Silme sırasında yeni analiz açılırsa veritabanı yine reddeder |
+| K-50 | Hesap silerken şifre 15 dakikada 5 kez denenebilir (kullanıcı başına) | Açık bırakılmış oturumla şifre denenemesin (K-17 ile aynı sınır) |
+| K-51 | Günlük analiz sınırı "Yeni analiz başlat" düğmesinde önceden gösterilmez; başlatırken yazılır | Sayaç yalnızca başlatırken okunur; prototipteki kapalı düğme kaldırıldı. Taslak hazırlamak sınıra bağlı değildir |
+
+**K-17'ye ek:** Analiz silme kullanıcı başına 15 dakikada 30 işlemdir. Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
 
 **K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).
 

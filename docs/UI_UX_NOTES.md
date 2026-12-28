@@ -94,14 +94,14 @@ Var (K-08). Cihazın ayarını izler; uygulama içinde düğme yoktur. Yalnızca
 | `Card` | `solid`, `unseen` | `unseen` kesik çizgilidir |
 | `Badge` | `neutral`, `info`, `success`, `danger`, `risk-*` · `md`, `lg` | İkon zorunludur; `lg` yalnızca raporun genel sonucu |
 | `Alert` | `info`, `success`, `warning`, `danger` | – |
-| `ConfirmDialog` | – | İlk focus "Vazgeç"te; Esc ile kapanır. Beklerken düğme metni değişir, hata pencerede yazılır |
+| `ConfirmDialog` | – | İçine form alanı (şifre) konabilir. İlk focus "Vazgeç"te; Esc ile kapanır. Beklerken düğme metni değişir, hata pencerede yazılır |
 | `Skeleton` | – | Hareketsiz |
 
 shadcn/ui 21.12.2026'da CLI 4.24.1 ile kuruldu (`components.json`). Yapısı ve adlandırması korunur. Bileşenler tarayıcının kendi öğelerini (`<button>`, `<dialog>`, form doğrulaması) kullanır. Bu yüzden `@base-ui/react` kaldırıldı; ileride gereken bir shadcn bileşeni onu yeniden isteyebilir.
 
 ## 4. Ekranlar ve birincil eylem
 
-"Durum" sütunu prototipte `?durum=` ile açılır. Adres: sayfanın üstündeki "Prototip: örnek veri (mock)" şeridi.
+Prototip şeridi ve `?durum=` örnek durumları FAZ-09'da kaldırıldı; bütün ekranlar gerçek veriyle çalışır.
 
 | Ekran | Birincil eylem | Yükleniyor | Boş | Hata | Başarılı | Devre dışı |
 |---|---|---|---|---|---|---|
@@ -109,14 +109,14 @@ shadcn/ui 21.12.2026'da CLI 4.24.1 ile kuruldu (`components.json`). Yapısı ve 
 | `/giris` | Giriş yap | Buton "Giriş yapılıyor…" | Boş form | E-posta veya şifre hatalı; bağlantı kesildi | Panele veya kalınan sayfaya geçiş | Çok fazla deneme (kaç dakika bekleneceği) |
 | `/kayit`, `/sifremi-unuttum`, `/dogrulama-gonder` | Hesap oluştur / Bağlantı gönder | Buton metni | Boş form | Bağlantı kesildi | "E-postanı kontrol et" | Çok fazla deneme |
 | `/sifre-yenile` | Şifreyi kaydet | Buton "Kaydediliyor…" | Boş form | Kısa veya eski şifre | Panelde "Şifren değişti" | Bağlantı geçersizse sayfa açılmaz |
-| `/panel` | Yeni analiz başlat | İskelet liste | İlk analizini başlat | Tekrar dene | Liste | Günlük sınır |
+| `/panel` | Yeni analiz başlat | İskelet liste | İlk analizini başlat | Tekrar dene | Son 5 analiz | Kapalı eylem yok (K-51) |
 | `/motosikletler` | Motosiklet ekle | İskelet liste | İlk motosikletini ekle | Tekrar dene | Liste; "Motosiklet silindi" | Kapalı eylem yok |
 | `/motosikletler/yeni`, `/duzenle` | Kaydet / Değişiklikleri kaydet | Buton "Kaydediliyor…" | Boş form | Alan hatası; bağlantı kesildi | Ayrıntıda bildirim | Kaydedilirken buton kapalı |
 | `/motosikletler/[id]` | Bu motosikleti analiz et | Yok: gerçek 404 için | "Yazılmadı" | Tekrar dene; bulunamadı | Kayıt | Silinirken buton kapalı |
-| `/analizler` | Yeni analiz başlat | İskelet liste | Yeni analiz başlat | Tekrar dene | Liste | Günlük sınır |
+| `/analizler` | Yeni analiz başlat | İskelet liste | Yeni analiz başlat | Tekrar dene; "Silme yarım kaldı" | Liste; "Analiz ve fotoğrafları silindi" | Silinirken buton kapalı |
 | `/analizler/yeni` | Devam et | İskelet | Motosiklet yok | Tekrar dene | Fotoğraf ekranına geçiş | Çok fazla deneme |
 | `/analizler/[id]` taslak | Analizi başlat | Dosya başına ilerleme | Henüz fotoğraf yok | Dosyanın yanında neden + Tekrar dene / Kaldır | Fotoğraf ızgarada | 6 fotoğrafta seçici; fotoğraf yokken, yükleme sürerken veya servis ayarlı değilken başlatma kapalı |
-| `/analizler/[id]` durum | Geçmişe git / Tekrar dene / Raporu aç | Adım listesi | – | Analiz tamamlanamadı | Raporun hazır | "Tekrar dene" kapalı |
+| `/analizler/[id]` durum | Geçmişe git / Tekrar dene | Adım listesi | – | Analiz tamamlanamadı; silme tamamlanamadı | Rapor açılır | Başlatılırken buton kapalı |
 | `/analizler/[id]` rapor | Kontrol listesine git | Yok: gerçek 404 için | Görünür bulgu yok | Tekrar dene; bozuk kayıtta "Yeni analiz başlat" | Rapor; ayrıca "yetersiz kanıt" | Önizleme açılamazsa "Sayfayı yenile" |
 | `/profil` | Profili kaydet | İskelet | Ad boş | Tekrar dene | Profil kaydedildi | Kaydedilirken buton kapalı |
 
@@ -156,9 +156,10 @@ Sade, "sen" dili, abartısız. Butonda ne olacağı yazar ("Gönder" değil, "Pr
 
 ## 7. Sonraki fazlara notlar
 
-- `src/mocks/` yalnızca prototiptir. Gerçek veri bağlanan ekranda `PrototypeBar` ve mock veri silinir.
-- **FAZ-04 (yapıldı):** Hesap sayfaları ortada tek kartta; şifrede "Göster/Gizle"; çıkış üst menüde. `ActionForm` server action'lı formların ortak bileşenidir. Panel ve analiz ekranlarının verisi hâlâ mock'tur.
+- `src/mocks/` içinde yalnızca ana sayfadaki örnek bulgu kaldı; ekranda örnek olduğu yazar.
+- **FAZ-04 (yapıldı):** Hesap sayfaları ortada tek kartta; şifrede "Göster/Gizle"; çıkış üst menüde. `ActionForm` server action'lı formların ortak bileşenidir. 
 - **FAZ-05 (yapıldı):** Menüde "Motosikletler"; liste mobilde kart, 768 px'ten itibaren sütunları hizalı panel. Yeni analizdeki motosikletler gerçek kayıttır; "Devam et" sonrası hâlâ mock'tur ve ekranda yazar.
 - **FAZ-06 (yapıldı):** Fotoğraf ızgarası 4:3 oranlı; mobilde 2, 768 px'ten itibaren 3 sütun. Yüklenen, süren ve hatalı fotoğraf aynı kutuyu kullanır, hatalıda çerçeve kırmızıdır. Seçim alanının tamamı dokunma hedefidir, masaüstünde sürükle-bırak da alır. Yeni token yok.
 - **FAZ-07:** Bekleme metni "En çok 5 dakika içinde sonuç veya hata burada yazar" der; bu, takılma süresidir (K-33), ölçüm değildir. Gerçek süre ölçülünce tipik süre yazılabilir. Yeni token ve temel bileşen yok; `StatusPoller` görünmez, durum değişince sayfayı yeniler.
 - **FAZ-08 (yapıldı):** Genel sonuç petrol zeminde, yetersiz kanıtta zemin boş ve çerçeve kesik çizgili. Önem rozetle, güven çubukla gösterilir. Bulgu ↔ fotoğraf bağlantısı iki yönlüdür. 1024 px'ten itibaren fotoğraflar bulguların yanındadır; kaydırırken sabitlenmez (K-45). Yeni renk tokenı yok.
+- **FAZ-09 (yapıldı):** Geçmiş mobilde kart, 768 px'ten itibaren tek panel; satırda 80 px önizleme, durum ve risk rozeti, durumun eylemi ve "Sil". Silinince focus başlığa geçer. Yeni token yok; "Taslak" ve "Silme yarım kaldı" rozetleri var olan tonları kullanır.

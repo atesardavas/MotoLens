@@ -31,7 +31,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 | A-10 | AI maliyeti ve token sayısı kaydedilsin mi? | **Kapandı → K-11** (evet) | – |
 | A-11 | Küçük önizlemenin yolu ayrı sütunda mı tutulsun? | **Kapandı → K-12** (evet, `preview_path`) | – |
 | A-12 | Motosiklet silinince bağlı analizler ve Storage fotoğrafları ne olsun? | **Kapandı → K-13** (`on delete restrict` + sunucuda sıralı silme) | – |
-| A-13 | Yarım bırakılan taslaklar (`draft`) ne zaman silinsin? | **Kapandı → K-27** (otomatik silinmez; aynı motosiklette yeniden açılır, "Devam et / Sil" FAZ-09'da) | – |
+| A-13 | Yarım bırakılan taslaklar (`draft`) ne zaman silinsin? | **Kapandı → K-27** (otomatik silinmez; aynı motosiklette yeniden açılır, geçmişte "Devam et / Sil" var) | – |
 | A-26 | Fotoğraf tarayıcıda küçültüldükten sonra hâlâ 4 MB'ı aşarsa ne olsun? | **Kapandı → K-29** (bir kez daha sıkıştırılır, olmazsa reddedilir) | – |
 
 ## AI

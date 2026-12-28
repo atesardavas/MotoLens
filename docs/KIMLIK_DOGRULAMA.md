@@ -15,6 +15,7 @@ Kararlar: `docs/KARAR_KAYITLARI.md` K-14 – K-21. Akışlar: `docs/EKRANLAR_VE_
 
 - Oturum imzası sunucuda, Supabase'in açık anahtarıyla doğrulanır; her istekte Supabase'e gidilmez. Bedeli: başka cihazdan kapatılan oturum, o cihazda en fazla 1 saat (belge süresi) daha okunabilir.
 - Yeni şifre yalnızca e-postadaki bağlantı son 15 dakikada açıldıysa belirlenebilir. Supabase de kendi tarafında mevcut şifreyi ister.
+- Hesap silme şifreyi yeniden sorar (`verifyPassword`). Deneme ayrı bir oturumda yapılır ve hemen kapatılır; kullanıcının oturumu değişmez.
 - Başarısız giriş ve e-posta istekleri en az 1,2 sn sürer; süreden hesabın varlığı anlaşılmaz. Doğru giriş bekletilmez.
 - **Yeni kişisel sayfa eklerken:** `PROTECTED_PATHS` listesine yaz ve sayfaya `requireUser()` koy. `tests/unit/auth-routes.test.ts` unutulanı yakalar.
 
