@@ -88,10 +88,10 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 - Tamamlanma tarihi: – (kod ve belgeler 28.12.2026'da hazır; kullanıcı adımları bekleniyor)
 - Yapılanlar: manifest, ikonlar, tema rengi; `/gizlilik` sayfası; AI ayarına bağlı ana sayfa uyarısı; `docs/YAYINLAMA.md`; `npm run test:canli`; FAZ-10'un iki P2 bulgusu. Kararlar: K-55 – K-58. Yeni paket ve migration yok.
-- Test sonucu (28.12.2026, yerel): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 244/244; veritabanı 153/153; Playwright 179 geçti, 3 atlandı; `test:canli` yerel üretim derlemesine karşı 8/8 (sahte AI). axe-core: `/` ve `/gizlilik`, 320/360/1280 px, iki tema, 12 taramada 0 ihlal. `npm audit` 0 bulgu; sır taraması (dosyalar, git geçmişi, `.next/static`) 0 bulgu.
+- Test sonucu (28.12.2026, yerel): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 246/246 (denetim düzeltmesinden sonra); veritabanı 153/153; Playwright 179 geçti, 3 atlandı; `test:canli` yerel üretim derlemesine karşı 8/8 (sahte AI). axe-core: `/` ve `/gizlilik`, 320/360/1280 px, iki tema, 12 taramada 0 ihlal. `npm audit` 0 bulgu; sır taraması (dosyalar, git geçmişi, `.next/static`) 0 bulgu.
 - Yayında görülen (yalnızca okuma): `/giris` HTTPS ile 200, CSP, HSTS ve `no-store` var; deneme yayınında manifest açılıyor; son 7 günde çalışma hatası kaydı yok. Vercel'de henüz hiç ortam değişkeni yok; bu yüzden giriş ve analiz yayında çalışmaz.
 - **Kullanıcıyı bekleyenler:** Supabase ve Vercel ayarları, bölge ayarı (A-20), `20261228020000` migration onayı, canlı deneme ve LCP ölçümü, gerçek telefonda kamera/galeri.
-- Claude denetimi: Bekliyor
+- Claude denetimi: İlk denetim (`72687af`) `BLOKE`: canlı testte giriş başarısız olunca şifre `test-results/` içine yazılıyordu (P1). Düzeltildi; doğru şifre, yanlış şifre ve profil sayfasında yapay hata ile denendi, çıktı ve dosyalarda e-posta ile şifre 0 kez bulundu. P2 bulgularının tamamı da giderildi. İkinci denetim bekleniyor.
 - 4 ilke raporu:
   - Güvenlik: kısmen. Sırlar yalnızca Production'a girilecek (K-56), service worker yok, proxy kapsamı testli (`proxy.test.ts`). Canlı anahtarlar girilmedi.
   - Performans: kısmen. JS bütçesi 16 sayfada denetleniyor ve geçiyor (`/sifre-yenile` ölçülmüyor); `/profil` yavaş veritabanında da hedefte. Canlı LCP ölçülmedi.
