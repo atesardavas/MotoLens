@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { AnalysisList } from "@/components/analysis/analysis-list";
+import { DeleteAnalysis } from "@/components/analysis/delete-analysis";
 import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
 import { Pagination } from "@/components/layout/pagination";
@@ -76,7 +77,17 @@ export default async function AnalysesPage({
         />
       ) : (
         <>
-          <AnalysisList items={data.items} page={page} />
+          <AnalysisList
+            items={data.items}
+            renderAction={({ id, motorcycleName, status }) => (
+              <DeleteAnalysis
+                id={id}
+                motorcycleName={motorcycleName}
+                isDraft={status === "draft"}
+                listPage={page}
+              />
+            )}
+          />
           <Pagination path="/analizler" page={page} hasNext={data.hasNext} />
         </>
       )}

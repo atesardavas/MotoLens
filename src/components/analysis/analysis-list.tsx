@@ -1,10 +1,10 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import type { AnalysisListItem, ListedStatus } from "@/lib/analysis";
 import { formatDate } from "@/lib/format";
-import { Skeleton } from "@/components/ui/skeleton";
 
-import { DeleteAnalysis } from "./delete-analysis";
+import { listClass, rowClass, thumbnailClass } from "./analysis-list-skeleton";
 import { PhotoPreview } from "./photo-preview";
 import { RiskBadge } from "./risk-badge";
 import { StatusBadge } from "./status-badge";
@@ -19,19 +19,14 @@ const linkLabels: Record<ListedStatus, string> = {
   deleting: "Ayrıntıya bak",
 };
 
-const listClass = "grid gap-3 md:bg-card md:gap-0 md:rounded-lg md:border";
-const rowClass =
-  "bg-card grid gap-x-6 gap-y-3 rounded-lg border p-4 md:grid-cols-12 md:items-center md:rounded-none md:border-x-0 md:border-t-0 md:bg-transparent md:px-6 md:last:border-b-0";
-const thumbnailClass = "w-20 shrink-0 aspect-4/3 overflow-hidden rounded-md";
-
 type AnalysisListProps = {
   items: AnalysisListItem[];
-  /** Verilirse her satırda "Sil" görünür. */
-  page?: number;
+  /** Satırın ek eylemi (silme). Bileşeni sayfa verir; kullanmayan sayfaya kodu inmez. */
+  renderAction?: (item: AnalysisListItem) => ReactNode;
 };
 
 /** Mobilde ayrı kartlar, 768 px'ten itibaren sütunları hizalı tek panel. */
-export function AnalysisList({ items, page }: AnalysisListProps) {
+export function AnalysisList({ items, renderAction }: AnalysisListProps) {
   // Aynı anda tek analiz çalışır (K-33); onun durumu değişince liste yenilenir.
   const active = items.find(
     ({ status }) => status === "pending" || status === "processing",
@@ -72,14 +67,7 @@ export function AnalysisList({ items, page }: AnalysisListProps) {
                 {linkLabels[item.status]}
                 <span className="sr-only">: {item.motorcycleName}</span>
               </Link>
-              {page ? (
-                <DeleteAnalysis
-                  id={item.id}
-                  motorcycleName={item.motorcycleName}
-                  isDraft={item.status === "draft"}
-                  listPage={page}
-                />
-              ) : null}
+              {renderAction?.(item)}
             </div>
           </li>
         ))}
@@ -88,28 +76,5 @@ export function AnalysisList({ items, page }: AnalysisListProps) {
         <StatusPoller analysisId={active.id} status={active.status} />
       ) : null}
     </>
-  );
-}
-
-export function AnalysisListSkeleton() {
-  return (
-    <div role="status">
-      <p className="sr-only">Analizler yükleniyor…</p>
-      <div className={listClass}>
-        {["a", "b", "c"].map((key) => (
-          <div key={key} className={rowClass}>
-            <div className="flex items-center gap-4 md:col-span-4">
-              <Skeleton className={thumbnailClass} />
-              <div className="grid gap-2">
-                <Skeleton className="h-5 w-36" />
-                <Skeleton className="h-4 w-28" />
-              </div>
-            </div>
-            <Skeleton className="h-7 w-32 md:col-span-3" />
-            <Skeleton className="h-11 w-40 md:col-span-5 md:justify-self-end" />
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }
