@@ -23,6 +23,8 @@ import { limitEmail, limitLogin } from "@/lib/server/rate-limit";
 import { readSession } from "@/lib/server/session";
 import { createUserClient } from "@/lib/supabase/server";
 
+import { waitForFreshWindow } from "../rate-limit-window";
+
 import { admin, createTestUser, runSql, sql, type TestUser } from "./helpers";
 
 const request = vi.hoisted(() => ({
@@ -258,6 +260,8 @@ describe("profil", () => {
 });
 
 describe("istek sınırı", () => {
+  beforeAll(() => waitForFreshWindow(), 45_000);
+
   it("6. giriş denemesini durdurur; başka ağdaki kullanıcıyı kilitlemez", async () => {
     const email = `${randomUUID()}@example.com`;
     for (let attempt = 0; attempt < 5; attempt++) {

@@ -19,6 +19,8 @@ import { getAnalysis, openDraft } from "@/lib/server/analysis-service";
 import { signIn } from "@/lib/server/auth-service";
 import { savePhoto } from "@/lib/server/photo-service";
 
+import { waitForFreshWindow } from "../rate-limit-window";
+
 import {
   addAnalysis,
   addMotorcycle,
@@ -420,23 +422,30 @@ describe("yükleme", () => {
     expect(await files()).toEqual([]);
   });
 
-  it("saatte 30 dosyadan sonrası 429 alır ve süre yazar", async () => {
-    const user = await createTestUser();
-    const bike = await addMotorcycle(user);
-    const { id } = await addAnalysis(user, bike.id);
-    await actAs(user);
-    const body = Buffer.from("gecersiz");
-    const attempts = await Promise.all(
-      Array.from({ length: 30 }, () => upload(id, { body })),
-    );
-    expect(attempts.every(({ status }) => status === 415)).toBe(true);
-    const blocked = await upload(id, { body });
-    expect(blocked.status).toBe(429);
-    const { retryMinutes } = (await blocked.json()) as { retryMinutes: number };
-    expect(retryMinutes).toBeGreaterThan(0);
-    expect(retryMinutes).toBeLessThanOrEqual(60);
-    await admin.auth.admin.deleteUser(user.id);
-  });
+  it(
+    "saatte 30 dosyadan sonrası 429 alır ve süre yazar",
+    { timeout: 60_000 },
+    async () => {
+      await waitForFreshWindow();
+      const user = await createTestUser();
+      const bike = await addMotorcycle(user);
+      const { id } = await addAnalysis(user, bike.id);
+      await actAs(user);
+      const body = Buffer.from("gecersiz");
+      const attempts = await Promise.all(
+        Array.from({ length: 30 }, () => upload(id, { body })),
+      );
+      expect(attempts.every(({ status }) => status === 415)).toBe(true);
+      const blocked = await upload(id, { body });
+      expect(blocked.status).toBe(429);
+      const { retryMinutes } = (await blocked.json()) as {
+        retryMinutes: number;
+      };
+      expect(retryMinutes).toBeGreaterThan(0);
+      expect(retryMinutes).toBeLessThanOrEqual(60);
+      await admin.auth.admin.deleteUser(user.id);
+    },
+  );
 });
 
 describe("silme", () => {

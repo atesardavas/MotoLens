@@ -1,5 +1,6 @@
 import type { BrowserContext, Page } from "@playwright/test";
 
+import { waitForFreshWindow } from "../rate-limit-window";
 import {
   admin,
   countEmails,
@@ -263,13 +264,17 @@ test("5 yanlış denemeden sonra doğru şifre de bekletilir", async ({
   page,
   account,
 }) => {
+  test.setTimeout(90_000); // Yeni sayaç dilimi beklenebilir.
+  await waitForFreshWindow();
   await page.goto("/giris");
   await page.getByLabel("E-posta").fill(account.email);
   const password = page.getByLabel("Şifre", { exact: true });
   const submit = page.getByRole("button", { name: "Giriş yap" });
   const alert = page.locator("[data-slot=alert]");
-  await password.fill("yanlis-sifre");
   for (let attempt = 0; attempt < 5; attempt++) {
+    // Her turda yazılır: JavaScript yüklenmeden basılırsa form sayfayı yeniler ve
+    // şifre alanı boş döner.
+    await password.fill("yanlis-sifre");
     const answered = page.waitForResponse(
       (response) => response.request().method() === "POST",
     );

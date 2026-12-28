@@ -27,6 +27,8 @@ import { deleteAnalysis } from "@/lib/server/deletion-service";
 import { deletePhoto, savePhoto } from "@/lib/server/photo-service";
 import { hashUserId } from "@/lib/server/rate-limit";
 
+import { waitForFreshWindow } from "../rate-limit-window";
+
 import {
   addAnalysis,
   admin,
@@ -246,16 +248,25 @@ describe("başlatma", () => {
     expect((await startAnalysis(owner.id, waiting)).error).toBeNull();
   });
 
-  it("günde 5'ten fazlası başlamaz; analiz silinince hak geri gelmez (T-09)", async () => {
-    for (let turn = 0; turn < 5; turn++) {
-      const analysisId = turn === 0 ? id : await addDraft(owner);
-      await runAnalysis(await start(analysisId), provider());
-      await admin.from("analyses").delete().eq("id", analysisId).throwOnError();
-    }
-    const extra = await addDraft(owner);
-    expect((await startAnalysis(owner.id, extra)).error).toBe("user_limit");
-    expect((await read(extra)).status).toBe("draft");
-  });
+  it(
+    "günde 5'ten fazlası başlamaz; analiz silinince hak geri gelmez (T-09)",
+    { timeout: 60_000 },
+    async () => {
+      await waitForFreshWindow();
+      for (let turn = 0; turn < 5; turn++) {
+        const analysisId = turn === 0 ? id : await addDraft(owner);
+        await runAnalysis(await start(analysisId), provider());
+        await admin
+          .from("analyses")
+          .delete()
+          .eq("id", analysisId)
+          .throwOnError();
+      }
+      const extra = await addDraft(owner);
+      expect((await startAnalysis(owner.id, extra)).error).toBe("user_limit");
+      expect((await read(extra)).status).toBe("draft");
+    },
+  );
 
   it("uygulama sınırı doluysa kullanıcının hakkı da harcanmaz", async () => {
     resetAppCounter();

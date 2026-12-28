@@ -5,6 +5,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { getDbErrorKind } from "@/lib/db-errors";
 import type { Database } from "@/lib/supabase/database.types";
 
+import { waitForFreshWindow } from "../rate-limit-window";
+
 import {
   addAnalysis,
   addMotorcycle,
@@ -228,6 +230,8 @@ describe("atomik durum geçişi (A-09)", () => {
 });
 
 describe("istek sınırı sayacı (A-08)", () => {
+  beforeAll(() => waitForFreshWindow(), 45_000);
+
   const args = (subject: string) => ({
     p_action: "test",
     p_subject: subject,
