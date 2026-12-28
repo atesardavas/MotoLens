@@ -1,6 +1,6 @@
 # FAZ-09 — Analiz geçmişi ve detay
 
-**Durum:** Denetimde  
+**Durum:** Tamamlandı  
 **Ön koşul:** FAZ-08  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -79,10 +79,11 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: 28.12.2026 (uygulama); kapanış denetimden sonra
+- Tamamlanma tarihi: 28.12.2026
+- PR: https://github.com/atesardavas/MotoLens/pull/11
 - Dal: `faz-09`
 - Test sonucu (yerel Supabase): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 240/240, veritabanı testleri 152/152, Playwright 168 geçti, 3 atlandı (geniş ekran testinin mobil kopyası); `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya. Vitest sayısı 246'dan düştü: kaldırılan prototip durumunun 6 testi silindi. Gerçek AI çağrısı yapılmadı.
-- Claude denetimi: Bekliyor
+- Claude denetimi: Ayrı oturum, `1f8f2fc`: `GEÇİŞE HAZIR`. P0/P1 yok, 3 adet P2: iki belge düzeltmesi yapıldı, "siliniyor" işaretinin dar çakışması FAZ-10'a yazıldı.
 - Kanıtlar:
   - Liste yalnızca sahibine açık, 20'şer, kayıt sayısından bağımsız en fazla 2 veritabanı sorgusu; rapor sütunu çekilmiyor; risk raporla aynı (K-41): `tests/db/history.test.ts`
   - Bütün durumlar, taslağa devam, tekrar deneme, kendiliğinden yenilenme, sayfalama: `tests/e2e/gecmis.spec.ts`
@@ -99,6 +100,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - İlke çatışması ve seçilen çözüm: Analiz sayfasında yükleniyor iskeleti yok; bulunamayan kayıt gerçek 404 dönsün diye (Güvenlik > UX).
 - Açık riskler:
   - LCP dalgalanması `/panel`, `/analizler` ve `/profil` sayfalarında da görüldü; nedeni kanıtlanmadı. FAZ-10'da çözülecek.
+  - Silme ile "Tekrar dene" çok dar bir anda çakışırsa kayıt yeniden başlayabilir (denetim P2; FAZ-10).
   - Silinen hesabın başka cihazda açık kalan oturumu en fazla 1 saat boş ekran gösterebilir (`docs/TEHDIT_MODELI.md`).
   - Listedeki risk, kayıtlı raporun yalnızca iki alanından okunur. Başka alanı bozuk bir kayıt listede risk gösterir, açılınca "Bu rapor gösterilemiyor" yazar.
   - Ana sayfadaki "henüz gerçek analiz yapılamıyor" uyarısı yayında anahtar girilene kadar doğrudur; FAZ-11'de değiştirilmeli.

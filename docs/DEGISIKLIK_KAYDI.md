@@ -6,6 +6,9 @@
 - Hesap silme şifreyi yeniden soruyor ve oturumu kapatıyor.
 - **Yeni:** `src/lib/server/deletion-service.ts`. Yeni paket ve migration yok. Kararlar: K-47 – K-51.
 
+### FAZ-09 kapanışı (28.12.2026)
+- Ayrı oturumdaki denetim `1f8f2fc` commit'i için `GEÇİŞE HAZIR` kararı verdi. FAZ-09, PR 11 ile `main`'e birleştirilir (https://github.com/atesardavas/MotoLens/pull/11).
+
 ## 1.11 — 27.12.2026 · FAZ-08: analiz raporu ve risk gösterimi
 - Tamamlanan analizin raporu `/analizler/[id]` ekranında gerçek sonuçla açılıyor: genel sonuç, kanıt kalitesi, bulgular, fotoğraflar, değerlendirilemeyenler, kontrol listesi ve etiket sözlüğü.
 - Kayıtlı sonuç okunurken yeniden doğrulanıyor; bozuk kayıt gösterilmiyor.
