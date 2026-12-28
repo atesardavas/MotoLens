@@ -24,7 +24,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 08 | Tamamlandı | 28.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `3d6c4db`) | Rapor ekranı gerçek sonuçla · PR 10: https://github.com/atesardavas/MotoLens/pull/10 |
 | 09 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`1f8f2fc`) | Geçmiş, analiz, motosiklet ve hesap silme · PR 11: https://github.com/atesardavas/MotoLens/pull/11 |
 | 10 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`822dedc`) | Test raporu, hız düzeltmesi, tam akış testi: `docs/TEST_RAPORU.md` · PR 12: https://github.com/atesardavas/MotoLens/pull/12 |
-| 11 | Devam ediyor | 28.12.2026 (kullanıcı adımları hariç) | Kod: `GEÇİŞE HAZIR` (`1413ab0`); faz kapanışı: `BLOKE` | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 13: https://github.com/atesardavas/MotoLens/pull/13 |
+| 11 | Devam ediyor | 28.12.2026 (kullanıcı adımları hariç) | Kod: `GEÇİŞE HAZIR` (`134cc23`), PR 13 birleşti; faz kapanışı: `BLOKE` | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 13: https://github.com/atesardavas/MotoLens/pull/13 |
 | 12 | Yapılmayacak | – | – | Teslimde yok (K-38) |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
@@ -134,7 +134,7 @@ Ayrıntı: `docs/TEST_RAPORU.md`; kararlar K-52 – K-54
 - `/gizlilik` sayfası, yayın talimatı, geri alma notu ve yayındaki siteyi deneyen `npm run test:canli` eklendi.
 - Kalan: aşağıdaki kullanıcı adımları.
 
-Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K-55 – K-58
+Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K-55 – K-59
 
 ## Yanıt bekleyenler
 

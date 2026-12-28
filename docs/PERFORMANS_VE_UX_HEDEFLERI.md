@@ -114,7 +114,7 @@ Her ölçüm raporunda şu bilgiler bulunmalıdır: tarih, commit/sürüm, test 
 
 **Oturumlu sayfaların JS toplamı** (Playwright, boş önbellek): `/panel`, `/profil`, rapor 154,8 · `/analizler/yeni` 157,7 KB. En dar pay 12,3 KB (K-20).
 
-- Bütün sayfalar artık her istekte sunucuda üretiliyor (K-19). Yerelde ilk yanıt 13–23 ms sürdü. Yayında ölçülmedi; Vercel ABD'de, Supabase İrlanda'da olduğu için profil sayfası daha yavaş olacaktır (A-20).
+- Bütün sayfalar artık her istekte sunucuda üretiliyor (K-19). Yerelde ilk yanıt 13–23 ms sürdü. Yayında ölçülmedi; Vercel ABD'de, Supabase İrlanda'da olduğu için profil sayfası daha yavaş olacaktır (A-20). Bölge sonradan İrlanda yapıldı (K-59).
 - INP ölçülmedi.
 
 **Giriş yanıt süresi (T-11 düzeltmesi, `25ab279`):** Yerel üretim derlemesi, durum başına 20 istek, her istek ayrı ağdan; ms.
@@ -180,7 +180,7 @@ Kalıcı kontrol: `tests/e2e/yavas-veritabani.spec.ts` (sınır 0,1). Gecikmeyi 
 | `/analizler/yeni` | 98 · 97 · 98 | 0,77 · 0,76 · 0,77 | 0 · 0 · 0 | 164 · 187 · 180 | 100 · 100 · 100 |
 
 - JS toplamı düzeltmeden önceki değerlerle aynı; en çok 154,7 KB (`/profil`).
-- Motosiklet sorguları yapay olarak 1 sn geciktirilince LCP `/motosikletler` için 3,12 sn, `/analizler/yeni` için 3,17 sn oldu (birer ölçüm; bütçe 2,5 sn). CLS yine 0. Vercel ile Supabase uzak bölgelerde olduğu için LCP, FAZ-11'de yayında ölçülmelidir (A-20).
+- Motosiklet sorguları yapay olarak 1 sn geciktirilince LCP `/motosikletler` için 3,12 sn, `/analizler/yeni` için 3,17 sn oldu (birer ölçüm; bütçe 2,5 sn). CLS yine 0. Vercel ile Supabase uzak bölgelerde olduğu için LCP, FAZ-11'de yayında ölçülmelidir (A-20). Bölge sonradan İrlanda yapıldı (K-59).
 
 **FAZ-05 için diğer notlar:**
 
