@@ -3,9 +3,9 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 28.12.2026  
-**Aktif faz:** FAZ-11 — başlamadı (önce PR 12 birleşmeli)  
+**Aktif faz:** FAZ-11 — kod hazır; denetim ve kullanıcı adımları bekleniyor  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `faz-11` (`main`'den açılacak)
+**Dal:** `faz-11`
 
 **Kapsam:** Ödev teslimi (K-38). Kalan takvim ve ertelenen işler: `docs/ODEV_PLANI.md`
 
@@ -24,7 +24,8 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 08 | Tamamlandı | 28.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `3d6c4db`) | Rapor ekranı gerçek sonuçla · PR 10: https://github.com/atesardavas/MotoLens/pull/10 |
 | 09 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`1f8f2fc`) | Geçmiş, analiz, motosiklet ve hesap silme · PR 11: https://github.com/atesardavas/MotoLens/pull/11 |
 | 10 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`822dedc`) | Test raporu, hız düzeltmesi, tam akış testi: `docs/TEST_RAPORU.md` · PR 12: https://github.com/atesardavas/MotoLens/pull/12 |
-| 11–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
+| 11 | Denetimde | 28.12.2026 (kullanıcı adımları hariç) | Bekliyor | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` |
+| 12 | Yapılmayacak | – | – | Teslimde yok (K-38) |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -127,9 +128,17 @@ Ayrıntı: `roadmap/FAZ-09-analiz-gecmisi-ve-detay.md`; kararlar K-47 – K-51
 
 Ayrıntı: `docs/TEST_RAPORU.md`; kararlar K-52 – K-54
 
+## FAZ-11'de ne yapıldı?
+
+- Uygulama telefonun ana ekranına ad ve ikonla eklenebiliyor; çevrimdışı çalışma yok (K-38).
+- `/gizlilik` sayfası, yayın talimatı, geri alma notu ve yayındaki siteyi deneyen `npm run test:canli` eklendi.
+- Kalan: aşağıdaki kullanıcı adımları.
+
+Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K-55 – K-58
+
 ## Yanıt bekleyenler
 
-FAZ-07 için yanıt beklenmiyor. Yayındaki Gemini anahtarı FAZ-11'de Vercel'e girilir.
+FAZ-11 kullanıcı adımları: Supabase panel ayarları, Vercel değişkenleri (Gemini anahtarı dahil), bölge ayarı, migration onayı, telefonda kamera denemesi.
 
 **ERTELENDİ, UNUTMA (kullanıcı kararı, 22.12.2026):** Supabase panel ayarları, e-posta şablonları ve Vercel değişkenleri. En geç FAZ-11 başında kullanıcıya hatırlatılır; görev listesi `roadmap/FAZ-11-yayinlama-ve-pwa.md` içindedir. O zamana kadar yayında giriş ve kayıt çalışmaz; yerelde çalışır.
 

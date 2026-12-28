@@ -1,6 +1,6 @@
 # FAZ-11 — Yayınlama ve PWA
 
-**Durum:** Bekliyor  
+**Durum:** Devam ediyor (kullanıcı adımları bekleniyor)  
 **Ön koşul:** FAZ-10  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -21,14 +21,14 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
 - [ ] **FAZ-06'dan taşındı (kullanıcı kararı, 23.12.2026):** Gerçek telefonda kamera ve galeriden fotoğraf seçip yüklemeyi dene. HTTPS'li yayın gerekir; yerel IP adresinde çalışmaz.
 - [ ] **FAZ-10'dan (kullanıcı onayı ister, K-46):** `20261228020000_start_analysis_rejects_deleting.sql` migration'ını buluttaki Supabase'e uygula; dosya adını buluttaki sürümle eşitle. Uygulanana kadar yayında yalnızca servis denetler (K-52).
 - [ ] **FAZ-10'dan (isteğe bağlı, kullanıcı onayı ister):** Buluttaki `public.rls_auto_enable()` fonksiyonunun tanımını oku; API rollerinin çağırma iznini kaldır (`docs/TEST_RAPORU.md` Bölüm 3).
-- [ ] FAZ-10 denetimi (P2, isteğe bağlı): `tests/slow-supabase.ts` `profiles` sorgusunu da geciktirsin ve `yavas-veritabani.spec.ts` `/profil` sayfasını da denesin.
-- [ ] FAZ-10 denetimi (P2, isteğe bağlı): `js-butcesi.spec.ts` taslak, motosiklet ayrıntı, düzenleme ve `/dogrulama-gonder` sayfalarını da ölçsün; açılan son adresi denetlesin.
+- [x] FAZ-10 denetimi (P2, isteğe bağlı): `tests/slow-supabase.ts` `profiles` sorgusunu da geciktirsin ve `yavas-veritabani.spec.ts` `/profil` sayfasını da denesin.
+- [x] FAZ-10 denetimi (P2, isteğe bağlı): `js-butcesi.spec.ts` taslak, motosiklet ayrıntı, düzenleme ve `/dogrulama-gonder` sayfalarını da ölçsün; açılan son adresi denetlesin.
 - [ ] Yayında LCP ölç: veritabanı uzaktayken de başlık hemen görünmeli (K-53).
-- [ ] Domain, HTTPS, hata izleme ve temel log yaklaşımını belirle.
-- [ ] PWA manifest ve uygun ikonları ekle; servis worker önbelleğini dikkatli tasarla.
-- [ ] Kullanıcıya özel raporları ve API yanıtlarını herkese açık cache etme.
-- [ ] Üretim smoke testleri ve rollback notları yaz.
-- [ ] KVKK/gizlilik/aydınlatma ve veri silme süreçlerini yayın öncesi uzman kontrolüne sun; görüş alınmadan gerçek kullanıcı kabul etme (K-05).
+- [x] Domain, HTTPS, hata izleme ve temel log yaklaşımını belirle. (`docs/YAYINLAMA.md`; alan adı yeterliliği A-03'te açık)
+- [x] PWA manifest ve uygun ikonları ekle; servis worker önbelleğini dikkatli tasarla. (Service worker yok: K-38, K-55)
+- [x] Kullanıcıya özel raporları ve API yanıtlarını herkese açık cache etme.
+- [x] Üretim smoke testleri ve rollback notları yaz. (Yazıldı ve yerelde denendi; canlıda henüz çalıştırılmadı)
+- [ ] KVKK/gizlilik/aydınlatma ve veri silme süreçlerini yayın öncesi uzman kontrolüne sun; görüş alınmadan gerçek kullanıcı kabul etme (K-05). **Uzman görüşü ertelendi (K-38)**; `/gizlilik` sayfası eklendi (K-57).
 
 ## Üretilecek çıktılar
 - Yayınlama talimatı
@@ -36,9 +36,9 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
 - Üretim kontrol listesi ve rollback notu
 
 ## Kabul kriterleri
-- [ ] Uygulama HTTPS üzerinden açılır.
+- [x] Uygulama HTTPS üzerinden açılır.
 - [ ] Gizli anahtarlar yalnızca server env içinde bulunur.
-- [ ] Kullanıcıya özel veri public cache'e düşmez.
+- [x] Kullanıcıya özel veri public cache'e düşmez.
 - [ ] Mobil tarayıcıda temel akışlar ve fotoğraf seçimi test edilir.
 - [ ] Yayın öncesi gizlilik ve veri işleme metinleri gözden geçirilmiştir.
 
@@ -48,20 +48,20 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 ### (i) Güvenlik
 - [ ] **Ana odak.** Üretim ve geliştirme env'leri ayrı; sırlar yalnızca server env'de.
 - [ ] HTTPS, HSTS ve CSP üretimde doğrulansın; Supabase redirect URL'leri yalnızca gerçek alan adları.
-- [ ] Service worker kullanıcıya özel yanıtları ve rapor/fotoğrafları cache'lemesin.
+- [x] Service worker kullanıcıya özel yanıtları ve rapor/fotoğrafları cache'lemesin.
 - [ ] KVKK metinleri ve veri silme süreci yayın öncesi gözden geçirilsin.
 
 ### (ii) Performans ve Hız
-- [ ] Statik varlıklar uzun süreli cache; kullanıcı verisi cache dışı.
+- [x] Statik varlıklar uzun süreli cache; kullanıcı verisi cache dışı.
 - [ ] Üretim ortamında Lighthouse ölçümü tekrar alınsın.
 
 ### (iii) Kullanıcı Deneyimi (UX)
-- [ ] PWA kurulum deneyimi sade; çevrimdışı durumda anlaşılır mesaj.
+- [ ] PWA kurulum deneyimi sade (telefonda denenecek). Çevrimdışı mesaj ertelendi (K-38).
 - [ ] Üretimde temel akış smoke testi (mobil + masaüstü).
 
 ### (iv) Front-End Tasarım Kalitesi
-- [ ] PWA ikonları ve manifest renkleri tasarım tokenlarıyla uyumlu; özgün logo.
-- [ ] Açılış (splash) ve tema rengi tutarlı.
+- [x] PWA ikonları ve manifest renkleri tasarım tokenlarıyla uyumlu; özgün logo.
+- [x] Açılış (splash) ve tema rengi tutarlı.
 
 **Gizlilik:** Gerçek kullanıcı verisi, parola, API anahtarı veya gizli token'ı kodda, logda veya örnek dosyada tutma.
 
@@ -86,9 +86,16 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: 
-- Test sonucu: 
+- Tamamlanma tarihi: – (kod ve belgeler 28.12.2026'da hazır; kullanıcı adımları bekleniyor)
+- Yapılanlar: manifest, ikonlar, tema rengi; `/gizlilik` sayfası; AI ayarına bağlı ana sayfa uyarısı; `docs/YAYINLAMA.md`; `npm run test:canli`; FAZ-10'un iki P2 bulgusu. Kararlar: K-55 – K-58. Yeni paket ve migration yok.
+- Test sonucu (28.12.2026, yerel): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 244/244; veritabanı 153/153; Playwright 179 geçti, 3 atlandı; `test:canli` yerel üretim derlemesine karşı 8/8 (sahte AI). axe-core: `/` ve `/gizlilik`, 320/360/1280 px, iki tema, 12 taramada 0 ihlal. `npm audit` 0 bulgu; sır taraması (dosyalar, git geçmişi, `.next/static`) 0 bulgu.
+- Yayında görülen (yalnızca okuma): `/giris` HTTPS ile 200, CSP, HSTS ve `no-store` var; deneme yayınında manifest açılıyor; son 7 günde çalışma hatası kaydı yok. Vercel'de henüz hiç ortam değişkeni yok; bu yüzden giriş ve analiz yayında çalışmaz.
+- **Kullanıcıyı bekleyenler:** Supabase ve Vercel ayarları, bölge ayarı (A-20), `20261228020000` migration onayı, canlı deneme ve LCP ölçümü, gerçek telefonda kamera/galeri.
 - Claude denetimi: Bekliyor
-- 4 ilke raporu (Güvenlik / Performans / UX / Tasarım): 
-- İlke çatışması ve seçilen çözüm: 
-- Açık riskler:
+- 4 ilke raporu:
+  - Güvenlik: kısmen. Sırlar yalnızca Production'a girilecek (K-56), service worker yok, proxy kapsamı testli (`proxy.test.ts`). Canlı anahtarlar girilmedi.
+  - Performans: kısmen. JS bütçesi 18 sayfada denetleniyor ve geçiyor; `/profil` yavaş veritabanında da hedefte. Canlı LCP ölçülmedi.
+  - UX: kısmen. Telefonda kurulum ve kamera denenmedi; çevrimdışı ekran ertelendi.
+  - Tasarım: karşılandı. İkon ve manifest renkleri tokenlarla aynı (`manifest.test.ts`).
+- İlke çatışması ve seçilen çözüm: Çevrimdışı ekran (UX) yerine özel verinin cihazda kalmaması (Güvenlik) seçildi; service worker eklenmedi.
+- Açık riskler: Özel SMTP yok, yeni kişi yayında kaydını tamamlayamaz. Ücretsiz Supabase projesi 7 günlük düşük kullanımda durabilir. KVKK uzman görüşü yok; gerçek kullanıcı kabul edilmez.
