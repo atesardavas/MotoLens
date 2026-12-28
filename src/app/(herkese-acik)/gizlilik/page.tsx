@@ -13,6 +13,7 @@ const sections = [
       "E-posta adresin ve istersen görünen adın. Şifren okunabilir biçimde saklanmaz.",
       "Eklediğin motosiklet bilgileri, notların ve ilan bağlantısı.",
       "Yüklediğin fotoğraflar ve analiz raporların. Fotoğraftaki konum bilgisi (EXIF/GPS) kaydedilmeden önce silinir.",
+      "Kötüye kullanımı önleyen deneme sayaçları. E-postan, kimliğin ve IP adresin sayaca açık yazılmaz; yalnızca geri okunamayan özeti tutulur.",
       "Oturumunun açık kalması için zorunlu çerezler. Reklam veya takip çerezi yoktur.",
     ],
   },
@@ -26,7 +27,7 @@ const sections = [
   {
     title: "Fotoğrafların ne zaman yurt dışına gider?",
     items: [
-      "Fotoğraf, yüklediğin anda İrlanda’daki Supabase’e kaydedilir.",
+      "Fotoğraf, yüklediğin anda Vercel’in ABD’deki sunucusundan geçer ve İrlanda’daki Supabase’e kaydedilir.",
       "“Analizi başlat” dediğinde fotoğrafların ve motosikletin bilgileri (notun hariç) Google’ın yapay zekâ servisi Gemini’ye gönderilir. Ücretsiz sürüm kullanıldığı için Google çalışanları gönderilenleri inceleyebilir.",
       "Bu yüzden plaka, yüz veya adres görünen fotoğraf ekleme.",
     ],
@@ -36,7 +37,7 @@ const sections = [
     items: [
       "Analizi geçmişten, motosikleti kendi sayfasından, hesabını Profil sayfasından silebilirsin. Fotoğraflar da silinir ve geri getirilemez.",
       "Sen silene kadar kayıtların durur; otomatik silme süresi yoktur.",
-      "Kötüye kullanımı önleyen deneme sayaçları en fazla 1 gün daha kalır; içinde e-postan veya adın yazmaz.",
+      "Deneme sayaçları hesapla birlikte silinmez. En geç 1 günde süresi dolar, süresi dolanlar uygulama kullanıldıkça temizlenir.",
       "Google’a gönderilmiş fotoğraflar buradan silinemez; onlar için Google’ın koşulları geçerlidir.",
     ],
   },
