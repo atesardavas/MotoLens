@@ -1,6 +1,6 @@
 # FAZ-08 — Analiz raporu ve risk gösterimi
 
-**Durum:** Denetim bekliyor  
+**Durum:** İkinci denetim bekliyor  
 **Ön koşul:** FAZ-07  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -76,8 +76,11 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 - Tamamlanma tarihi: Uygulama 27.12.2026; faz denetimden sonra kapanır
 - Dal: `faz-08`
-- Test sonucu (yerel Supabase): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 244/244, veritabanı testleri 130/130, Playwright 157/157; `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya. Gerçek AI çağrısı yapılmadı; rapor ekranı kayıtlı örnek sonuç ve sahte sağlayıcıyla denendi.
-- Claude denetimi: Bekliyor
+- Test sonucu (yerel Supabase): `lint`, `format:check`, `typecheck`, `build` geçti; denetim düzeltmesinden sonra Vitest 246/246, veritabanı testleri 130/130, Playwright 160 geçti, 3 atlandı (geniş ekran testinin mobil kopyası); `npm audit` 0 bulgu; tarayıcı dosyalarında sır taraması 0 dosya. Gerçek AI çağrısı yapılmadı; rapor ekranı kayıtlı örnek sonuç ve sahte sağlayıcıyla denendi.
+- Claude denetimi: Ayrı oturum, `377cadc`: `BLOKE` (1 P1, 4 P2). Düzeltmeler yapıldı; ikinci denetim bekliyor.
+- Denetim düzeltmeleri (28.12.2026):
+  - P1: geniş ekranda fotoğraf sütunu sabitlenmiyor; bulgudan gidilen fotoğraf tam görünüyor (K-45). Test düzeltmeden önce üç boyutta da (1024×700, 1280×800, 1366×650) görünürlük 0 ile başarısız oldu, sonra geçti.
+  - P2: "Yetersiz kanıt" yanında "İyi: net ve yeterli" yazmıyor (K-44); test verisi 6 fotoğrafı destekliyor; istek sınırı riski ve `GET` adresi belgelere yazıldı.
 - Kanıtlar:
   - Sınırlamalar her raporda: `tests/unit/report.test.tsx` (4 sonuç türü), `tests/db/report.test.ts` (17 madde)
   - Risk ve önem metni + ikon: `risk-badge.tsx`, `tests/unit/report.test.tsx`
@@ -86,7 +89,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
   - Olumsuz testler (oturumsuz, başkasının raporu ve fotoğrafı, bozuk kayıt, HTML içeren metin, açılamayan fotoğraf, bağlantı kesikken büyütme): `tests/db/report.test.ts`, `tests/e2e/rapor.spec.ts`
 - 4 ilke raporu (Güvenlik / Performans / UX / Tasarım):
   - Güvenlik: karşılandı — kayıt okunurken yeniden doğrulanır, metin düz metindir, bağlantılar en fazla 10 dakika geçerlidir, sayfa ve fotoğraf yanıtı `no-store`.
-  - Performans: karşılandı (yerel) — LCP 0,81–0,83 sn, CLS 0, Lighthouse 99, JS 167,6 KB. Yayında ölçülmedi.
+  - Performans: karşılandı (yerel) — LCP 0,81–0,83 sn, CLS 0, Lighthouse 99, JS 167,6 KB. Yayında ölçülmedi; denetim düzeltmesinden sonra yeniden ölçülmedi (yalnızca sunucuda çalışan kod ve sınıf adı değişti).
   - UX: karşılandı — uyarı, sonuç, bulgular, sınırlar ve kontrol listesi sırayla; ekran okuyucu denenmedi.
   - Tasarım: karşılandı — yeni renk tokenı yok; mobilde kart, 1024 px'ten itibaren iki sütun; görüntüler `tests/visual/ekranlar/rapor*`.
 - İlke çatışması ve seçilen çözüm: "Ekspertiz değildir" uyarısı özetin üstündedir (dürüstlük, "özet en üstte" düzeninden önce gelir). Yükleniyor iskeleti yoktur; bulunamayan rapor gerçek 404 dönsün diye (Güvenlik > UX).

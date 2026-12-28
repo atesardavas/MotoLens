@@ -2,8 +2,8 @@
 
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
-**Son güncelleme:** 27.12.2026  
-**Aktif faz:** FAZ-08 — uygulandı, denetim bekliyor  
+**Son güncelleme:** 28.12.2026  
+**Aktif faz:** FAZ-08 — denetim düzeltmesi yapıldı, ikinci denetim bekliyor  
 **Teslim tarihi:** 5 Ocak 2027  
 **Dal:** `faz-08`
 
@@ -21,7 +21,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 05 | Tamamlandı | 22.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `6038ec5`) | Motosiklet kaydı: ekle, listele, gör, düzenle, sil · PR 7: https://github.com/atesardavas/MotoLens/pull/7 |
 | 06 | Tamamlandı | 23.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `dbf0213`) | Fotoğraf yükleme, silme ve taslak akışı · PR 8: https://github.com/atesardavas/MotoLens/pull/8 |
 | 07 | Tamamlandı | 27.12.2026 | `GEÇİŞE HAZIR`, kabul edilen riskle (`940e980`) | Gemini ile analiz, bekleme ekranı, "Tekrar dene"; rapor ekranı FAZ-08'de · PR 9: https://github.com/atesardavas/MotoLens/pull/9 |
-| 08 | Denetimde | 27.12.2026 | Bekliyor | Rapor ekranı gerçek sonuçla; PR henüz açılmadı |
+| 08 | Denetimde | 28.12.2026 (denetim düzeltmesi dahil) | `BLOKE` (`377cadc`); ikinci denetim bekliyor | Rapor ekranı gerçek sonuçla; PR henüz açılmadı |
 | 09–12 | Bekliyor | – | – | Her faz, önceki fazın denetimi `GEÇİŞE HAZIR` demeden başlamaz |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
@@ -102,10 +102,11 @@ Ayrıntı: `roadmap/FAZ-07-yapay-zeka-analiz-servisi.md`, `docs/AI_SAGLAYICI_KAR
 
 - Tamamlanan analiz gerçek rapor olarak açılıyor. Bulgudan fotoğrafa, fotoğraftan bulguya geçiliyor; fotoğraf istenince büyüyor.
 - Önem ve güven ayrı gösteriliyor. "Yetersiz kanıt" güvenli sonuç gibi durmuyor; bozuk kayıt gösterilmiyor.
-- Son testler: Vitest 244/244, veritabanı 130/130, Playwright 157/157. Migration yok.
+- Son testler: Vitest 246/246, veritabanı 130/130, Playwright 160 geçti, 3 atlandı. Migration yok.
+- Denetim düzeltmesi: çok bulgulu raporda bulgudan gidilen fotoğraf geniş ekranda da tam görünüyor.
 - Panel ve geçmiş hâlâ örnek veridir (FAZ-09).
 
-Ayrıntı: `roadmap/FAZ-08-analiz-raporu-ve-risk-gosterimi.md`; kararlar K-40 – K-43
+Ayrıntı: `roadmap/FAZ-08-analiz-raporu-ve-risk-gosterimi.md`; kararlar K-40 – K-45
 
 ## Yanıt bekleyenler
 

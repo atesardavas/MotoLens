@@ -39,6 +39,7 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 - Analizi olan motosiklet silinemez (K-13). Sıralı silme servisi yazılana kadar kullanıcı önce analizlerini silmelidir; analiz silme ekranı FAZ-09'dadır.
 - Kullanıcı kendi analizini silerse maliyet kaydı da silinir. Günlük sınır bu yüzden istek sayacıyla (K-09) tutulur; silme hakkı geri vermez (`analysis.test.ts`).
 - Durum sorgusunda istek sınırı yoktur: tek satır okur, ücretli iş başlatmaz ve oturum ile sahiplik ister. Sınır, her soruda ek bir veritabanı yazımı olurdu.
+- Tam boy fotoğraf adresinde (`GET /api/analyses/[id]/images/[imageId]`) istek sınırı yoktur: yalnızca okur, ücretli iş başlatmaz, oturum ile sahiplik ister ve bir analizde en fazla 6 fotoğraf vardır. Sınır, her büyütmede ek bir veritabanı yazımı olurdu. Oturumu açık biri kendi fotoğrafını çok kez isteyerek trafik harcayabilir.
 - Zaman aşımına uğrayan AI çağrısının ücreti bilinemez; `cost_usd` o çağrıyı içermez.
 - Supabase veya e-posta sunucusu 1,2 saniyeden yavaşsa kayıtlı ve kayıtsız adres yanıt süresinden ayırt edilebilir.
 - Saldırgan en az 6 farklı ağdan dener ve 15 dakikada 30 denemeye ulaşırsa hesaba giriş o dilimin sonuna kadar kapanır; doğru şifre de bekler. Sınır, çok ağdan şifre denemeyi durdurmak için bilerek tutuldu (K-17).

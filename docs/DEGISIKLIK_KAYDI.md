@@ -5,6 +5,7 @@
 - Kayıtlı sonuç okunurken yeniden doğrulanıyor; bozuk kayıt gösterilmiyor.
 - **Yeni:** tam boy fotoğraf için `GET /api/analyses/[id]/images/[imageId]`; yalnızca tıklanınca açılır.
 - A-07 kapandı (K-40 – K-43). Yeni paket ve migration yok.
+- Denetim düzeltmeleri (`BLOKE`, `377cadc`): bulgudan gidilen fotoğraf geniş ekranda tam görünüyor (K-45); yetersiz kanıtta kanıt kalitesi metni çelişmiyor (K-44).
 
 ## 1.10 — 23.12.2026 · FAZ-07: yapay zekâ analiz servisi
 - "Analizi başlat", bekleme ekranı, durum sorgusu ve "Tekrar dene" çalışıyor. Sağlayıcı Google Gemini ücretsiz katmanıdır (K-39); yerelde gerçek istekle denendi (`docs/AI_DENEME_SONUCU.md`). Otomatik testler sahte sağlayıcı kullanır. **Yeni:** `docs/AI_SAGLAYICI_KARSILASTIRMA.md`, `/api/analyses/[id]/status`.

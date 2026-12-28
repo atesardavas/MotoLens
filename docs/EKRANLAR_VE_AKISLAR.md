@@ -36,7 +36,7 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 |---|---|---|
 | `/auth/confirm` | E-posta doğrulama ve şifre sıfırlama bağlantısını karşılar | 04 |
 | `/api/analyses/[id]/images` | Tek fotoğraf alır | 06 |
-| `/api/analyses/[id]/images/[imageId]` | Fotoğrafı siler | 06 |
+| `/api/analyses/[id]/images/[imageId]` | Fotoğrafı siler (`DELETE`); tam boy fotoğrafı açar (`GET`) | 06, 08 |
 | `/api/analyses/[id]/status` | Analiz durumunu döner | 07 |
 
 ## 2. Akışlar
