@@ -1,44 +1,69 @@
-import { ClipboardList, CloudOff } from "lucide-react";
+import { CircleCheck, ClipboardList, CloudOff } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
-import {
-  AnalysisList,
-  AnalysisListSkeleton,
-} from "@/components/analysis/analysis-list";
-import { NewAnalysisAction } from "@/components/analysis/new-analysis-action";
+import { AnalysisList } from "@/components/analysis/analysis-list";
 import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
+import { Pagination } from "@/components/layout/pagination";
+import { RetryLink } from "@/components/layout/retry-link";
+import { Alert } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
+import { parsePageNumber } from "@/lib/page-number";
+import { listAnalyses } from "@/lib/server/analysis-service";
 import { requireUser } from "@/lib/server/session";
-import { mockAnalyses } from "@/mocks/data";
-import { PrototypeBar } from "@/mocks/prototype-bar";
-import { parseScreenState } from "@/mocks/screen-state";
 
 export const metadata: Metadata = { title: "Analizler" };
-
-const STATES = ["dolu", "bos", "yukleniyor", "hata", "devre-disi"] as const;
 
 export default async function AnalysesPage({
   searchParams,
 }: PageProps<"/analizler">) {
-  await requireUser("/analizler");
-  const state = parseScreenState((await searchParams).durum, STATES);
+  const user = await requireUser("/analizler");
+  const { sayfa, bildirim } = await searchParams;
+  const page = parsePageNumber(sayfa);
+  const isDeleted = bildirim === "silindi";
+  const { data } = await listAnalyses(user.id, { page });
+  const isEmpty = data?.items.length === 0;
+  // Son sayfadaki tek kayıt silinmiş olabilir.
+  if (isEmpty && page > 1) {
+    redirect(isDeleted ? "/analizler?bildirim=silindi" : "/analizler");
+  }
 
   return (
     <>
-      <PrototypeBar path="/analizler" states={STATES} current={state} />
       <PageHeader
+        // Silinen satırın düğmesi kaybolur; başlık yenilenir ve focus ona geçer.
+        key={data?.items.map(({ id }) => id).join()}
         title="Analizler"
         description="En yeni analiz en üstte."
+        // Boş ve hata durumunda eylem panelin içindedir; tek birincil buton kalır.
         action={
-          state === "bos" ? null : (
-            <NewAnalysisAction disabled={state === "devre-disi"} />
-          )
+          data && !isEmpty ? (
+            <Link href="/analizler/yeni" className={buttonVariants()}>
+              Yeni analiz başlat
+            </Link>
+          ) : null
         }
       />
-      {state === "yukleniyor" ? <AnalysisListSkeleton /> : null}
-      {state === "bos" ? (
+      {isDeleted ? (
+        <div className="mb-6">
+          <Alert
+            tone="success"
+            live="status"
+            icon={<CircleCheck className="size-5" />}
+            title="Analiz ve fotoğrafları silindi"
+          />
+        </div>
+      ) : null}
+      {data === null ? (
+        <MessagePanel
+          icon={CloudOff}
+          title="Geçmişin yüklenemedi"
+          description="Bağlantı kesilmiş olabilir. Kayıtların silinmedi; sayfayı yeniden dene."
+          action={<RetryLink href="/analizler" />}
+        />
+      ) : isEmpty ? (
         <MessagePanel
           icon={ClipboardList}
           title="Geçmişin boş"
@@ -49,25 +74,12 @@ export default async function AnalysesPage({
             </Link>
           }
         />
-      ) : null}
-      {state === "hata" ? (
-        <MessagePanel
-          icon={CloudOff}
-          title="Geçmişin yüklenemedi"
-          description="Bağlantı kesilmiş olabilir. Kayıtların silinmedi; sayfayı yeniden dene."
-          action={
-            <Link
-              href="/analizler"
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              Tekrar dene
-            </Link>
-          }
-        />
-      ) : null}
-      {state === "dolu" || state === "devre-disi" ? (
-        <AnalysisList items={mockAnalyses} />
-      ) : null}
+      ) : (
+        <>
+          <AnalysisList items={data.items} page={page} />
+          <Pagination path="/analizler" page={page} hasNext={data.hasNext} />
+        </>
+      )}
     </>
   );
 }

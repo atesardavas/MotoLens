@@ -1,11 +1,11 @@
-import { Info } from "lucide-react";
+import { CircleCheck, Info } from "lucide-react";
 import Link from "next/link";
 
 import { FindingRow } from "@/components/analysis/finding-row";
 import { MotorcycleDrawing } from "@/components/layout/motorcycle-drawing";
 import { PageTitle } from "@/components/layout/page-title";
 import { Alert } from "@/components/ui/alert";
-import { mockReport } from "@/mocks/data";
+import { mockFinding } from "@/mocks/data";
 
 // Numara ve harfler çizimdeki işaretlerle aynıdır.
 const visibleAreas = [
@@ -37,9 +37,24 @@ const steps = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage({ searchParams }: PageProps<"/">) {
+  const { bildirim } = await searchParams;
   return (
     <>
+      {bildirim === "hesap-silindi" ? (
+        <div className="max-w-page mx-auto px-4 py-4 md:px-6">
+          <Alert
+            tone="success"
+            live="status"
+            icon={<CircleCheck className="size-5" />}
+            title="Hesabın silindi"
+          >
+            <p>
+              Motosiklet kayıtların, raporların ve fotoğrafların da silindi.
+            </p>
+          </Alert>
+        </div>
+      ) : null}
       <div className="surface-hero">
         <div className="max-w-page mx-auto grid gap-8 px-4 py-10 md:px-6 md:py-14 xl:grid-cols-12 xl:items-center xl:gap-12">
           <div className="grid justify-items-start gap-5 xl:col-span-5">
@@ -110,7 +125,7 @@ export default function HomePage() {
             data-mock
             className="bg-card h-fit rounded-lg border xl:col-span-8"
           >
-            <FindingRow finding={mockReport.findings[1]} />
+            <FindingRow finding={mockFinding} />
           </div>
         </section>
 

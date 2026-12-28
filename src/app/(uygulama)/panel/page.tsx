@@ -2,43 +2,42 @@ import { CircleCheck, ClipboardList, CloudOff } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import {
-  AnalysisList,
-  AnalysisListSkeleton,
-} from "@/components/analysis/analysis-list";
-import { NewAnalysisAction } from "@/components/analysis/new-analysis-action";
+import { AnalysisList } from "@/components/analysis/analysis-list";
 import { RiskLegend } from "@/components/analysis/risk-legend";
 import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
+import { RetryLink } from "@/components/layout/retry-link";
 import { Alert } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
+import { listAnalyses } from "@/lib/server/analysis-service";
 import { requireUser } from "@/lib/server/session";
-import { mockAnalyses } from "@/mocks/data";
-import { PrototypeBar } from "@/mocks/prototype-bar";
-import { parseScreenState } from "@/mocks/screen-state";
 
 export const metadata: Metadata = { title: "Panel" };
 
-const STATES = ["dolu", "bos", "yukleniyor", "hata", "devre-disi"] as const;
+const RECENT_COUNT = 5;
 
 export default async function DashboardPage({
   searchParams,
 }: PageProps<"/panel">) {
-  await requireUser("/panel");
-  const { durum, bildirim } = await searchParams;
-  const state = parseScreenState(durum, STATES);
+  const user = await requireUser("/panel");
+  const [{ bildirim }, { data }] = await Promise.all([
+    searchParams,
+    listAnalyses(user.id, { pageSize: RECENT_COUNT }),
+  ]);
+  const isEmpty = data?.items.length === 0;
 
   return (
     <>
-      <PrototypeBar path="/panel" states={STATES} current={state} />
       <PageHeader
         title="Panel"
         description="Almayı düşündüğün motosikletlerin son durumu."
-        // Boş durumda eylem panelin içindedir; ekranda tek birincil buton kalır.
+        // Boş ve hata durumunda eylem panelin içindedir; tek birincil buton kalır.
         action={
-          state === "bos" ? null : (
-            <NewAnalysisAction disabled={state === "devre-disi"} />
-          )
+          data && !isEmpty ? (
+            <Link href="/analizler/yeni" className={buttonVariants()}>
+              Yeni analiz başlat
+            </Link>
+          ) : null
         }
       />
 
@@ -58,15 +57,23 @@ export default async function DashboardPage({
         <section className="grid content-start gap-3 xl:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-x-4">
             <h2 className="text-xl">Son analizler</h2>
-            <Link
-              href="/analizler"
-              className="text-primary inline-flex min-h-11 items-center underline underline-offset-4"
-            >
-              Tüm analizleri gör
-            </Link>
+            {data && !isEmpty ? (
+              <Link
+                href="/analizler"
+                className="text-primary inline-flex min-h-11 items-center underline underline-offset-4"
+              >
+                Tüm analizleri gör
+              </Link>
+            ) : null}
           </div>
-          {state === "yukleniyor" ? <AnalysisListSkeleton /> : null}
-          {state === "bos" ? (
+          {data === null ? (
+            <MessagePanel
+              icon={CloudOff}
+              title="Analizlerin yüklenemedi"
+              description="Bağlantı kesilmiş olabilir. Kayıtların silinmedi; sayfayı yeniden dene."
+              action={<RetryLink href="/panel" />}
+            />
+          ) : isEmpty ? (
             <MessagePanel
               icon={ClipboardList}
               title="Henüz analizin yok"
@@ -77,25 +84,9 @@ export default async function DashboardPage({
                 </Link>
               }
             />
-          ) : null}
-          {state === "hata" ? (
-            <MessagePanel
-              icon={CloudOff}
-              title="Analizlerin yüklenemedi"
-              description="Bağlantı kesilmiş olabilir. Kayıtların silinmedi; sayfayı yeniden dene."
-              action={
-                <Link
-                  href="/panel"
-                  className={buttonVariants({ variant: "secondary" })}
-                >
-                  Tekrar dene
-                </Link>
-              }
-            />
-          ) : null}
-          {state === "dolu" || state === "devre-disi" ? (
-            <AnalysisList items={mockAnalyses} />
-          ) : null}
+          ) : (
+            <AnalysisList items={data.items} />
+          )}
         </section>
 
         <div className="xl:col-span-4">

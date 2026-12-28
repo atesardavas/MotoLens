@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { getFieldError } from "@/lib/field-error";
 import { formatDate, formatKm, formatPrice } from "@/lib/format";
-import { parseScreenState } from "@/mocks/screen-state";
 
 const valid = {
   valueMissing: false,
@@ -37,19 +36,4 @@ describe("alan hatası", () => {
       "Bu alanı kontrol edip yeniden yaz.",
     );
   });
-});
-
-describe("prototip durumu", () => {
-  const allowed = ["dolu", "bos"] as const;
-
-  it("izinli değeri okur", () => {
-    expect(parseScreenState("bos", allowed)).toBe("bos");
-  });
-
-  it.each([undefined, "hata", "<script>", ["bos", "dolu"], "__proto__"])(
-    "izinli olmayan değeri varsayılana çevirir: %s",
-    (value) => {
-      expect(parseScreenState(value, allowed)).toBe("dolu");
-    },
-  );
 });
