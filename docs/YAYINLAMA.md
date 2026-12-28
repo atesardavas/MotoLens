@@ -90,7 +90,7 @@ CANLI_EPOSTA=... CANLI_SIFRE=... npm run test:canli
 
 - Özel e-posta servisi (SMTP) yok: Supabase yalnızca proje ekibinin adreslerine e-posta yollar. Yeni kişi yayında kaydını tamamlayamaz; hocaya e-postası doğrulanmış deneme hesabı verilir.
 - Ücretsiz Supabase projesi, 7 günlük düşük kullanımda durdurulabilir. Önce uyarı e-postası gelir; panelden **Resume project** ile açılır, bir yıl içinde açılmalıdır ([kaynak](https://supabase.com/docs/guides/platform/free-project-pausing)). Gösterimden bir gün önce canlı adres denenir.
-- Vercel fonksiyonları ABD'de (`iad1`), Supabase İrlanda'dadır (A-20). Bölge değişirse `/gizlilik` sayfasındaki "ABD'deki sunucusundan" ifadesi de değişir.
+- Vercel fonksiyonları ve Supabase İrlanda'dadır (`vercel.json` → `dub1`, K-59). Bölge değişirse `/gizlilik` metni de değişir.
 - Gerçek kullanıcı kabul edilmez; önce KVKK uzman görüşü gerekir (K-05).
 
 ## 8. Telefonda ana ekrana ekleme

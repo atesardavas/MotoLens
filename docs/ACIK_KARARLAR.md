@@ -65,7 +65,7 @@ Son iki satır birbirine bağlıdır: takılma süresi, route'un `maxDuration` d
 |---|---|---|---|
 | A-17 | E-posta sağlayıcısı | **Kapandı → K-15** (yerelde test kutusu; yayında özel SMTP, FAZ-11). Sağlayıcı seçimi FAZ-11'de yapılır; alan adı isteyebilir (A-03) | FAZ-11 (kurulum) |
 | A-25 | E-posta doğrulama yöntemi | **Kapandı → K-18** (bağlantı; giriş için zorunlu) | – |
-| A-20 | Üretim bölgesi (Vercel ve Supabase) | Aynı veya yakın bölge; KVKK görüşüyle birlikte | FAZ-11 öncesi |
+| A-20 | Üretim bölgesi (Vercel ve Supabase) | **Kapandı → K-59** (ikisi de İrlanda) | FAZ-11 öncesi |
 | A-21 | ESLint 9'un resmi desteği 06.08.2026'da bitti | Şimdilik 9 (K-06). Yalnızca geliştirme aracıdır, yayına girmez. jsx-a11y ESLint 10'u destekleyince geçilir | 28.12.2026'da bakıldı: jsx-a11y 6.10.2 hâlâ en çok ESLint 9 istiyor. Ödevden sonra |
 | A-22 | TypeScript 7'ye geçiş | Bekle; `eslint-config-next` 16.5.3 `<6.1.0` istiyor | MVP sonrası |
 | A-23 | Karanlık tema MVP'de mi? | **Kapandı → K-08** (evet; cihazın ayarını izler) | – |
