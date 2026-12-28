@@ -13,7 +13,7 @@ export default defineConfig({
     baseURL: process.env.CANLI_ADRES || "https://motolens-gilt.vercel.app",
     browserName: "chromium",
     locale: "tr-TR",
-    // Ekran görüntüsü ve iz kaydı yok: şifre veya kişisel veri dosyaya düşmesin.
+    // Ekran görüntüsü ve iz kaydı yok; metin kaydını testteki afterEach ve signIn önler.
     screenshot: "off",
     trace: "off",
     launchOptions: {

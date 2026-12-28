@@ -8,6 +8,29 @@ const MAX_LCP_MS = 2_500; // docs/PERFORMANS_VE_UX_HEDEFLERI.md
 const isHttps = (baseURL: string | undefined) =>
   baseURL?.startsWith("https://") ?? false;
 
+// Test başarısız olunca Playwright ekrandaki metni ve alan değerlerini dosyaya yazar.
+// Boş sayfaya geçilir; e-posta veya şifre dosyaya düşmez.
+test.afterEach(({ page }) => page.goto("about:blank"));
+
+/**
+ * Hata metni bilerek sabittir: Playwright'ın kendi hatası, yazılan değeri ve sayfanın
+ * metnini içerebilir.
+ */
+async function signIn(page: Page) {
+  try {
+    await page.goto("/giris", { waitUntil: "networkidle" });
+    await page.getByLabel("E-posta").fill(email!);
+    await page.getByLabel("Şifre", { exact: true }).fill(password!);
+    await page.getByRole("button", { name: "Giriş yap", exact: true }).click();
+    await page.waitForURL("/panel", { timeout: 20_000 });
+  } catch {
+    await page.goto("about:blank");
+    throw new Error(
+      "Giriş yapılamadı: hesabı ve yayındaki ayarları kontrol et.",
+    );
+  }
+}
+
 test("HTTPS, güvenlik başlıkları ve manifest", async ({ request, baseURL }) => {
   if (isHttps(baseURL)) {
     const plain = await request.get(baseURL!.replace("https:", "http:"), {
@@ -74,11 +97,7 @@ test("oturumlu akış: motosiklet, fotoğraf, analiz, rapor, silme, çıkış", 
     page.getByRole("button", { name, exact: true });
   const model = `Deneme ${Date.now()}`;
 
-  await page.goto("/giris", { waitUntil: "networkidle" });
-  await page.getByLabel("E-posta").fill(email!);
-  await page.getByLabel("Şifre", { exact: true }).fill(password!);
-  await button("Giriş yap").click();
-  await expect(page).toHaveURL("/panel");
+  await signIn(page);
   const panel = await page.request.get("/panel");
   expect(panel.headers()["cache-control"]).toContain("no-store");
   for (const path of ["/panel", "/analizler", "/motosikletler", "/profil"]) {
