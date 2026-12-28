@@ -3,7 +3,7 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 28.12.2026  
-**Aktif faz:** FAZ-11 — kod hazır; denetim ve kullanıcı adımları bekleniyor  
+**Aktif faz:** FAZ-11 — kod denetimden geçti; kullanıcı adımları bekleniyor  
 **Teslim tarihi:** 5 Ocak 2027  
 **Dal:** `faz-11`
 
@@ -24,7 +24,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 08 | Tamamlandı | 28.12.2026 (denetim düzeltmesi dahil) | `GEÇİŞE HAZIR` (ikinci denetim, `3d6c4db`) | Rapor ekranı gerçek sonuçla · PR 10: https://github.com/atesardavas/MotoLens/pull/10 |
 | 09 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`1f8f2fc`) | Geçmiş, analiz, motosiklet ve hesap silme · PR 11: https://github.com/atesardavas/MotoLens/pull/11 |
 | 10 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`822dedc`) | Test raporu, hız düzeltmesi, tam akış testi: `docs/TEST_RAPORU.md` · PR 12: https://github.com/atesardavas/MotoLens/pull/12 |
-| 11 | Denetimde | 28.12.2026 (kullanıcı adımları hariç) | Bekliyor | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` |
+| 11 | Devam ediyor | 28.12.2026 (kullanıcı adımları hariç) | Kod: `GEÇİŞE HAZIR` (`1413ab0`); faz kapanışı: `BLOKE` | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 13: https://github.com/atesardavas/MotoLens/pull/13 |
 | 12 | Yapılmayacak | – | – | Teslimde yok (K-38) |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
