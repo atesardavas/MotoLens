@@ -2,8 +2,14 @@ import "server-only";
 
 import { z } from "zod";
 
-import type { AnalysisReport, StartErrorCode } from "@/lib/analysis";
+import {
+  DELETING,
+  type AnalysisListItem,
+  type AnalysisReport,
+  type StartErrorCode,
+} from "@/lib/analysis";
 import { getDbErrorKind, type DbErrorKind } from "@/lib/db-errors";
+import { getMotorcycleName } from "@/lib/motorcycle";
 import type { AnalysisPhoto } from "@/lib/photo";
 import type { Enums } from "@/lib/supabase/database.types";
 import { createUserClient } from "@/lib/supabase/server";
@@ -13,7 +19,7 @@ import {
   DAILY_ANALYSES_TOTAL,
   STALE_SECONDS,
 } from "./ai/limits";
-import { readReport } from "./ai/report-schema";
+import { readReport, readRisk } from "./ai/report-schema";
 import { getMotorcycle } from "./motorcycle-service";
 import { signPhotos } from "./photo-service";
 import { hashUserId } from "./rate-limit";
@@ -69,29 +75,94 @@ export type AnalysisState = {
   errorCode: string | null;
 };
 
+type StateRow = { id: string; updated_at: string } & AnalysisState;
+
 /**
- * Süresi geçen "pending"/"processing" kaydını "failed" yapar (K-03). Ayrı zamanlayıcı
- * yoktur; kayıt okunurken bakılır. Bu arada değişen kayda dokunmaz.
+ * Süresi geçen "pending"/"processing" kayıtlarını "failed" yapar (K-03) ve kayıtları
+ * güncel durumlarıyla döndürür. Ayrı zamanlayıcı yoktur; kayıt okunurken bakılır. Kaç
+ * kayıt olursa olsun en fazla bir sorgudur. Bu arada değişen kayda dokunmaz.
  */
-async function expireIfStalled(
+async function expireStalled<Row extends StateRow>(
   ownerId: string,
-  row: { id: string; updated_at: string } & AnalysisState,
-): Promise<AnalysisState> {
-  const { id, status, errorCode, updated_at } = row;
-  const isActive = status === "pending" || status === "processing";
-  const age = Date.now() - Date.parse(updated_at);
-  if (!isActive || age <= STALE_SECONDS * 1000) return { status, errorCode };
+  rows: Row[],
+): Promise<Row[]> {
+  const limit = Date.now() - STALE_SECONDS * 1000;
+  const stalled = rows.filter(
+    ({ status, updated_at }) =>
+      (status === "pending" || status === "processing") &&
+      Date.parse(updated_at) < limit,
+  );
+  if (stalled.length === 0) return rows;
 
   const { data } = await createAdminClient()
     .from("analyses")
     .update({ status: "failed", error_code: "stalled" })
-    .eq("id", id)
+    .in(
+      "id",
+      stalled.map(({ id }) => id),
+    )
     .eq("owner_id", ownerId)
-    .eq("status", status)
-    .eq("updated_at", updated_at)
-    .select("status, errorCode:error_code")
-    .maybeSingle();
-  return data ?? { status, errorCode };
+    .in("status", ["pending", "processing"])
+    .lt("updated_at", new Date(limit).toISOString())
+    .select("id");
+  const expired = new Set(data?.map(({ id }) => id));
+  return rows.map((row) =>
+    expired.has(row.id)
+      ? { ...row, status: "failed", errorCode: "stalled" }
+      : row,
+  );
+}
+
+export const ANALYSIS_PAGE_SIZE = 20;
+
+/**
+ * En yeniden eskiye. En fazla iki veritabanı sorgusu ve tek önizleme isteği yapar; kayıt
+ * sayısıyla artmaz. Raporun tamamı değil, rozet için gereken iki alanı okunur.
+ */
+export async function listAnalyses(
+  ownerId: string,
+  { page = 1, pageSize = ANALYSIS_PAGE_SIZE } = {},
+): Promise<Result<{ items: AnalysisListItem[]; hasNext: boolean }>> {
+  const client = await createUserClient();
+  const from = (page - 1) * pageSize;
+  const { data, error } = await client
+    .from("analyses")
+    .select(
+      "id, status, errorCode:error_code, created_at, updated_at, overallRisk:result->>overall_risk, evidenceQuality:result->>evidence_quality, motorcycle:motorcycles(make, model), images:analysis_images(preview_path)",
+    )
+    .eq("owner_id", ownerId)
+    .order("created_at", { ascending: false })
+    .order("id")
+    .order("sort_order", { referencedTable: "analysis_images" })
+    .limit(1, { referencedTable: "analysis_images" })
+    // Bir fazla satır istenir: sonraki sayfa var mı? Ayrı sayım sorgusu gerekmez.
+    .range(from, from + pageSize);
+  if (error) return { data: null, error: getDbErrorKind(error.code) };
+
+  const pageRows = data.slice(0, pageSize);
+  const [rows, urls] = await Promise.all([
+    expireStalled(ownerId, pageRows),
+    signPhotos(
+      client,
+      pageRows.flatMap(({ images }) =>
+        images.map(({ preview_path }) => preview_path),
+      ),
+    ),
+  ]);
+  return {
+    data: {
+      items: rows.map((row) => ({
+        id: row.id,
+        motorcycleName: getMotorcycleName(row.motorcycle),
+        createdAt: row.created_at,
+        status: row.errorCode === DELETING ? DELETING : row.status,
+        overallRisk: readRisk(row.overallRisk, row.evidenceQuality),
+        previewUrl: urls.get(row.images[0]?.preview_path ?? "") ?? null,
+      })),
+      hasNext: data.length > pageSize,
+    },
+    error: null,
+  };
 }
 
 /** Durum sorgusu: kullanıcının oturumuyla, tek kayıt. */
@@ -110,7 +181,8 @@ export async function getAnalysisState(
     .eq("owner_id", ownerId)
     .single();
   if (error) return { data: null, error: getDbErrorKind(error.code) };
-  return { data: await expireIfStalled(ownerId, data), error: null };
+  const [{ status, errorCode }] = await expireStalled(ownerId, [data]);
+  return { data: { status, errorCode }, error: null };
 }
 
 const START_ERRORS: Record<string, StartErrorCode | "not_found"> = {
@@ -137,6 +209,8 @@ export async function startAnalysis(
 > {
   const owned = await getAnalysisState(ownerId, id);
   if (owned.error) return owned;
+  // Dosyalarının bir kısmı gitmiş olabilir.
+  if (owned.data.errorCode === DELETING) return { data: null, error: DELETING };
 
   const { data, error } = await createAdminClient()
     .rpc("start_analysis", {
@@ -188,8 +262,8 @@ export async function getAnalysis(
   if (error) return { data: null, error: getDbErrorKind(error.code) };
 
   // Önizleme yalnızca taslak ve rapor ekranında gösterilir.
-  const [state, urls] = await Promise.all([
-    expireIfStalled(ownerId, data),
+  const [[state], urls] = await Promise.all([
+    expireStalled(ownerId, [data]),
     signPhotos(
       client,
       data.status === "draft" || data.status === "completed"
@@ -208,7 +282,8 @@ export async function getAnalysis(
   return {
     data: {
       id: data.id,
-      ...state,
+      status: state.status,
+      errorCode: state.errorCode,
       completedAt: data.completed_at,
       report,
       motorcycle: data.motorcycle,

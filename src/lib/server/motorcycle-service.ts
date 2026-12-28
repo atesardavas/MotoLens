@@ -109,21 +109,3 @@ export async function updateMotorcycle(
   if (error) return { data: null, error: getDbErrorKind(error.code) };
   return { data, error: null };
 }
-
-/** Analizi olan kayıt silinmez: veritabanı reddeder, sonuç "in_use" olur (K-13). */
-export async function deleteMotorcycle(
-  ownerId: string,
-  id: string,
-): Promise<Result<{ id: string }>> {
-  if (!motorcycleIdSchema.safeParse(id).success) return NOT_FOUND;
-  const client = await createUserClient();
-  const { data, error } = await client
-    .from("motorcycles")
-    .delete()
-    .eq("id", id)
-    .eq("owner_id", ownerId)
-    .select("id")
-    .single();
-  if (error) return { data: null, error: getDbErrorKind(error.code) };
-  return { data, error: null };
-}

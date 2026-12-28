@@ -145,7 +145,8 @@ export default async function MotorcyclePage({
           onConfirm={deleteMotorcycleAction.bind(null, motorcycle.id)}
         >
           <p className="wrap-anywhere">
-            <strong>{name}</strong> kaydı, notlarınla birlikte kalıcı olarak
+            <strong>{name}</strong> kaydı ve notların kalıcı olarak silinir. Bu
+            motosikletin varsa bütün analizleri, raporları ve fotoğrafları da
             silinir. Bu işlem geri alınamaz.
           </p>
         </ConfirmDialog>

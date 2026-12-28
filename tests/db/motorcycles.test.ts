@@ -13,22 +13,16 @@ import {
 
 import type { MotorcycleInput } from "@/lib/motorcycle-schema";
 import { signIn } from "@/lib/server/auth-service";
+import { deleteMotorcycle } from "@/lib/server/deletion-service";
 import {
   createMotorcycle,
-  deleteMotorcycle,
   getMotorcycle,
   listMotorcycles,
   MOTORCYCLE_PAGE_SIZE,
   updateMotorcycle,
 } from "@/lib/server/motorcycle-service";
 
-import {
-  addAnalysis,
-  admin,
-  createTestUser,
-  motorcycle,
-  type TestUser,
-} from "./helpers";
+import { admin, createTestUser, motorcycle, type TestUser } from "./helpers";
 
 const jar = vi.hoisted(() => new Map<string, string>());
 
@@ -98,7 +92,7 @@ describe("kendi kaydı", () => {
       ...changed,
     });
 
-    expect((await deleteMotorcycle(owner.id, id)).data).toEqual({ id });
+    expect((await deleteMotorcycle(owner.id, id)).error).toBeNull();
     expect((await getMotorcycle(owner.id, id)).error).toBe("not_found");
     expect((await deleteMotorcycle(owner.id, id)).error).toBe("not_found");
   });
@@ -115,16 +109,6 @@ describe("kendi kaydı", () => {
     );
     expect(origins.length).toBeGreaterThanOrEqual(3);
     expect(new Set(origins)).toEqual(new Set([supabase]));
-  });
-
-  it("analizi varken silinmez, analiz silinince silinir (K-13)", async () => {
-    const id = await create();
-    const analysis = await addAnalysis(owner, id);
-    expect((await deleteMotorcycle(owner.id, id)).error).toBe("in_use");
-    expect(await readRow(id)).toHaveLength(1);
-
-    await admin.from("analyses").delete().eq("id", analysis.id).throwOnError();
-    expect((await deleteMotorcycle(owner.id, id)).data).toEqual({ id });
   });
 });
 

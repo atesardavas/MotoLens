@@ -10,7 +10,6 @@ export type EvidenceQuality = "good" | "limited" | "poor";
 export type Severity = "low" | "medium" | "high" | "unknown";
 export type Confidence = "low" | "medium" | "high";
 
-// "draft" ekranı (fotoğraf ekleme) FAZ-06'dadır.
 export type AnalysisStatus = "pending" | "processing" | "completed" | "failed";
 
 /** analyses.error_code değerleri. Sağlayıcının kendi mesajı saklanmaz. */
@@ -22,7 +21,11 @@ export type AnalysisErrorCode =
   | "invalid_output"
   | "photo_missing"
   | "stalled"
-  | "internal";
+  | "internal"
+  | typeof DELETING;
+
+/** Silme başladı ama tamamlanmadı. Bu kayıt yeniden başlatılamaz, yalnızca silinir. */
+export const DELETING = "deleting";
 
 const RETRY = "Fotoğrafların duruyor; yeniden deneyebilirsin.";
 const DEFAULT_ERROR = `Beklenmeyen bir sorun oluştu. ${RETRY}`;
@@ -39,6 +42,8 @@ const analysisErrorTexts: Record<AnalysisErrorCode, string> = {
     "Fotoğraflardan birinin dosyası bulunamadı. Fotoğrafları yeniden ekleyerek yeni bir analiz başlat.",
   stalled: `İnceleme yarıda kesildi. ${RETRY}`,
   internal: DEFAULT_ERROR,
+  deleting:
+    "Fotoğrafların bir kısmı silinmiş olabilir. Kalanları kaldırmak için analizi yeniden sil.",
 };
 
 export function getAnalysisErrorText(code: string | null): string {
@@ -55,7 +60,8 @@ export type StartErrorCode =
   | "busy"
   | "user_limit"
   | "app_limit"
-  | "not_configured";
+  | "not_configured"
+  | typeof DELETING;
 
 export const startErrorMessages: Record<StartErrorCode, Message> = {
   already_started: {
@@ -87,7 +93,30 @@ export const startErrorMessages: Record<StartErrorCode, Message> = {
     title: "Analiz henüz kullanıma açık değil",
     description: "Fotoğrafların bu taslakta durur.",
   },
+  deleting: {
+    title: "Bu analiz siliniyor",
+    description: "Silinmeye başlayan analiz yeniden başlatılamaz.",
+  },
 };
+
+/** Silme yarıda kaldı: ne oldu, ne duruyor, ne yapılmalı? */
+export const deletionErrorMessages = {
+  analysis: {
+    title: "Silme tamamlanamadı",
+    description:
+      "Fotoğrafların bir kısmı silinmiş olabilir. Kaydın duruyor; biraz sonra yeniden sil.",
+  },
+  motorcycle: {
+    title: "Silme tamamlanamadı",
+    description:
+      "Bağlı bir analizin fotoğrafları silinemedi. Motosiklet kaydın duruyor; biraz sonra yeniden sil.",
+  },
+  account: {
+    title: "Hesabın silinmedi",
+    description:
+      "Fotoğraflarının veya hesabının silinmesi tamamlanamadı. Verilerinin bir kısmı silinmiş olabilir; biraz sonra yeniden dene.",
+  },
+} satisfies Record<string, Message>;
 
 export type Finding = {
   title: string;
@@ -115,18 +144,23 @@ export type ReportPhoto = {
   id: string;
   /** Kısa ömürlü küçük önizleme. null: bağlantı üretilemedi. */
   previewUrl: string | null;
-  /** Tam boy; yalnızca istenince açılır. null: örnek veri (mock). */
-  fullUrl: string | null;
+  /** Tam boy; yalnızca istenince açılır. */
+  fullUrl: string;
 };
+
+/** Geçmişte görünen durum; "deleting" yarım kalmış silmedir. */
+export type ListedStatus = AnalysisStatus | "draft" | typeof DELETING;
 
 export type AnalysisListItem = {
   id: string;
   motorcycleName: string;
   createdAt: string;
-} & (
-  | { status: "completed"; overallRisk: RiskLevel }
-  | { status: Exclude<AnalysisStatus, "completed"> }
-);
+  status: ListedStatus;
+  /** Yalnızca "completed" kaydında; null: kayıtlı sonuç okunamadı. */
+  overallRisk: RiskLevel | null;
+  /** İlk fotoğrafın kısa ömürlü küçük önizlemesi */
+  previewUrl: string | null;
+};
 
 const evidenceLabels: Record<EvidenceQuality, string> = {
   good: "İyi: fotoğraflar net ve yeterli",

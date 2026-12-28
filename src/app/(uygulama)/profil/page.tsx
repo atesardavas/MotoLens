@@ -11,7 +11,7 @@ import { DISPLAY_NAME_MAX_LENGTH } from "@/lib/auth/schemas";
 import { getProfile } from "@/lib/server/profile-service";
 import { requireUser } from "@/lib/server/session";
 
-import { updateProfileAction } from "./actions";
+import { deleteAccountAction, updateProfileAction } from "./actions";
 
 export const metadata: Metadata = { title: "Profil" };
 
@@ -61,14 +61,22 @@ export default async function ProfilePage() {
               triggerLabel="Hesabı sil"
               title="Hesabını silmek istiyor musun?"
               confirmLabel="Hesabımı kalıcı olarak sil"
+              pendingLabel="Siliniyor…"
+              onConfirm={deleteAccountAction}
             >
               <p>
                 Motosiklet kayıtların, raporların ve fotoğrafların silinir. Bu
                 işlem geri alınamaz.
               </p>
-              <p className="text-muted-foreground text-sm">
-                Hesap silme henüz hazır değil, bu yüzden düğme kapalı.
-              </p>
+              <Field
+                label="Şifren"
+                name="password"
+                type="password"
+                required
+                autoComplete="current-password"
+                hint="Hesabın sana ait olduğunu doğrulamak için."
+                messages={{ valueMissing: "Şifreni yaz." }}
+              />
             </ConfirmDialog>
           </section>
         </div>

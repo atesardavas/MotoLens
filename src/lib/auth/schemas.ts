@@ -34,11 +34,15 @@ const newPassword = z
     "Şifre çok uzun. Daha kısa bir şifre yaz.",
   );
 
-export const loginSchema = z.object({
-  email,
-  // Uzunluk kuralı girişte söylenmez; yanlış şifre gibi davranır.
-  password: z.string().min(1, "Şifreni yaz.").max(1000, "Şifre çok uzun."),
-});
+// Uzunluk kuralı söylenmez; kısa şifre yanlış şifre gibi davranır.
+const currentPassword = z
+  .string()
+  .min(1, "Şifreni yaz.")
+  .max(1000, "Şifre çok uzun.");
+
+export const loginSchema = z.object({ email, password: currentPassword });
+
+export const deleteAccountSchema = z.object({ password: currentPassword });
 
 export const signUpSchema = z.object({ email, password: newPassword });
 

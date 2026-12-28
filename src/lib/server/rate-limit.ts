@@ -104,6 +104,15 @@ export async function limitPhotoUpload(
   );
 }
 
+/** Hesap silerken sorulan şifre: çalınmış bir oturumla şifre denenemesin. */
+export async function limitAccountDeletion(
+  userId: string,
+): Promise<RateLimitResult> {
+  return consume([
+    { action: "account-delete", subject: userId, limit: ATTEMPTS },
+  ]);
+}
+
 /** Oturumu açık kullanıcının küçük işlemleri */
 export async function limitUserAction(
   action:
@@ -112,6 +121,7 @@ export async function limitUserAction(
     | "motorcycle"
     | "analysis"
     | "analysis-attempt"
+    | "analysis-delete"
     | "photo-delete",
   userId: string,
 ): Promise<RateLimitResult> {
