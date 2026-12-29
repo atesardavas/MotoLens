@@ -256,7 +256,7 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | Satır yükseklikleri tam pikseldir | İskelet ile asıl metin aynı boyda boyanır; yarım piksel fark LCP'yi geciktiriyordu |
 | Yazı tipi Archivo (tek değişken dosya); Barlow kalktı | Seçilen önizlemenin yazısı; başlık aynı dosyanın geniş kesimidir |
 | Fotoğraf ekranında seçim alanı gizlilik kutusunun üstündedir; alanın içinde kısa uyarı vardır | Seçim ilk ekranda görünür; "Google'a gönderilir" ve "izinli" bilgisi seçmeden önce yine okunur |
-| Scooter eklenince motosiklet sahnesi gösterilmez | Çizim motosiklettir; yanlış araç göstermesin |
+| Scooter eklenince motosiklet sahnesi gösterilmez. İstisna: bekleme ekranı ve boş durumlar araç türüne bakmaz | Çizim motosiklettir; yeni kaydın kendisi sanılmasın. Bekleme ekranında çizim uygulamanın genel sahnesidir; türü öğrenmek veri sorgusunu değiştirirdi |
 
 ## K-63 — FAZ-12'den yalnızca karşılaştırma teslime giriyor
 

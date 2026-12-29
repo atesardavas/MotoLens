@@ -1,6 +1,6 @@
 # FAZ-13 — Tasarım ve Hareket
 
-**Durum:** Devam ediyor (başlangıç: 29.12.2026; uygulama bitti, denetim bekleniyor)  
+**Durum:** Tamamlandı (29.12.2026)  
 **Ön koşul:** FAZ-11  
 **Hedef tarih:** 2 Ocak 2027 (teslim 5 Ocak 2027)  
 **Kapsam:** Yalnızca bu faz. FAZ-12 teslimde yoktur (K-38) ve başlatılmaz.
@@ -75,7 +75,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 - Kaydırmaya bağlı CSS hareketi her tarayıcıda yoktur; olmayanda içerik hareketsiz görünür.
 
 ## Faz sonu notu
-- Tamamlanma tarihi: denetimden sonra yazılacak. Uygulama 29.12.2026'da bitti.
+- Tamamlanma tarihi: 29.12.2026
 - Yapılanlar: "Far ışığı" tasarımı bütün ekranlarda; motosikletin gelişi ve benzeri hareketler; hareket kuralı güncellendi (K-62). Yeni paket, migration ve ayar değişikliği yok.
 - Test sonucu (29.12.2026, yerel): `lint`, `typecheck`, `format:check` geçti; Vitest 251/251; veritabanı 153/153; Playwright 185 geçti, 3 atlandı; görüntü 71/71. Son koşudan sonra yalnızca ana sayfadaki karartmanın yoğunluğu değişti (%68 → %45).
 - axe-core: 13 sayfa, 360 ve 1280 px, iki tema, 52 taramada 0 ihlal (hareket bittikten sonra).
@@ -88,4 +88,4 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
   - Performans: karşılandı. Hareket CSS'tir; JS, LCP ve CLS testleri geçti.
   - UX: karşılandı. "Hareketi azalt" testli (`hareket.spec.ts`), axe 0 ihlal, dokunma hedefleri testli.
   - Tasarım: karşılandı. Değerler tokendan gelir, iki temada kontrast testi geçti.
-- Claude denetimi: Bekliyor
+- Claude denetimi (`80ee4d7`): `GEÇİŞE HAZIR`, P0/P1 yok. Üç P2 giderildi: fotoğraflı bağlantıda focus çizgisi dört kenarda görünüyor; gizlilik satırı ve hareketsiz rapor içeriği testlendi; bekleme ekranındaki motosiklet çizimi K-62'ye istisna yazıldı.
