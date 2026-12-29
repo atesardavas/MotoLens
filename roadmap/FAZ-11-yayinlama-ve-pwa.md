@@ -11,12 +11,12 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
 
 ## Yapılacaklar
 - [ ] FAZ-01'deki deneme yayınının Vercel projesini üretime göre yapılandır.
-- [ ] Üretim ve geliştirme env değişkenlerini ayır.
+- [x] Üretim ve geliştirme env değişkenlerini ayır. (Yalnızca Production, K-56)
 - [ ] Supabase redirect URL, Auth e-posta (A-17 kararına göre) ve storage ayarlarını üretime göre yapılandır.
 - [ ] **Ertelenen kullanıcı adımları (22.12.2026, FAZ-04'ten; faz başında kullanıcıya hatırlat):** ayrıntı `docs/KIMLIK_DOGRULAMA.md` Bölüm 3.
   - [ ] Supabase Site URL ve Email ayarları (doğrulama zorunlu, en az 8 karakter, güvenli şifre değişikliği)
   - [ ] Özel e-posta servisi (SMTP), sonra iki e-posta şablonu
-  - [ ] Vercel'de `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`
+  - [x] Vercel'de `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`
   - [ ] Yayında kayıt, doğrulama, giriş ve şifre sıfırlama denemesi
 - [ ] **FAZ-06'dan taşındı (kullanıcı kararı, 23.12.2026):** Gerçek telefonda kamera ve galeriden fotoğraf seçip yüklemeyi dene. HTTPS'li yayın gerekir; yerel IP adresinde çalışmaz.
 - [x] **FAZ-10'dan:** `start_analysis_rejects_deleting` migration'ı kullanıcı onayıyla 28.12.2026'da buluta uygulandı; dosya adı buluttaki sürümle aynı (`20261228232925`) (K-52).
@@ -37,7 +37,7 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
 
 ## Kabul kriterleri
 - [x] Uygulama HTTPS üzerinden açılır.
-- [ ] Gizli anahtarlar yalnızca server env içinde bulunur.
+- [x] Gizli anahtarlar yalnızca server env içinde bulunur.
 - [x] Kullanıcıya özel veri public cache'e düşmez.
 - [ ] Mobil tarayıcıda temel akışlar ve fotoğraf seçimi test edilir.
 - [ ] Yayın öncesi gizlilik ve veri işleme metinleri gözden geçirilmiştir.
@@ -46,7 +46,7 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
 
 ### (i) Güvenlik
-- [ ] **Ana odak.** Üretim ve geliştirme env'leri ayrı; sırlar yalnızca server env'de.
+- [x] **Ana odak.** Üretim ve geliştirme env'leri ayrı; sırlar yalnızca server env'de.
 - [ ] HTTPS, HSTS ve CSP üretimde doğrulansın; Supabase redirect URL'leri yalnızca gerçek alan adları.
 - [x] Service worker kullanıcıya özel yanıtları ve rapor/fotoğrafları cache'lemesin.
 - [ ] KVKK metinleri ve veri silme süreci yayın öncesi gözden geçirilsin.
@@ -92,6 +92,8 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Yayında görülen (yalnızca okuma): `/giris` HTTPS ile 200, CSP, HSTS ve `no-store` var; deneme yayınında manifest açılıyor; son 7 günde çalışma hatası kaydı yok. Vercel'de henüz hiç ortam değişkeni yok; bu yüzden giriş ve analiz yayında çalışmaz.
 - **Kullanıcıyı bekleyenler:** Supabase ve Vercel ayarları, canlı deneme ve LCP ölçümü, gerçek telefonda kamera/galeri.
 - Kullanıcı 28.12.2026'da bölge değişikliğini ve `start_analysis_rejects_deleting` migration'ını onayladı. Bölge `vercel.json` içinde (K-59), birleştirilince geçerli olur. Migration buluta uygulandı (sürüm `20261228232925`).
+- Canlı deneme, oturumsuz kısım (29.12.2026, `08db3ba`, anahtarlar girildikten sonra yeniden yayın): `test:canli` 6/6 geçti (HTTPS yönlendirmesi, başlıklar, manifest, kişisel sayfa ve API kapalı, hız). LCP, 3'er ölçüm, ms: 360 px `/` 996 · 492 · 232, `/giris` 276 · 316 · 224; 1280 px `/` 660 · 508 · 244, `/giris` 364 · 252 · 220 (sınır 2.500; ağ ve işlemci yavaşlatılmadı, Lighthouse değildir). Olmayan hesapla giriş "E-posta veya şifre hatalı" verdi; Supabase anahtarları çalışıyor. Son 15 dakikada uyarı veya hata logu yok. Oturumlu akış, gerçek analiz ve oturumlu sayfaların LCP'si **henüz denenmedi**.
+- Olay (29.12.2026): Gemini anahtarı yanlışlıkla gizli olmayan `AI_PROVIDER` alanına girildi ve oturum kaydına düştü. Alan düzeltildi; kullanıcıdan anahtarı iptal edip yenilemesi istendi. İptal edildiği buradan doğrulanamaz. Anahtar depoya yazılmadı.
 - Claude denetimi: İlk denetim (`72687af`) `BLOKE`: canlı testte giriş başarısız olunca şifre `test-results/` içine yazılıyordu (P1). Düzeltildi; doğru şifre, yanlış şifre ve profil sayfasında yapay hata ile denendi, çıktı ve dosyalarda e-posta ile şifre 0 kez bulundu. P2 bulgularının tamamı da giderildi. İkinci denetim (`1413ab0`): birleştirme için `GEÇİŞE HAZIR`, faz kapanışı için `BLOKE` (yalnızca kullanıcı adımları). Ek denetim (`134cc23`: bölge ve migration): birleştirme için `GEÇİŞE HAZIR`. PR 13, 28.12.2026'da birleşti: https://github.com/atesardavas/MotoLens/pull/13
 - 4 ilke raporu:
   - Güvenlik: kısmen. Sırlar yalnızca Production'a girilecek (K-56), service worker yok, proxy kapsamı testli (`proxy.test.ts`). Canlı anahtarlar girilmedi.
