@@ -97,7 +97,7 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 **Karar (21.12.2026, FAZ-02):** Kullanıcı "Karanlık tema olsun" dedi. A-23 kapandı.
 
-**Uygulama ayrıntısı (Claude'un seçimi):** Tema cihazın ayarını izler (`prefers-color-scheme`); tercih bildirmeyen cihazda açık tema görünür. Uygulama içinde ayrı bir düğme yoktur.
+**Uygulama ayrıntısı (Claude'un seçimi):** Tema cihazın ayarını izler (`prefers-color-scheme`); tercih bildirmeyen cihazda açık tema görünür. Uygulama içinde ayrı bir düğme yoktur. *(FAZ-15'te değişti: düğme eklendi, seçim yoksa cihaz ayarı geçerlidir → K-67.)*
 
 **Neden bu yol?** Ek JavaScript, çerez veya kayıt gerekmez; sayfa açılırken yanlış renk parlamaz. Düğme istenirse tercihin saklanması gerekir; bu ayrı bir karardır.
 

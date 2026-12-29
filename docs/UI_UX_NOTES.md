@@ -99,7 +99,7 @@ Hepsi `src/app/globals.css` sonundadır; JavaScript inmez. Hareketsiz hâl varsa
 
 ### Karanlık tema
 
-Var (K-08). Cihazın ayarını izler; uygulama içinde düğme yoktur. Yalnızca renk değişkenleri değişir: ana renk açılır (`primary` açık petrol), üstündeki yazı koyulaşır. Bileşenlerde `dark:` sınıfı kullanılmaz. Birim testi, açık temadaki her rengin karanlıkta da tanımlı olmasını şart koşar.
+Var (K-08, K-67). Seçim yoksa cihazın ayarını izler. Üst menüdeki ve üç çizgi menüdeki düğme seçimi `tema` çerezine (`acik` / `karanlik`) yazar; sunucu `<html data-theme>` yazdığı için yanlış tema görünmez, ek script gerekmez. Başka çerez değeri yok sayılır. Yalnızca renk değişkenleri değişir: ana renk açılır (`primary` açık petrol), üstündeki yazı koyulaşır. Bileşenlerde `dark:` sınıfı kullanılmaz. Birim testi, açık temadaki her rengin karanlıkta da tanımlı olmasını şart koşar.
 
 ## 3. Bileşenler
 
@@ -115,6 +115,10 @@ Var (K-08). Cihazın ayarını izler; uygulama içinde düğme yoktur. Yalnızca
 | `Badge` | `neutral`, `info`, `success`, `danger`, `risk-*` · `md`, `lg` | İkon zorunludur; `lg` yalnızca raporun genel sonucu |
 | `Alert` | `info`, `success`, `warning`, `danger` | – |
 | `ConfirmDialog` | – | İçine form alanı (şifre) konabilir. İlk focus "Vazgeç"te; Esc ile kapanır. Beklerken düğme metni değişir, hata pencerede yazılır |
+| `SiteMenu` | – | Üç çizgi menü. Tarayıcının `popover` özelliğini kullanır: JavaScript'siz açılır, Esc ile kapanır, focus düğmeye döner |
+| `ThemeToggle` | – | Metni sonraki temayı söyler: "Karanlık temaya geç" |
+| `PublicHero`, `PageLink` | – | Tanıtım sayfalarının açılışı ve altı çizili bağlantısı |
+| `FirstSteps`, `GuideLinks` | – | Boş panel ve boş motosiklet listesinde üç adım; dolu panelde rehber bağlantısı |
 | `Skeleton` | – | Hareketsiz |
 
 shadcn/ui 21.12.2026'da CLI 4.24.1 ile kuruldu (`components.json`). Yapısı ve adlandırması korunur. Bileşenler tarayıcının kendi öğelerini (`<button>`, `<dialog>`, form doğrulaması) kullanır. Bu yüzden `@base-ui/react` kaldırıldı; ileride gereken bir shadcn bileşeni onu yeniden isteyebilir.
@@ -125,7 +129,8 @@ Prototip şeridi ve `?durum=` örnek durumları FAZ-09'da kaldırıldı; bütün
 
 | Ekran | Birincil eylem | Yükleniyor | Boş | Hata | Başarılı | Devre dışı |
 |---|---|---|---|---|---|---|
-| `/` | Hesap oluştur | Sabit sayfa, gerekmez | – | – | – | – |
+| `/`, `/ornek-rapor`, `/rehber` | Hesap oluştur | Sabit sayfa, gerekmez | – | – | – | – |
+| `/hakkinda` | Yok (okuma sayfası) | Sabit sayfa, gerekmez | – | – | – | – |
 | `/giris` | Giriş yap | Buton "Giriş yapılıyor…" | Boş form | E-posta veya şifre hatalı; bağlantı kesildi | Panele veya kalınan sayfaya geçiş | Çok fazla deneme (kaç dakika bekleneceği) |
 | `/kayit`, `/sifremi-unuttum`, `/dogrulama-gonder` | Hesap oluştur / Bağlantı gönder | Buton metni | Boş form | Bağlantı kesildi | "E-postanı kontrol et" | Çok fazla deneme |
 | `/sifre-yenile` | Şifreyi kaydet | Buton "Kaydediliyor…" | Boş form | Kısa veya eski şifre | Panelde "Şifren değişti" | Bağlantı geçersizse sayfa açılmaz |

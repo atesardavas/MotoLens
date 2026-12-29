@@ -9,6 +9,9 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | Route | Ekran | Erişim | İstemci parçası | Birincil eylem | Faz |
 |---|---|---|---|---|---|
 | `/` | Ana sayfa | Herkes | Yok | Hesap oluştur | 02 |
+| `/ornek-rapor` | Örnek rapor (uydurma veri) | Herkes | Yok | Hesap oluştur | 15 |
+| `/rehber` | İkinci el alma rehberi | Herkes | Yok | Hesap oluştur | 15 |
+| `/hakkinda` | Proje hakkında | Herkes | Yok | Yok | 15 |
 | `/gizlilik` | Gizlilik ve aydınlatma | Herkes | Yok | Ana sayfaya dön | 11 |
 | `/kayit` | Kayıt | Oturumsuz | Form | Hesap oluştur | 02, 04 |
 | `/giris` | Giriş | Oturumsuz | Form | Giriş yap | 02, 04 |

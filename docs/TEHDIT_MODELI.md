@@ -65,7 +65,7 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 
 | Sayfa / işlem | Oturumsuz | Oturumlu, sahibi değil | Sahibi | Yönetici (başkasının kaydında) |
 |---|:-:|:-:|:-:|:-:|
-| Ana sayfa, gizlilik sayfası | ✓ | ✓ | ✓ | ✓ |
+| Ana sayfa, tanıtım sayfaları, gizlilik sayfası | ✓ | ✓ | ✓ | ✓ |
 | Kayıt, giriş, şifremi unuttum | ✓ | Panele yönlenir | Panele yönlenir | Panele yönlenir |
 | E-posta bağlantısı (`/auth/confirm`) | ✓ geçerli tek kullanımlık bağlantıyla | ✓ aynı koşulla | ✓ aynı koşulla | ✓ aynı koşulla |
 | Yeni şifre belirleme | ✗ | – | ✓ kendi hesabı, sıfırlama bağlantısından sonra | ✗ |
