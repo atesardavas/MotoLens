@@ -132,3 +132,47 @@ for (const count of [0, 1, 3, 20]) {
     }
   });
 }
+
+test("yönetici sayfalarında iskeletten içeriğe geçince sayfa kaymaz", async ({
+  page,
+  account,
+}) => {
+  test.setTimeout(60_000);
+  await admin.auth.admin.updateUserById(account.id, {
+    app_metadata: { role: "admin" },
+  });
+  await signIn(page, account);
+  await expect(page).toHaveURL("/panel");
+  await recordPaint(page);
+  for (const { path, loading, content } of [
+    {
+      path: "/yonetim",
+      loading: "Sayılar yükleniyor…",
+      content: page.getByRole("definition").first(),
+    },
+    {
+      path: "/yonetim/kullanicilar",
+      loading: "Kullanıcılar yükleniyor…",
+      content: page.getByText(account.email),
+    },
+    {
+      path: "/profil",
+      loading: "Profil yükleniyor…",
+      content: page.getByRole("link", { name: "Yönetim paneli" }),
+    },
+  ]) {
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+      await page.goto(path, { waitUntil: "commit" });
+      await expect(page.getByText(loading)).toBeVisible();
+      await expect(content).toBeVisible();
+      await page.waitForLoadState("networkidle");
+      const shift = await page.evaluate(
+        () => (window as unknown as ShiftWindow).layoutShift,
+      );
+      expect
+        .soft(shift, `${path}, ${viewport.width} px`)
+        .toBeLessThanOrEqual(MAX_CLS);
+    }
+  }
+});
