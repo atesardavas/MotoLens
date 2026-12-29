@@ -1,6 +1,6 @@
 # FAZ-11 — Yayınlama ve PWA
 
-**Durum:** Devam ediyor (canlı akış kullanıcı tarafından denendi)  
+**Durum:** Tamamlandı (29.12.2026)  
 **Ön koşul:** FAZ-10  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -86,23 +86,23 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 
 ## Faz sonu notu
 
-- Tamamlanma tarihi: – (kod ve belgeler 28.12.2026'da hazır; kullanıcı adımları bekleniyor)
-- Yapılanlar: manifest, ikonlar, tema rengi; `/gizlilik` sayfası; AI ayarına bağlı ana sayfa uyarısı; `docs/YAYINLAMA.md`; `npm run test:canli`; FAZ-10'un iki P2 bulgusu. Kararlar: K-55 – K-60. Yeni paket ve migration yok.
+- Tamamlanma tarihi: 29.12.2026
+- Yapılanlar: manifest, ikonlar, tema rengi; `/gizlilik` sayfası; AI ayarına bağlı ana sayfa uyarısı; `docs/YAYINLAMA.md`; `npm run test:canli`; FAZ-10'un iki P2 bulgusu. Kararlar: K-55 – K-61. Yeni paket ve migration yok.
 - Test sonucu (28.12.2026, yerel): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 246/246 (denetim düzeltmesinden sonra); veritabanı 153/153; Playwright 179 geçti, 3 atlandı; `test:canli` yerel üretim derlemesine karşı 8/8 (sahte AI). axe-core: `/` ve `/gizlilik`, 320/360/1280 px, iki tema, 12 taramada 0 ihlal. `npm audit` 0 bulgu; sır taraması (dosyalar, git geçmişi, `.next/static`) 0 bulgu.
 - Yayında görülen (yalnızca okuma): `/giris` HTTPS ile 200, CSP, HSTS ve `no-store` var; deneme yayınında manifest açılıyor; son 7 günde çalışma hatası kaydı yok.
 - Supabase Site URL ve Email ayarlarının kaydedildiğini kullanıcı 29.12.2026'da bildirdi; buradan doğrulanamaz. E-posta şablonları ve SMTP ertelendi (K-38): şifre sıfırlama ve yeni kayıt e-postası canlıda denenmedi.
-- **Denenmedi, kullanıcı kararıyla beklenmiyor (K-60):** gerçek telefonda kamera, galeri ve ana ekrana ekleme.
+- **Denenmedi (K-60, K-61):** ana ekrana ekleme, canlıda Lighthouse ve oturumlu sayfaların LCP'si. Telefonda fotoğrafın kamerayla mı galeriden mi eklendiği bilinmiyor.
 - Kullanıcı 28.12.2026'da bölge değişikliğini ve `start_analysis_rejects_deleting` migration'ını onayladı. Bölge `vercel.json` içinde (K-59), birleştirilince geçerli olur. Migration buluta uygulandı (sürüm `20261228232925`).
 - Canlı deneme, oturumsuz kısım (29.12.2026, `08db3ba`, anahtarlar girildikten sonra yeniden yayın): `test:canli` 6/6 geçti (HTTPS yönlendirmesi, başlıklar, manifest, kişisel sayfa ve API kapalı, hız). LCP, 3'er ölçüm, ms: 360 px `/` 996 · 492 · 232, `/giris` 276 · 316 · 224; 1280 px `/` 660 · 508 · 244, `/giris` 364 · 252 · 220 (sınır 2.500; ağ ve işlemci yavaşlatılmadı, Lighthouse değildir). Olmayan hesapla giriş "E-posta veya şifre hatalı" verdi; Supabase anahtarları çalışıyor. Son 15 dakikada uyarı veya hata logu yok. Oturumlu sayfaların LCP'si ölçülmedi.
 - Çözüldü (29.12.2026): Canlıda ilk iki analiz, dört denemede de Google'dan `400 INVALID_ARGUMENT` aldı. Aynı kod bu oturumdan kullanıcının anahtarıyla 1, 3 ve 6 fotoğrafta çalıştı. Vercel'deki `AI_API_KEY` yeniden girilip aynı kod (`eb0d851`) aynı bölgede (`dub1`) yeniden yayınlanınca analiz tamamlandı: 6 fotoğraf, 7.184 / 260 token, başarılı deneme yaklaşık 5,3 sn. Değişen tek şey anahtardı; neden, ilk girilen değerin yanlış olmasıydı. Bölge sorun değildi. Log artık Google'ın sabit hata kodunu da yazar (PR 14).
 - Canlı oturumlu akış (29.12.2026, kullanıcı, bilgisayar tarayıcısı): giriş, motosiklet, 6 fotoğraf, analiz ve rapor çalıştı (kullanıcının ekran görüntüsü ve veritabanı kaydı). Telefonda (29.12.2026, kullanıcı): giriş, rapor, fotoğraf ekleme, taslak silme ve çıkış adımlarını denedi ve "çalıştı" dedi. Veritabanında önceki başarısız analiz artık yok, tamamlanan rapor duruyor. Kameranın mı galerinin mi kullanıldığı bildirilmedi; ana ekrana ekleme denenmedi (K-60).
 - Kabul edilen küçük risk (denetim P2): Google hata yanıtının gövdesini yarıda bırakırsa hata, en geç zaman aşımında (60 sn) yazılır.
 - Olay (29.12.2026): Gemini anahtarı yanlışlıkla gizli olmayan `AI_PROVIDER` alanına girildi ve oturum kaydına düştü. Alan düzeltildi; kullanıcı 29.12.2026'da eski anahtarı sildiğini bildirdi (buradan doğrulanamaz). Anahtar depoya yazılmadı.
-- Claude denetimi: İlk denetim (`72687af`) `BLOKE`: canlı testte giriş başarısız olunca şifre `test-results/` içine yazılıyordu (P1). Düzeltildi; doğru şifre, yanlış şifre ve profil sayfasında yapay hata ile denendi, çıktı ve dosyalarda e-posta ile şifre 0 kez bulundu. P2 bulgularının tamamı da giderildi. İkinci denetim (`1413ab0`): birleştirme için `GEÇİŞE HAZIR`, faz kapanışı için `BLOKE` (yalnızca kullanıcı adımları). Ek denetim (`134cc23`: bölge ve migration): birleştirme için `GEÇİŞE HAZIR`. PR 13, 28.12.2026'da birleşti: https://github.com/atesardavas/MotoLens/pull/13. PR 14 (`b151243`, hata nedeni logu): `GEÇİŞE HAZIR`, birleşti. Kapanış denetimi (`3ea2ab3`): birleştirme için `GEÇİŞE HAZIR`, faz için `BLOKE`; eksik olan canlıda silme, çıkış ve mobil genişlikte oturumlu akış.
+- Claude denetimi: İlk denetim (`72687af`) `BLOKE`: canlı testte giriş başarısız olunca şifre `test-results/` içine yazılıyordu (P1). Düzeltildi; doğru şifre, yanlış şifre ve profil sayfasında yapay hata ile denendi, çıktı ve dosyalarda e-posta ile şifre 0 kez bulundu. P2 bulgularının tamamı da giderildi. İkinci denetim (`1413ab0`): birleştirme için `GEÇİŞE HAZIR`, faz kapanışı için `BLOKE` (yalnızca kullanıcı adımları). Ek denetim (`134cc23`: bölge ve migration): birleştirme için `GEÇİŞE HAZIR`. PR 13, 28.12.2026'da birleşti: https://github.com/atesardavas/MotoLens/pull/13. PR 14 (`b151243`, hata nedeni logu): `GEÇİŞE HAZIR`, birleşti. Kapanış denetimi (`3ea2ab3`): birleştirme için `GEÇİŞE HAZIR`, faz için `BLOKE`; eksik olan canlıda silme, çıkış ve mobil genişlikte oturumlu akış. İkinci kapanış denetimi (`961ad97`): birleştirme ve faz kapanışı için `GEÇİŞE HAZIR`. PR 15: https://github.com/atesardavas/MotoLens/pull/15
 - 4 ilke raporu:
   - Güvenlik: karşılandı. İki gizli anahtar yalnızca Production'da ve "Sensitive" türde (Vercel listesinden okundu), service worker yok, proxy kapsamı testli (`proxy.test.ts`).
   - Performans: kısmen. JS bütçesi 16 sayfada denetleniyor ve geçiyor (`/sifre-yenile` ölçülmüyor); `/profil` yavaş veritabanında da hedefte. Canlı LCP herkese açık sayfalarda hedefte; oturumlu sayfalarda ölçülmedi.
-  - UX: kısmen. Telefonda kurulum ve kamera denenmedi; çevrimdışı ekran ertelendi.
+  - UX: kısmen. Telefonda akış denendi; ana ekrana ekleme denenmedi; çevrimdışı ekran ertelendi.
   - Tasarım: karşılandı. İkon ve manifest renkleri tokenlarla aynı (`manifest.test.ts`).
 - İlke çatışması ve seçilen çözüm: Çevrimdışı ekran (UX) yerine özel verinin cihazda kalmaması (Güvenlik) seçildi; service worker eklenmedi.
 - Kullanıcı geri bildirimi (29.12.2026): telefonda karanlık mod ve arayüz "biraz eksik gibi". Hangi ekran olduğu belli değil; hata değil tasarım isteği olarak sonraki işe not edildi.

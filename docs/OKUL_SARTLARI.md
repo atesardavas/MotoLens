@@ -1,6 +1,6 @@
 # Okul Şartları — D, E ve F Kanıt Planı
 
-Final Proje Dosyası aşamaları sırayla ve eksiksiz değerlendirir. Bu tablo her şartın hangi fazda ve hangi kanıtla karşılanacağını gösterir. Kanıt sütunu nereye bakılacağını söyler (29.12.2026: F için site HTTPS ile yayında, silme ve çıkış canlıda ayrıca denenmedi).
+Final Proje Dosyası aşamaları sırayla ve eksiksiz değerlendirir. Bu tablo her şartın hangi fazda ve hangi kanıtla karşılanacağını gösterir. Kanıt sütunu nereye bakılacağını söyler (29.12.2026: F için site HTTPS ile yayında, analiz, taslak silme ve çıkışı kullanıcı canlıda denedi; yeni kayıt, motosiklet ve hesap silme canlıda denenmedi).
 
 | Şart | Faz | Kanıt |
 |---|---|---|

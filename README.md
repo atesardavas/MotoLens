@@ -3,7 +3,7 @@
 > **Ödev türü:** Yazılım projesi yol haritası ve geliştirme kuralları  
 > **Proje:** Motolens — motosiklet ve scooter satın alma karar destek platformu  
 > **Belge sürümü:** 1.9 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 29.12.2026 (FAZ-11: yayınlama)  
-> **Durum:** Hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş ve silme (FAZ-01 – FAZ-10) tamamlandı. Uygulama yayında ve gerçek analiz çalışıyor (FAZ-11). Güncel durum: `FAZ-DURUMU.md`  
+> **Durum:** Hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş ve silme (FAZ-01 – FAZ-10) tamamlandı. Uygulama yayında (FAZ-11). Güncel durum: `FAZ-DURUMU.md`  
 > **GitHub:** https://github.com/atesardavas/motolens · **Canlı demo:** https://motolens-gilt.vercel.app
 
 ## Proje Künyesi
@@ -259,4 +259,4 @@ AutoLens'in resmi sitesi; ilan fotoğraflarından AI analizi, araç karşılaşt
 
 ---
 
-**Teslim notu:** Uygulama canlıdadır; hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş, silme ve çıkış canlıda denendi. Yol haritası `roadmap/`, yapay zekâ kuralları `CLAUDE.md` ve `.claude/rules/` içindedir. Teslimde olmayan işler: `docs/ODEV_PLANI.md`.
+**Teslim notu:** Uygulama canlıdadır; giriş, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş, analiz silme ve çıkış canlıda denendi. Yeni kayıt, motosiklet silme ve hesap silme yerel testlerde doğrulandı. Yol haritası `roadmap/`, yapay zekâ kuralları `CLAUDE.md` ve `.claude/rules/` içindedir. Teslimde olmayan işler: `docs/ODEV_PLANI.md`.

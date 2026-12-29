@@ -1,6 +1,6 @@
 # Yayınlama Talimatı
 
-**Canlı adres:** https://motolens-gilt.vercel.app · Kararlar: `docs/KARAR_KAYITLARI.md` K-55 – K-59
+**Canlı adres:** https://motolens-gilt.vercel.app · Kararlar: `docs/KARAR_KAYITLARI.md` K-55 – K-61
 
 ## 1. Yayın nasıl çalışır?
 

@@ -228,6 +228,16 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 **Sonuç:** Bu üç deneme "geçti" sayılmaz, "denenmedi" diye yazılır. Fotoğraf seçimi yalnızca telefon boyutunda taklit edilen tarayıcıda (`foto.spec.ts`, 360 px) ve canlıda bilgisayardan denendi. Risk: telefonda kamera sorunu veya hocanın alan adını yetersiz bulması gösterimde ortaya çıkabilir.
 
+**Ek (29.12.2026):** Kullanıcı sonradan telefonda giriş, rapor, fotoğraf ekleme, taslak silme ve çıkışı denedi ve "çalıştı" dedi. Fotoğrafın kamerayla mı galeriden mi eklendiği bilinmiyor; ana ekrana ekleme denenmedi.
+
+## K-61 — Canlıda yapılmayan hız ölçümleri
+
+**Karar (29.12.2026, K-22; tek tek onaylanmadı):** Yayında Lighthouse ölçümü ve oturumlu sayfaların LCP ölçümü ödevden sonraya kaldı.
+
+**Neden:** Vercel, bu oturumun otomatik tarayıcısına bazı dosyaları 403 ile kapattı; oturumlu ölçüm ayrıca hesap şifresi ister. Yerine herkese açık iki sayfanın canlı LCP'si ölçüldü (en çok 996 ms), oturumlu sayfalar yerelde yavaş veritabanıyla denendi.
+
+**Risk:** Oturumlu sayfalar canlıda hedeften (2,5 sn) yavaşsa bilinmiyor. İsteyen `npm run test:canli` ile kendi bilgisayarında ölçebilir.
+
 **K-17'ye ek:** Analiz silme kullanıcı başına 15 dakikada 30 işlemdir. Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
 
 **K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).
