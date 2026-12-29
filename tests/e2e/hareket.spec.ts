@@ -4,6 +4,7 @@ import {
   addReport,
   expect,
   signedInTest,
+  signIn,
   test as anonymousTest,
 } from "./fixtures";
 
@@ -67,7 +68,7 @@ signedInTest(
     // Hareket kısa sürer; başladığı an yazılır.
     await page.evaluate(() => {
       document.addEventListener("animationstart", (event) => {
-        if (event.animationName === "arrive") {
+        if (event.animationName === "page-in") {
           document.documentElement.dataset.arrived = "evet";
         }
       });
@@ -81,13 +82,15 @@ signedInTest(
   },
 );
 
-signedInTest.describe("hareketi azalt", () => {
-  signedInTest.use({ contextOptions: { reducedMotion: "reduce" } });
+anonymousTest.describe("hareketi azalt", () => {
+  anonymousTest.use({ contextOptions: { reducedMotion: "reduce" } });
 
-  signedInTest(
+  anonymousTest(
     "hiçbir şey oynamaz, içerik yerinde ve eksiksizdir",
-    async ({ page, session }) => {
-      const { path } = await addReport(session.account);
+    async ({ page, account }) => {
+      const { path } = await addReport(account);
+      await signIn(page, account);
+      await expect(page).toHaveURL("/panel");
       for (const target of ["/", "/panel", path]) {
         await page.goto(target, { waitUntil: "domcontentloaded" });
         expect(

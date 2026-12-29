@@ -138,19 +138,22 @@
   /* 4 px tabanlı boşluk ölçeği */
   --spacing: 0.25rem;
 
-  /* 6 basamaklı tip ölçeği; xs yalnızca telefondaki alt menüde */
+  /*
+   * 6 basamaklı tip ölçeği; xs yalnızca telefondaki alt menüde. Satır yükseklikleri tam
+   * pikseldir: iskeletteki metin ile asıl metin aynı boyda boyanır (LCP).
+   */
   --text-xs: 0.75rem;
-  --text-xs--line-height: 1.3;
+  --text-xs--line-height: 1rem;
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.5;
   --text-base: 1rem;
-  --text-base--line-height: 1.55;
+  --text-base--line-height: 1.5rem;
   --text-lg: 1.1875rem;
-  --text-lg--line-height: 1.5;
+  --text-lg--line-height: 1.75rem;
   --text-xl: 1.4375rem;
-  --text-xl--line-height: 1.2;
+  --text-xl--line-height: 1.75rem;
   --text-2xl: 2rem;
-  --text-2xl--line-height: 1.1;
+  --text-2xl--line-height: 2.25rem;
   --text-display: clamp(1.75rem, 1.05rem + 3.8vw, 3.25rem);
   --text-display--line-height: 1.04;
 
@@ -410,9 +413,9 @@
       animation: pin-pop 0.42s ease-out calc(1.4s + var(--x) * 1.1s) backwards;
     }
 
-    /* Sayfa ve liste, motosiklet gibi soldan gelip yerine oturur. */
+    /* Sayfa alttan, liste motosiklet gibi soldan gelip yerine oturur. */
     .arrive {
-      animation: arrive var(--duration-page) var(--ease-brake) backwards;
+      animation: page-in var(--duration-page) var(--ease-brake) backwards;
     }
 
     .arrive-list > * {
@@ -544,6 +547,16 @@
 @keyframes arrive {
   from {
     transform: translateX(-3rem);
+  }
+}
+
+/*
+ * Yatay pay, telefondaki kenar boşluğu kadardır: metin ekran dışına taşarsa tarayıcı
+ * ana içeriği (LCP) hareket bitince boyanmış sayar (ölçüldü: veritabanını bekliyordu).
+ */
+@keyframes page-in {
+  from {
+    transform: translate(-0.75rem, 1.5rem);
   }
 }
 

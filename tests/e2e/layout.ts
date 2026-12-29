@@ -3,6 +3,10 @@ import { expect, type Page } from "@playwright/test";
 /** Yatay taşma, tek h1, dokunma hedefi ve birincil eylem sayısı */
 export async function expectSoundLayout(page: Page) {
   const report = await page.evaluate(() => {
+    // Hareket sürerken ölçü kesirli çıkar (43,99 px); hareket son hâline alınır.
+    for (const animation of document.getAnimations()) {
+      if (animation.timeline instanceof DocumentTimeline) animation.finish();
+    }
     const isVisible = (element: Element) =>
       element.checkVisibility() && element.getBoundingClientRect().width > 1;
     const targets = Array.from(
