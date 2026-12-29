@@ -151,6 +151,13 @@ Ayrıntı: `docs/UI_UX_NOTES.md`, `roadmap/FAZ-13-tasarim-ve-hareket.md`; kararl
 
 Ayrıntı: `roadmap/FAZ-12-karsilastirma-topluluk-ve-piyasa.md`; karar K-64
 
+## Son kontrol (29.12.2026, hocanın isteği)
+
+- Senaryo, arayüz ve güvenlik yeniden kontrol edildi; kritik sorun yok. İki orta seviye sorun giderildi: kolay şifreler reddediliyor (K-65), buluttaki gereksiz fonksiyon izni kaldırıldı.
+- Yönetici paneli bilerek yoktur.
+
+Ayrıntı: `docs/SON_KONTROL_RAPORU.md`
+
 ## Yanıt bekleyenler
 
 Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefonda akış denendi; ana ekrana ekleme denenmedi (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).

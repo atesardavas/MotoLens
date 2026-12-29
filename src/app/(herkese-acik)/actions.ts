@@ -18,6 +18,7 @@ import {
   signIn,
   signUp,
 } from "@/lib/server/auth-service";
+import { isCommonPassword } from "@/lib/server/common-password";
 import { guardAction, tooManyAttempts } from "@/lib/server/form-action";
 import {
   limitEmail,
@@ -25,6 +26,12 @@ import {
   limitUserAction,
 } from "@/lib/server/rate-limit";
 import { requireEmailLinkUser } from "@/lib/server/session";
+
+/** Hesabın var olup olmadığına bakılmadan döner; hesabı ele vermez (T-11). */
+const COMMON_PASSWORD: FormState = {
+  error: INVALID_FORM,
+  fieldErrors: { password: newPasswordMessages.tooCommon },
+};
 
 export async function signInAction(
   _state: FormState,
@@ -58,6 +65,9 @@ export async function signUpAction(
   return guardAction(formData, ["email"], async () => {
     const parsed = parseForm(signUpSchema, formData);
     if (!parsed.success) return parsed.state;
+    if (isCommonPassword(parsed.data.password, parsed.data.email)) {
+      return COMMON_PASSWORD;
+    }
 
     const limit = await limitEmail(parsed.data.email);
     if (!limit.allowed) return tooManyAttempts(limit.retryMinutes);
@@ -119,6 +129,9 @@ export async function setNewPasswordAction(
     const user = await requireEmailLinkUser("action");
     const parsed = parseForm(newPasswordSchema, formData);
     if (!parsed.success) return parsed.state;
+    if (isCommonPassword(parsed.data.password, user.email)) {
+      return COMMON_PASSWORD;
+    }
 
     const limit = await limitUserAction("new-password", user.id);
     if (!limit.allowed) return tooManyAttempts(limit.retryMinutes);

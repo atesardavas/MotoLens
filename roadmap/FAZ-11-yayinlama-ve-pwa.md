@@ -20,7 +20,7 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
   - [ ] Yayında kayıt, doğrulama, giriş ve şifre sıfırlama denemesi
 - [ ] **FAZ-06'dan taşındı (kullanıcı kararı, 23.12.2026):** Gerçek telefonda kamera ve galeriden fotoğraf seçip yüklemeyi dene. HTTPS'li yayın gerekir; yerel IP adresinde çalışmaz.
 - [x] **FAZ-10'dan:** `start_analysis_rejects_deleting` migration'ı kullanıcı onayıyla 28.12.2026'da buluta uygulandı; dosya adı buluttaki sürümle aynı (`20261228232925`) (K-52).
-- [ ] **FAZ-10'dan (isteğe bağlı, kullanıcı onayı ister):** Buluttaki `public.rls_auto_enable()` fonksiyonunun tanımını oku; API rollerinin çağırma iznini kaldır (`docs/TEST_RAPORU.md` Bölüm 3).
+- [x] **FAZ-10'dan (isteğe bağlı, kullanıcı onayı ister):** Buluttaki `public.rls_auto_enable()` fonksiyonunun tanımını oku; API rollerinin çağırma iznini kaldır (`docs/TEST_RAPORU.md` Bölüm 3). → 29.12.2026: kullanıcı onayıyla kaldırıldı (`docs/SON_KONTROL_RAPORU.md`)
 - [x] FAZ-10 denetimi (P2, isteğe bağlı): `tests/slow-supabase.ts` `profiles` sorgusunu da geciktirsin ve `yavas-veritabani.spec.ts` `/profil` sayfasını da denesin.
 - [x] FAZ-10 denetimi (P2, isteğe bağlı): `js-butcesi.spec.ts` taslak, motosiklet ayrıntı, düzenleme ve `/dogrulama-gonder` sayfalarını da ölçsün; açılan son adresi denetlesin.
 - [ ] Yayında LCP ölç: veritabanı uzaktayken de başlık hemen görünmeli (K-53).

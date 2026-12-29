@@ -277,6 +277,14 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | Kanıt yetersizse, fotoğraf sayısı veya kanıt kalitesi farklıysa ya da ikisinin de fotoğrafı tam yeterli değilse "Bu karşılaştırma sınırlı" ve nedeni yazar | Az fotoğrafta az bulgu, az sorun demek değildir |
 | Klasörde `loading.tsx` yoktur | Bulunamayan kayıt gerçek 404 dönsün (rapor sayfasıyla aynı) |
 
+## K-65 — Çok bilinen şifreler reddedilir
+
+**Karar (29.12.2026, Claude, K-22):** Kayıtta ve yeni şifrede `12345678`, `parola123`, `Galatasaray1905` gibi şifreler, tek düze diziler ve e-postanın adı kabul edilmez. Kontrol sunucudadır: `src/lib/server/common-password.ts`.
+
+**Neden:** Son güvenlik taramasında, yalnızca 8 karakter şartının bunlara izin verdiği görüldü. Supabase'in sızdırılmış şifre denetimi ücretli plandadır; dış bir servise sormak yeni bir üçüncü taraf eklerdi.
+
+**Sınırı:** Liste küçüktür, sızdırılmış bütün şifreleri kapsamaz. Var olan şifreler etkilenmez; giriş ekranında denetlenmez.
+
 ## Bu kararlardan türeyen ayrıntılar
 
 Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.

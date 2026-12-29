@@ -86,6 +86,21 @@ test("kayıt, e-posta doğrulama, çıkış ve yeniden giriş", async ({ page })
   if (user) await admin.auth.admin.deleteUser(user.id);
 });
 
+test("çok bilinen şifreyle kayıt olunmaz, nedeni alanın altında yazar", async ({
+  page,
+}) => {
+  const email = uniqueEmail();
+  await page.goto("/kayit");
+  await page.getByLabel("E-posta").fill(email);
+  const password = page.getByLabel("Şifre", { exact: true });
+  await password.fill("12345678");
+  await page.getByRole("button", { name: "Hesap oluştur" }).click();
+  await expect(password).toHaveAccessibleDescription(/çok kolay tahmin edilir/);
+  await expect(password).toBeFocused();
+  await expect(page).toHaveURL("/kayit");
+  expect(await countEmails(email)).toBe(0);
+});
+
 test("şifre sıfırlama: yeni şifre çalışır, eski şifre ve bağlantı çalışmaz", async ({
   page,
   account,
@@ -115,6 +130,10 @@ test("şifre sıfırlama: yeni şifre çalışır, eski şifre ve bağlantı ça
   await expect(field).toHaveAccessibleDescription(
     "Şifre kısa. En az 8 karakter yaz.",
   );
+  await field.fill("Galatasaray1905");
+  await save.click();
+  await expect(field).toHaveAccessibleDescription(/çok kolay tahmin edilir/);
+
   await field.fill(account.password);
   await save.click();
   await expect(field).toHaveAccessibleDescription(

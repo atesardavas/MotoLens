@@ -59,7 +59,7 @@ Yönlendirme yanıtının gövdesinde sayfa olmadığı için CSP eksikliği ris
 
 | Uyarı | İnceleme | Öneri |
 |---|---|---|
-| `public.rls_auto_enable()` dışarıdan çağrılabilir | Supabase'in kendi örnek fonksiyonuyla aynı ad: yeni tabloda RLS'i kendiliğinden açar ([kaynak](https://supabase.com/docs/guides/database/postgres/event-triggers)). Veri döndürmez; tablo oluşturma olayı dışında çağrılırsa hata verir. Buluttaki tanımın aynı olduğu **doğrulanmadı** | Düşük risk. Çağırma izni kaldırılabilir; kullanıcı onayı ister (FAZ-11) |
+| `public.rls_auto_enable()` dışarıdan çağrılabilir | Supabase'in kendi örnek fonksiyonuyla aynı ad: yeni tabloda RLS'i kendiliğinden açar ([kaynak](https://supabase.com/docs/guides/database/postgres/event-triggers)). Veri döndürmez; tablo oluşturma olayı dışında çağrılırsa hata verir. Buluttaki tanımın aynı olduğu **doğrulanmadı** | Düşük risk. Çağırma izni kaldırılabilir; kullanıcı onayı ister (FAZ-11). **29.12.2026: tanım okundu, izin kaldırıldı** (`docs/SON_KONTROL_RAPORU.md`) |
 | Sızdırılmış şifre koruması kapalı | Yalnızca ücretli Pro planda var ([kaynak](https://supabase.com/docs/guides/auth/password-security)) | Kabul edilen risk: şifre en az 8 karakter, 15 dakikada 5 deneme (K-17, K-21) |
 | `private.rate_limits` için policy yok (bilgi) | Bilerek: tabloya yalnızca sunucu fonksiyonu erişir (K-09) | İşlem yok |
 | İki foreign key'in tam indeksi yok (bilgi, hız) | Aynı sütunların ilki zaten indekslidir; ödev ölçeğinde etkisi yok | İşlem yok |
