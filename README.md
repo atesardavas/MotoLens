@@ -6,6 +6,8 @@
 > **Durum:** Hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş, silme, iki motosikleti karşılaştırma ve "Far ışığı" tasarımı tamamlandı. Uygulama yayında. Güncel durum: `FAZ-DURUMU.md`  
 > **GitHub:** https://github.com/atesardavas/motolens · **Canlı demo:** https://motolens-gilt.vercel.app
 
+**Uygulama nasıl kullanılır?** [Kullanım Kılavuzu](KULLANIM_KILAVUZU.md)
+
 ## Proje Künyesi
 
 T.C. Bartın Üniversitesi · Bartın Meslek Yüksekokulu · Elektronik ve Otomasyon Bölümü  
@@ -35,6 +37,7 @@ Motolens/
 ├── CLAUDE.md
 ├── PROJE_BILGISI.md
 ├── PROJE_MAKALESI.md                    (proje makalesi — B aşaması)
+├── KULLANIM_KILAVUZU.md                 (uygulamanın kullanım kılavuzu)
 ├── ROADMAP.md
 ├── FAZ-DURUMU.md                        (fazların güncel durumu)
 ├── TEKNOLOJI_KARARLARI.md
