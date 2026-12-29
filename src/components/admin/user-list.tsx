@@ -72,14 +72,17 @@ export function UserList({ items, listPage }: UserListProps) {
             </dl>
             <div className="md:col-span-3 md:justify-self-end">
               {user.isAdmin ? null : user.state === "closed" ? (
-                <ActionForm
-                  action={reopenAccountAction.bind(null, user.id, listPage)}
-                  label={`${user.email} hesabını aç`}
-                  submitLabel="Hesabı aç"
-                  submitContext={user.email}
-                  submitVariant="secondary"
-                  pendingLabel="Açılıyor…"
-                />
+                // -mb-4: formun sonundaki boş mesaj alanının boşluğunu geri alır.
+                <div className="-mb-4 w-fit">
+                  <ActionForm
+                    action={reopenAccountAction.bind(null, user.id, listPage)}
+                    label={`${user.email} hesabını aç`}
+                    submitLabel="Hesabı aç"
+                    submitContext={user.email}
+                    submitVariant="secondary"
+                    pendingLabel="Açılıyor…"
+                  />
+                </div>
               ) : (
                 <ConfirmDialog
                   triggerLabel="Hesabı kapat"
