@@ -259,4 +259,4 @@ AutoLens'in resmi sitesi; ilan fotoğraflarından AI analizi, araç karşılaşt
 
 ---
 
-**Teslim notu:** Uygulama canlıdadır; hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor ve geçmiş canlıda denendi; silme ve çıkış yerel testlerde doğrulandı. Yol haritası `roadmap/`, yapay zekâ kuralları `CLAUDE.md` ve `.claude/rules/` içindedir. Teslimde olmayan işler: `docs/ODEV_PLANI.md`.
+**Teslim notu:** Uygulama canlıdadır; hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş, silme ve çıkış canlıda denendi. Yol haritası `roadmap/`, yapay zekâ kuralları `CLAUDE.md` ve `.claude/rules/` içindedir. Teslimde olmayan işler: `docs/ODEV_PLANI.md`.

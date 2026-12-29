@@ -3,7 +3,7 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 29.12.2026  
-**Aktif faz:** FAZ-11 — uygulama yayında; canlıda silme, çıkış ve mobil akış denemesi bekleniyor  
+**Aktif faz:** FAZ-11 — uygulama yayında; canlı akış denendi, kapanış denetimi bekleniyor  
 **Teslim tarihi:** 5 Ocak 2027  
 **Dal:** `faz-11`
 
@@ -138,7 +138,7 @@ Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K
 
 ## Yanıt bekleyenler
 
-Canlıda silme, çıkış ve telefonda oturumlu akış denemesi. Künyedeki üç alan: ad soyad, öğrenci numarası / program, dersin adı ve kodu. Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefon denemesi yapılmadı, beklenmiyor (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
+Telefonda karanlık mod ve arayüz iyileştirmesi: kullanıcı hangi ekranların eksik olduğunu gösterecek. Künyedeki üç alan: ad soyad, öğrenci numarası / program, dersin adı ve kodu. Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefon denemesi yapılmadı, beklenmiyor (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
 
 Açık kararlar: `docs/ACIK_KARARLAR.md`
 
