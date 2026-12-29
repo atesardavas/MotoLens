@@ -2,8 +2,8 @@
 
 > **Ödev türü:** Yazılım projesi yol haritası ve geliştirme kuralları  
 > **Proje:** Motolens — motosiklet ve scooter satın alma karar destek platformu  
-> **Belge sürümü:** 1.9 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 29.12.2026 (FAZ-11: yayınlama)  
-> **Durum:** Hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş ve silme (FAZ-01 – FAZ-10) tamamlandı. Uygulama yayında (FAZ-11). Güncel durum: `FAZ-DURUMU.md`  
+> **Belge sürümü:** 1.9 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 29.12.2026 (FAZ-12: karşılaştırma, FAZ-13: tasarım, son kontrol)  
+> **Durum:** Hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş, silme, iki motosikleti karşılaştırma ve "Far ışığı" tasarımı tamamlandı. Uygulama yayında. Güncel durum: `FAZ-DURUMU.md`  
 > **GitHub:** https://github.com/atesardavas/motolens · **Canlı demo:** https://motolens-gilt.vercel.app
 
 ## Proje Künyesi
@@ -77,7 +77,8 @@ Motolens/
 │   ├── FAZ-09-analiz-gecmisi-ve-detay.md
 │   ├── FAZ-10-test-performans-ve-guvenlik-denetimi.md
 │   ├── FAZ-11-yayinlama-ve-pwa.md
-│   └── FAZ-12-karsilastirma-topluluk-ve-piyasa.md
+│   ├── FAZ-12-karsilastirma-topluluk-ve-piyasa.md
+│   └── FAZ-13-tasarim-ve-hareket.md
 ├── prompts/
 │   ├── CLAUDE-ILK-PROJE-ANALIZI.md
 │   ├── CLAUDE-FAZ-DENETIMI.md
@@ -98,6 +99,8 @@ Motolens/
     ├── MUSTERI_IHTIYACLARI_VE_VARSAYIMLAR.md
     ├── PERFORMANS_VE_UX_HEDEFLERI.md    (hedefler ve ölçüm kayıtları)
     ├── KIMLIK_DOGRULAMA.md              (oturum, e-posta ve panel ayarları)
+    ├── TEST_RAPORU.md                   (test sonuçları)
+    ├── SON_KONTROL_RAPORU.md            (senaryo, arayüz ve güvenlik kontrolü)
     ├── YAYINLAMA.md                     (yayın ayarları, kontrol listesi, geri alma)
     ├── VERITABANI.md                    (tablolar ve erişim kuralları)
     └── UI_UX_NOTES.md                   (shadcn/ui kurulum kaydı)
@@ -259,4 +262,4 @@ AutoLens'in resmi sitesi; ilan fotoğraflarından AI analizi, araç karşılaşt
 
 ---
 
-**Teslim notu:** Uygulama canlıdadır; giriş, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş, analiz silme ve çıkış canlıda denendi. Yeni kayıt, motosiklet silme ve hesap silme yerel testlerde doğrulandı. Yol haritası `roadmap/`, yapay zekâ kuralları `CLAUDE.md` ve `.claude/rules/` içindedir. Teslimde olmayan işler: `docs/ODEV_PLANI.md`.
+**Teslim notu:** Uygulama canlıdadır; giriş, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş, analiz silme ve çıkış canlıda denendi. Yeni kayıt, motosiklet silme, hesap silme ve karşılaştırma yerel testlerde doğrulandı. Yol haritası `roadmap/`, yapay zekâ kuralları `CLAUDE.md` ve `.claude/rules/` içindedir. Teslimde olmayan işler: `docs/ODEV_PLANI.md`.
