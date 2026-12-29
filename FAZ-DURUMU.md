@@ -25,7 +25,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 09 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`1f8f2fc`) | Geçmiş, analiz, motosiklet ve hesap silme · PR 11: https://github.com/atesardavas/MotoLens/pull/11 |
 | 10 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`822dedc`) | Test raporu, hız düzeltmesi, tam akış testi: `docs/TEST_RAPORU.md` · PR 12: https://github.com/atesardavas/MotoLens/pull/12 |
 | 11 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`961ad97`) | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 15: https://github.com/atesardavas/MotoLens/pull/15 |
-| 12 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`d86bd7c`) | Yalnızca karşılaştırma; topluluk ve piyasa ertelendi (K-63) |
+| 12 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`d86bd7c`) | Yalnızca karşılaştırma; topluluk ve piyasa ertelendi (K-63) · PR 17: https://github.com/atesardavas/MotoLens/pull/17 |
 | 13 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`80ee4d7`) | "Far ışığı" tasarımı ve hareketler (K-62) · PR 16: https://github.com/atesardavas/MotoLens/pull/16 |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`

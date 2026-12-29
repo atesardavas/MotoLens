@@ -91,7 +91,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Gerçek telefon, Safari ve ekran okuyucuyla denenmedi.
 
 ## Faz sonu notu
-- Tamamlanma tarihi: 29.12.2026 (kod `0e1acee`)
+- Tamamlanma tarihi: 29.12.2026 (kod `0e1acee`) · PR 17: https://github.com/atesardavas/MotoLens/pull/17
 - Yapılanlar: yalnızca karşılaştırma. Topluluk, piyasa ve abonelik ertelendi (K-63). Migration, yeni paket, AI çağrısı ve ayar değişikliği yok. Kurallar: K-64.
 - Test sonucu (29.12.2026, yerel): `lint`, `typecheck`, `format:check` geçti; Vitest 259/259; veritabanı 158/158; Playwright 197 geçti, 3 atlandı.
 - axe-core (geçici test, depoda yok): seçim, ikinci seçim ve karşılaştırma; 360 ve 1280 px, iki tema, 12 taramada 0 ihlal.
