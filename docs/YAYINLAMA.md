@@ -76,6 +76,7 @@ CANLI_EPOSTA=... CANLI_SIFRE=... npm run test:canli
 ## 5. Hata izleme ve log
 
 - Ek izleme servisi yoktur (K-38). Hatalar Vercel → Logs ekranından okunur.
+- AI servisi hata verirse logda `[analiz] Gemini <durum> <kod>` görünür. `FAILED_PRECONDITION`: konum veya hesap koşulu; `API_KEY_INVALID`: anahtar yanlış. Mesajın kendisi yazılmaz.
 - Loga e-posta, şifre, fotoğraf bağlantısı veya kayıt kimliği yazılmaz (FAZ-10 taraması, `docs/TEST_RAPORU.md`).
 
 ## 6. Önbellek (cache)

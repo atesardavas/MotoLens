@@ -151,6 +151,7 @@ Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 ## Açık riskler
 
+- **Yayında analiz çalışmıyor (29.12.2026):** Google `400` döndürüyor; neden araştırılıyor (`roadmap/FAZ-11-yayinlama-ve-pwa.md`).
 - **Kabul edildi (FAZ-07):** Google ücretsiz katmanının saklama süresi ve koşulları doğrulanmadı. Uygulamayı yalnızca kullanıcı, kendi fotoğraflarıyla kullanacak; başkalarına açılmadan önce tamamlanmalı (K-05).
 - JS bütçesinde en dar sayfada (analiz) 2,2 KB pay var (K-20).
 - Yayında giriş ve kayıt, panel ayarları girilene kadar çalışmaz.
