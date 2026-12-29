@@ -227,6 +227,26 @@
   --color-risk-unknown-soft: var(--risk-unknown-soft);
 }
 
+/* Fotoğraflı bağlantı: focus çizgisi fotoğrafın üstünde, dört kenarda da görünür. */
+@utility focus-over {
+  position: relative;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    outline: 3px solid var(--ring);
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 5px var(--background);
+    pointer-events: none;
+  }
+}
+
 /* Petrol zeminli alan. Koyu zeminde focus çizgisi açık renge döner. */
 @utility surface-hero {
   background-color: var(--hero);

@@ -34,13 +34,13 @@ export function FindingRow({ finding, id, photo }: FindingRowProps) {
       {photo ? (
         <a
           href={photo.href}
-          className="text-primary block self-start text-sm focus-visible:-outline-offset-2"
+          className="text-primary focus-over block self-start text-sm"
         >
           <span className="bg-muted relative grid aspect-2/1 place-items-center overflow-clip md:aspect-4/3 md:rounded-md">
             <PhotoPreview src={photo.previewUrl} alt="" compact />
             <span aria-hidden className="light-pass light-pass-scroll" />
           </span>
-          <span className="flex min-h-11 items-center px-4 underline underline-offset-4 md:px-0">
+          <span className="flex min-h-11 items-center px-4 underline underline-offset-4 md:px-2">
             {photoLabel}
           </span>
         </a>
