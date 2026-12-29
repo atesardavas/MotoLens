@@ -98,4 +98,3 @@ Kullanıcı siteyi boş ve düz buldu (29.12.2026): "siteyi tanıtan, insanları
 - Claude denetimi (`e6e3f2e`, ayrı oturum): `GEÇİŞE HAZIR`, P0/P1 yok. Dört P2'den ikisi belgelerde düzeltildi, ikisi "Açık riskler"dedir; denetimden sonra uygulama kodu değişmedi.
 - Test sonucu (29.12.2026, yerel): `lint`, `format:check`, `tsc`, `build` geçti; `npm audit` 0 bulgu; Vitest 293/293; veritabanı 168/168; Playwright 240 geçti, 3 atlandı; görüntü testi 94/94. Denetim aynı testleri (görüntü testi hariç) yeniden çalıştırdı ve aynı sonucu aldı.
 - 4 ilke: Güvenlik, Performans, UX ve Tasarım karşılandı; istisnalar "Açık riskler"dedir.
--
