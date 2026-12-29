@@ -73,4 +73,4 @@ Bu bir otomatik tarama ve kod incelemesidir; bağımsız bir sızma testinin yer
 
 ## 4. Test sayıları
 
-`lint`, `typecheck`, `format:check` geçti · Vitest 282/282 · veritabanı 158/158 · Playwright: son koşu sürüyor, sayı bitince yazılacak.
+`lint`, `typecheck`, `format:check` geçti · Vitest 282/282 · veritabanı 158/158 · Playwright 211 geçti, 3 atlandı.
