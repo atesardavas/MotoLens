@@ -14,7 +14,7 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
 - [x] Üretim ve geliştirme env değişkenlerini ayır. (Yalnızca Production, K-56)
 - [ ] Supabase redirect URL, Auth e-posta (A-17 kararına göre) ve storage ayarlarını üretime göre yapılandır.
 - [ ] **Ertelenen kullanıcı adımları (22.12.2026, FAZ-04'ten; faz başında kullanıcıya hatırlat):** ayrıntı `docs/KIMLIK_DOGRULAMA.md` Bölüm 3.
-  - [ ] Supabase Site URL ve Email ayarları (doğrulama zorunlu, en az 8 karakter, güvenli şifre değişikliği)
+  - [x] Supabase Site URL ve Email ayarları (doğrulama zorunlu, en az 8 karakter, güvenli şifre değişikliği)
   - [ ] Özel e-posta servisi (SMTP), sonra iki e-posta şablonu
   - [x] Vercel'de `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`
   - [ ] Yayında kayıt, doğrulama, giriş ve şifre sıfırlama denemesi
@@ -90,7 +90,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Yapılanlar: manifest, ikonlar, tema rengi; `/gizlilik` sayfası; AI ayarına bağlı ana sayfa uyarısı; `docs/YAYINLAMA.md`; `npm run test:canli`; FAZ-10'un iki P2 bulgusu. Kararlar: K-55 – K-59. Yeni paket ve migration yok.
 - Test sonucu (28.12.2026, yerel): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 246/246 (denetim düzeltmesinden sonra); veritabanı 153/153; Playwright 179 geçti, 3 atlandı; `test:canli` yerel üretim derlemesine karşı 8/8 (sahte AI). axe-core: `/` ve `/gizlilik`, 320/360/1280 px, iki tema, 12 taramada 0 ihlal. `npm audit` 0 bulgu; sır taraması (dosyalar, git geçmişi, `.next/static`) 0 bulgu.
 - Yayında görülen (yalnızca okuma): `/giris` HTTPS ile 200, CSP, HSTS ve `no-store` var; deneme yayınında manifest açılıyor; son 7 günde çalışma hatası kaydı yok.
-- **Kullanıcıyı bekleyen:** Supabase panel ayarlarının teyidi.
+- Supabase Site URL ve Email ayarlarının kaydedildiğini kullanıcı 29.12.2026'da bildirdi; buradan doğrulanamaz. E-posta şablonları ve SMTP ertelendi (K-38): şifre sıfırlama ve yeni kayıt e-postası canlıda denenmedi.
 - **Denenmedi, kullanıcı kararıyla beklenmiyor (K-60):** gerçek telefonda kamera, galeri ve ana ekrana ekleme.
 - Kullanıcı 28.12.2026'da bölge değişikliğini ve `start_analysis_rejects_deleting` migration'ını onayladı. Bölge `vercel.json` içinde (K-59), birleştirilince geçerli olur. Migration buluta uygulandı (sürüm `20261228232925`).
 - Canlı deneme, oturumsuz kısım (29.12.2026, `08db3ba`, anahtarlar girildikten sonra yeniden yayın): `test:canli` 6/6 geçti (HTTPS yönlendirmesi, başlıklar, manifest, kişisel sayfa ve API kapalı, hız). LCP, 3'er ölçüm, ms: 360 px `/` 996 · 492 · 232, `/giris` 276 · 316 · 224; 1280 px `/` 660 · 508 · 244, `/giris` 364 · 252 · 220 (sınır 2.500; ağ ve işlemci yavaşlatılmadı, Lighthouse değildir). Olmayan hesapla giriş "E-posta veya şifre hatalı" verdi; Supabase anahtarları çalışıyor. Son 15 dakikada uyarı veya hata logu yok. Oturumlu sayfaların LCP'si ölçülmedi.

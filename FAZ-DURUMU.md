@@ -138,13 +138,13 @@ Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K
 
 ## Yanıt bekleyenler
 
-FAZ-11 kullanıcı adımları: Supabase panel ayarlarının teyidi. Telefon denemesi yapılmadı, beklenmiyor (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
+Yalnızca künyedeki üç alan: ad soyad, öğrenci numarası / program, dersin adı ve kodu. Supabase panel ayarları tamam (kullanıcı bildirdi). Telefon denemesi yapılmadı, beklenmiyor (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
 
 Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 ## Teslim belgeleri
 
-- README künyesi (kapak bilgileri) — A aşaması: **eksik**, bilinçli olarak ertelendi
+- README künyesi (kapak bilgileri) — A aşaması: yazıldı; ad soyad, öğrenci numarası / program ve ders alanları **eksik**
 - `PROJE_MAKALESI.md` — B aşaması: main'e eklendi (PR 1: https://github.com/atesardavas/motolens/pull/1)
 
 ## Açık riskler
