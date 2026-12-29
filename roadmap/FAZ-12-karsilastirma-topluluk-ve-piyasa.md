@@ -1,6 +1,6 @@
 # FAZ-12 — Karşılaştırma, topluluk ve piyasa
 
-**Durum:** Denetimde  
+**Durum:** Tamamlandı  
 **Ön koşul:** FAZ-11 (tamamlandı); K-63 gereği FAZ-13'ten sonra  
 **Kapsam:** Yalnızca iki motosikleti karşılaştırma. Topluluk ve piyasa ertelendi (K-63).
 
@@ -85,16 +85,19 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 ## Açık riskler
 - Bu sayfada `loading.tsx` yoktur (gerçek 404 için). Veritabanı yavaşsa eski sayfa ekranda kalır; rapor sayfasındaki davranışla aynıdır.
 - Değerlendirilemeyen konular metin olarak eşleştirilir. AI aynı konuyu farklı yazarsa "İkisinde de" yerine ayrı ayrı görünür.
+- 360 px'te aşağı kaydırınca motosiklet adları ekrandan çıkar; sütunları yalnızca aradaki çizgi ayırır (denetim, P2).
+- Seçim listesinin ikinci sayfası yüklenemezse "Tekrar dene" birinci sayfayı açar (denetim, P2).
+- Raporu bozuk motosiklet listede rozetsiz görünür; nedeni ancak seçince yazar (denetim, P2).
 - Gerçek telefon, Safari ve ekran okuyucuyla denenmedi.
 
 ## Faz sonu notu
-- Tamamlanma tarihi: denetim bekliyor (uygulama 29.12.2026, kod `0e1acee`)
+- Tamamlanma tarihi: 29.12.2026 (kod `0e1acee`)
 - Yapılanlar: yalnızca karşılaştırma. Topluluk, piyasa ve abonelik ertelendi (K-63). Migration, yeni paket, AI çağrısı ve ayar değişikliği yok. Kurallar: K-64.
 - Test sonucu (29.12.2026, yerel): `lint`, `typecheck`, `format:check` geçti; Vitest 259/259; veritabanı 158/158; Playwright 197 geçti, 3 atlandı.
 - axe-core (geçici test, depoda yok): seçim, ikinci seçim ve karşılaştırma; 360 ve 1280 px, iki tema, 12 taramada 0 ihlal.
-- Hız (geçici test, depoda yok): 360 px, yavaşlatılmış ağ ve işlemci (1,6 Mb/s, 150 ms, 4 kat), 3 ölçüm. Seçim: LCP 780 · 768 · 788 ms, CLS 0. Karşılaştırma: LCP 748 · 772 · 748 ms, CLS 0,002. Lighthouse ve INP ölçülmedi.
+- Hız (geçici test, depoda yok): 360 px, yavaşlatılmış ağ ve işlemci (1,6 Mb/s, 150 ms, 4 kat), 3 ölçüm. Seçim: LCP 780 · 768 · 788 ms, CLS 0; denetimde ikinci seçim adımında CLS 0,025. Karşılaştırma: LCP 748 · 772 · 748 ms, CLS 0,002. Lighthouse ve INP ölçülmedi.
 - Hata ekranı (geçici test, depoda yok): veritabanı servisi durdurulup üç adım açıldı; "Raporların yüklenemedi" ve "Tekrar dene" göründü.
-- Claude denetimi: Bekliyor
+- Claude denetimi (`d86bd7c`): `GEÇİŞE HAZIR`, P0/P1 yok. P2 bulgular giderilmedi, "Açık riskler"e yazıldı.
 - 4 ilke raporu:
   - Güvenlik: karşılandı. Sahiplik serviste ve RLS'te; başkasının, olmayan ve bozuk kimlik aynı 404.
   - Performans: karşılandı. Sorgu sayısı, JS, LCP ve CLS hedefin içinde.
