@@ -76,6 +76,11 @@ test("motosiklet seç, fotoğraf ekle, sil; taslak kaldığı yerden açılır",
 
   // Bilgi, yüklemeden önce görünür (K-05).
   await expect(page.getByText("yapay zekâ servisine gönderilir")).toBeVisible();
+  await expect(
+    page.getByText(
+      "Google’a gönderilir; yalnızca kendi çektiğin veya izinli olanları seç",
+    ),
+  ).toBeInViewport();
   await expect(page.getByText("en fazla 8 MB")).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Analizi başlat" }),

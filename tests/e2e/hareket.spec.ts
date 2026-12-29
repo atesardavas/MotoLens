@@ -98,6 +98,16 @@ anonymousTest.describe("hareketi azalt", () => {
           target,
         ).toBe(0);
       }
+      // Son açılan sayfa rapordur; uyarı, sonuç ve sınırlar hareketsiz de okunur.
+      for (const text of [
+        "Bu rapor ekspertiz değildir",
+        "Orta risk",
+        "Motorun iç mekanik durumu",
+      ]) {
+        await expect(
+          page.getByText(text, { exact: true }).first(),
+        ).toBeVisible();
+      }
       await page.goto("/");
       for (const mark of ["1", "5", "A", "C"]) {
         await expect(
