@@ -135,9 +135,14 @@ test("hesap klavyeyle kapatılır; giriş yanlış şifre gibi reddedilir, açı
   await expect(dialog.getByRole("button", { name: "Vazgeç" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+  // Tarayıcı "close" olayını pencere gizlendikten birkaç ms sonra gönderir. Test ondan
+  // önce Enter'a basarsa pencere yeniden açılmaz; içerik kalkana kadar beklenir.
+  await expect(page.locator("dialog form")).toHaveCount(0);
   expect(await isClosed(account)).toBe(false);
 
   await page.keyboard.press("Enter");
+  // Pencere açılıp focus yerleşmeden basılan Tab arkadaki sayfaya giderdi.
+  await expect(dialog.getByRole("button", { name: "Vazgeç" })).toBeFocused();
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
   await expect(page.getByText("Hesap kapatıldı")).toBeVisible();
