@@ -42,9 +42,30 @@ const replySchema = z.object({
 
 delete responseSchema.$schema;
 
-function toHttpError(status: number): ProviderError {
-  // Yalnızca durum kodu; yanıt gövdesi istek içeriği taşıyabilir.
-  console.error("[analiz] Gemini", status);
+/** Google'ın sabit hata kodları, ör. FAILED_PRECONDITION. Başka metin kabul edilmez. */
+const errorCodeSchema = z.string().regex(/^[A-Z_]{1,60}$/);
+const errorSchema = z.object({
+  error: z.object({
+    status: errorCodeSchema,
+    details: z
+      .array(z.object({ reason: errorCodeSchema.optional().catch(undefined) }))
+      .catch([]),
+  }),
+});
+
+async function readErrorReason(response: Response): Promise<string> {
+  const body: unknown = await response.json().catch(() => null);
+  const parsed = errorSchema.safeParse(Array.isArray(body) ? body[0] : body);
+  if (!parsed.success) return "?";
+  const { status, details } = parsed.data.error;
+  const reason = details.find((detail) => detail.reason)?.reason;
+  return reason ? `${status}/${reason}` : status;
+}
+
+async function toHttpError(response: Response): Promise<ProviderError> {
+  const { status } = response;
+  // Yalnızca kodlar; hata mesajı istek içeriği taşıyabilir.
+  console.error("[analiz] Gemini", status, await readErrorReason(response));
   if (status === 429) return new ProviderError("provider_busy", false);
   return new ProviderError("provider_error", status === 408 || status >= 500);
 }
@@ -110,7 +131,7 @@ export function createGeminiProvider(
       } catch {
         throw new ProviderError("provider_error", true); // Ağ hatası
       }
-      if (!response.ok) throw toHttpError(response.status);
+      if (!response.ok) throw await toHttpError(response);
 
       const reply = replySchema.safeParse(
         await response.json().catch(() => null),

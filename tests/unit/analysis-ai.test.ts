@@ -304,6 +304,34 @@ describe("Gemini bağlantısı", () => {
     expect(JSON.stringify(log.mock.calls)).not.toContain("gizli");
   });
 
+  it("hatanın yalnızca sabit nedenini loglar; mesajı ve beklenmeyen metni loglamaz", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const fail = async (body: unknown) => {
+      reply(body, 400);
+      await expect(ai.analyze(await realInput(), options)).rejects.toThrow();
+      return log.mock.calls.at(-1);
+    };
+    const message = "gizli ayrıntı";
+    // Google bu adreste hatayı dizi içinde de döndürüyor.
+    expect(
+      await fail([{ error: { message, status: "FAILED_PRECONDITION" } }]),
+    ).toEqual(["[analiz] Gemini", 400, "FAILED_PRECONDITION"]);
+    expect(
+      await fail({
+        error: {
+          message,
+          status: "INVALID_ARGUMENT",
+          details: [{ "@type": "x" }, { reason: "API_KEY_INVALID" }],
+        },
+      }),
+    ).toEqual(["[analiz] Gemini", 400, "INVALID_ARGUMENT/API_KEY_INVALID"]);
+    expect(await fail({ error: { status: message } })).toEqual([
+      "[analiz] Gemini",
+      400,
+      "?",
+    ]);
+  });
+
   it("engellenen istek 'refused' olur ve yeniden denenmez", async () => {
     reply(answer("", "content_filter: SAFETY"));
     await expect(ai.analyze(await realInput(), options)).rejects.toMatchObject({
