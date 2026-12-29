@@ -11,6 +11,7 @@ import { Pagination } from "@/components/layout/pagination";
 import { RetryLink } from "@/components/layout/retry-link";
 import { Alert } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
+import { COMPARISON_PATH } from "@/lib/comparison";
 import { parsePageNumber } from "@/lib/page-number";
 import { listAnalyses } from "@/lib/server/analysis-service";
 import { requireUser } from "@/lib/server/session";
@@ -42,9 +43,19 @@ export default async function AnalysesPage({
         // Boş ve hata durumunda eylem panelin içindedir; tek birincil buton kalır.
         action={
           data && !isEmpty ? (
-            <Link href="/analizler/yeni" className={buttonVariants()}>
-              Yeni analiz başlat
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/analizler/yeni" className={buttonVariants()}>
+                Yeni analiz başlat
+              </Link>
+              {data.items.some(({ status }) => status === "completed") ? (
+                <Link
+                  href={COMPARISON_PATH}
+                  className={buttonVariants({ variant: "secondary" })}
+                >
+                  Karşılaştır
+                </Link>
+              ) : null}
+            </div>
           ) : null
         }
       />

@@ -75,7 +75,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 - Kaydırmaya bağlı CSS hareketi her tarayıcıda yoktur; olmayanda içerik hareketsiz görünür.
 
 ## Faz sonu notu
-- Tamamlanma tarihi: 29.12.2026
+- Tamamlanma tarihi: 29.12.2026 · PR 16: https://github.com/atesardavas/MotoLens/pull/16
 - Yapılanlar: "Far ışığı" tasarımı bütün ekranlarda; motosikletin gelişi ve benzeri hareketler; hareket kuralı güncellendi (K-62). Yeni paket, migration ve ayar değişikliği yok.
 - Test sonucu (29.12.2026, yerel): `lint`, `typecheck`, `format:check` geçti; Vitest 251/251; veritabanı 153/153; Playwright 185 geçti, 3 atlandı; görüntü 71/71. Son koşudan sonra yalnızca ana sayfadaki karartmanın yoğunluğu değişti (%68 → %45).
 - axe-core: 13 sayfa, 360 ve 1280 px, iki tema, 52 taramada 0 ihlal (hareket bittikten sonra).

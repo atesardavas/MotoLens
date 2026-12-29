@@ -155,8 +155,9 @@ export async function addReport(
   account: Account,
   result: Record<string, unknown> = sampleReport,
   photoCount = 3,
+  motorcycle: Record<string, unknown> = sampleMotorcycle,
 ) {
-  const [motorcycleId] = await addMotorcycles(account);
+  const [motorcycleId] = await addMotorcycles(account, [motorcycle]);
   const { data } = await admin
     .from("analyses")
     .insert({ owner_id: account.id, motorcycle_id: motorcycleId })

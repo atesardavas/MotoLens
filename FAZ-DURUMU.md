@@ -3,9 +3,9 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 29.12.2026  
-**Aktif faz:** Yok; FAZ-13 kapandı. Sıradaki: FAZ-12, yalnızca karşılaştırma (K-63)  
+**Aktif faz:** Yok; teslim için planlanan fazlar bitti  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `faz-13`
+**Dal:** `faz-12`
 
 **Kapsam:** Ödev teslimi (K-38). Kalan takvim ve ertelenen işler: `docs/ODEV_PLANI.md`
 
@@ -25,8 +25,8 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 09 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`1f8f2fc`) | Geçmiş, analiz, motosiklet ve hesap silme · PR 11: https://github.com/atesardavas/MotoLens/pull/11 |
 | 10 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`822dedc`) | Test raporu, hız düzeltmesi, tam akış testi: `docs/TEST_RAPORU.md` · PR 12: https://github.com/atesardavas/MotoLens/pull/12 |
 | 11 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`961ad97`) | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 15: https://github.com/atesardavas/MotoLens/pull/15 |
-| 12 | Bekliyor | – | – | Yalnızca karşılaştırma yapılacak, FAZ-13'ten sonra; topluluk ve piyasa ertelendi (K-63) |
-| 13 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`80ee4d7`) | "Far ışığı" tasarımı ve hareketler (K-62) |
+| 12 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`d86bd7c`) | Yalnızca karşılaştırma; topluluk ve piyasa ertelendi (K-63) · PR 17: https://github.com/atesardavas/MotoLens/pull/17 |
+| 13 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`80ee4d7`) | "Far ışığı" tasarımı ve hareketler (K-62) · PR 16: https://github.com/atesardavas/MotoLens/pull/16 |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -144,6 +144,13 @@ Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K
 
 Ayrıntı: `docs/UI_UX_NOTES.md`, `roadmap/FAZ-13-tasarim-ve-hareket.md`; kararlar K-62, K-63
 
+## FAZ-12'de ne yapıldı?
+
+- Raporu hazır iki motosiklet yan yana karşılaştırılıyor (Analizler → "Karşılaştır"). Puan veya kazanan yok; eksik bilgi "Bilinmiyor" yazar.
+- Son testler: Vitest 259/259, veritabanı 158/158, Playwright 197 geçti, 3 atlandı. Migration yok.
+
+Ayrıntı: `roadmap/FAZ-12-karsilastirma-topluluk-ve-piyasa.md`; karar K-64
+
 ## Yanıt bekleyenler
 
 Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefonda akış denendi; ana ekrana ekleme denenmedi (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
@@ -159,7 +166,7 @@ Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 - **Kabul edildi (FAZ-07):** Google ücretsiz katmanının saklama süresi ve koşulları doğrulanmadı. Uygulamayı yalnızca kullanıcı, kendi fotoğraflarıyla kullanacak; başkalarına açılmadan önce tamamlanmalı (K-05).
 - JS bütçesinde en dar sayfada (analiz) 2,2 KB pay var (K-20).
-- Teslim 5 Ocak 2027. FAZ-12'den yalnızca karşılaştırma yapılacak; süre daralırsa ilk o bırakılır (K-63).
+- Teslim 5 Ocak 2027. Geliştirme bitti; basılı kapak kullanıcıda.
 - ESLint 9'un resmi desteği bitti (A-21).
 - Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; özel e-posta servisi ödevden sonraya ertelendi (K-15, K-38).
 - Supabase ve Vercel bilgileri resmi sitelerin arama sonuçlarından alındı; sayfalar ilgili fazda açılıp yeniden kontrol edilmeli.

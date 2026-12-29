@@ -12,7 +12,7 @@ type Result<T> = { data: T; error: null } | { data: null; error: DbErrorKind };
 
 export const MOTORCYCLE_PAGE_SIZE = 20;
 
-const SUMMARY_COLUMNS =
+export const SUMMARY_COLUMNS =
   "id, vehicleType:vehicle_type, make, model, modelYear:model_year, mileageKm:mileage_km, askingPrice:asking_price, currency";
 const DETAIL_COLUMNS =
   `${SUMMARY_COLUMNS}, engineType:engine_type, listingUrl:listing_url, notes` as const;

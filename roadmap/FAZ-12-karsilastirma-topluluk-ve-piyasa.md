@@ -1,55 +1,70 @@
 # FAZ-12 — Karşılaştırma, topluluk ve piyasa
 
-**Durum:** Bekliyor  
-**Ön koşul:** FAZ-11  
-**Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
+**Durum:** Tamamlandı  
+**Ön koşul:** FAZ-11 (tamamlandı); K-63 gereği FAZ-13'ten sonra  
+**Kapsam:** Yalnızca iki motosikleti karşılaştırma. Topluluk ve piyasa ertelendi (K-63).
 
-> **Ödev kapsamı (K-38):** Bu fazın hangi işlerinin ödevden sonraya kaldığı `docs/ODEV_PLANI.md` içindedir. Ertelenen madde fazın kapanmasını engellemez; faz sonu notuna "ertelendi" yazılır.
+> **Ödev kapsamı (K-38, K-63):** Ertelenen madde fazın kapanmasını engellemez.
 
 ## Amaç
-Bu fazın amacı: karşılaştırma, topluluk ve piyasa adımını kontrollü ve test edilebilir şekilde tamamlamak.
+Kullanıcı, raporu hazır iki motosikletini aynı başlıklar altında yan yana görür. Ekran karar vermez; neyin görüldüğünü, neyin bilinmediğini gösterir.
 
 ## Yapılacaklar
-- [ ] İki analiz edilmiş motosikleti ortak kriterlerle karşılaştırma özelliğini tasarla.
-- [ ] Kriterlerin veri kaynağını ve eksik veri davranışını belirt.
-- [ ] Topluluk odaları, davet, oylama ve moderasyon için tehdit modeli hazırla.
-- [ ] Kullanıcı üretimli içerik için raporlama, engelleme ve kötüye kullanım önlemleri tasarla.
-- [ ] Piyasa eğilimini yalnızca lisanslı/güvenilir ve tarihli veri kaynağı varsa geliştir.
-- [ ] Abonelik/kredi düşünülüyorsa sağlayıcı, maliyet ve tüketici yükümlülüklerini ayrıca analiz et.
-- [ ] Özellikleri ayrı alt fazlara böl; tümünü tek seferde geliştirme.
+- [x] Karşılaştırılacak iki motosikletin seçimi (JavaScript'siz de çalışır). → Kanıt: `comparison-options.tsx`; `karsilastirma.spec.ts` "JavaScript kapalıyken"
+- [x] Yan yana karşılaştırma: genel risk, kanıt kalitesi, fotoğraf sayısı, motosiklet bilgileri, bulguların önemi ve güveni, değerlendirilemeyen konular. → Kanıt: `comparison-table.tsx`; `karsilastirma.spec.ts`
+- [x] Kriterlerin veri kaynağı ve eksik veri davranışı (aşağıdaki tablo). → Kanıt: aşağıdaki tablo; `comparison.test.tsx`
+- [x] Analizler sayfasında giriş noktası. → Kanıt: raporu hazır kayıt varsa "Karşılaştır" düğmesi; `karsilastirma.spec.ts`
 
-## Üretilecek çıktılar
-- Gelişmiş özellikler PRD taslağı
-- Topluluk/moderasyon güvenlik modeli
-- Veri kaynağı ve iş modeli değerlendirmesi
+Ertelendi (K-63), bu fazda yapılmaz:
+- Topluluk odaları, davet, oylama ve moderasyon; tehdit modeli, raporlama ve engelleme.
+- Piyasa eğilimi ve veri kaynağı.
+- Abonelik / kredi.
+
+### Kriterler, kaynak ve eksik veri
+
+Yeni AI çağrısı ve veritabanı değişikliği yoktur; hepsi kayıtlı veridir.
+
+| Kriter | Kaynak | Eksikse |
+|---|---|---|
+| Genel risk | Rapor (`readReport`, K-41 ve K-42 geçerli) | Rapor bozuksa karşılaştırma açılmaz, nedeni yazar |
+| Kanıt kalitesi | Rapor | – (zorunlu alan) |
+| İncelenen fotoğraf sayısı, inceleme tarihi | Analiz kaydı | – |
+| Tür, model yılı | Motosiklet kaydı | – (zorunlu alan) |
+| Kilometre, istenen fiyat | Motosiklet kaydı; kullanıcı yazar, doğrulanmaz | "Bilinmiyor" |
+| Bulgular: bölge, önem, güven | Rapor | "Görünür bulgu yok" + bunun ne anlama gelmediği |
+| Değerlendirilemeyen konular | Rapor | Sabit beş konu her zaman vardır |
 
 ## Kabul kriterleri
-- [ ] Karşılaştırmada veri yoksa yapay puan üretilmez.
-- [ ] Oylama çoğunluğu mekanik güvenlik kanıtı gibi sunulmaz.
-- [ ] Topluluk içeriği raporlama ve moderasyonla desteklenir.
-- [ ] Piyasa tahmini gerçek veri kaynağı ve tarih olmadan yayınlanmaz.
-- [ ] Bu fazın alt özellikleri ayrı kabul kriterleriyle planlanır.
+- [x] Yapay puan, kazanan veya "bunu al" yoktur; bulgu sayısı sonuç gibi sunulmaz. → Kanıt: `comparison.test.tsx` "puan veya kazanan yoktur"; ekranda "Bulgu sayısı tek başına sonuç değildir"
+- [x] Eksik kilometre ve fiyat "Bilinmiyor" yazar. → Kanıt: `comparison.test.tsx`, `karsilastirma.spec.ts`
+- [x] "Yetersiz kanıt" düşük risk gibi durmaz. → Kanıt: kesik çizgili rozet + "Düşük risk demek değildir"; `comparison.test.tsx`
+- [x] Fotoğraf sayısı veya kanıt kalitesi farklıysa ya da kanıt yetmediyse karşılaştırmanın sınırlı olduğu ve nedeni yazar. → Kanıt: `getComparisonLimits`; `comparison.test.tsx`, `karsilastirma.spec.ts`
+- [x] Ekspertiz uyarısı görünür. → Kanıt: `comparison.test.tsx`, `karsilastirma.spec.ts`
+- [x] Raporu olmayan veya bozuk kayıt karşılaştırılmaz; nedeni ve çıkış yolu yazar. → Kanıt: `karsilastirma.spec.ts`, `tests/db/comparison.test.ts`
+- [x] Karşılaştırılacak ikinci rapor yoksa boş durum ne yapılacağını söyler. → Kanıt: `karsilastirma.spec.ts`
 
 ## 4 Temel İlke Kontrolü (bu faza özel)
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
 
 ### (i) Güvenlik
-- [ ] **Ana odak.** Topluluk özellikleri için tehdit modeli: spam, taciz, kişisel veri paylaşımı, moderasyon ve raporlama.
-- [ ] Kullanıcı üretimli içerik her zaman kaçışlanmış (escaped) düz metin; yetki kontrolleri oda/üyelik bazında.
+- [x] **Ana odak.** İki kaydın sahipliği de sunucuda denetlenir. Başkasının, olmayan ve biçimi bozuk kimlik aynı 404'ü verir (negatif test). → Kanıt: `tests/db/comparison.test.ts` (T-01, RLS dahil), `karsilastirma.spec.ts` (gerçek 404)
+- [x] AI metni ve kullanıcı metni yalnızca düz metin olarak yazılır. → Kanıt: `comparison.test.tsx` (HTML kaçışlanır)
 
 ### (ii) Performans ve Hız
-- [ ] Karşılaştırma ve topluluk listeleri sayfalı; realtime yalnızca gerçekten gerekiyorsa ve ölçüldükten sonra.
+- [x] Seçim listesi 20'şer kayıttır; sayfa en çok 3 veritabanı sorgusu yapar. → Kanıt: liste 1 sorgu, seçilenler 1 sorgu; `tests/db/comparison.test.ts` sayar
+- [x] Yeni sayfalar 170 KB JS bütçesinin içindedir (`js-butcesi.spec.ts`). → Kanıt: üç adımda da 156,9 KB; `js-butcesi.spec.ts` ilk ve son adımı denetler
 
 ### (iii) Kullanıcı Deneyimi (UX)
-- [ ] Oylama sonuçları mekanik güvenlik kanıtı gibi sunulmasın; karşılaştırmada eksik veri açıkça görünsün.
+- [x] 360 px'te iki sütun okunur, yatay kaydırma yoktur; klavye ve ekran okuyucu için gerçek tablo başlıkları vardır. → Kanıt: `expectSoundLayout`; gerçek `<table>`, `columnheader` ve `rowheader`
+- [x] Eksik veri ve karşılaştırmanın sınırı açıkça görünür. → Kanıt: yukarıdaki maddeler
 
 ### (iv) Front-End Tasarım Kalitesi
-- [ ] Yeni ekranlar mevcut tasarım sistemiyle üretilsin; yeni token/bileşen dokümana işlenmeden eklenmesin.
+- [x] Var olan token, bileşen ve hareket sınıfları kullanılır; yeni token ve paket yoktur. → Kanıt: yeni token, hareket ve paket yok; keyfi değer taraması 0 satır
 
 **Gizlilik:** Gerçek kullanıcı verisi, parola, API anahtarı veya gizli token'ı kodda, logda veya örnek dosyada tutma.
 
 ## Kapsam dışı / faza özel uyarı
-Bu fazda hemen tüm özellikleri kodlama. Önce veri kaynağı, moderasyon, maliyet ve hukuki risk analizi yap; özellikleri bağımsız küçük fazlara ayır.
+Topluluk, davet, oylama, piyasa fiyatı ve abonelik kodlanmaz. Teslim (5 Ocak 2027) tehlikeye girerse ilk bırakılacak iş bu fazdır (K-63).
 
 ## Claude Code'a verilecek prompt
 
@@ -67,11 +82,25 @@ Faz dosyasındaki “4 Temel İlke Kontrolü” maddelerini (Güvenlik, Performa
 Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılarını, kabul kriterlerine ait kanıtları, her ilke için “karşılandı / kısmen / uygulanmadı + kanıt” içeren 4 ilke raporunu ve açık riskleri raporla. Kanıtlanmayan checkbox'ı işaretleme ve fazı kendiliğinden kapatma.
 ```
 
-## Faz sonu notu
+## Açık riskler
+- Bu sayfada `loading.tsx` yoktur (gerçek 404 için). Veritabanı yavaşsa eski sayfa ekranda kalır; rapor sayfasındaki davranışla aynıdır.
+- Değerlendirilemeyen konular metin olarak eşleştirilir. AI aynı konuyu farklı yazarsa "İkisinde de" yerine ayrı ayrı görünür.
+- 360 px'te aşağı kaydırınca motosiklet adları ekrandan çıkar; sütunları yalnızca aradaki çizgi ayırır (denetim, P2).
+- Seçim listesinin ikinci sayfası yüklenemezse "Tekrar dene" birinci sayfayı açar (denetim, P2).
+- Raporu bozuk motosiklet listede rozetsiz görünür; nedeni ancak seçince yazar (denetim, P2).
+- Gerçek telefon, Safari ve ekran okuyucuyla denenmedi.
 
-- Tamamlanma tarihi: 
-- Test sonucu: 
-- Claude denetimi: Bekliyor
-- 4 ilke raporu (Güvenlik / Performans / UX / Tasarım): 
-- İlke çatışması ve seçilen çözüm: 
-- Açık riskler:
+## Faz sonu notu
+- Tamamlanma tarihi: 29.12.2026 (kod `0e1acee`) · PR 17: https://github.com/atesardavas/MotoLens/pull/17
+- Yapılanlar: yalnızca karşılaştırma. Topluluk, piyasa ve abonelik ertelendi (K-63). Migration, yeni paket, AI çağrısı ve ayar değişikliği yok. Kurallar: K-64.
+- Test sonucu (29.12.2026, yerel): `lint`, `typecheck`, `format:check` geçti; Vitest 259/259; veritabanı 158/158; Playwright 197 geçti, 3 atlandı.
+- axe-core (geçici test, depoda yok): seçim, ikinci seçim ve karşılaştırma; 360 ve 1280 px, iki tema, 12 taramada 0 ihlal.
+- Hız (geçici test, depoda yok): 360 px, yavaşlatılmış ağ ve işlemci (1,6 Mb/s, 150 ms, 4 kat), 3 ölçüm. Seçim: LCP 780 · 768 · 788 ms, CLS 0; denetimde ikinci seçim adımında CLS 0,025. Karşılaştırma: LCP 748 · 772 · 748 ms, CLS 0,002. Lighthouse ve INP ölçülmedi.
+- Hata ekranı (geçici test, depoda yok): veritabanı servisi durdurulup üç adım açıldı; "Raporların yüklenemedi" ve "Tekrar dene" göründü.
+- Claude denetimi (`d86bd7c`): `GEÇİŞE HAZIR`, P0/P1 yok. P2 bulgular giderilmedi, "Açık riskler"e yazıldı.
+- 4 ilke raporu:
+  - Güvenlik: karşılandı. Sahiplik serviste ve RLS'te; başkasının, olmayan ve bozuk kimlik aynı 404.
+  - Performans: karşılandı. Sorgu sayısı, JS, LCP ve CLS hedefin içinde.
+  - UX: karşılandı. Boş, bozuk rapor ve sınır durumları kalıcı testle, hata ekranı geçici testle denendi; axe 0 ihlal.
+  - Tasarım: karşılandı. Var olan token ve bileşenler; 360, 768 ve 1280 px görüntüleri `tests/visual/ekranlar/karsilastirma-*`.
+- İlke çatışması: Gerçek 404 (güvenlik) için yükleniyor ekranı konmadı.
