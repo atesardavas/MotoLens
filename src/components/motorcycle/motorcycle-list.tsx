@@ -9,8 +9,8 @@ import {
 } from "@/lib/motorcycle";
 
 const rowClass =
-  "bg-card grid gap-x-6 gap-y-3 rounded-lg border p-4 md:grid-cols-12 md:items-center md:rounded-none md:border-x-0 md:border-t-0 md:bg-transparent md:px-6 md:last:border-b-0";
-const listClass = "grid gap-3 md:bg-card md:gap-0 md:rounded-lg md:border";
+  "bg-card relative grid gap-x-6 gap-y-3 rounded-lg p-4 md:grid-cols-12 md:items-center md:px-6";
+const listClass = "grid gap-3";
 
 function Value({ label, children }: { label: string; children: string }) {
   return (
@@ -21,16 +21,16 @@ function Value({ label, children }: { label: string; children: string }) {
   );
 }
 
-/** Mobilde ayrı kartlar, 768 px'ten itibaren sütunları hizalı tek panel. */
+/** Kartın tamamı dokunma alanıdır; 768 px'ten itibaren tek satır ve hizalı sütunlar. */
 export function MotorcycleList({ items }: { items: MotorcycleSummary[] }) {
   return (
-    <ul className={listClass}>
+    <ul className={`arrive-list ${listClass}`}>
       {items.map((item) => (
         <li key={item.id} className={rowClass}>
           <div className="min-w-0 md:col-span-5">
             <Link
               href={`/motosikletler/${item.id}`}
-              className="text-primary inline-flex min-h-11 items-center font-semibold wrap-anywhere underline underline-offset-4"
+              className="font-heading inline-flex min-h-11 items-center text-lg font-bold wrap-anywhere after:absolute after:inset-0"
             >
               {getMotorcycleName(item)}
             </Link>

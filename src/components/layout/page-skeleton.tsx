@@ -24,7 +24,7 @@ export function PageSkeleton({
     <>
       <div className="mb-6 flex flex-col gap-4 md:mb-8 md:flex-row md:items-end md:justify-between">
         <div className="grid gap-2">
-          <p className="font-heading text-2xl font-semibold text-balance">
+          <p className="font-heading text-2xl font-bold tracking-tight text-balance">
             {title}
           </p>
           <p className="text-muted-foreground max-w-prose">{description}</p>

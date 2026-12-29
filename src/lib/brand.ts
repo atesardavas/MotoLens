@@ -7,9 +7,11 @@ export const APP_DESCRIPTION =
  * Eşitliği tests/unit/manifest.test.ts denetler.
  */
 export const BRAND_COLORS = {
-  /** --card: üst menünün zemini */
+  /** --background: kişisel sayfaların üst menüsü ve açılış ekranı */
   headerLight: "#ffffff",
-  headerDark: "#152327",
-  /** --background: açılış ekranı */
-  backgroundLight: "#f2f7f8",
+  headerDark: "#06151a",
+  backgroundLight: "#ffffff",
+  /** --hero: herkese açık sayfaların üst menüsü */
+  heroLight: "#002730",
+  heroDark: "#002d38",
 } as const;

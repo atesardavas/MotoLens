@@ -101,7 +101,7 @@ export function ConfirmDialog({
         ref={dialogRef}
         aria-labelledby={titleId}
         onClose={() => setIsOpen(false)}
-        className="bg-card text-card-foreground shadow-overlay backdrop:bg-overlay/60 m-auto w-11/12 max-w-form rounded-lg p-6"
+        className="bg-background text-foreground shadow-overlay backdrop:bg-overlay/60 m-auto w-11/12 max-w-form rounded-lg p-6"
       >
         {/* İçerik yalnızca açıkken vardır: yazılan şifre kapanan pencerede kalmaz. */}
         {isOpen ? (

@@ -14,7 +14,7 @@ export default function Loading() {
           <Skeleton className="h-11" />
         </div>
         <div className="grid content-start gap-3">
-          <p className="font-heading text-xl font-semibold">
+          <p className="font-heading text-xl font-bold tracking-tight">
             {accountDeletionIntro.title}
           </p>
           <p className="max-w-prose">{accountDeletionIntro.description}</p>

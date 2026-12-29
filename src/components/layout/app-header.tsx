@@ -14,16 +14,16 @@ import { NavLink } from "./nav-link";
  */
 export function AppHeader() {
   return (
-    <header className="bg-card border-b">
+    <header className="bg-background md:border-b">
       <div className="max-w-page mx-auto flex min-h-14 items-center justify-between px-4 md:min-h-16 md:px-6">
         <Link href="/panel" className="inline-flex min-h-11 items-center">
           <Logo />
         </Link>
         <nav
           aria-label="Ana menü"
-          className="bg-card fixed inset-x-0 bottom-0 z-10 border-t md:static md:ml-auto md:border-t-0"
+          className="bg-background fixed inset-x-0 bottom-0 z-10 border-t md:static md:ml-auto md:border-t-0"
         >
-          <ul className="grid grid-cols-4 md:flex">
+          <ul className="tab-bar grid grid-cols-4">
             <li>
               <NavLink href="/panel">
                 <House aria-hidden className="size-5" />

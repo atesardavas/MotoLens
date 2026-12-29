@@ -276,7 +276,7 @@ export function ChoiceField({
         {options.map((option) => (
           <label
             key={option.value}
-            className="border-input bg-card has-checked:border-primary has-checked:outline-primary flex min-h-11 items-center gap-3 rounded-md border px-3 has-checked:outline-2 has-checked:-outline-offset-2"
+            className="border-input bg-background has-checked:border-primary has-checked:outline-primary flex min-h-11 items-center gap-3 rounded-md border px-3 has-checked:outline-2 has-checked:-outline-offset-2"
           >
             <input
               type="radio"

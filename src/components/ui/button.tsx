@@ -6,7 +6,7 @@ import type { ComponentProps } from "react";
 // ise tek başına yaklaşık 11 KB'tır (A-29). className'i yalnızca varyantla
 // çakışmayan sınıflar için kullan. En az 44 px yükseklik 03-ux kuralına göredir.
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-center font-semibold transition-colors select-none disabled:cursor-not-allowed aria-disabled:cursor-progress motion-reduce:transition-none",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-center font-semibold transition-[background-color,translate] select-none active:translate-y-0.5 disabled:cursor-not-allowed aria-disabled:cursor-progress motion-reduce:transition-none",
   {
     variants: {
       variant: {

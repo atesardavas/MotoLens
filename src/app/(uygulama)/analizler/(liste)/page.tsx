@@ -68,6 +68,7 @@ export default async function AnalysesPage({
       ) : isEmpty ? (
         <MessagePanel
           icon={ClipboardList}
+          isEmptyState
           title="Geçmişin boş"
           description="Başlattığın her analiz burada durur. Sayfadan ayrılsan bile sonucu sonra açabilirsin."
           action={

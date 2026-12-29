@@ -45,28 +45,32 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-page mx-auto grid justify-items-start gap-8 px-4 py-8 md:px-6 md:py-14">
-      <div className="grid gap-3">
-        <PageTitle>Gizlilik</PageTitle>
-        <p className="max-w-prose">
-          Motolens bir okul ödevidir ve yalnızca deneme amacıyla yayındadır. Bu
-          sayfa, uygulamanın bilgilerinle ne yaptığını anlatır; hukuki bir
-          aydınlatma metni değildir ve uzman görüşü alınmamıştır.
-        </p>
+    <>
+      <div className="surface-hero">
+        <div className="max-w-page mx-auto grid gap-3 px-4 pt-4 pb-8 md:px-6 md:pt-10 md:pb-14">
+          <PageTitle>Gizlilik</PageTitle>
+          <p className="max-w-prose">
+            Motolens bir okul ödevidir ve yalnızca deneme amacıyla yayındadır.
+            Bu sayfa, uygulamanın bilgilerinle ne yaptığını anlatır; hukuki bir
+            aydınlatma metni değildir ve uzman görüşü alınmamıştır.
+          </p>
+        </div>
       </div>
-      {sections.map(({ title, items }) => (
-        <section key={title} className="grid gap-3">
-          <h2 className="text-xl">{title}</h2>
-          <ul className="grid max-w-prose list-disc gap-2 pl-5">
-            {items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      <Link href="/" className={buttonVariants()}>
-        Ana sayfaya dön
-      </Link>
-    </div>
+      <div className="max-w-page mx-auto grid justify-items-start gap-8 px-4 py-8 md:px-6 md:py-14">
+        {sections.map(({ title, items }) => (
+          <section key={title} className="grid gap-3">
+            <h2 className="text-xl">{title}</h2>
+            <ul className="grid max-w-prose list-disc gap-2 pl-5">
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <Link href="/" className={buttonVariants()}>
+          Ana sayfaya dön
+        </Link>
+      </div>
+    </>
   );
 }

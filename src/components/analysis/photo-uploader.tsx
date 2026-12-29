@@ -342,19 +342,6 @@ export function PhotoUploader({
         if (document.activeElement !== event.target) focused.current = null;
       }}
     >
-      <Alert
-        icon={<ShieldCheck className="size-5" />}
-        title="Fotoğrafların nereye gidiyor?"
-      >
-        <p>
-          Diğer kullanıcılar göremez ve konum bilgisi silinir. Analizi
-          başlatınca motosikletin bilgileriyle (notun hariç) Google’ın yurt
-          dışındaki yapay zekâ servisine gönderilir; Google çalışanları
-          inceleyebilir. Plaka, yüz veya adres görünen fotoğraf ekleme; yalnızca
-          kendi çektiğin veya izinli fotoğrafları kullan.
-        </p>
-      </Alert>
-
       <label
         onDragOver={(event) => {
           event.preventDefault(); // Yoksa tarayıcı dosyayı sekmede açar
@@ -362,8 +349,8 @@ export function PhotoUploader({
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={handleDrop}
-        className={`has-focus-visible:outline-ring grid min-h-40 cursor-pointer place-items-center content-center gap-2 rounded-lg border-2 border-dashed p-6 text-center transition-colors has-disabled:cursor-not-allowed has-focus-visible:outline-2 has-focus-visible:outline-offset-2 motion-reduce:transition-none ${
-          dragging ? "border-primary bg-info-soft" : "border-input bg-card"
+        className={`surface-hero has-focus-visible:outline-ring grid min-h-40 cursor-pointer place-items-center content-center gap-2 rounded-lg border-2 border-dashed p-6 text-center transition-colors has-disabled:cursor-not-allowed has-focus-visible:outline-2 has-focus-visible:-outline-offset-6 motion-reduce:transition-none ${
+          dragging ? "border-lamp" : "border-hero-muted"
         }`}
       >
         <input
@@ -379,8 +366,8 @@ export function PhotoUploader({
             event.currentTarget.value = ""; // Aynı dosya yeniden seçilebilsin
           }}
         />
-        <ImagePlus aria-hidden className="text-primary size-6" />
-        <span className="font-semibold">
+        <ImagePlus aria-hidden className="text-lamp size-8" />
+        <span className="font-heading text-lg font-bold">
           {!isFull
             ? "Fotoğraf seç veya çek"
             : failedTakesPlace
@@ -394,14 +381,29 @@ export function PhotoUploader({
               ? FAILED_TAKES_PLACE
               : "Yer açmak için bir fotoğrafı sil."}
         </span>
-        <span
-          id="fotograf-kurallari"
-          className="text-muted-foreground block text-sm"
-        >
+        <span id="fotograf-kurallari" className="text-hero-muted block text-sm">
           {PHOTO_TYPES_LABEL} · dosya başına en fazla 8 MB · en fazla{" "}
           {PHOTO_MAX_COUNT} fotoğraf
         </span>
+        {/* Seçmeden önce okunur; ayrıntısı hemen alttaki kutudadır. */}
+        <span className="block text-sm">
+          Fotoğrafların Google’a gönderilir; yalnızca kendi çektiğin veya izinli
+          olanları seç.
+        </span>
       </label>
+
+      <Alert
+        icon={<ShieldCheck className="size-5" />}
+        title="Fotoğrafların nereye gidiyor?"
+      >
+        <p>
+          Diğer kullanıcılar göremez ve konum bilgisi silinir. Analizi
+          başlatınca motosikletin bilgileriyle (notun hariç) Google’ın yurt
+          dışındaki yapay zekâ servisine gönderilir; Google çalışanları
+          inceleyebilir. Plaka, yüz veya adres görünen fotoğraf ekleme; yalnızca
+          kendi çektiğin veya izinli fotoğrafları kullan.
+        </p>
+      </Alert>
 
       {rejections.length > 0 ? (
         <Alert
@@ -432,7 +434,7 @@ export function PhotoUploader({
             Henüz fotoğraf yok. Yüklediklerin burada görünür.
           </p>
         ) : (
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
+          <ul className="arrive-list grid grid-cols-2 gap-3 md:grid-cols-3">
             {photos.map((photo, index) => (
               <PhotoTile
                 key={photo.id}
@@ -501,7 +503,7 @@ function PhotoTile({ src, alt, failed = false, children }: PhotoTileProps) {
   const EmptyIcon = failed ? ImageOff : ImageUp;
   return (
     <li
-      className={`bg-card grid content-start overflow-hidden rounded-lg border ${failed ? "border-danger" : ""}`}
+      className={`bg-card grid content-start overflow-hidden rounded-lg border-2 ${failed ? "border-danger" : "border-transparent"}`}
     >
       <div className="bg-muted relative grid aspect-4/3 place-items-center">
         {src !== undefined ? (

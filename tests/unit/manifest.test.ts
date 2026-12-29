@@ -44,8 +44,10 @@ function tokenHex(source: string, name: string): string {
 describe("ana ekrana ekleme (manifest)", () => {
   it("renkler tasarım tokenlarıyla aynıdır", () => {
     expect(BRAND_COLORS).toEqual({
-      headerLight: tokenHex(light, "card"),
-      headerDark: tokenHex(dark, "card"),
+      headerLight: tokenHex(light, "background"),
+      headerDark: tokenHex(dark, "background"),
+      heroLight: tokenHex(light, "hero"),
+      heroDark: tokenHex(dark, "hero"),
       backgroundLight: tokenHex(light, "background"),
     });
   });

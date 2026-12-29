@@ -1,12 +1,11 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
 // Listeyle aynı ölçüler: içerik gelince sayfa kaymaz (CLS).
-export const listClass =
-  "grid gap-3 md:bg-card md:gap-0 md:rounded-lg md:border";
+export const listClass = "grid";
 export const rowClass =
-  "bg-card grid gap-x-6 gap-y-3 rounded-lg border p-4 md:grid-cols-12 md:items-center md:rounded-none md:border-x-0 md:border-t-0 md:bg-transparent md:px-6 md:last:border-b-0";
+  "relative flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b py-4 last:border-b-0 md:grid md:grid-cols-12";
 export const thumbnailClass =
-  "w-16 shrink-0 aspect-4/3 overflow-hidden rounded-md";
+  "w-20 shrink-0 aspect-4/3 overflow-hidden rounded-md";
 
 /**
  * Ayrı dosyadadır: loading.tsx listeyi içeri alsaydı listenin tarayıcı kodu sayfaya iki
@@ -19,7 +18,7 @@ export function AnalysisListSkeleton({ rows = 3 }: { rows?: number }) {
       <div className={listClass}>
         {Array.from({ length: rows }, (_, key) => (
           <div key={key} className={rowClass}>
-            <div className="flex items-center gap-4 md:col-span-4">
+            <div className="flex w-full items-center gap-4 md:col-span-4">
               <Skeleton className={thumbnailClass} />
               <div className="grid gap-2">
                 <Skeleton className="h-5 w-36" />

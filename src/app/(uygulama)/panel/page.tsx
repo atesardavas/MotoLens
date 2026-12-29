@@ -77,6 +77,7 @@ export default async function DashboardPage({
           ) : isEmpty ? (
             <MessagePanel
               icon={ClipboardList}
+              isEmptyState
               title="Henüz analizin yok"
               description="İlk analizin için motosikletin bilgileri ve en az bir fotoğraf yeterli."
               action={
@@ -86,7 +87,7 @@ export default async function DashboardPage({
               }
             />
           ) : (
-            <AnalysisList items={data.items} />
+            <AnalysisList items={data.items} featureLatest />
           )}
         </section>
 
