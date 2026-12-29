@@ -1,6 +1,6 @@
 # FAZ-11 — Yayınlama ve PWA
 
-**Durum:** Devam ediyor (kullanıcı adımları bekleniyor)  
+**Durum:** Devam ediyor (canlıda silme, çıkış ve mobil oturumlu akış bekleniyor)  
 **Ön koşul:** FAZ-10  
 **Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
 
@@ -24,10 +24,10 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
 - [x] FAZ-10 denetimi (P2, isteğe bağlı): `tests/slow-supabase.ts` `profiles` sorgusunu da geciktirsin ve `yavas-veritabani.spec.ts` `/profil` sayfasını da denesin.
 - [x] FAZ-10 denetimi (P2, isteğe bağlı): `js-butcesi.spec.ts` taslak, motosiklet ayrıntı, düzenleme ve `/dogrulama-gonder` sayfalarını da ölçsün; açılan son adresi denetlesin.
 - [ ] Yayında LCP ölç: veritabanı uzaktayken de başlık hemen görünmeli (K-53).
-- [x] Domain, HTTPS, hata izleme ve temel log yaklaşımını belirle. (`docs/YAYINLAMA.md`; alan adı yeterliliği A-03'te açık)
+- [x] Domain, HTTPS, hata izleme ve temel log yaklaşımını belirle. (`docs/YAYINLAMA.md`; alan adı: K-60)
 - [x] PWA manifest ve uygun ikonları ekle; servis worker önbelleğini dikkatli tasarla. (Service worker yok: K-38, K-55)
 - [x] Kullanıcıya özel raporları ve API yanıtlarını herkese açık cache etme.
-- [x] Üretim smoke testleri ve rollback notları yaz. (Yazıldı ve yerelde denendi; canlıda henüz çalıştırılmadı)
+- [x] Üretim smoke testleri ve rollback notları yaz. (Yerelde 8/8; canlıda oturumsuz kısım 6/6, oturumlu kısım çalıştırılmadı)
 - [ ] KVKK/gizlilik/aydınlatma ve veri silme süreçlerini yayın öncesi uzman kontrolüne sun; görüş alınmadan gerçek kullanıcı kabul etme (K-05). **Uzman görüşü ertelendi (K-38)**; `/gizlilik` sayfası eklendi (K-57).
 
 ## Üretilecek çıktılar
@@ -40,7 +40,7 @@ Bu fazın amacı: yayınlama ve pwa adımını kontrollü ve test edilebilir şe
 - [x] Gizli anahtarlar yalnızca server env içinde bulunur.
 - [x] Kullanıcıya özel veri public cache'e düşmez.
 - [ ] Mobil tarayıcıda temel akışlar ve fotoğraf seçimi test edilir.
-- [ ] Yayın öncesi gizlilik ve veri işleme metinleri gözden geçirilmiştir.
+- [x] Yayın öncesi gizlilik ve veri işleme metinleri gözden geçirilmiştir. (Denetim, metni kodla karşılaştırdı; uzman görüşü değildir, o ertelendi: K-38)
 
 ## 4 Temel İlke Kontrolü (bu faza özel)
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
@@ -53,7 +53,7 @@ Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada önc
 
 ### (ii) Performans ve Hız
 - [x] Statik varlıklar uzun süreli cache; kullanıcı verisi cache dışı.
-- [ ] Üretim ortamında Lighthouse ölçümü tekrar alınsın.
+- [ ] Üretim ortamında Lighthouse ölçümü tekrar alınsın. (Yapılmadı; yerine herkese açık sayfalarda canlı LCP ölçüldü)
 
 ### (iii) Kullanıcı Deneyimi (UX)
 - [ ] PWA kurulum deneyimi sade (telefonda denenecek). Çevrimdışı mesaj ertelendi (K-38).
@@ -87,7 +87,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 ## Faz sonu notu
 
 - Tamamlanma tarihi: – (kod ve belgeler 28.12.2026'da hazır; kullanıcı adımları bekleniyor)
-- Yapılanlar: manifest, ikonlar, tema rengi; `/gizlilik` sayfası; AI ayarına bağlı ana sayfa uyarısı; `docs/YAYINLAMA.md`; `npm run test:canli`; FAZ-10'un iki P2 bulgusu. Kararlar: K-55 – K-59. Yeni paket ve migration yok.
+- Yapılanlar: manifest, ikonlar, tema rengi; `/gizlilik` sayfası; AI ayarına bağlı ana sayfa uyarısı; `docs/YAYINLAMA.md`; `npm run test:canli`; FAZ-10'un iki P2 bulgusu. Kararlar: K-55 – K-60. Yeni paket ve migration yok.
 - Test sonucu (28.12.2026, yerel): `lint`, `format:check`, `typecheck`, `build` geçti; Vitest 246/246 (denetim düzeltmesinden sonra); veritabanı 153/153; Playwright 179 geçti, 3 atlandı; `test:canli` yerel üretim derlemesine karşı 8/8 (sahte AI). axe-core: `/` ve `/gizlilik`, 320/360/1280 px, iki tema, 12 taramada 0 ihlal. `npm audit` 0 bulgu; sır taraması (dosyalar, git geçmişi, `.next/static`) 0 bulgu.
 - Yayında görülen (yalnızca okuma): `/giris` HTTPS ile 200, CSP, HSTS ve `no-store` var; deneme yayınında manifest açılıyor; son 7 günde çalışma hatası kaydı yok.
 - Supabase Site URL ve Email ayarlarının kaydedildiğini kullanıcı 29.12.2026'da bildirdi; buradan doğrulanamaz. E-posta şablonları ve SMTP ertelendi (K-38): şifre sıfırlama ve yeni kayıt e-postası canlıda denenmedi.
@@ -98,7 +98,7 @@ Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılar
 - Canlı oturumlu akış (29.12.2026, kullanıcı, bilgisayar tarayıcısı): giriş, motosiklet, 6 fotoğraf, analiz ve rapor çalıştı (kullanıcının ekran görüntüsü ve veritabanı kaydı). Canlıda silme, çıkış, telefonda kamera ve ana ekrana ekleme **henüz denenmedi**.
 - Kabul edilen küçük risk (denetim P2): Google hata yanıtının gövdesini yarıda bırakırsa hata, en geç zaman aşımında (60 sn) yazılır.
 - Olay (29.12.2026): Gemini anahtarı yanlışlıkla gizli olmayan `AI_PROVIDER` alanına girildi ve oturum kaydına düştü. Alan düzeltildi; kullanıcı 29.12.2026'da eski anahtarı sildiğini bildirdi (buradan doğrulanamaz). Anahtar depoya yazılmadı.
-- Claude denetimi: İlk denetim (`72687af`) `BLOKE`: canlı testte giriş başarısız olunca şifre `test-results/` içine yazılıyordu (P1). Düzeltildi; doğru şifre, yanlış şifre ve profil sayfasında yapay hata ile denendi, çıktı ve dosyalarda e-posta ile şifre 0 kez bulundu. P2 bulgularının tamamı da giderildi. İkinci denetim (`1413ab0`): birleştirme için `GEÇİŞE HAZIR`, faz kapanışı için `BLOKE` (yalnızca kullanıcı adımları). Ek denetim (`134cc23`: bölge ve migration): birleştirme için `GEÇİŞE HAZIR`. PR 13, 28.12.2026'da birleşti: https://github.com/atesardavas/MotoLens/pull/13
+- Claude denetimi: İlk denetim (`72687af`) `BLOKE`: canlı testte giriş başarısız olunca şifre `test-results/` içine yazılıyordu (P1). Düzeltildi; doğru şifre, yanlış şifre ve profil sayfasında yapay hata ile denendi, çıktı ve dosyalarda e-posta ile şifre 0 kez bulundu. P2 bulgularının tamamı da giderildi. İkinci denetim (`1413ab0`): birleştirme için `GEÇİŞE HAZIR`, faz kapanışı için `BLOKE` (yalnızca kullanıcı adımları). Ek denetim (`134cc23`: bölge ve migration): birleştirme için `GEÇİŞE HAZIR`. PR 13, 28.12.2026'da birleşti: https://github.com/atesardavas/MotoLens/pull/13. PR 14 (`b151243`, hata nedeni logu): `GEÇİŞE HAZIR`, birleşti. Kapanış denetimi (`3ea2ab3`): birleştirme için `GEÇİŞE HAZIR`, faz için `BLOKE`; eksik olan canlıda silme, çıkış ve mobil genişlikte oturumlu akış.
 - 4 ilke raporu:
   - Güvenlik: karşılandı. İki gizli anahtar yalnızca Production'da ve "Sensitive" türde (Vercel listesinden okundu), service worker yok, proxy kapsamı testli (`proxy.test.ts`).
   - Performans: kısmen. JS bütçesi 16 sayfada denetleniyor ve geçiyor (`/sifre-yenile` ölçülmüyor); `/profil` yavaş veritabanında da hedefte. Canlı LCP herkese açık sayfalarda hedefte; oturumlu sayfalarda ölçülmedi.

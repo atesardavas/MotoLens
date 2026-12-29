@@ -2,8 +2,8 @@
 
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
-**Son güncelleme:** 28.12.2026  
-**Aktif faz:** FAZ-11 — kod denetimden geçti; kullanıcı adımları bekleniyor  
+**Son güncelleme:** 29.12.2026  
+**Aktif faz:** FAZ-11 — uygulama yayında; canlıda silme, çıkış ve mobil akış denemesi bekleniyor  
 **Teslim tarihi:** 5 Ocak 2027  
 **Dal:** `faz-11`
 
@@ -134,11 +134,11 @@ Ayrıntı: `docs/TEST_RAPORU.md`; kararlar K-52 – K-54
 - `/gizlilik` sayfası, yayın talimatı, geri alma notu ve yayındaki siteyi deneyen `npm run test:canli` eklendi.
 - Kalan: aşağıdaki kullanıcı adımları.
 
-Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K-55 – K-59
+Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K-55 – K-60
 
 ## Yanıt bekleyenler
 
-Yalnızca künyedeki üç alan: ad soyad, öğrenci numarası / program, dersin adı ve kodu. Supabase panel ayarları tamam (kullanıcı bildirdi). Telefon denemesi yapılmadı, beklenmiyor (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
+Canlıda silme, çıkış ve telefonda oturumlu akış denemesi. Künyedeki üç alan: ad soyad, öğrenci numarası / program, dersin adı ve kodu. Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefon denemesi yapılmadı, beklenmiyor (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
 
 Açık kararlar: `docs/ACIK_KARARLAR.md`
 
@@ -151,7 +151,7 @@ Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 - **Kabul edildi (FAZ-07):** Google ücretsiz katmanının saklama süresi ve koşulları doğrulanmadı. Uygulamayı yalnızca kullanıcı, kendi fotoğraflarıyla kullanacak; başkalarına açılmadan önce tamamlanmalı (K-05).
 - JS bütçesinde en dar sayfada (analiz) 2,2 KB pay var (K-20).
-- Teslime 8 gün var (28.12.2026'dan 5 Ocak 2027'ye); FAZ-11 sırada. FAZ-12 teslime girmeyecek (K-38).
+- Teslim 5 Ocak 2027. FAZ-12 teslime girmeyecek (K-38).
 - ESLint 9'un resmi desteği bitti (A-21).
 - Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; özel e-posta servisi ödevden sonraya ertelendi (K-15, K-38).
 - Supabase ve Vercel bilgileri resmi sitelerin arama sonuçlarından alındı; sayfalar ilgili fazda açılıp yeniden kontrol edilmeli.

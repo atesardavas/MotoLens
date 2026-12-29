@@ -91,6 +91,8 @@ CANLI_EPOSTA=... CANLI_SIFRE=... npm run test:canli
 ## 7. Bilinen sınırlar
 
 - Özel e-posta servisi (SMTP) yok: Supabase yalnızca proje ekibinin adreslerine e-posta yollar. Yeni kişi yayında kaydını tamamlayamaz; hocaya e-postası doğrulanmış deneme hesabı verilir.
+- Şifre sıfırlama e-postası da canlıda çalışmaz: e-posta şablonları girilmedi, hazır servis yalnızca ekip adreslerine yollar.
+- Vercel, veri merkezinden gelen otomatik tarayıcıları robot sanıp dosyaları 403 ile engelleyebilir (`x-vercel-mitigated: challenge`, 29.12.2026'da görüldü). O durumda `test:canli` kendi bilgisayarından çalıştırılır.
 - Ücretsiz Supabase projesi, 7 günlük düşük kullanımda durdurulabilir. Önce uyarı e-postası gelir; panelden **Resume project** ile açılır, bir yıl içinde açılmalıdır ([kaynak](https://supabase.com/docs/guides/platform/free-project-pausing)). Gösterimden bir gün önce canlı adres denenir.
 - Vercel fonksiyonları ve Supabase İrlanda'dadır (`vercel.json` → `dub1`, K-59). Bölge değişirse `/gizlilik` metni de değişir.
 - Gerçek kullanıcı kabul edilmez; önce KVKK uzman görüşü gerekir (K-05).
