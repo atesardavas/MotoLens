@@ -242,6 +242,28 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 **K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).
 
+## K-62 — "Far ışığı" tasarımı ve hareket kuralı
+
+**Karar (29.12.2026, kullanıcı):** Üç hareketli önizlemeden "Far ışığı" seçildi: "far ışığı güzel ama garaj tasarımın motor gelişi animasyonu güzel bu tarz animasyonlardan genel tasarımda ekle far ışığı tasarımı kalsın". Önizleme: https://claude.ai/artifact/3nsugYxymw7BBKJDcjJ68M (yalnızca kullanıcıya açık)
+
+**Değişen kural:** Eskiden yalnızca anlam taşıyan 150–250 ms'lik geçişlere izin vardı. Artık bir kez oynayan sahne hareketleri de vardır (`.claude/rules/07`, `docs/DORT_TEMEL_ILKE.md` Bölüm 5). Değişmeyen: `prefers-reduced-motion`, sürekli dönen öğe yasağı, metnin görünmez başlamaması.
+
+| Ayrıntı (Claude'un seçimi, K-22) | Neden? |
+|---|---|
+| Hareketin tamamı CSS'tir; paket ve istemci bileşeni eklenmedi | JS payı çok dardır (K-20) |
+| Sayfa girişi `template.tsx` ile yapılır | İskeletten içeriğe geçişte yeniden oynamaz |
+| Sayfa en çok 12 px yana kayar, metin ekran dışına taşmaz | Taşarsa tarayıcı ana içeriği hareket bitince boyanmış sayar; veritabanını bekler gibi ölçüldü (1.031 ms) |
+| Satır yükseklikleri tam pikseldir | İskelet ile asıl metin aynı boyda boyanır; yarım piksel fark LCP'yi geciktiriyordu |
+| Yazı tipi Archivo (tek değişken dosya); Barlow kalktı | Seçilen önizlemenin yazısı; başlık aynı dosyanın geniş kesimidir |
+| Fotoğraf ekranında seçim alanı gizlilik kutusunun üstündedir; alanın içinde kısa uyarı vardır | Seçim ilk ekranda görünür; "Google'a gönderilir" ve "izinli" bilgisi seçmeden önce yine okunur |
+| Scooter eklenince motosiklet sahnesi gösterilmez | Çizim motosiklettir; yanlış araç göstermesin |
+
+## K-63 — FAZ-12'den yalnızca karşılaştırma teslime giriyor
+
+**Karar (29.12.2026, kullanıcı):** Topluluk ve piyasa ertelendi. İki motosikleti karşılaştırma, FAZ-13 bittikten sonra ayrı oturumda yapılır. K-38'in FAZ-12 maddesi yalnızca bu kısım için değişti.
+
+**Risk:** Teslim (5 Ocak 2027) tehlikeye girerse ilk bırakılacak iş budur.
+
 ## Bu kararlardan türeyen ayrıntılar
 
 Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.

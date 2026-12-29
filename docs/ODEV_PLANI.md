@@ -21,7 +21,7 @@ Her faz yine ayrı oturumda uygulanır ve ayrı oturumda denetlenir (D-a şartı
 
 | İş | Neden ertelenebilir? |
 |---|---|
-| FAZ-12'nin tamamı: karşılaştırma, topluluk, piyasa | Hocanın şartlarında yok (A-27) |
+| FAZ-12'nin topluluk ve piyasa kısımları | Hocanın şartlarında yok (A-27). Karşılaştırma teslime alındı (K-63) |
 | Özel e-posta servisi (SMTP) ve e-posta şablonları | Hocaya e-postası önceden doğrulanmış bir deneme hesabı verilir. Yayında yeni kişinin kayıt e-postası gelmeyebilir; bu sınır hocaya söylenir |
 | Çevrimdışı çalışma (service worker) | Yalnızca ad ve ikonla ana ekrana ekleme yapılır |
 | KVKK uzman görüşü, saklama süresi (A-24) | Gerçek kullanıcı kabul edilmeyecek. **Uygulama başkalarına açılacaksa önce bu yapılır** (K-05) |
