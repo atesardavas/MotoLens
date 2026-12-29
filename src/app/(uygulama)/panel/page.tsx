@@ -4,6 +4,8 @@ import Link from "next/link";
 
 import { AnalysisList } from "@/components/analysis/analysis-list";
 import { RiskLegend } from "@/components/analysis/risk-legend";
+import { FirstSteps } from "@/components/layout/first-steps";
+import { GuideLinks } from "@/components/layout/guide-links";
 import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
 import { RetryLink } from "@/components/layout/retry-link";
@@ -75,24 +77,28 @@ export default async function DashboardPage({
               action={<RetryLink href="/panel" />}
             />
           ) : isEmpty ? (
-            <MessagePanel
-              icon={ClipboardList}
-              isEmptyState
-              title="Henüz analizin yok"
-              description="İlk analizin için motosikletin bilgileri ve en az bir fotoğraf yeterli."
-              action={
-                <Link href="/analizler/yeni" className={buttonVariants()}>
-                  İlk analizini başlat
-                </Link>
-              }
-            />
+            <>
+              <MessagePanel
+                icon={ClipboardList}
+                isEmptyState
+                title="Henüz analizin yok"
+                description="İlk analizin için motosikletin bilgileri ve en az bir fotoğraf yeterli."
+                action={
+                  <Link href="/analizler/yeni" className={buttonVariants()}>
+                    İlk analizini başlat
+                  </Link>
+                }
+              />
+              <FirstSteps />
+            </>
           ) : (
             <AnalysisList items={data.items} featureLatest />
           )}
         </section>
 
-        <div className="xl:col-span-4">
+        <div className="grid content-start gap-10 xl:col-span-4">
           <RiskLegend />
+          {isEmpty ? null : <GuideLinks />}
         </div>
       </div>
     </>

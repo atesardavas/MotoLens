@@ -12,6 +12,7 @@ import {
 } from "@/components/home/sections";
 import { SignupLink } from "@/components/home/signup-link";
 import { MotorcycleInspection } from "@/components/layout/motorcycle-drawing";
+import { PageLink } from "@/components/layout/page-link";
 import { PageTitle } from "@/components/layout/page-title";
 import { Alert } from "@/components/ui/alert";
 import { getAnalysisProvider } from "@/lib/server/ai/provider";
@@ -60,7 +61,12 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
               fotoğraflarındaki olası sorunları bölge bölge yazar. Göremediğini
               de açıkça söyler.
             </p>
-            <SignupLink />
+            <div className="grid gap-x-6 gap-y-1 md:flex md:items-center">
+              <SignupLink />
+              <PageLink href="/ornek-rapor" onHero>
+                Örnek raporu gez
+              </PageLink>
+            </div>
           </div>
           {/* Sahne ekranın kenarından başlar; motosiklet dışarıdan gelir. */}
           <div className="-mx-4 md:mx-0 xl:col-span-6 xl:-mr-10">

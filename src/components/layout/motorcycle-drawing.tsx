@@ -184,8 +184,8 @@ function Bike() {
 const BIKE_ID = "motosiklet";
 
 /**
- * Sahnedeki motosikletin kopyası (660 × 400). Çizim sayfaya bir kez iner; yalnızca
- * MotorcycleInspection bulunan sayfada kullanılabilir.
+ * Motosikletin kopyası (660 × 400). Çizim sayfaya bir kez iner; sayfada
+ * MotorcycleInspection veya BikeDefinition bulunmalıdır.
  */
 export function BikeCopy(props: React.SVGProps<SVGUseElement>) {
   return <use href={`#${BIKE_ID}`} {...props} />;
@@ -205,6 +205,17 @@ function UnseenParts() {
       <path d="M316 214h52v44h-52z" />
       <circle cx="516" cy="298" r="36" />
     </g>
+  );
+}
+
+/** Görünmeyen asıl çizim: sahnesi olmayan sayfada BikeCopy'nin kaynağıdır. */
+export function BikeDefinition() {
+  return (
+    <svg aria-hidden className="absolute size-0">
+      <g id={BIKE_ID}>
+        <Bike />
+      </g>
+    </svg>
   );
 }
 

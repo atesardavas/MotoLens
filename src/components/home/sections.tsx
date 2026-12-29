@@ -9,11 +9,11 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import Link from "next/link";
 
 import { FindingRow } from "@/components/analysis/finding-row";
 import { RiskBadge } from "@/components/analysis/risk-badge";
 import { riskMeanings } from "@/components/analysis/risk-legend";
+import { PageLink } from "@/components/layout/page-link";
 import { Alert } from "@/components/ui/alert";
 import { mockFinding, mockNotAssessable } from "@/mocks/data";
 
@@ -22,9 +22,9 @@ import {
   HalfSeenBike,
   NightRoad,
   PhotoWithoutLocation,
-  StepScene,
   TireSample,
 } from "./drawings";
+import { StepList } from "./step-list";
 import { SignupLink } from "./signup-link";
 
 const CONTAINER = "max-w-page mx-auto px-4 md:px-6";
@@ -71,57 +71,24 @@ export function SampleReport() {
           ))}
         </ul>
       </div>
-      <p className="text-muted-foreground text-sm">
-        Bu bulgu örnektir, gerçek bir motosiklete ait değildir.
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+        <PageLink href="/ornek-rapor">Örnek raporun tamamını gez</PageLink>
+        <p className="text-muted-foreground text-sm">
+          Bu bulgu örnektir, gerçek bir motosiklete ait değildir.
+        </p>
+      </div>
     </section>
   );
 }
 
-const steps = [
-  {
-    scene: "listing",
-    title: "Motosikletin bilgilerini gir",
-    text: "Marka, model, yıl, kilometre ve ilan fiyatı yeterli.",
-  },
-  {
-    scene: "photo",
-    title: "Fotoğrafları ekle",
-    text: "İlandakileri kaydet veya motosikletin yanındaysan kendin çek.",
-  },
-  {
-    scene: "workshop",
-    title: "Raporu ustaya götür",
-    text: "Kontrol listesini aç, maddeleri ustayla birlikte tek tek geç.",
-  },
-] as const;
-
 export function Steps() {
   return (
     <section className={`${CONTAINER} grid gap-8 py-14 md:gap-12 md:py-24`}>
-      <h2 className="text-2xl">İlandan ustaya üç adım</h2>
-      <ol className="grid gap-10 md:grid-cols-3 md:gap-0">
-        {steps.map(({ scene, title, text }, index) => (
-          <li key={title}>
-            <StepScene name={scene} />
-            <div className="grid grid-cols-[auto_1fr] gap-x-4 pt-5 md:pr-8">
-              <span
-                aria-hidden
-                className="font-heading text-primary text-display font-bold"
-              >
-                {index + 1}
-              </span>
-              <div>
-                <h3 className="mb-1 text-lg">
-                  <span className="sr-only">{index + 1}. </span>
-                  {title}
-                </h3>
-                <p>{text}</p>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+        <h2 className="text-2xl">İlandan ustaya üç adım</h2>
+        <PageLink href="/rehber">Motosiklet alma rehberini oku</PageLink>
+      </div>
+      <StepList />
     </section>
   );
 }
@@ -281,13 +248,7 @@ export function PhotoJourney({ isClosed }: { isClosed: boolean }) {
           <div className="max-w-md">
             <PhotoWithoutLocation />
           </div>
-          <Link
-            href="/gizlilik"
-            prefetch={false}
-            className="text-primary inline-flex min-h-11 items-center justify-self-start font-semibold underline underline-offset-4"
-          >
-            Gizlilik sayfasını oku
-          </Link>
+          <PageLink href="/gizlilik">Gizlilik sayfasını oku</PageLink>
         </div>
         <ol className="lg:col-span-7">
           {journey.map(({ icon: Icon, title, text }) => (
@@ -356,7 +317,10 @@ export function Questions() {
       <div
         className={`${CONTAINER} grid gap-6 py-14 md:py-24 lg:grid-cols-12 lg:gap-12`}
       >
-        <h2 className="text-2xl lg:col-span-4">Sık sorulan sorular</h2>
+        <div className="grid content-start gap-3 lg:col-span-4">
+          <h2 className="text-2xl">Sık sorulan sorular</h2>
+          <PageLink href="/hakkinda">Motolens hakkında daha fazlası</PageLink>
+        </div>
         <div className="border-foreground border-t-2 lg:col-span-8">
           {questions.map(({ question, answer }) => (
             <details key={question} className="group border-input border-b">

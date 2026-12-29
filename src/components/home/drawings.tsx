@@ -42,102 +42,110 @@ const chainPins = getChainPins();
 const RUSTY_FROM = 32;
 const RUSTY_TO = 40;
 
-/** Örnek bulgunun resmi: arka dişli ve paslanmış zincir. */
-export function ChainCloseUp({ className = "" }: { className?: string }) {
+/** Arka dişli ve paslanmış zincir; bulunduğu kutuyu doldurur. */
+export function ChainDrawing() {
   const { x, y, radius, teeth } = SPROCKET;
   return (
-    <div aria-hidden className={`surface-hero stage ${className}`}>
-      <svg
-        viewBox="0 0 640 420"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
-      >
-        <circle
-          cx={x}
-          cy={y}
-          r="250"
-          fill="none"
-          stroke="var(--bike-tire)"
-          strokeWidth="90"
-        />
-        <circle
-          cx={x}
-          cy={y}
-          r="196"
-          fill="none"
-          stroke="var(--bike-metal-deep)"
-          strokeWidth="14"
-        />
+    <svg
+      aria-hidden
+      viewBox="0 0 640 420"
+      preserveAspectRatio="xMidYMid slice"
+      className="absolute inset-0 h-full w-full"
+    >
+      <circle
+        cx={x}
+        cy={y}
+        r="250"
+        fill="none"
+        stroke="var(--bike-tire)"
+        strokeWidth="90"
+      />
+      <circle
+        cx={x}
+        cy={y}
+        r="196"
+        fill="none"
+        stroke="var(--bike-metal-deep)"
+        strokeWidth="14"
+      />
+      <path
+        d={`M${x} ${y} 660 150v70z`}
+        fill="var(--bike-seat)"
+        stroke="var(--bike-seat)"
+        strokeWidth="40"
+        strokeLinejoin="round"
+      />
+      {/* Dişli */}
+      {Array.from({ length: teeth }, (_, index) => (
         <path
-          d={`M${x} ${y} 660 150v70z`}
-          fill="var(--bike-seat)"
-          stroke="var(--bike-seat)"
-          strokeWidth="40"
-          strokeLinejoin="round"
+          key={index}
+          d={`M${x - 9} ${y - radius + 14}l5-20h8l5 20z`}
+          fill="var(--bike-metal)"
+          transform={`rotate(${(index * 360) / teeth + 7.5} ${x} ${y})`}
         />
-        {/* Dişli */}
-        {Array.from({ length: teeth }, (_, index) => (
+      ))}
+      <circle cx={x} cy={y} r={radius - 12} fill="var(--bike-metal)" />
+      {[0, 72, 144, 216, 288].map((angle) => (
+        <circle
+          key={angle}
+          cx={x}
+          cy={y - 68}
+          r="23"
+          fill="var(--hero)"
+          transform={`rotate(${angle} ${x} ${y})`}
+        />
+      ))}
+      <circle cx={x} cy={y} r="34" fill="var(--bike-metal-deep)" />
+      <path
+        d={`M${x - 17} ${y - 10}l17-10 17 10v20l-17 10-17-10z`}
+        fill="var(--bike-metal)"
+      />
+
+      {/* Baklalar: dar ve geniş plaka sırayla */}
+      {chainPins.slice(1).map(([endX, endY], index) => {
+        const [startX, startY] = chainPins[index];
+        const isRusty = index >= RUSTY_FROM && index < RUSTY_TO;
+        const isWide = index % 2 === 0;
+        const plain = isWide ? "var(--bike-metal)" : "var(--bike-metal-deep)";
+        return (
           <path
             key={index}
-            d={`M${x - 9} ${y - radius + 14}l5-20h8l5 20z`}
-            fill="var(--bike-metal)"
-            transform={`rotate(${(index * 360) / teeth + 7.5} ${x} ${y})`}
+            d={`M${round(startX)} ${round(startY)}L${round(endX)} ${round(endY)}`}
+            stroke={isRusty ? "var(--bike-rust)" : plain}
+            strokeOpacity={isRusty && !isWide ? 0.75 : 1}
+            strokeWidth={isWide ? 24 : 17}
+            strokeLinecap="round"
           />
-        ))}
-        <circle cx={x} cy={y} r={radius - 12} fill="var(--bike-metal)" />
-        {[0, 72, 144, 216, 288].map((angle) => (
-          <circle
-            key={angle}
-            cx={x}
-            cy={y - 68}
-            r="23"
-            fill="var(--hero)"
-            transform={`rotate(${angle} ${x} ${y})`}
-          />
-        ))}
-        <circle cx={x} cy={y} r="34" fill="var(--bike-metal-deep)" />
-        <path
-          d={`M${x - 17} ${y - 10}l17-10 17 10v20l-17 10-17-10z`}
-          fill="var(--bike-metal)"
+        );
+      })}
+      {chainPins.map(([pinX, pinY], index) => (
+        <circle
+          key={index}
+          cx={round(pinX)}
+          cy={round(pinY)}
+          r="5"
+          fill="var(--bike-tire)"
         />
+      ))}
 
-        {/* Baklalar: dar ve geniş plaka sırayla */}
-        {chainPins.slice(1).map(([endX, endY], index) => {
-          const [startX, startY] = chainPins[index];
-          const isRusty = index >= RUSTY_FROM && index < RUSTY_TO;
-          const isWide = index % 2 === 0;
-          const plain = isWide ? "var(--bike-metal)" : "var(--bike-metal-deep)";
-          return (
-            <path
-              key={index}
-              d={`M${round(startX)} ${round(startY)}L${round(endX)} ${round(endY)}`}
-              stroke={isRusty ? "var(--bike-rust)" : plain}
-              strokeOpacity={isRusty && !isWide ? 0.75 : 1}
-              strokeWidth={isWide ? 24 : 17}
-              strokeLinecap="round"
-            />
-          );
-        })}
-        {chainPins.map(([pinX, pinY], index) => (
-          <circle
-            key={index}
-            cx={round(pinX)}
-            cy={round(pinY)}
-            r="5"
-            fill="var(--bike-tire)"
-          />
-        ))}
+      <ellipse
+        cx="430"
+        cy="104"
+        rx="158"
+        ry="54"
+        fill="none"
+        stroke="var(--lamp)"
+        strokeWidth="6"
+      />
+    </svg>
+  );
+}
 
-        <ellipse
-          cx="430"
-          cy="104"
-          rx="158"
-          ry="54"
-          fill="none"
-          stroke="var(--lamp)"
-          strokeWidth="6"
-        />
-      </svg>
+/** Örnek bulgunun resmi */
+export function ChainCloseUp({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden className={`surface-hero stage ${className}`}>
+      <ChainDrawing />
       <div className="light-pass light-pass-scroll" />
     </div>
   );
