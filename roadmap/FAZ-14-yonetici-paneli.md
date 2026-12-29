@@ -1,6 +1,6 @@
 # FAZ-14 — Yönetici paneli
 
-**Durum:** Denetimde  
+**Durum:** Tamamlandı  
 **Ön koşul:** FAZ-12, FAZ-13 (tamamlandı)  
 **Kapsam:** Yalnızca bu faz. Kararlar: K-66.
 
@@ -15,10 +15,10 @@ Hocanın istediği "admin tarafı": yetkili kişi uygulamanın genel durumunu ve
 - [x] Kapatılmış hesapla giriş: yanlış şifreyle aynı mesaj (T-11). → Kanıt: `admin.test.ts` (yanıt ve süre), `yonetim.spec.ts` (ekrandaki mesaj)
 - [x] Giriş noktası: yalnızca yöneticinin Profil sayfasında "Yönetim paneli" bağlantısı. Alt menüye beşinci sekme eklenmez. → Kanıt: `yonetim.spec.ts`
 - [x] `/gizlilik` metnine yöneticinin neyi gördüğü ve neyi görmediği yazılır. → Kanıt: `src/app/(herkese-acik)/gizlilik/page.tsx`. `/profil` açıklaması da düzeltildi
-- [ ] Hocaya gösterilecek yönetici hesabının yetkisi bulutta verilir (**kullanıcı onayı ve hangi hesap olduğu gerekir**).
+- [x] Hocaya gösterilecek yönetici hesabı bulutta oluşturuldu ve yetkisi verildi (kullanıcının isteğiyle, 29.12.2026). → Kanıt: canlı veritabanında rol, kimlik ve profil kaydı görüldü. Adresi ve şifresi depoya yazılmaz.
 
 ## Kabul kriterleri
-- [x] Oturumsuz ziyaretçi ve normal kullanıcı `/yonetim` altında gerçek 404 alır; panelin varlığı söylenmez. → Kanıt: `yonetim.spec.ts`: durum kodu 404, sayfa adı yanıtta yok
+- [x] Oturumsuz ziyaretçi ve normal kullanıcı `/yonetim` altında gerçek 404 alır ve panel verisi almaz (denetimde düzeltildi: koruma gizliliğe değil, sunucudaki yetki denetimine dayanır). → Kanıt: `yonetim.spec.ts`: durum kodu 404, sayfa adı yanıtta yok
 - [x] Normal kullanıcı kendi yetkisini yükseltemez. → Kanıt: `admin.test.ts`: üç deneme, yetki değişmedi
 - [x] Yönetici işlemi, düğme gizlenerek değil sunucuda yetki denetlenerek korunur; değiştirilen istek reddedilir. → Kanıt: `yonetim.spec.ts`: yakalanan istek oturumsuz, normal kullanıcı ve değiştirilmiş kimlikle gönderildi
 - [x] Yönetici kendi hesabını ve başka bir yöneticinin hesabını kapatamaz. → Kanıt: `admin.test.ts`, `yonetim.spec.ts`
@@ -53,11 +53,13 @@ Hocanın istediği "admin tarafı": yetkili kişi uygulamanın genel durumunu ve
 - Kapatılan kullanıcının açık oturumu, belgesinin süresi dolana kadar (en çok 1 saat) çalışabilir. Silinen hesaptaki sınırla aynıdır.
 - Yönetici hesabının şifresi ele geçirilirse bütün e-posta adresleri görülür. Şifre güçlü ve bu hesaba özel olmalıdır.
 - Kapatılan kullanıcı giriş yapamadığı için verisini kendisi silemez; hesap açılmalı veya proje sahibi Supabase panelinden silmelidir.
+- Kapatılan kullanıcı, süren oturumuyla hesabını silmek isterse "Sunucuya ulaşılamadı" mesajını görür; neden yanlış yazılır, hesap silinmez (denetim, P2).
 - Yetki okunamazsa (Supabase'e ulaşılamazsa) yönetici de 404 görür; "bağlantı hatası" yazmak panelin varlığını söylerdi.
 - Teslim 5 Ocak 2027. Hedef: 1 Ocak'ta yayında; kalan günler gösterime pay.
 
 ## Faz sonu notu
-- Tamamlanma tarihi:
+- Tamamlanma tarihi: 29.12.2026 (denetlenen kod `17380f0`) · PR 21: https://github.com/atesardavas/MotoLens/pull/21
+- Claude denetimi (`17380f0`): `GEÇİŞE HAZIR`, P0/P1 yok. Tam Playwright turu 224 geçti, 3 atlandı. Üç P2 belgelerde işlendi; kod değişmedi.
 - Yapılanlar: `/yonetim`, `/yonetim/kullanicilar`, hesap kapatma ve açma. Migration, yeni paket ve ayar değişikliği yok. Ayrıntılar: K-66.
 - Test sonucu (29.12.2026, yerel): `lint`, `typecheck`, `format:check` geçti; `npm audit` 0 bulgu; Vitest 284/284; veritabanı 168/168. Playwright tam tur: 223 geçti, 3 atlandı, 1 kaldı. Kalan test, pencerenin `close` olayından önce Enter'a basıyordu; test düzeltildi ve 20 tekrarda 20 kez geçti. Düzeltmeden sonra tam tur yerelde yinelenmedi; CI'da çalışır.
 - Ölçülmeyenler: axe-core taraması, Lighthouse, gerçek telefon, Safari ve ekran okuyucu.
@@ -67,4 +69,3 @@ Hocanın istediği "admin tarafı": yetkili kişi uygulamanın genel durumunu ve
   - UX: karşılandı. Beş durum, 360 px, klavye ve onay penceresi denendi.
   - Tasarım: karşılandı. Var olan token ve bileşenler; 360, 768 ve 1280 px görüntüleri alındı.
 - İlke çatışması: Panelin varlığını söylememek (güvenlik) için oturumu biten yönetici girişe yönlenmez, 404 görür.
-- Bekleyen: bulutta yönetici yetkisi verme (kullanıcı onayı ve hesap seçimi).

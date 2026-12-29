@@ -33,12 +33,12 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 | T-15 | **Önbellekten sızıntı:** özel fotoğraf veya rapor cache'te kalır | `unoptimized`, public cache yok, service worker özel veri tutmaz | 08: sayfa ve tam boy fotoğraf yanıtı `no-store` (`rapor.spec.ts`, `report.test.ts`); 11: service worker yok (`temel-sayfalar.spec.ts`) |
 | T-16 | **Yurt dışına aktarım:** fotoğraf AI servisine gider | Yüklemeden önce açık bilgi, izinli fotoğraf, uzman görüşü (K-05) | 06, 07, 11 |
 | T-17 | **İlan bağlantısı kötüye kullanımı** (SSRF: sunucuya istenmeyen adres açtırma) | Bağlantı sunucudan hiç açılmaz; yalnızca `http/https` kabul edilir | 05: `javascript:` ve iç adres denemesi (`motorcycle-schema.test.ts`); sunucunun adresi açmadığı (`motorcycles.test.ts`) |
-
 | T-18 | **Yetki yükseltme:** kullanıcı kendini yönetici yapar veya yönetici isteğini kendisi gönderir | Yetki, kullanıcının yazamadığı `app_metadata` alanındadır ve her istekte Supabase'ten yeniden okunur; panelde yetki verme ekranı yoktur; yetkisiz herkes 404 alır (K-66) | 14: kendini yükseltme, alınan yetki, yakalanıp değiştirilen istek (`admin.test.ts`, `yonetim.spec.ts`) |
 | T-19 | **Yöneticinin fazla bilgi görmesi** | Sorgularda yalnızca kimlik, tarih ve sayı vardır | 14: sorgu metni ve sayfa içeriği denetlenir (`admin.test.ts`, `yonetim.spec.ts`) |
 
 **Kalan riskler:**
 - Yönetici hesabının şifresi ele geçirilirse bütün e-posta adresleri görülür ve hesaplar kapatılabilir. Veri silinemez, içerik görülemez. Şifre güçlü ve bu hesaba özel olmalıdır.
+- Yetkisiz kişi 404 görür ve panel verisi almaz, ama yanıtın ayrıntısından (boyut, adres adı) böyle bir sayfanın var olduğu anlaşılabilir; kaynak kod da herkese açıktır. Koruma gizliliğe değil, sunucudaki yetki denetimine dayanır.
 - Kapatılan hesabın açık oturumu, belgesinin süresi dolana kadar (en çok 1 saat) çalışır.
 - Kapatılan kullanıcı giriş yapamadığı için verisini kendisi silemez. Hesap yeniden açılmalı veya proje sahibi Supabase panelinden silmelidir.
 - `analyses` yazımlarında RLS ikinci katman değildir (K-01). Bir serviste sahiplik kontrolü unutulursa açık oluşur. Bu yüzden her yazma işlemine negatif test zorunludur.

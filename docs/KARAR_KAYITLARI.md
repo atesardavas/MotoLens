@@ -292,7 +292,7 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | Ayrıntı (Claude'un seçimi, K-22) | Neden? |
 |---|---|
 | Yetki Supabase'in `app_metadata` alanındadır ve her yönetici isteğinde yeniden okunur | Kullanıcı bu alanı değiştiremez; veritabanı değişikliği gerekmez; alınan yetki hemen geçersiz olur |
-| Yetkisi olmayan herkes 404 görür | Panelin varlığı söylenmez |
+| Yetkisi olmayan herkes 404 görür | Panele yönlendirme veya ad gösterilmez. Teknik ayrıntıdan varlığı anlaşılabilir; koruma gizliliğe değil, sunucudaki yetki denetimine dayanır |
 | `/yonetim`, korunan sayfa listesine (`routes.ts`) eklenmez | Eklenseydi oturumsuz ziyaretçi girişe yönlenir, panel belli olurdu. Sonuç: oturumu biten yönetici de 404 görür ve yeniden giriş yapar |
 | Sayfa başlığı da yetkiden sonra yazılır | Sabit başlık 404 yanıtında "Yönetim paneli" yazıyordu (testle bulundu) |
 | Yönetici hesapları panelden kapatılamaz | Yönetici kendini veya diğerini kilitlemesin |

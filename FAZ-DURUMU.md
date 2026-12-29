@@ -3,7 +3,7 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 29.12.2026  
-**Aktif faz:** FAZ-14, yönetici paneli (K-66); denetimde  
+**Aktif faz:** Yok. Son tamamlanan: FAZ-14, yönetici paneli (K-66)  
 **Teslim tarihi:** 5 Ocak 2027  
 **Dal:** `faz-14`
 
@@ -27,7 +27,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 11 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`961ad97`) | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 15: https://github.com/atesardavas/MotoLens/pull/15 |
 | 12 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`d86bd7c`) | Yalnızca karşılaştırma; topluluk ve piyasa ertelendi (K-63) · PR 17: https://github.com/atesardavas/MotoLens/pull/17 |
 | 13 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`80ee4d7`) | "Far ışığı" tasarımı ve hareketler (K-62) · PR 16: https://github.com/atesardavas/MotoLens/pull/16 |
-| 14 | Denetimde | 29.12.2026 | – | Yönetici paneli: sayılar, kullanıcı listesi, hesap kapatma ve açma (K-66) |
+| 14 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`17380f0`) | Yönetici paneli: sayılar, kullanıcı listesi, hesap kapatma ve açma (K-66) · PR 21: https://github.com/atesardavas/MotoLens/pull/21 |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -141,7 +141,7 @@ Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K
 ## FAZ-14'te ne yapıldı?
 
 - Yönetici `/yonetim` altında sayıları ve kullanıcı listesini görüyor, hesap kapatıp açıyor. Fotoğraf, rapor ve not görmüyor; silemiyor. Diğer herkes 404 görüyor.
-- Yetki SQL ile veriliyor (`docs/VERITABANI.md`, Bölüm 5). **Bulutta henüz kimseye verilmedi:** kullanıcının hesabı seçip onaylaması gerekiyor.
+- Yetki SQL ile veriliyor (`docs/VERITABANI.md`, Bölüm 5). Bulutta kullanıcının isteğiyle ayrı bir yönetici hesabı oluşturuldu (29.12.2026).
 
 Ayrıntı: `roadmap/FAZ-14-yonetici-paneli.md`; karar K-66
 
