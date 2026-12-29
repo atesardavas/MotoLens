@@ -1,5 +1,6 @@
 import { AnalysisListSkeleton } from "@/components/analysis/analysis-list-skeleton";
 import { RiskLegend } from "@/components/analysis/risk-legend";
+import { GuideLinks } from "@/components/layout/guide-links";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -15,8 +16,9 @@ export default function Loading() {
           <AnalysisListSkeleton rows={1} />
         </div>
         {/* Sabit bilgi veri istemez; veritabanını beklemeden okunur. */}
-        <div className="xl:col-span-4">
+        <div className="grid content-start gap-10 xl:col-span-4">
           <RiskLegend isLoading />
+          <GuideLinks />
         </div>
       </div>
     </PageSkeleton>
