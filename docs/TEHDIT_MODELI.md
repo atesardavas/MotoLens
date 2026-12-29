@@ -39,7 +39,7 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 - Hesap silinince başka cihazlarda açık kalan oturum belgesi en fazla 1 saat daha geçerli sayılır (`docs/KIMLIK_DOGRULAMA.md`). Veri kalmadığı için o cihaz yalnızca boş ekran görür; yeni kayıt da ekleyemez.
 - Hesap silinse de istek sınırı sayaçları kalır. Süreleri en geç 1 günde dolar; süresi dolan satır sonraki sayaç isteğinde silinir. Kimlik, e-posta ve IP yerine yalnızca anahtarlı özetleri yazılıdır.
 - Silinmeye başlayan analiz yeniden başlatılamaz; servis ve veritabanı ayrı ayrı denetler (K-52, `analysis.test.ts`). Migration buluta 28.12.2026'da uygulandı.
-- Sızdırılmış şifre denetimi kapalıdır; Supabase bunu yalnızca ücretli planda sunar (`docs/TEST_RAPORU.md`).
+- Sızdırılmış şifre denetimi kapalıdır; Supabase bunu yalnızca ücretli planda sunar (`docs/TEST_RAPORU.md`). En bilinen şifreler sunucuda reddedilir (K-65); liste küçüktür.
 - Silme sürerken bir yükleme kaydını ekleyip hemen ardından son temizlik de başarısız olursa sahipsiz dosya kalabilir. Loga kişisel bilgi olmadan yazılır (`[silme] son temizlik yapılamadı`).
 - Kullanıcı kendi analizini silerse maliyet kaydı da silinir. Günlük sınır bu yüzden istek sayacıyla (K-09) tutulur; silme hakkı geri vermez (`analysis.test.ts`).
 - Durum sorgusunda istek sınırı yoktur: tek satır okur, ücretli iş başlatmaz ve oturum ile sahiplik ister. Sınır, her soruda ek bir veritabanı yazımı olurdu.
