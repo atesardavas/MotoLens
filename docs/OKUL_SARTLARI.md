@@ -18,7 +18,7 @@ Final Proje Dosyası aşamaları sırayla ve eksiksiz değerlendirir. Bu tablo h
 
 | Belge | Aşama | Durum |
 |---|---|---|
-| README künyesi (kapak bilgileri) | A | Yazıldı; ad soyad, öğrenci numarası / program ve ders alanları **eksik**. Kapak sayfasıyla birebir aynı olmalı |
+| README künyesi (kapak bilgileri) | A | Yazıldı. Ad soyad, öğrenci numarası / program ve ders bilgisi herkese açık depoya yazılmadı; kullanıcı basılı kapağı elle doldurup teslim edecek. Öteki alanlar kapakla birebir aynı olmalı |
 | `PROJE_MAKALESI.md` | B | main'e eklendi (PR 1: https://github.com/atesardavas/motolens/pull/1). FAZ-00 denetim düzeltmesinde kararlarla uyumlu hale getirildi |
 
 Aşamalar sırayla değerlendirildiği için README künyesi teslimden (5 Ocak 2027) önce tamamlanmalıdır; hangi oturumda yapılacağına kullanıcı karar verir.

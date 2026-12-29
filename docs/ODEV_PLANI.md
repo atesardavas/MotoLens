@@ -33,7 +33,7 @@ Güvenlik kuralları gevşetilmez: sahiplik, RLS, sır yönetimi ve istek sını
 
 | Ne? | Ne zaman? |
 |---|---|
-| Kapak sayfasındaki bilgiler (README künyesi, A aşaması) | En geç 2 Ocak |
+| Basılı kapak sayfası (elle doldurulur; ortak alanlar README künyesiyle aynı) | Teslimde |
 | Hocaya soru: `*.vercel.app` adresi alan adı şartı için yeterli mi? (A-03) | Kapandı: sorulmayacak (K-60) |
 | Supabase ve Vercel panel ayarları | Tamam (29.12.2026); e-posta şablonları ertelendi |
 

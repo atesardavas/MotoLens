@@ -18,9 +18,9 @@ T.C. Bartın Üniversitesi · Bartın Meslek Yüksekokulu · Elektronik ve Otoma
 | Kullanılan Temel Teknolojiler | Next.js 16, React 19, TypeScript 6, Tailwind CSS 4, Supabase (PostgreSQL, Auth, Storage), Google Gemini, Vercel, Vitest, Playwright, Claude Code |
 | Canlı Sunucu (Demo) URL | https://motolens-gilt.vercel.app |
 | GitHub Kaynak Kod Linki | https://github.com/atesardavas/motolens |
-| Öğrencinin Adı Soyadı | *(doldurulacak)* |
-| Öğrenci Numarası / Program | *(doldurulacak)* |
-| Dersin Adı ve Kodu | *(doldurulacak)* |
+| Öğrencinin Adı Soyadı | Basılı kapak sayfasında |
+| Öğrenci Numarası / Program | Basılı kapak sayfasında |
+| Dersin Adı ve Kodu | Basılı kapak sayfasında |
 | Danışman Öğretim Elemanı | Öğr. Gör. Celal DEMİR |
 | Teslim Tarihi | 05.01.2027 |
 

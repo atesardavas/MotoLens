@@ -138,13 +138,13 @@ Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K
 
 ## Yanıt bekleyenler
 
-Telefonda karanlık mod ve arayüz iyileştirmesi: kullanıcı hangi ekranların eksik olduğunu gösterecek. Künyedeki üç alan: ad soyad, öğrenci numarası / program, dersin adı ve kodu. Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefonda akış denendi; ana ekrana ekleme denenmedi (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
+Telefonda karanlık mod ve arayüz iyileştirmesi: kullanıcı hangi ekranların eksik olduğunu gösterecek. Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefonda akış denendi; ana ekrana ekleme denenmedi (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
 
 Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 ## Teslim belgeleri
 
-- README künyesi (kapak bilgileri) — A aşaması: yazıldı; ad soyad, öğrenci numarası / program ve ders alanları **eksik**
+- README künyesi (kapak bilgileri) — A aşaması: yazıldı. Ad soyad, öğrenci numarası / program ve ders, kullanıcının elle doldurup teslim edeceği basılı kapaktadır (29.12.2026)
 - `PROJE_MAKALESI.md` — B aşaması: main'e eklendi (PR 1: https://github.com/atesardavas/motolens/pull/1)
 
 ## Açık riskler
