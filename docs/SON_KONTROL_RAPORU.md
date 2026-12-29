@@ -50,7 +50,7 @@ Tasarımın beğenilip beğenilmediğine kullanıcı karar verir. Gerçek ekran 
 |---|---|---|---|
 | – | Kritik | Bulunmadı | – |
 | G-1 | Orta | `12345678` gibi çok bilinen şifreler kabul ediliyordu | **Giderildi** (K-65): kayıtta ve yeni şifrede sunucu reddeder |
-| G-2 | Orta (Supabase "WARN"); gerçek etkisi düşük | Buluttaki `rls_auto_enable()` fonksiyonunun çağırma izni herkese açık. Olay tetikleyicisi olduğu için doğrudan çağrılamaz, veri döndürmez | Düzeltme hazır ve yerelde denendi: `20261229112000_revoke_rls_auto_enable.sql`. **Buluta uygulanması kullanıcı onayı bekliyor** |
+| G-2 | Orta (Supabase "WARN"); gerçek etkisi düşük | Buluttaki `rls_auto_enable()` fonksiyonunun çağırma izni herkese açık. Olay tetikleyicisi olduğu için doğrudan çağrılamaz, veri döndürmez | **Giderildi** (29.12.2026, kullanıcı onayıyla): `20261229112131_revoke_rls_auto_enable.sql` buluta uygulandı; `anon` ve `authenticated` artık çağıramıyor, uyarı kayboldu, tetikleyici açık |
 | G-3 | Orta (Supabase "WARN") | Sızdırılmış şifre koruması kapalı; yalnızca ücretli planda var | Kabul edildi. Azaltan önlemler: G-1, 15 dakikada 5 deneme |
 | – | Bilgi | `rate_limits` tablosunda policy yok (bilerek), iki yabancı anahtarın tam indeksi yok | İşlem gerekmez |
 
