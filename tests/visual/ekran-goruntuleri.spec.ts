@@ -150,6 +150,33 @@ for (const [name, result, photoCount] of [
   });
 }
 
+anonymousTest("karsilastirma", async ({ page, account }, { project }) => {
+  const first = await addReport(account, sampleReport, 4);
+  const second = await addReport(
+    account,
+    {
+      ...sampleReport,
+      overall_risk: "insufficient_evidence",
+      evidence_quality: "poor",
+      findings: [],
+      not_assessable: ["Sağ taraf ve egzoz"],
+    },
+    2,
+    motorcycles[0],
+  );
+  await signIn(page, account);
+  await expect(page).toHaveURL("/panel");
+  const path = `/analizler/karsilastir?ilk=${first.id}`;
+  await capture(
+    page,
+    { name: "karsilastirma", path: `${path}&ikinci=${second.id}` },
+    project.name,
+  );
+  if (project.name.endsWith("karanlik")) return;
+  await page.setViewportSize({ width: Number(project.name), height: 800 });
+  await capture(page, { name: "karsilastirma-secim", path }, project.name);
+});
+
 /** Her durumdan bir kayıt; en üstteki rapor önizlemelidir. */
 async function addHistory(account: Account) {
   const ids = await addMotorcycles(account, [
