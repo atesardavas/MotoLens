@@ -10,7 +10,7 @@ const sections = [
   {
     title: "Hangi bilgilerin saklanır?",
     items: [
-      "E-posta adresin ve istersen görünen adın. Şifren okunabilir biçimde saklanmaz.",
+      "E-posta adresin, kayıt ve son giriş tarihin, istersen görünen adın. Şifren okunabilir biçimde saklanmaz.",
       "Eklediğin motosiklet bilgileri, notların ve ilan bağlantısı.",
       "Yüklediğin fotoğraflar ve analiz raporların. Fotoğraftaki konum bilgisi (EXIF/GPS) kaydedilmeden önce silinir.",
       "Kötüye kullanımı önleyen deneme sayaçları. E-postan, kimliğin ve IP adresin sayaca açık yazılmaz; yalnızca geri okunamayan özeti tutulur.",
@@ -21,6 +21,8 @@ const sections = [
     title: "Kim görebilir?",
     items: [
       "Diğer kullanıcılar kayıtlarını, fotoğraflarını ve raporlarını göremez.",
+      "Uygulamanın yöneticisi yönetim panelinde e-posta adresini, kayıt ve son giriş tarihini, kaç motosiklet ve analizin olduğunu ve hesabının durumunu görür. Fotoğrafların, raporların, notların ve motosikletlerinin adı panelde görünmez.",
+      "Yönetici hesabını kapatabilir ve yeniden açabilir. Kapatılan hesaba giriş yapılamaz; kayıtların silinmez.",
       "Veriler, uygulamanın çalıştığı servislerde durur: Supabase (veritabanı ve fotoğraflar, İrlanda) ve Vercel (uygulama sunucusu, İrlanda). Projenin sahibi bu servislerin yöneticisidir ve verilere teknik olarak erişebilir.",
     ],
   },

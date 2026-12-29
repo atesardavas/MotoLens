@@ -22,7 +22,11 @@ type ActionFormProps = {
   label: string;
   submitLabel: string;
   pendingLabel: string;
-  children: ReactNode;
+  /** Aynı form listede yinelenince ekran okuyucuya hangi kayıt olduğunu söyler. */
+  submitContext?: string;
+  /** Listede yinelenen form ekranın birincil eylemi değildir. */
+  submitVariant?: "primary" | "secondary";
+  children?: ReactNode;
 };
 
 const INITIAL: FormState = {};
@@ -41,6 +45,8 @@ export function ActionForm({
   label,
   submitLabel,
   pendingLabel,
+  submitContext,
+  submitVariant = "primary",
   children,
 }: ActionFormProps) {
   // JavaScript yüklenmeden gönderilen formun sonucu sayfayla birlikte gelir.
@@ -84,8 +90,11 @@ export function ActionForm({
         </Alert>
       ) : null}
       <FieldStateContext value={state}>{children}</FieldStateContext>
-      <Button type="submit" pending={pending}>
+      <Button type="submit" variant={submitVariant} pending={pending}>
         {pending ? pendingLabel : submitLabel}
+        {submitContext ? (
+          <span className="sr-only"> {submitContext}</span>
+        ) : null}
       </Button>
       <div role="status">
         {state.success && !pending ? (
