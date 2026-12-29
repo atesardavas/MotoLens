@@ -58,3 +58,13 @@ Hocanın istediği "admin tarafı": yetkili kişi uygulamanın genel durumunu ve
 
 ## Faz sonu notu
 - Tamamlanma tarihi:
+- Yapılanlar: `/yonetim`, `/yonetim/kullanicilar`, hesap kapatma ve açma. Migration, yeni paket ve ayar değişikliği yok. Ayrıntılar: K-66.
+- Test sonucu (29.12.2026, yerel): `lint`, `typecheck`, `format:check` geçti; `npm audit` 0 bulgu; Vitest 284/284; veritabanı 168/168. Playwright tam tur: 223 geçti, 3 atlandı, 1 kaldı. Kalan test, pencerenin `close` olayından önce Enter'a basıyordu; test düzeltildi ve 20 tekrarda 20 kez geçti. Düzeltmeden sonra tam tur yerelde yinelenmedi; CI'da çalışır.
+- Ölçülmeyenler: axe-core taraması, Lighthouse, gerçek telefon, Safari ve ekran okuyucu.
+- 4 ilke raporu:
+  - Güvenlik: karşılandı. Yetki her istekte sunucuda okunur; negatif testler `admin.test.ts` ve `yonetim.spec.ts` içinde.
+  - Performans: karşılandı. Sorgu sayısı sabit; JS ≤ 170 KB ve CLS ≤ 0,1 testleri geçti.
+  - UX: karşılandı. Beş durum, 360 px, klavye ve onay penceresi denendi.
+  - Tasarım: karşılandı. Var olan token ve bileşenler; 360, 768 ve 1280 px görüntüleri alındı.
+- İlke çatışması: Panelin varlığını söylememek (güvenlik) için oturumu biten yönetici girişe yönlenmez, 404 görür.
+- Bekleyen: bulutta yönetici yetkisi verme (kullanıcı onayı ve hesap seçimi).
