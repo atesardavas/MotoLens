@@ -60,13 +60,7 @@ export function ComparisonTable({ pair }: { pair: ComparedPair }) {
         <caption className="sr-only">
           İki motosikletin raporları ve bilgileri
         </caption>
-        <thead className="surface-hero">
-          <tr>
-            {pair.map((item) => (
-              <ColumnHeader key={item.id} item={item} />
-            ))}
-          </tr>
-        </thead>
+        <ColumnHeaders pair={pair} />
         <Criterion title="Genel risk" pair={pair}>
           {({ report }) => (
             <div className="grid gap-2">
@@ -139,32 +133,51 @@ export function ComparisonTable({ pair }: { pair: ComparedPair }) {
   );
 }
 
-function ColumnHeader({ item }: { item: ComparedAnalysis }) {
-  const name = getMotorcycleName(item.motorcycle);
+type PairCells = { pair: ComparedPair };
+
+/** Ad satırı kaydırırken üstte kalır: hangi sütun hangi motosiklet, hep görünür. */
+function ColumnHeaders({ pair }: PairCells) {
   return (
-    <th
-      scope="col"
-      className="not-first:border-l w-1/2 p-0 align-top font-normal"
-    >
-      <span className="bg-overlay relative grid aspect-4/3 place-items-center overflow-clip md:aspect-2/1">
-        <PhotoPreview src={item.previewUrl} alt="" compact eager />
-        <span aria-hidden className="light-pass" />
-      </span>
-      <span className="grid gap-1 p-3 md:px-6">
-        <span className="font-heading text-lg font-bold wrap-anywhere md:text-xl">
-          {name}
-        </span>
-        <span className="text-hero-muted text-sm">
-          {formatDate(item.completedAt)}
-        </span>
-        <Link
-          href={`/analizler/${item.id}`}
-          className="inline-flex min-h-11 w-fit items-center font-semibold underline underline-offset-4"
-        >
-          Raporu aç<span className="sr-only">: {name}</span>
-        </Link>
-      </span>
-    </th>
+    <thead className="surface-hero">
+      <tr>
+        {pair.map(({ id, previewUrl }) => (
+          <td key={id} className="w-1/2 p-0 not-first:border-l">
+            <span className="bg-overlay relative grid aspect-4/3 place-items-center overflow-clip md:aspect-2/1">
+              <PhotoPreview src={previewUrl} alt="" compact eager />
+              <span aria-hidden className="light-pass" />
+            </span>
+          </td>
+        ))}
+      </tr>
+      <tr>
+        {pair.map(({ id, motorcycle }) => (
+          <th
+            key={id}
+            scope="col"
+            className="surface-hero font-heading sticky top-0 z-1 w-1/2 not-first:border-l p-3 align-top text-lg font-bold wrap-anywhere md:px-6 md:text-xl"
+          >
+            {/* Çok uzun ad ekranı kaplamasın; tamamı rapor bağlantısında okunur. */}
+            <span className="line-clamp-3">
+              {getMotorcycleName(motorcycle)}
+            </span>
+          </th>
+        ))}
+      </tr>
+      <tr>
+        {pair.map(({ id, motorcycle, completedAt }) => (
+          <td key={id} className="w-1/2 px-3 pb-3 not-first:border-l md:px-6">
+            <p className="text-hero-muted text-sm">{formatDate(completedAt)}</p>
+            <Link
+              href={`/analizler/${id}`}
+              className="inline-flex min-h-11 scroll-mt-28 items-center font-semibold underline underline-offset-4"
+            >
+              Raporu aç
+              <span className="sr-only">: {getMotorcycleName(motorcycle)}</span>
+            </Link>
+          </td>
+        ))}
+      </tr>
+    </thead>
   );
 }
 
