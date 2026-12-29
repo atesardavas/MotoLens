@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Pagination } from "@/components/layout/pagination";
 import { RetryLink } from "@/components/layout/retry-link";
 import { buttonVariants } from "@/components/ui/button";
-import { COMPARISON_PATH } from "@/lib/comparison";
+import { COMPARISON_PATH, getComparisonPath } from "@/lib/comparison";
 import { getMotorcycleName } from "@/lib/motorcycle";
 import { parsePageNumber } from "@/lib/page-number";
 import {
@@ -34,13 +34,12 @@ export default async function ComparisonPage({
   const params = await searchParams;
   const firstId = readId(params.ilk);
   const secondId = firstId ? readId(params.ikinci) : undefined;
-  const query: Record<string, string> = {
-    ...(firstId ? { ilk: firstId } : {}),
-    ...(secondId ? { ikinci: secondId } : {}),
-  };
-  const path = firstId
-    ? `${COMPARISON_PATH}?${new URLSearchParams(query)}`
-    : COMPARISON_PATH;
+  const page = parsePageNumber(params.sayfa);
+  const path = getComparisonPath({
+    ilk: firstId,
+    ikinci: secondId,
+    sayfa: page,
+  });
   const user = await requireUser(path);
 
   if (firstId && secondId) {
@@ -49,12 +48,7 @@ export default async function ComparisonPage({
     );
   }
   return (
-    <Selection
-      ownerId={user.id}
-      firstId={firstId}
-      page={parsePageNumber(params.sayfa)}
-      path={path}
-    />
+    <Selection ownerId={user.id} firstId={firstId} page={page} path={path} />
   );
 }
 
@@ -66,7 +60,7 @@ type ComparisonProps = {
 
 async function Comparison({ ownerId, ids, path }: ComparisonProps) {
   // Aynı analiz iki kez yazılmışsa ikinci seçime dönülür.
-  const secondStep = `${COMPARISON_PATH}?${new URLSearchParams({ ilk: ids[0] })}`;
+  const secondStep = getComparisonPath({ ilk: ids[0] });
   if (ids[0].toLowerCase() === ids[1].toLowerCase()) redirect(secondStep);
 
   const { data, error } = await getSelectedAnalyses(ownerId, ids);
@@ -111,7 +105,9 @@ async function Selection({ ownerId, firstId, page, path }: SelectionProps) {
     notFound();
   }
   if (data === null || selected?.error) return <LoadError path={path} />;
-  if (page > 1 && data.items.length === 0) redirect(path);
+  if (page > 1 && data.items.length === 0) {
+    redirect(getComparisonPath({ ilk: firstId }));
+  }
 
   const first = selected?.data[0];
   if (first && !first.compared) return <NotComparable selected={first} />;

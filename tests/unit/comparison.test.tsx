@@ -5,6 +5,7 @@ import { ComparisonTable } from "@/components/analysis/comparison-table";
 import type { AnalysisReport, Finding } from "@/lib/analysis";
 import {
   getComparisonLimits,
+  getComparisonPath,
   splitTopics,
   type ComparedAnalysis,
 } from "@/lib/comparison";
@@ -89,6 +90,18 @@ describe("karşılaştırmanın sınırı", () => {
       expect.stringContaining("İkisinde de kanıt yetersiz"),
     ]);
   });
+});
+
+it("adres, seçimi ve listenin sayfasını korur", () => {
+  const path = "/analizler/karsilastir";
+  expect(getComparisonPath({})).toBe(path);
+  expect(getComparisonPath({ sayfa: 2 })).toBe(`${path}?sayfa=2`);
+  expect(getComparisonPath({ ilk: "a", sayfa: 2 })).toBe(
+    `${path}?ilk=a&sayfa=2`,
+  );
+  expect(getComparisonPath({ ilk: "a", ikinci: "b", sayfa: 2 })).toBe(
+    `${path}?ilk=a&ikinci=b`,
+  );
 });
 
 describe("karşılaştırma tablosu", () => {

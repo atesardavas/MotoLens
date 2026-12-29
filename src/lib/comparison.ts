@@ -4,6 +4,17 @@ import type { MotorcycleSummary } from "@/lib/motorcycle";
 
 export const COMPARISON_PATH = "/analizler/karsilastir";
 
+type ComparisonStep = { ilk?: string; ikinci?: string; sayfa?: number };
+
+/** Ekranın bulunduğu adım; "Tekrar dene" ve giriş sonrası dönüş aynı yere gider. */
+export function getComparisonPath({ ilk, ikinci, sayfa = 1 }: ComparisonStep) {
+  const params = new URLSearchParams();
+  if (ilk) params.set("ilk", ilk);
+  if (ilk && ikinci) params.set("ikinci", ikinci);
+  else if (sayfa > 1) params.set("sayfa", String(sayfa));
+  return params.size > 0 ? `${COMPARISON_PATH}?${params}` : COMPARISON_PATH;
+}
+
 /** Seçim listesinin satırı: motosiklet ve en son tamamlanan raporu */
 export type ComparisonCandidate = {
   /** Analizin kimliği */

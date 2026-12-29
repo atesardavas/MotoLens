@@ -100,6 +100,14 @@ test("iki motosiklet seçilir ve sınırlarıyla yan yana gösterilir", async ({
     "Orta önemFotoğraftan: oldukça emin",
   );
   await expectSoundLayout(page);
+  // Kaydırınca motosiklet adları üstte görünür kalır.
+  await row("Kilometre").first().scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy(0, 200));
+  for (const name of ["Örnek Marka N250", "Uzunadlıörnekmarka Şehiriçi 125"]) {
+    const header = table.getByRole("columnheader", { name });
+    await expect(header).toBeInViewport({ ratio: 1 });
+    expect((await header.boundingBox())?.y).toBeCloseTo(0, 0);
+  }
 
   await page.goBack();
   await expect(heading(page, "İkinci motosikleti seç")).toBeVisible();
@@ -157,6 +165,23 @@ test("ikinci rapor yoksa ne yapılacağı yazar", async ({ page, account }) => {
     ).toBeVisible();
     await expectSoundLayout(page);
   }
+});
+
+test("okunamayan rapor listede nedenini yazar ve seçilemez", async ({
+  page,
+  account,
+}) => {
+  await addReport(account);
+  await addReport(account, { ...sampleReport, overall_risk: "yok" }, 1, {
+    ...sampleMotorcycle,
+    model: "Bozuk",
+  });
+  await open(page, account);
+  const broken = page.getByRole("listitem").filter({ hasText: "Bozuk" });
+  await expect(broken).toContainText("Rapor okunamıyor");
+  await expect(broken.getByRole("link")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /^Bunu seç/ })).toHaveCount(1);
+  await expectSoundLayout(page);
 });
 
 test("taslak ve bozuk rapor karşılaştırılmaz; aynı motosiklet iki kez seçilmez", async ({

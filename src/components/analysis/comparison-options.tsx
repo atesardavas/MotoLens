@@ -1,4 +1,4 @@
-import { ChevronRight, CircleCheck } from "lucide-react";
+import { ChevronRight, CircleCheck, FileX } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
@@ -42,11 +42,19 @@ export function ComparisonOptions({ items, first }: ComparisonOptionsProps) {
             </div>
           </div>
           <div className="md:col-span-3">
-            {item.overallRisk ? <RiskBadge level={item.overallRisk} /> : null}
+            {item.overallRisk ? (
+              <RiskBadge level={item.overallRisk} />
+            ) : (
+              <Badge icon={FileX}>Rapor okunamıyor</Badge>
+            )}
           </div>
           <div className="flex min-h-11 items-center md:col-span-4 md:justify-end">
             {item.motorcycleId === first?.motorcycleId ? (
               <Badge icon={CircleCheck}>Birinci motosiklet</Badge>
+            ) : item.overallRisk === null ? (
+              <p className="text-muted-foreground text-sm">
+                Karşılaştırılamaz; yeniden analiz et.
+              </p>
             ) : (
               <Link
                 href={`${COMPARISON_PATH}?${new URLSearchParams(
