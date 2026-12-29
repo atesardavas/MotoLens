@@ -293,6 +293,11 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 |---|---|
 | Yetki Supabase'in `app_metadata` alanındadır ve her yönetici isteğinde yeniden okunur | Kullanıcı bu alanı değiştiremez; veritabanı değişikliği gerekmez; alınan yetki hemen geçersiz olur |
 | Yetkisi olmayan herkes 404 görür | Panelin varlığı söylenmez |
+| `/yonetim`, korunan sayfa listesine (`routes.ts`) eklenmez | Eklenseydi oturumsuz ziyaretçi girişe yönlenir, panel belli olurdu. Sonuç: oturumu biten yönetici de 404 görür ve yeniden giriş yapar |
+| Sayfa başlığı da yetkiden sonra yazılır | Sabit başlık 404 yanıtında "Yönetim paneli" yazıyordu (testle bulundu) |
+| Yönetici hesapları panelden kapatılamaz | Yönetici kendini veya diğerini kilitlemesin |
+| Kapatma süresi 10 yıldır | Supabase süresiz seçenek sunmuyor |
+| Profil sayfasındaki açıklama "Hesabının bilgileri ve ayarları" oldu | "Yalnızca sen görürsün" artık doğru değildi; yönetici e-postayı görür |
 | Panelde yetki verme ekranı yoktur | Ele geçirilen bir yönetici hesabı yeni yönetici oluşturamasın |
 
 ## Bu kararlardan türeyen ayrıntılar

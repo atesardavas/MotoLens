@@ -34,7 +34,13 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 | T-16 | **Yurt dışına aktarım:** fotoğraf AI servisine gider | Yüklemeden önce açık bilgi, izinli fotoğraf, uzman görüşü (K-05) | 06, 07, 11 |
 | T-17 | **İlan bağlantısı kötüye kullanımı** (SSRF: sunucuya istenmeyen adres açtırma) | Bağlantı sunucudan hiç açılmaz; yalnızca `http/https` kabul edilir | 05: `javascript:` ve iç adres denemesi (`motorcycle-schema.test.ts`); sunucunun adresi açmadığı (`motorcycles.test.ts`) |
 
+| T-18 | **Yetki yükseltme:** kullanıcı kendini yönetici yapar veya yönetici isteğini kendisi gönderir | Yetki, kullanıcının yazamadığı `app_metadata` alanındadır ve her istekte Supabase'ten yeniden okunur; panelde yetki verme ekranı yoktur; yetkisiz herkes 404 alır (K-66) | 14: kendini yükseltme, alınan yetki, yakalanıp değiştirilen istek (`admin.test.ts`, `yonetim.spec.ts`) |
+| T-19 | **Yöneticinin fazla bilgi görmesi** | Sorgularda yalnızca kimlik, tarih ve sayı vardır | 14: sorgu metni ve sayfa içeriği denetlenir (`admin.test.ts`, `yonetim.spec.ts`) |
+
 **Kalan riskler:**
+- Yönetici hesabının şifresi ele geçirilirse bütün e-posta adresleri görülür ve hesaplar kapatılabilir. Veri silinemez, içerik görülemez. Şifre güçlü ve bu hesaba özel olmalıdır.
+- Kapatılan hesabın açık oturumu, belgesinin süresi dolana kadar (en çok 1 saat) çalışır.
+- Kapatılan kullanıcı giriş yapamadığı için verisini kendisi silemez. Hesap yeniden açılmalı veya proje sahibi Supabase panelinden silmelidir.
 - `analyses` yazımlarında RLS ikinci katman değildir (K-01). Bir serviste sahiplik kontrolü unutulursa açık oluşur. Bu yüzden her yazma işlemine negatif test zorunludur.
 - Hesap silinince başka cihazlarda açık kalan oturum belgesi en fazla 1 saat daha geçerli sayılır (`docs/KIMLIK_DOGRULAMA.md`). Veri kalmadığı için o cihaz yalnızca boş ekran görür; yeni kayıt da ekleyemez.
 - Hesap silinse de istek sınırı sayaçları kalır. Süreleri en geç 1 günde dolar; süresi dolan satır sonraki sayaç isteğinde silinir. Kimlik, e-posta ve IP yerine yalnızca anahtarlı özetleri yazılıdır.
@@ -55,23 +61,25 @@ Tehdit modeli, "neyi koruyoruz, kim nasıl zarar verebilir, nasıl engelliyoruz?
 
 ## 3. Erişim tablosu — sayfalar ve işlemler
 
-"Sahibi" = oturumu açık **ve** kaydın sahibi. Herhangi biri sağlanmazsa istek reddedilir. MVP'de yönetici paneli yoktur.
+"Sahibi" = oturumu açık **ve** kaydın sahibi. Herhangi biri sağlanmazsa istek reddedilir. "Yönetici" = `app_metadata.role` değeri `admin` olan hesap; kendi kayıtları için herkes gibi "sahibi" sayılır (K-66).
 
-| Sayfa / işlem | Oturumsuz | Oturumlu, sahibi değil | Sahibi |
-|---|:-:|:-:|:-:|
-| Ana sayfa, gizlilik sayfası | ✓ | ✓ | ✓ |
-| Kayıt, giriş, şifremi unuttum | ✓ | Panele yönlenir | Panele yönlenir |
-| E-posta bağlantısı (`/auth/confirm`) | ✓ geçerli tek kullanımlık bağlantıyla | ✓ aynı koşulla | ✓ aynı koşulla |
-| Yeni şifre belirleme | ✗ | – | ✓ kendi hesabı, sıfırlama bağlantısından sonra |
-| Panel, motosiklet listesi, geçmiş | Girişe yönlenir | Yalnızca kendi kayıtları | ✓ |
-| Motosiklet ayrıntı / düzenle / sil | Girişe yönlenir | ✗ "Bulunamadı" | ✓ |
-| Yeni analiz oluşturma | Girişe yönlenir | ✗ başkasının motosikletiyle | ✓ |
-| Fotoğraf yükleme / silme | ✗ 401 | ✗ 404 | ✓ yalnızca `draft` |
-| Analizi başlatma / tekrar deneme | ✗ 401 | ✗ 404 | ✓ rate limit içinde |
-| Durum sorgusu | ✗ 401 | ✗ 404 | ✓ |
-| Rapor ve fotoğraf görüntüleme | Girişe yönlenir | ✗ "Bulunamadı" | ✓ |
-| Analiz silme | Girişe yönlenir | ✗ "Bulunamadı" | ✓ |
-| Profil ve hesap silme | Girişe yönlenir | ✗ | ✓ yalnızca kendi hesabı, şifresiyle |
+| Sayfa / işlem | Oturumsuz | Oturumlu, sahibi değil | Sahibi | Yönetici (başkasının kaydında) |
+|---|:-:|:-:|:-:|:-:|
+| Ana sayfa, gizlilik sayfası | ✓ | ✓ | ✓ | ✓ |
+| Kayıt, giriş, şifremi unuttum | ✓ | Panele yönlenir | Panele yönlenir | Panele yönlenir |
+| E-posta bağlantısı (`/auth/confirm`) | ✓ geçerli tek kullanımlık bağlantıyla | ✓ aynı koşulla | ✓ aynı koşulla | ✓ aynı koşulla |
+| Yeni şifre belirleme | ✗ | – | ✓ kendi hesabı, sıfırlama bağlantısından sonra | ✗ |
+| Panel, motosiklet listesi, geçmiş | Girişe yönlenir | Yalnızca kendi kayıtları | ✓ | ✗ |
+| Motosiklet ayrıntı / düzenle / sil | Girişe yönlenir | ✗ "Bulunamadı" | ✓ | ✗ içerik göremez |
+| Yeni analiz oluşturma | Girişe yönlenir | ✗ başkasının motosikletiyle | ✓ | ✗ |
+| Fotoğraf yükleme / silme | ✗ 401 | ✗ 404 | ✓ yalnızca `draft` | ✗ |
+| Analizi başlatma / tekrar deneme | ✗ 401 | ✗ 404 | ✓ rate limit içinde | ✗ |
+| Durum sorgusu | ✗ 401 | ✗ 404 | ✓ | ✗ |
+| Rapor ve fotoğraf görüntüleme | Girişe yönlenir | ✗ "Bulunamadı" | ✓ | ✗ içerik göremez |
+| Analiz silme | Girişe yönlenir | ✗ "Bulunamadı" | ✓ | ✗ |
+| Profil ve hesap silme | Girişe yönlenir | ✗ | ✓ yalnızca kendi hesabı, şifresiyle | ✗ |
+| Yönetim paneli: sayılar ve kullanıcı listesi | ✗ 404 | ✗ 404 | ✗ 404 | ✓ |
+| Hesap kapatma ve açma | ✗ 404 | ✗ 404 | ✗ 404 | ✓ yönetici hesapları hariç |
 
 Başkasının kaydı için "yetkin yok" yerine "bulunamadı" denir. Böylece kaydın var olduğu bilgisi verilmez.
 
