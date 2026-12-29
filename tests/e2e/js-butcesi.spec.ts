@@ -4,6 +4,7 @@ import {
   addReport,
   admin,
   expect,
+  signIn,
   signedInTest,
   test as anonymousTest,
 } from "./fixtures";
@@ -50,6 +51,18 @@ anonymousTest("herkese açık sayfalar JS bütçesini aşmaz", async ({ page }) 
     "/dogrulama-gonder",
   ]);
 });
+
+anonymousTest(
+  "yönetim sayfaları JS bütçesini aşmaz",
+  async ({ page, account }) => {
+    await admin.auth.admin.updateUserById(account.id, {
+      app_metadata: { role: "admin" },
+    });
+    await signIn(page, account);
+    await expect(page).toHaveURL("/panel");
+    await expectWithinBudget(page, ["/yonetim", "/yonetim/kullanicilar"]);
+  },
+);
 
 signedInTest(
   "kişisel sayfalar JS bütçesini aşmaz",

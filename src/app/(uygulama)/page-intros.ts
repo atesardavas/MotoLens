@@ -22,7 +22,16 @@ export const pageIntros = {
   },
   profile: {
     title: "Profil",
-    description: "Bu bilgileri yalnızca sen görürsün.",
+    description: "Hesabının bilgileri ve ayarları.",
+  },
+  admin: {
+    title: "Yönetim paneli",
+    description:
+      "Uygulamanın genel sayıları. Kullanıcıların fotoğrafları, raporları ve notları burada görünmez.",
+  },
+  adminUsers: {
+    title: "Kullanıcılar",
+    description: "En yeni hesap en üstte.",
   },
 };
 

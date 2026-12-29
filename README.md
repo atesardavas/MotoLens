@@ -2,7 +2,7 @@
 
 > **Ödev türü:** Yazılım projesi yol haritası ve geliştirme kuralları  
 > **Proje:** Motolens — motosiklet ve scooter satın alma karar destek platformu  
-> **Belge sürümü:** 1.9 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 29.12.2026 (FAZ-12: karşılaştırma, FAZ-13: tasarım, son kontrol)  
+> **Belge sürümü:** 1.9 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 29.12.2026 (FAZ-12: karşılaştırma, FAZ-13: tasarım, son kontrol, FAZ-14: yönetici paneli)  
 > **Durum:** Hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş, silme, iki motosikleti karşılaştırma ve "Far ışığı" tasarımı tamamlandı. Uygulama yayında. Güncel durum: `FAZ-DURUMU.md`  
 > **GitHub:** https://github.com/atesardavas/motolens · **Canlı demo:** https://motolens-gilt.vercel.app
 
@@ -78,7 +78,8 @@ Motolens/
 │   ├── FAZ-10-test-performans-ve-guvenlik-denetimi.md
 │   ├── FAZ-11-yayinlama-ve-pwa.md
 │   ├── FAZ-12-karsilastirma-topluluk-ve-piyasa.md
-│   └── FAZ-13-tasarim-ve-hareket.md
+│   ├── FAZ-13-tasarim-ve-hareket.md
+│   └── FAZ-14-yonetici-paneli.md
 ├── prompts/
 │   ├── CLAUDE-ILK-PROJE-ANALIZI.md
 │   ├── CLAUDE-FAZ-DENETIMI.md

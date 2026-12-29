@@ -57,9 +57,29 @@ Kod → kullanıcı mesajı eşlemesi: `src/lib/db-errors.ts`. Veritabanının k
 | Modül | Anahtar | RLS |
 |---|---|---|
 | `src/lib/supabase/server.ts` → `createUserClient()` | Publishable + kullanıcı oturumu | Geçerli |
-| `src/lib/server/supabase-admin.ts` → `createAdminClient()` | Secret | **Atlanır**; yalnızca oturum ve sahiplik kontrolünden sonra |
+| `src/lib/server/supabase-admin.ts` → `createAdminClient()` | Secret | **Atlanır**; yalnızca oturum ve sahiplik kontrolünden sonra. Yönetici panelinde (`admin-service.ts`) sahiplik yerine yönetici yetkisi denetlenir |
 
 İkisi de `server-only`'dir; tarayıcı bileşenine eklenirse derleme durur.
+
+### Yönetici yetkisi (K-66)
+
+Yetki, Supabase'in `auth.users` tablosundaki `raw_app_meta_data` alanındadır. Panelde yetki verme ekranı yoktur; SQL ile verilir. Bulutta yalnızca kullanıcının onayıyla çalıştırılır. Gerçek adres bu belgeye yazılmaz.
+
+```sql
+-- Ver (sonuçta tam 1 satır görünmeli)
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role": "admin"}'::jsonb
+where email = 'ADRES'
+returning id;
+
+-- Geri al (sonraki istekte geçerlidir)
+update auth.users
+set raw_app_meta_data = raw_app_meta_data - 'role'
+where email = 'ADRES'
+returning id;
+```
+
+Aynı ifadeler `admin.test.ts` içinde yerelde denenir.
 
 ## 6. Yerelde çalıştırma
 

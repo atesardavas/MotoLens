@@ -1,4 +1,4 @@
-/** Oturum isteyen sayfalar. Yeni bir kişisel sayfa eklenince buraya da yazılır. */
+/** Oturum isteyen sayfalar. Yeni bir kişisel sayfa eklenince buraya da yazılır (yönetim paneli hariç, bkz. lib/admin.ts). */
 const PROTECTED_PATHS = ["/panel", "/motosikletler", "/analizler", "/profil"];
 
 /** Oturumu açık olanın işine yaramayan sayfalar; panele yönlendirilir. */

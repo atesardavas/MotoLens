@@ -10,6 +10,7 @@ Kararlar: `docs/KARAR_KAYITLARI.md` K-14 – K-21. Akışlar: `docs/EKRANLAR_VE_
 | `src/lib/server/session.ts` | Oturumun okunduğu tek yer. Korunan her sayfa ve server action `requireUser()` ile başlar |
 | `src/lib/server/auth-service.ts` | Kayıt, giriş, çıkış, şifre sıfırlama |
 | `src/lib/server/rate-limit.ts` | Deneme sınırları (K-17) |
+| `src/lib/server/admin-service.ts` | Yönetici paneli: `requireAdmin()` yetkiyi her istekte yeniden okur, yetkisize 404 verir (K-66) |
 | `src/lib/auth/routes.ts` | Korunan sayfa listesi ve güvenli `?next=` kontrolü |
 | `src/app/auth/confirm/route.ts` | E-postadaki bağlantıyı karşılar |
 

@@ -122,7 +122,8 @@ export async function limitUserAction(
     | "analysis"
     | "analysis-attempt"
     | "analysis-delete"
-    | "photo-delete",
+    | "photo-delete"
+    | "admin-account",
   userId: string,
 ): Promise<RateLimitResult> {
   return consume([{ action, subject: userId, limit: WIDE_ATTEMPTS }]);

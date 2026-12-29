@@ -53,17 +53,32 @@ describe("sayfa listeleri", () => {
     (file) => file.endsWith("page.tsx"),
   );
 
-  it.each(pages)(
+  const isAdminPage = (file: string) => file.startsWith("yonetim/");
+  const toPath = (file: string) =>
+    `/${file
+      .split("/")
+      .slice(0, -1)
+      .filter((part) => !part.startsWith("("))
+      .join("/")}`;
+
+  it.each(pages.filter((file) => !isAdminPage(file)))(
     "%s: proxy listesinde ve requireUser ile korunuyor",
     (file) => {
-      const path = `/${file
-        .split("/")
-        .slice(0, -1)
-        .filter((part) => !part.startsWith("("))
-        .join("/")}`;
-      expect(isProtectedPath(path)).toBe(true);
+      expect(isProtectedPath(toPath(file))).toBe(true);
       expect(readFileSync(join(root, file), "utf8")).toMatch(
         /await requireUser\(/,
+      );
+    },
+  );
+
+  // Listede olsaydı oturumsuz ziyaretçi 404 yerine girişe yönlenirdi (K-66).
+  it.each(pages.filter(isAdminPage))(
+    "%s: proxy listesinde değil, requireAdmin ile korunuyor",
+    (file) => {
+      expect(isProtectedPath(toPath(file))).toBe(false);
+      expect(safeNextPath(toPath(file))).toBe("/panel");
+      expect(readFileSync(join(root, file), "utf8")).toMatch(
+        /await requireAdmin\(/,
       );
     },
   );

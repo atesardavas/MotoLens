@@ -6,6 +6,8 @@ import {
   addMotorcycles,
   addReport,
   admin,
+  createAccount,
+  deleteAccount,
   expect,
   sampleMotorcycle,
   sampleReport,
@@ -245,6 +247,73 @@ anonymousTest("silme-onayi", async ({ page, account }, { project }) => {
       path: `tests/visual/ekranlar/${name}-${project.name}.png`,
     });
   }
+});
+
+/**
+ * Panel bütün hesapları gösterir. Başka testlerin satırları kaldırılır, sayılar ve
+ * adresler sabit yazılır; görüntü her çalıştırmada aynı kalsın.
+ */
+anonymousTest("yonetim", async ({ page, account }, { project }) => {
+  const others = await Promise.all([createAccount(), createAccount()]);
+  const [closed, open] = others;
+  await admin.auth.admin.updateUserById(account.id, {
+    app_metadata: { role: "admin" },
+  });
+  await admin.auth.admin.updateUserById(closed.id, { ban_duration: "1h" });
+  await addReport(open, undefined, 1);
+  await signIn(page, account);
+  await expect(page).toHaveURL("/panel");
+
+  await page.goto("/yonetim", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator("main dd").evaluateAll((elements) => {
+    const samples = ["12", "19", "31", "4", "0", "1", "23", "3"];
+    elements.forEach((element, index) => {
+      element.textContent = samples[index];
+    });
+  });
+  await saveFullPage(page, `yonetim-${project.name}`);
+
+  await page.setViewportSize({ width: Number(project.name), height: 800 });
+  await page.goto("/yonetim/kullanicilar", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator("main li").evaluateAll(
+    (rows, emails) => {
+      for (const row of rows) {
+        const index = emails.findIndex((email) =>
+          row.textContent.includes(email),
+        );
+        if (index < 0) {
+          row.remove();
+          continue;
+        }
+        const email = row.querySelector("p");
+        if (email) email.textContent = `ad${index + 1}@ornek.com`;
+        for (const value of row.querySelectorAll("dd")) {
+          if (/\d{4}$/.test(value.textContent)) {
+            value.textContent = "29 Aralık 2026";
+          }
+        }
+      }
+    },
+    [account, ...others].map(({ email }) => email),
+  );
+  await page
+    .locator("nav[aria-label='Liste sayfaları']")
+    .evaluateAll((navs) => navs.forEach((nav) => nav.remove()));
+  await saveFullPage(page, `yonetim-kullanicilar-${project.name}`);
+
+  await page
+    .getByRole("button", { name: `Hesabı kapat ${open.email}` })
+    .click();
+  const dialog = page.getByRole("dialog");
+  await dialog.locator("strong").evaluate((element) => {
+    element.textContent = "ad3@ornek.com";
+  });
+  await dialog.screenshot({
+    path: `tests/visual/ekranlar/hesap-kapat-${project.name}.png`,
+  });
+  await Promise.all(others.map(deleteAccount));
 });
 
 /** Fotoğraf yerine geçen uydurma renkli görseller; biri bozuktur. */

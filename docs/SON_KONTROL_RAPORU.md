@@ -20,7 +20,9 @@ Hocanın istediği üç kontrol: (1) sistem senaryosu, (2) kullanıcı arayüzü
 
 Canlı sitede giriş ve gerçek AI analizi FAZ-11'de denendi. Karşılaştırma ekranı canlıda oturum açılarak denenmedi.
 
-### Yönetici (admin) tarafı — uygulamada yok, bilerek
+### Yönetici (admin) tarafı
+
+> **Güncelleme (29.12.2026):** Hoca yönetici paneli istedi; FAZ-14 ile eklendi (K-66). Aşağısı, bu raporun yazıldığı andaki durumdur.
 
 Motolens'te yönetici paneli yoktur (`docs/TEHDIT_MODELI.md` Bölüm 3). Her kullanıcı yalnızca kendi kaydını görür ve yönetir. Başkasının kaydını gören bir rol, kişisel fotoğraflar için ek risk olurdu. Yönetim işleri servislerin kendi panellerinden yapılır:
 

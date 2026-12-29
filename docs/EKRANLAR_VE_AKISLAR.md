@@ -26,6 +26,8 @@ Erişim ayrıntıları: `docs/TEHDIT_MODELI.md` → Bölüm 3. Route (sayfa adre
 | `/analizler/[id]` (`pending`, `processing`, `failed`) | Analiz durumu | Sahibi | Durum sorgusu | Beklerken: Geçmişe git · Hatada: Tekrar dene | 02, 07 |
 | `/analizler/[id]` (`completed`) | Rapor | Sahibi | Görsel büyütme, accordion | Kontrol listesine git * | 02, 08 |
 | `/profil` | Profil ve hesap | Sahibi | Form, hesap silme onayı | Profili kaydet | 02, 04, 09 |
+| `/yonetim` | Yönetim paneli | Yönetici; diğer herkes 404 | Kullanıcı, motosiklet, analiz sayıları; analiz durumları | Kullanıcıları gör | 14 |
+| `/yonetim/kullanicilar` | Kullanıcılar | Yönetici; diğer herkes 404 | 20'şer hesap: e-posta, tarihler, sayılar, durum | Hesabı kapat / aç (satırda) | 14 |
 | `not-found`, `error` | Hata sayfaları | Herkes | `error` için küçük parça | Ana sayfaya dön | 01 |
 
 \* Rapordaki mevcut kontrol listesine kaydırır, veri kaydetmez. Liste kaydedilmez (K-40).

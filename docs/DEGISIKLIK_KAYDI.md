@@ -1,5 +1,11 @@
 # Değişiklik Kaydı
 
+## 1.15 — 29.12.2026 · FAZ-14: yönetici paneli
+- **Yeni:** `/yonetim` (sayılar) ve `/yonetim/kullanicilar` (hesap listesi, hesap kapatma ve açma). Yetkisi olmayan herkes 404 görür.
+- Kapatılmış hesapla giriş, yanlış şifreyle aynı yanıtı ve bekleme süresini alır.
+- `/gizlilik` ve `/profil` metinleri yöneticinin neyi gördüğüne göre düzeltildi.
+- Yeni paket ve migration yok. Karar: K-66. Yetki verme SQL'i: `docs/VERITABANI.md`, Bölüm 5.
+
 ## 1.14 — 28.12.2026 · FAZ-11: yayınlama ve ana ekrana ekleme
 - **Yeni:** manifest ve ikonlar, `/gizlilik` sayfası, `docs/YAYINLAMA.md` (ayarlar, kontrol listesi, geri alma), `npm run test:canli` (yayındaki siteyi dener).
 - Ana sayfadaki "gerçek analiz yapılamıyor" uyarısı artık yalnızca AI anahtarı yokken görünür.

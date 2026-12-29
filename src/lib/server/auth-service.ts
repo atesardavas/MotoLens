@@ -50,6 +50,9 @@ export async function signIn(
   // deneyen kişi, adresin daha önce kayıtlı olup olmadığını anlardı (T-11).
   if (error.code === "email_not_confirmed") return "invalid";
   if (error.code === "invalid_credentials") return "invalid";
+  // Yöneticinin kapattığı hesap (K-66). Kapalı olduğu söylenirse adresin kayıtlı olduğu
+  // da anlaşılırdı.
+  if (error.code === "user_banned") return "invalid";
   logAuthError("sign-in", error);
   if (isAuthRetryableFetchError(error) || error.status === 429) {
     throw new AuthUnavailableError();

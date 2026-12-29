@@ -285,6 +285,21 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 **Sınırı:** Liste küçüktür, sızdırılmış bütün şifreleri kapsamaz. Var olan şifreler etkilenmez; giriş ekranında denetlenmez.
 
+## K-66 — Yönetici paneli
+
+**Karar (29.12.2026, kullanıcı):** Hoca admin paneli istedi, ayrıntı vermedi. Yönetici yalnızca özet bilgileri görür (e-posta, tarihler, sayılar, durumlar); fotoğraf, rapor ve not görmez. Hesap kapatıp açabilir, silemez. "MVP'de yönetici paneli yoktur" kararının yerini alır.
+
+| Ayrıntı (Claude'un seçimi, K-22) | Neden? |
+|---|---|
+| Yetki Supabase'in `app_metadata` alanındadır ve her yönetici isteğinde yeniden okunur | Kullanıcı bu alanı değiştiremez; veritabanı değişikliği gerekmez; alınan yetki hemen geçersiz olur |
+| Yetkisi olmayan herkes 404 görür | Panele yönlendirme veya ad gösterilmez. Teknik ayrıntıdan varlığı anlaşılabilir; koruma gizliliğe değil, sunucudaki yetki denetimine dayanır |
+| `/yonetim`, korunan sayfa listesine (`routes.ts`) eklenmez | Eklenseydi oturumsuz ziyaretçi girişe yönlenir, panel belli olurdu. Sonuç: oturumu biten yönetici de 404 görür ve yeniden giriş yapar |
+| Sayfa başlığı da yetkiden sonra yazılır | Sabit başlık 404 yanıtında "Yönetim paneli" yazıyordu (testle bulundu) |
+| Yönetici hesapları panelden kapatılamaz | Yönetici kendini veya diğerini kilitlemesin |
+| Kapatma süresi 10 yıldır | Supabase süresiz seçenek sunmuyor |
+| Profil sayfasındaki açıklama "Hesabının bilgileri ve ayarları" oldu | "Yalnızca sen görürsün" artık doğru değildi; yönetici e-postayı görür |
+| Panelde yetki verme ekranı yoktur | Ele geçirilen bir yönetici hesabı yeni yönetici oluşturamasın |
+
 ## Bu kararlardan türeyen ayrıntılar
 
 Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.

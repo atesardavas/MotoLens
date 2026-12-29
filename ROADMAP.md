@@ -20,6 +20,7 @@ Bu dosya fazların sırasını ve bağımlılıklarını gösteren ana dizindir.
 | 11 | `roadmap/FAZ-11-yayinlama-ve-pwa.md` | Üretim dağıtımı ve PWA | 10 |
 | 12 | `roadmap/FAZ-12-karsilastirma-topluluk-ve-piyasa.md` | Gelişmiş ürün özellikleri | 11 |
 | 13 | `roadmap/FAZ-13-tasarim-ve-hareket.md` | Modern ve hareketli arayüz (kullanıcı isteği, 29.12.2026) | 11 |
+| 14 | `roadmap/FAZ-14-yonetici-paneli.md` | Yönetici paneli (hocanın isteği, 29.12.2026) | 12, 13 |
 
 > FAZ-02 ve FAZ-03, FAZ-01'den sonra farklı modüller olarak ilerleyebilir; öğrenme kolaylığı için önce tasarım iskeleti, sonra veritabanı önerilmiştir. Entegrasyon başlamadan ikisinin de tamamlanması gerekir.
 
