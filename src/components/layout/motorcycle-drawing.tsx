@@ -25,10 +25,26 @@ function Wheel({ cx }: { cx: number }) {
         stroke="var(--bike-tire)"
         strokeWidth="22"
       />
+      {/* Lastiğin üstüne düşen ışık: koyu zeminde lastiği ayırır. */}
+      <path
+        d={`M${cx - 68} 250a83 83 0 0 1 136 0`}
+        stroke="var(--hero-muted)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        opacity="0.55"
+      />
       <circle cx={cx} cy="298" r="57" strokeWidth="6" />
       <path
         strokeWidth="7"
         d={`M${cx} 298v-56M${cx} 298l53-17M${cx} 298l33 45M${cx} 298l-33 45M${cx} 298l-53-17`}
+      />
+      {/* Fren diski */}
+      <circle
+        cx={cx}
+        cy="298"
+        r="27"
+        stroke="var(--bike-metal-deep)"
+        strokeWidth="7"
       />
       <circle cx={cx} cy="298" r="15" fill="var(--bike-metal)" stroke="none" />
     </g>
@@ -43,6 +59,19 @@ function Body() {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
+      {/* Zincir ve arka amortisör */}
+      <path
+        d="M142 273 302 266M142 323l160-26"
+        stroke="var(--bike-metal-deep)"
+        strokeWidth="5"
+      />
+      <path d="M252 188 222 284" stroke="var(--bike-metal)" strokeWidth="5" />
+      <path
+        d="m238 206 22 10M233 222l22 10M228 238l22 10M223 254l22 10"
+        stroke="var(--bike-metal)"
+        strokeWidth="6"
+      />
+
       {/* Salıncak, çatal, ön çamurluk */}
       <path
         d="M276 278 142 298"
@@ -70,6 +99,12 @@ function Body() {
         strokeWidth="5"
       />
       <circle cx="342" cy="274" r="17" fill="var(--bike-metal)" />
+      <circle cx="342" cy="274" r="7" fill="var(--bike-metal-deep)" />
+      <path
+        d="M396 206 424 176"
+        stroke="var(--bike-metal-deep)"
+        strokeWidth="9"
+      />
 
       {/* Egzoz */}
       <path
@@ -81,6 +116,7 @@ function Body() {
         d="M372 314h-102l-34 9v20l34 7h102c16 0 16-36 0-36Z"
         fill="var(--bike-metal)"
       />
+      <path d="M286 332h78" stroke="var(--bike-metal-deep)" strokeWidth="5" />
 
       {/* Sele ve kuyruk */}
       <path
@@ -102,6 +138,14 @@ function Body() {
         fill="var(--hero-foreground)"
         opacity="0.35"
       />
+
+      <path
+        d="M306 180c40 6 84 6 118-8"
+        stroke="var(--bike-paint-deep)"
+        strokeWidth="7"
+      />
+      {/* Stop lambası */}
+      <path d="m104 136 16 10-6 12-16-10z" fill="var(--bike-rust)" />
 
       {/* Gidon, ayna, far */}
       <path
@@ -137,6 +181,16 @@ function Bike() {
   );
 }
 
+const BIKE_ID = "motosiklet";
+
+/**
+ * Sahnedeki motosikletin kopyası (660 × 400). Çizim sayfaya bir kez iner; yalnızca
+ * MotorcycleInspection bulunan sayfada kullanılabilir.
+ */
+export function BikeCopy(props: React.SVGProps<SVGUseElement>) {
+  return <use href={`#${BIKE_ID}`} {...props} />;
+}
+
 /** Kesik çizgi: fotoğraftan anlaşılmayan bölgeler (motorun içi, şasi, fren). */
 function UnseenParts() {
   return (
@@ -154,24 +208,78 @@ function UnseenParts() {
   );
 }
 
+/** Garaj: asılı lamba, ışık konisi, duvardaki takımlar ve zemin. */
+function Garage() {
+  return (
+    <svg viewBox="0 0 660 520" className="absolute inset-0 h-full w-full">
+      <defs>
+        <linearGradient id="lamba-isigi" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="var(--lamp)" stopOpacity="0.5" />
+          <stop offset="1" stopColor="var(--lamp)" stopOpacity="0.04" />
+        </linearGradient>
+        <radialGradient id="zemin-isigi">
+          <stop offset="0" stopColor="var(--lamp)" stopOpacity="0.4" />
+          <stop offset="1" stopColor="var(--lamp)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* Takım panosu */}
+      <g
+        fill="none"
+        stroke="var(--hero-muted)"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.4"
+      >
+        <path d="M20 62h196M56 62v14M100 62v14M144 62v14M188 62v14" />
+        {/* Anahtar */}
+        <path d="M48 80c-12 8-10 26 2 30v58c0 8 12 8 12 0v-58c12-4 14-22 2-30v14H48z" />
+        {/* Tornavida */}
+        <path d="M94 78h12v36H94zM100 114v44M95 158h10" />
+        {/* Çekiç */}
+        <path d="M126 80h36v16h-36zM140 96h8v72h-8z" />
+        {/* Lokma kolu */}
+        <path d="M188 78a10 10 0 1 1 0 20a10 10 0 1 1 0-20M188 98v62M178 160h20" />
+        {/* Raf ve kask */}
+        <path d="M492 150h148M512 150v18M620 150v18" />
+        <path d="M530 148c-10-52 74-66 86-14l2 14z" />
+        <path d="M576 112c16-6 34 2 40 18l-34 2c-8-4-10-12-6-20z" />
+      </g>
+
+      {/* Zemin */}
+      <ellipse cx="330" cy="494" rx="330" ry="26" fill="url(#zemin-isigi)" />
+
+      {/* Lamba */}
+      <path d="M288 52h84l182 440H106z" fill="url(#lamba-isigi)" />
+      <path d="M330 0v18" stroke="var(--hero-muted)" strokeWidth="4" />
+      <path d="M316 18h28l30 36h-88z" fill="var(--bike-metal)" />
+      <path d="M294 54h72c-6 14-66 14-72 0z" fill="var(--lamp)" />
+    </svg>
+  );
+}
+
 /**
- * Motolens'in ana görseli, sıfırdan çizilmiştir. Motosiklet gelir, bir ışık üstünden
- * geçer ve numaralar çıkar: numara fotoğrafta görülebilen, harf ve kesik çizgi
- * fotoğraftan anlaşılmayan bölgedir. Bilgi yanındaki listede de yazdığı için çizim
- * ekran okuyucudan gizlenir. Koyu "hero" zeminde kullanılır.
+ * Motolens'in ana görseli, sıfırdan çizilmiştir. Motosiklet garaja girer, bir ışık
+ * üstünden geçer ve numaralar çıkar: numara fotoğrafta görülebilen, harf ve kesik
+ * çizgi fotoğraftan anlaşılmayan bölgedir. Bilgi altındaki listede de yazdığı için
+ * çizim ekran okuyucudan gizlenir. Koyu "hero" zeminde kullanılır.
  */
 export function MotorcycleInspection() {
   return (
     <div aria-hidden className="stage">
+      <Garage />
       <div className="ride">
-        <svg viewBox="0 0 660 400" className="h-auto w-full">
-          <Bike />
+        <svg viewBox="0 -112 660 520" className="h-auto w-full">
+          <g id={BIKE_ID}>
+            <Bike />
+          </g>
           <UnseenParts />
         </svg>
       </div>
       <div className="night" />
       <div className="beam" />
-      <svg viewBox="0 0 660 400" className="absolute inset-0 h-full w-full">
+      <svg viewBox="0 -112 660 520" className="absolute inset-0 h-full w-full">
         {pins.map(({ x, y, label }) => (
           <g key={label} className="pin" style={orderStyle(x)}>
             <circle cx={x} cy={y} r="21" fill="var(--lamp)" />
@@ -223,22 +331,6 @@ export function MotorcycleArrival({
         </g>
       </svg>
       {scanning ? <div className="beam beam-repeat" /> : null}
-    </div>
-  );
-}
-
-/** Örnek bulgunun resmi: çizimin zincir ve arka tekerlek bölgesi. */
-export function ChainCloseUp() {
-  return (
-    <div aria-hidden className="surface-hero stage aspect-2/1">
-      <svg
-        viewBox="40 200 290 145"
-        preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
-      >
-        <Bike />
-      </svg>
-      <div className="light-pass light-pass-scroll" />
     </div>
   );
 }

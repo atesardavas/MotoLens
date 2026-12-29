@@ -34,6 +34,8 @@
   --hero: oklch(0.25 0.045 218);
   --hero-foreground: oklch(0.985 0.005 210);
   --hero-muted: oklch(0.83 0.04 212);
+  /* Garajın zemini ve gece yolu: "hero"nun gölgede kalan tonu */
+  --hero-deep: oklch(0.2 0.036 220);
 
   /* Lambanın ışığı: ana sayfa düğmesi, çizimdeki işaretler ve geçen ışık */
   --lamp: oklch(0.963 0.05 92);
@@ -46,6 +48,7 @@
   --bike-metal-deep: oklch(0.56 0.035 217);
   --bike-tire: oklch(0.13 0.015 220);
   --bike-seat: oklch(0.38 0.03 220);
+  --bike-rust: oklch(0.64 0.14 50);
 
   /* İletişim kutusunun arkasını karartan katman */
   --overlay: oklch(0.15 0.02 220);
@@ -92,6 +95,7 @@
     --hero: oklch(0.275 0.05 218);
     --hero-foreground: oklch(0.97 0.006 210);
     --hero-muted: oklch(0.78 0.045 212);
+    --hero-deep: oklch(0.225 0.04 220);
 
     /* Lambanın ışığı: ana sayfa düğmesi, çizimdeki işaretler ve geçen ışık */
     --lamp: oklch(0.963 0.05 92);
@@ -104,6 +108,7 @@
     --bike-metal-deep: oklch(0.56 0.035 217);
     --bike-tire: oklch(0.13 0.015 220);
     --bike-seat: oklch(0.38 0.03 220);
+    --bike-rust: oklch(0.64 0.14 50);
 
     --overlay: oklch(0.1 0.012 220);
 
@@ -204,6 +209,7 @@
   --color-hero: var(--hero);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
+  --color-hero-deep: var(--hero-deep);
   --color-lamp: var(--lamp);
   --color-lamp-foreground: var(--lamp-foreground);
   --color-overlay: var(--overlay);
@@ -252,6 +258,13 @@
   background-color: var(--hero);
   color: var(--hero-foreground);
   --ring: var(--hero-foreground);
+}
+
+/* Far ışığının vurduğu alan: iki temada da açık zemin, koyu yazı. */
+@utility surface-lamp {
+  background-color: var(--lamp);
+  color: var(--lamp-foreground);
+  --ring: var(--lamp-foreground);
 }
 
 @layer base {

@@ -35,8 +35,9 @@ Hex değerleri açık temaya aittir ve bilgi içindir; kaynak `oklch` değerleri
 | `primary` / `primary-hover` | `#005161` / `#003d4b` | Ana renk / üzerine gelince |
 | `primary-foreground` | `#f6fbfc` | Ana renk üzerindeki yazı |
 | `hero` / `hero-foreground` / `hero-muted` | `#002730` / `#f6fbfc` / `#aacfd7` | Sahne, öne çıkan rapor, genel sonuç, fotoğraf seçimi; karanlık temada da koyu kalır |
+| `hero-deep` | `#001a21` | Garajın zemini, gece yolu, sahnedeki fotoğraf kutuları (FAZ-15) |
 | `lamp` / `lamp-foreground` | `#fff3cd` / `#0b2027` | Işık, çizimdeki işaretler, ana sayfa düğmesi |
-| `bike-*` | – | Yalnızca motosiklet çizimi |
+| `bike-*` | – | Yalnızca çizimler; `bike-rust` pas ve çatlak |
 | `overlay` | – | İletişim kutusunun arkasındaki karartma |
 | `ring` | `#0074a6` | Focus çizgisi (petrol zeminde beyaza döner) |
 | `success`, `warning`, `danger`, `info` | `#1a613a`, `#794d0b`, `#a92321`, `#185a89` | Uyarı ve durumlar; her birinin `-soft` zemini var |
@@ -44,7 +45,7 @@ Hex değerleri açık temaya aittir ve bilgi içindir; kaynak `oklch` değerleri
 
 ### Kontrast
 
-Hedef: metin ≥ 4,5:1, arayüz parçası ≥ 3:1. 36 çift, iki temada da `tests/unit/design-tokens.test.ts` ile her testte denetlenir. Tablo açık temaya aittir.
+Hedef: metin ≥ 4,5:1, arayüz parçası ≥ 3:1. 38 çift, iki temada da `tests/unit/design-tokens.test.ts` ile her testte denetlenir. Tablo açık temaya aittir.
 
 | Çift | Oran | Çift | Oran |
 |---|---:|---|---:|

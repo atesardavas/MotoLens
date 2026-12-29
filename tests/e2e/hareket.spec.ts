@@ -41,7 +41,8 @@ anonymousTest(
     // Ana başlık ve düğme hiçbir hareketin içinde değildir.
     for (const element of [
       page.getByRole("heading", { level: 1 }),
-      page.getByRole("link", { name: "Hesap oluştur" }),
+      // Sayfanın sonunda aynı bağlantı yinelenir; ilk ekrandaki denetlenir.
+      page.getByRole("link", { name: "Hesap oluştur" }).first(),
     ]) {
       expect(
         await element.evaluate((node) =>

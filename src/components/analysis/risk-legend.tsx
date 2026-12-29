@@ -3,7 +3,7 @@ import type { RiskLevel } from "@/lib/analysis";
 
 import { RiskBadge } from "./risk-badge";
 
-const meanings: { level: RiskLevel; text: string }[] = [
+export const riskMeanings: { level: RiskLevel; text: string }[] = [
   {
     level: "low",
     text: "Fotoğraflarda ciddi bir iz seçilmedi. Alabilirsin demek değildir.",
@@ -24,7 +24,7 @@ type RiskMeaningsProps = { className: string; isLoading?: boolean };
 export function RiskMeanings({ className, isLoading }: RiskMeaningsProps) {
   return (
     <dl className={`grid gap-4 ${className}`}>
-      {meanings.map(({ level, text }) => (
+      {riskMeanings.map(({ level, text }) => (
         <div key={level} className="grid content-start gap-1">
           <dt>
             {isLoading ? (

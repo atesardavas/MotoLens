@@ -1,6 +1,6 @@
 # FAZ-15 — Tanıtım içeriği ve zengin tasarım
 
-**Durum:** Planlandı  
+**Durum:** Sürüyor (ana sayfa hazır, kullanıcı onayı bekleniyor)  
 **Ön koşul:** FAZ-13, FAZ-14 (tamamlandı)  
 **Kapsam:** Yalnızca bu faz. Kararlar: K-67.
 
@@ -15,8 +15,8 @@ Kullanıcı siteyi boş ve düz buldu (29.12.2026): "siteyi tanıtan, insanları
 - [ ] Uygulamadaki telefon alt menüsü (4 sekme) olduğu gibi kalır.
 
 ### Ana sayfa
-- [ ] Bugünkü sahne, örnek bulgu ve üç adım zenginleştirilir.
-- [ ] Yeni bölümler: neler yapabilirsin (analiz, karşılaştırma, geçmiş, kontrol listesi); risk etiketlerinin anlamı; Motolens neyi yapar, neyi yapmaz; fotoğraflarına ne olur; sık sorulan sorular; sonda hesap açma çağrısı.
+- [x] Bugünkü sahne, örnek bulgu ve üç adım zenginleştirilir.
+- [x] Yeni bölümler: neler yapabilirsin (analiz, karşılaştırma, geçmiş, kontrol listesi); risk etiketlerinin anlamı; Motolens neyi yapar, neyi yapmaz; fotoğraflarına ne olur; sık sorulan sorular; sonda hesap açma çağrısı.
 
 ### Yeni sayfalar (hesap gerekmez)
 - [ ] `/ornek-rapor`: uydurma veriyle baştan sona bir rapor. Örnek olduğu açıkça yazar; fotoğraf yerine Motolens'in kendi çizimi kullanılır.
@@ -65,6 +65,12 @@ Kullanıcı siteyi boş ve düz buldu (29.12.2026): "siteyi tanıtan, insanları
 - `finding-row.tsx`, `RiskMeanings`, `Alert` ve `motorcycle-drawing.tsx` örnek rapor için yeniden kullanılabilir. `ReportScreen` fotoğraf adresi beklediği için olduğu gibi uymayabilir.
 - `src/mocks/data.ts` başındaki "yalnızca ana sayfada kullanılır" notu güncellenir.
 - `hareket.spec.ts` ana sayfada tek "Hesap oluştur" bağlantısı bekler. `ekranlar.spec.ts`, `js-butcesi.spec.ts`, `home-page.test.tsx` ve görüntü testine yeni sayfalar eklenir.
+
+## Ara kayıt — ana sayfa (29.12.2026)
+- Üretim derlemesi, Pixel 7 profili, 4 kat yavaş işlemci, 1,6 Mbit/sn, 3 ölçüm: LCP 1196 / 1028 / 1080 ms; CLS 0,068 / 0,065 / 0,066; JS 156,5 KB.
+- 360 / 768 / 1280 px: taşma 0, tek `h1`, 44 px altı hedef yok, tarayıcı hatası yok; en uzun hareket 2,7 sn. Sorular JavaScript kapalıyken açılıyor.
+- lint, typecheck, build ve 290 birim testi geçti. E2E ve görüntü testleri yerel Supabase istediği için çalıştırılmadı.
+- `/ornek-rapor`, `/rehber` ve `/hakkinda` bağlantıları, sayfalar yapılınca ana sayfaya eklenecek.
 
 ## Açık riskler
 - Teslim 5 Ocak 2027. Yetişmezse sıra: menü ve tema, ana sayfa, örnek rapor, rehber, hakkında, uygulama içi ekranlar.

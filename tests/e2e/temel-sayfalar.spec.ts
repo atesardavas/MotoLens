@@ -119,7 +119,10 @@ test("ana ekrana ekleme bilgisi ve ikonlar oturumsuz açılır, service worker y
 
 test("gizlilik sayfasına alt bilgiden gidilir", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.getByRole("link", { name: "Gizlilik" }).click();
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Gizlilik" })
+    .click();
   await expect(
     page.getByRole("heading", { level: 1, name: "Gizlilik" }),
   ).toBeFocused();
