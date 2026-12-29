@@ -285,6 +285,16 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 **Sınırı:** Liste küçüktür, sızdırılmış bütün şifreleri kapsamaz. Var olan şifreler etkilenmez; giriş ekranında denetlenmez.
 
+## K-66 — Yönetici paneli
+
+**Karar (29.12.2026, kullanıcı):** Hoca admin paneli istedi, ayrıntı vermedi. Yönetici yalnızca özet bilgileri görür (e-posta, tarihler, sayılar, durumlar); fotoğraf, rapor ve not görmez. Hesap kapatıp açabilir, silemez. "MVP'de yönetici paneli yoktur" kararının yerini alır.
+
+| Ayrıntı (Claude'un seçimi, K-22) | Neden? |
+|---|---|
+| Yetki Supabase'in `app_metadata` alanındadır ve her yönetici isteğinde yeniden okunur | Kullanıcı bu alanı değiştiremez; veritabanı değişikliği gerekmez; alınan yetki hemen geçersiz olur |
+| Yetkisi olmayan herkes 404 görür | Panelin varlığı söylenmez |
+| Panelde yetki verme ekranı yoktur | Ele geçirilen bir yönetici hesabı yeni yönetici oluşturamasın |
+
 ## Bu kararlardan türeyen ayrıntılar
 
 Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.

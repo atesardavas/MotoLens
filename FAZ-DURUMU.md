@@ -3,7 +3,7 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 29.12.2026  
-**Aktif faz:** Yok; teslim için planlanan fazlar bitti  
+**Aktif faz:** Yok. Sıradaki: FAZ-14, yönetici paneli (K-66)  
 **Teslim tarihi:** 5 Ocak 2027  
 **Dal:** `faz-12`
 
@@ -27,6 +27,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 11 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`961ad97`) | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 15: https://github.com/atesardavas/MotoLens/pull/15 |
 | 12 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`d86bd7c`) | Yalnızca karşılaştırma; topluluk ve piyasa ertelendi (K-63) · PR 17: https://github.com/atesardavas/MotoLens/pull/17 |
 | 13 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`80ee4d7`) | "Far ışığı" tasarımı ve hareketler (K-62) · PR 16: https://github.com/atesardavas/MotoLens/pull/16 |
+| 14 | Bekliyor | – | – | Yönetici paneli (hocanın isteği, K-66); plan hazır |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
