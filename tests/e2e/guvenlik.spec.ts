@@ -47,12 +47,13 @@ test("kişisel sayfa ve API oturumsuz açılmaz; ara katmanı atlatma başlığ�
   }
 });
 
-test("yönetici sayfası yoktur; sunucu dosyaları dışarıdan okunmaz", async ({
+test("yönetici sayfası dışarıya 404 verir; sunucu dosyaları dışarıdan okunmaz", async ({
   request,
 }) => {
   for (const path of [
     "/admin",
     "/yonetim",
+    "/yonetim/kullanicilar",
     "/api/admin",
     "/.env",
     "/.env.local",
