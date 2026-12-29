@@ -138,7 +138,7 @@ Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K
 
 ## Yanıt bekleyenler
 
-FAZ-11 kullanıcı adımları: Supabase panel ayarlarının teyidi, eski Gemini anahtarının iptali, yayında oturumlu akış, telefonda kamera denemesi.
+FAZ-11 kullanıcı adımları: Supabase panel ayarlarının teyidi, yayında oturumlu akış, telefonda kamera denemesi.
 
 **ERTELENDİ, UNUTMA (kullanıcı kararı, 22.12.2026):** Supabase panel ayarları, e-posta şablonları ve Vercel değişkenleri. En geç FAZ-11 başında kullanıcıya hatırlatılır; görev listesi `roadmap/FAZ-11-yayinlama-ve-pwa.md` içindedir. O zamana kadar yayında giriş ve kayıt çalışmaz; yerelde çalışır.
 
