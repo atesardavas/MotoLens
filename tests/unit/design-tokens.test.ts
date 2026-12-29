@@ -6,7 +6,7 @@ const css = readFileSync(
   new URL("../../src/app/globals.css", import.meta.url),
   "utf8",
 );
-const [lightCss, darkCss] = css.split("@media (prefers-color-scheme: dark) {");
+const [lightCss, darkCss] = css.split("@variant dark {");
 
 type Theme = Map<string, readonly [number, number, number]>;
 

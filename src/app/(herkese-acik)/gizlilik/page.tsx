@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { PageTitle } from "@/components/layout/page-title";
+import { PublicHero } from "@/components/layout/public-hero";
 import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Gizlilik" };
@@ -14,7 +14,7 @@ const sections = [
       "Eklediğin motosiklet bilgileri, notların ve ilan bağlantısı.",
       "Yüklediğin fotoğraflar ve analiz raporların. Fotoğraftaki konum bilgisi (EXIF/GPS) kaydedilmeden önce silinir.",
       "Kötüye kullanımı önleyen deneme sayaçları. E-postan, kimliğin ve IP adresin sayaca açık yazılmaz; yalnızca geri okunamayan özeti tutulur.",
-      "Oturumunun açık kalması için zorunlu çerezler. Reklam veya takip çerezi yoktur.",
+      "Oturumunun açık kalması için zorunlu çerezler. Açık veya karanlık tema seçersen bu tercih de bir çerezde durur. Reklam veya takip çerezi yoktur.",
     ],
   },
   {
@@ -48,16 +48,13 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <div className="surface-hero">
-        <div className="max-w-page mx-auto grid gap-3 px-4 pt-4 pb-8 md:px-6 md:pt-10 md:pb-14">
-          <PageTitle>Gizlilik</PageTitle>
-          <p className="max-w-prose">
-            Motolens bir okul ödevidir ve yalnızca deneme amacıyla yayındadır.
-            Bu sayfa, uygulamanın bilgilerinle ne yaptığını anlatır; hukuki bir
-            aydınlatma metni değildir ve uzman görüşü alınmamıştır.
-          </p>
-        </div>
-      </div>
+      <PublicHero title="Gizlilik">
+        <p>
+          Motolens bir okul ödevidir ve yalnızca deneme amacıyla yayındadır. Bu
+          sayfa, uygulamanın bilgilerinle ne yaptığını anlatır; hukuki bir
+          aydınlatma metni değildir ve uzman görüşü alınmamıştır.
+        </p>
+      </PublicHero>
       <div className="max-w-page mx-auto grid justify-items-start gap-8 px-4 py-8 md:px-6 md:py-14">
         {sections.map(({ title, items }) => (
           <section key={title} className="grid gap-3">

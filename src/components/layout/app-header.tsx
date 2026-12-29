@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 
 import { Logo } from "./logo";
 import { NavLink } from "./nav-link";
+import { SiteMenu } from "./site-menu";
+import { ThemeToggle } from "./theme-toggle";
 
 /**
  * Oturum açmış kullanıcının menüsü. Tek <nav>: mobilde başparmağa yakın alt
@@ -50,11 +52,26 @@ export function AppHeader() {
             </li>
           </ul>
         </nav>
-        <form action={signOutAction} className="-mr-4">
+        <ThemeToggle
+          iconOnly
+          className="ml-2 hidden justify-center lg:inline-flex"
+        />
+        {/* Dar ekranda çıkış ve tema üç çizgi menüdedir. */}
+        <form action={signOutAction} className="max-lg:hidden">
           <Button type="submit" variant="ghost">
             Çıkış yap
           </Button>
         </form>
+        <SiteMenu>
+          <form action={signOutAction}>
+            <button
+              type="submit"
+              className="min-h-11 font-semibold underline-offset-4 hover:underline"
+            >
+              Çıkış yap
+            </button>
+          </form>
+        </SiteMenu>
       </div>
     </header>
   );
