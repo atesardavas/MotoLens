@@ -160,7 +160,7 @@ Motolens; kullanıcıların motosiklet veya scooter bilgilerini ve ilan fotoğra
 - Kullanıcının kendi analiz geçmişini görüntülemesi ve silmesi
 - Hesabın, kayıtlar ve fotoğraflarla birlikte silinmesi
 
-İleri sürüm: iki aracı karşılaştırma, topluluk odaları/oylama, doğrulanabilir veri kaynağı bulunduğunda piyasa eğilimleri, bildirimler ve abonelik/kredi sistemi.
+İki aracı karşılaştırma yapıldı (FAZ-12). İleri sürüm: topluluk odaları/oylama, doğrulanabilir veri kaynağı bulunduğunda piyasa eğilimleri, bildirimler ve abonelik/kredi sistemi.
 
 ## 6. Teknoloji özeti
 

@@ -137,6 +137,7 @@ Prototip şeridi ve `?durum=` örnek durumları FAZ-09'da kaldırıldı; bütün
 | `/analizler/[id]` taslak | Analizi başlat | Dosya başına ilerleme | Henüz fotoğraf yok | Dosyanın yanında neden + Tekrar dene / Kaldır | Fotoğraf ızgarada | 6 fotoğrafta seçici; fotoğraf yokken, yükleme sürerken veya servis ayarlı değilken başlatma kapalı |
 | `/analizler/[id]` durum | Geçmişe git / Tekrar dene | Adım listesi | – | Analiz tamamlanamadı; silme tamamlanamadı | Rapor açılır | Başlatılırken buton kapalı |
 | `/analizler/[id]` rapor | Kontrol listesine git | Yok: gerçek 404 için | Görünür bulgu yok | Tekrar dene; bozuk kayıtta "Yeni analiz başlat" | Rapor; ayrıca "yetersiz kanıt" | Önizleme açılamazsa "Sayfayı yenile" |
+| `/analizler/karsilastir` | Seçimde satırın kendisi; sonuçta Yeni karşılaştırma | Yok: gerçek 404 için | İki rapor gerekir; "Yeni analiz başlat" | Tekrar dene; "Bu analiz karşılaştırılamıyor" | İki sütunlu tablo ve sınırı | Birinci motosiklet yeniden seçilemez |
 | `/profil` | Profili kaydet | İskelet | Ad boş | Tekrar dene | Profil kaydedildi | Kaydedilirken buton kapalı |
 
 **Kırılımlar:** 360 px tek sütun ve altta sabit menü · 768 px üst menü, listeler tek satır, seçim ekranı iki sütun · 1280 px panel ve rapor iki sütunlu bölümler, ana sayfada metin + çizim.
@@ -184,3 +185,4 @@ Sade, "sen" dili, abartısız. Butonda ne olacağı yazar ("Gönder" değil, "Pr
 - **FAZ-09 (yapıldı):** Geçmiş mobilde kart, 768 px'ten itibaren tek panel; satırda 64 px önizleme, durum ve risk rozeti, durumun eylemi ve "Sil". Silinince focus başlığa geçer. Yeni token yok; "Taslak" ve "Silme yarım kaldı" rozetleri var olan tonları kullanır.
 - **FAZ-11 (yapıldı):** Uygulama ikonları favicon ile aynı logodan `scripts/ikon-uret.mjs` ile üretilir. Telefonun kırptığı ikonlarda zemin petrol, logo beyazdır. Tema rengi üst menünün (`--card`), açılış ekranı sayfanın zeminidir (`--background`); eşitliği `manifest.test.ts` denetler. Yeni token yok.
 - **FAZ-13 (yapıldı):** "Far ışığı" bütün ekranlara uygulandı. Panelde en yeni kayıt hazır raporsa büyük fotoğrafla öne çıkar. Listelerde satırın tamamı dokunma alanıdır. Yukarıdaki eski faz notlarında geçen kart, çerçeve ve petrol zemin tarifleri o günün görünümüdür.
+- **FAZ-12 (yapıldı, yalnızca karşılaştırma):** Seçim, Analizler listesinin satırlarını kullanır. Sonuç gerçek bir tablodur; ölçüt başlığı iki sütunun üstünde durur, böylece 360 px'te değerlere yer kalır. Bilinmeyen bilgi "Bilinmiyor" yazar. Yeni token ve hareket yok (K-64).

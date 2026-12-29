@@ -25,7 +25,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 09 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`1f8f2fc`) | Geçmiş, analiz, motosiklet ve hesap silme · PR 11: https://github.com/atesardavas/MotoLens/pull/11 |
 | 10 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`822dedc`) | Test raporu, hız düzeltmesi, tam akış testi: `docs/TEST_RAPORU.md` · PR 12: https://github.com/atesardavas/MotoLens/pull/12 |
 | 11 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`961ad97`) | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 15: https://github.com/atesardavas/MotoLens/pull/15 |
-| 12 | Devam ediyor | – | – | Yalnızca karşılaştırma yapılacak, FAZ-13'ten sonra; topluluk ve piyasa ertelendi (K-63) |
+| 12 | Denetimde | 29.12.2026 | – | Yalnızca karşılaştırma; topluluk ve piyasa ertelendi (K-63) |
 | 13 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`80ee4d7`) | "Far ışığı" tasarımı ve hareketler (K-62) · PR 16: https://github.com/atesardavas/MotoLens/pull/16 |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
@@ -143,6 +143,13 @@ Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K
 - Motosiklet ekrana gelip durur, farı yanar; sayfalar, listeler ve menü de hareketlidir. Hepsi CSS'tir ve "hareketi azalt" seçiliyken oynamaz.
 
 Ayrıntı: `docs/UI_UX_NOTES.md`, `roadmap/FAZ-13-tasarim-ve-hareket.md`; kararlar K-62, K-63
+
+## FAZ-12'de ne yapıldı?
+
+- Raporu hazır iki motosiklet yan yana karşılaştırılıyor (Analizler → "Karşılaştır"). Puan veya kazanan yok; eksik bilgi "Bilinmiyor" yazar.
+- Son testler: Vitest 259/259, veritabanı 158/158, Playwright 197 geçti, 3 atlandı. Migration yok.
+
+Ayrıntı: `roadmap/FAZ-12-karsilastirma-topluluk-ve-piyasa.md`; karar K-64
 
 ## Yanıt bekleyenler
 

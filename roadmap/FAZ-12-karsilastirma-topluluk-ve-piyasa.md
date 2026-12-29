@@ -1,6 +1,6 @@
 # FAZ-12 — Karşılaştırma, topluluk ve piyasa
 
-**Durum:** Devam ediyor  
+**Durum:** Denetimde  
 **Ön koşul:** FAZ-11 (tamamlandı); K-63 gereği FAZ-13'ten sonra  
 **Kapsam:** Yalnızca iki motosikleti karşılaştırma. Topluluk ve piyasa ertelendi (K-63).
 
@@ -10,10 +10,10 @@
 Kullanıcı, raporu hazır iki motosikletini aynı başlıklar altında yan yana görür. Ekran karar vermez; neyin görüldüğünü, neyin bilinmediğini gösterir.
 
 ## Yapılacaklar
-- [ ] Karşılaştırılacak iki motosikletin seçimi (JavaScript'siz de çalışır).
-- [ ] Yan yana karşılaştırma: genel risk, kanıt kalitesi, fotoğraf sayısı, motosiklet bilgileri, bulguların önemi ve güveni, değerlendirilemeyen konular.
-- [ ] Kriterlerin veri kaynağı ve eksik veri davranışı (aşağıdaki tablo).
-- [ ] Analizler sayfasında giriş noktası.
+- [x] Karşılaştırılacak iki motosikletin seçimi (JavaScript'siz de çalışır). → Kanıt: `comparison-options.tsx`; `karsilastirma.spec.ts` "JavaScript kapalıyken"
+- [x] Yan yana karşılaştırma: genel risk, kanıt kalitesi, fotoğraf sayısı, motosiklet bilgileri, bulguların önemi ve güveni, değerlendirilemeyen konular. → Kanıt: `comparison-table.tsx`; `karsilastirma.spec.ts`
+- [x] Kriterlerin veri kaynağı ve eksik veri davranışı (aşağıdaki tablo). → Kanıt: aşağıdaki tablo; `comparison.test.tsx`
+- [x] Analizler sayfasında giriş noktası. → Kanıt: raporu hazır kayıt varsa "Karşılaştır" düğmesi; `karsilastirma.spec.ts`
 
 Ertelendi (K-63), bu fazda yapılmaz:
 - Topluluk odaları, davet, oylama ve moderasyon; tehdit modeli, raporlama ve engelleme.
@@ -35,31 +35,31 @@ Yeni AI çağrısı ve veritabanı değişikliği yoktur; hepsi kayıtlı veridi
 | Değerlendirilemeyen konular | Rapor | Sabit beş konu her zaman vardır |
 
 ## Kabul kriterleri
-- [ ] Yapay puan, kazanan veya "bunu al" yoktur; bulgu sayısı sonuç gibi sunulmaz.
-- [ ] Eksik kilometre ve fiyat "Bilinmiyor" yazar.
-- [ ] "Yetersiz kanıt" düşük risk gibi durmaz.
-- [ ] Fotoğraf sayısı veya kanıt kalitesi farklıysa ya da kanıt yetmediyse karşılaştırmanın sınırlı olduğu ve nedeni yazar.
-- [ ] Ekspertiz uyarısı görünür.
-- [ ] Raporu olmayan veya bozuk kayıt karşılaştırılmaz; nedeni ve çıkış yolu yazar.
-- [ ] Karşılaştırılacak ikinci rapor yoksa boş durum ne yapılacağını söyler.
+- [x] Yapay puan, kazanan veya "bunu al" yoktur; bulgu sayısı sonuç gibi sunulmaz. → Kanıt: `comparison.test.tsx` "puan veya kazanan yoktur"; ekranda "Bulgu sayısı tek başına sonuç değildir"
+- [x] Eksik kilometre ve fiyat "Bilinmiyor" yazar. → Kanıt: `comparison.test.tsx`, `karsilastirma.spec.ts`
+- [x] "Yetersiz kanıt" düşük risk gibi durmaz. → Kanıt: kesik çizgili rozet + "Düşük risk demek değildir"; `comparison.test.tsx`
+- [x] Fotoğraf sayısı veya kanıt kalitesi farklıysa ya da kanıt yetmediyse karşılaştırmanın sınırlı olduğu ve nedeni yazar. → Kanıt: `getComparisonLimits`; `comparison.test.tsx`, `karsilastirma.spec.ts`
+- [x] Ekspertiz uyarısı görünür. → Kanıt: `comparison.test.tsx`, `karsilastirma.spec.ts`
+- [x] Raporu olmayan veya bozuk kayıt karşılaştırılmaz; nedeni ve çıkış yolu yazar. → Kanıt: `karsilastirma.spec.ts`, `tests/db/comparison.test.ts`
+- [x] Karşılaştırılacak ikinci rapor yoksa boş durum ne yapılacağını söyler. → Kanıt: `karsilastirma.spec.ts`
 
 ## 4 Temel İlke Kontrolü (bu faza özel)
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
 
 ### (i) Güvenlik
-- [ ] **Ana odak.** İki kaydın sahipliği de sunucuda denetlenir. Başkasının, olmayan ve biçimi bozuk kimlik aynı 404'ü verir (negatif test).
-- [ ] AI metni ve kullanıcı metni yalnızca düz metin olarak yazılır.
+- [x] **Ana odak.** İki kaydın sahipliği de sunucuda denetlenir. Başkasının, olmayan ve biçimi bozuk kimlik aynı 404'ü verir (negatif test). → Kanıt: `tests/db/comparison.test.ts` (T-01, RLS dahil), `karsilastirma.spec.ts` (gerçek 404)
+- [x] AI metni ve kullanıcı metni yalnızca düz metin olarak yazılır. → Kanıt: `comparison.test.tsx` (HTML kaçışlanır)
 
 ### (ii) Performans ve Hız
-- [ ] Seçim listesi 20'şer kayıttır; sayfa en çok 3 veritabanı sorgusu yapar.
-- [ ] Yeni sayfalar 170 KB JS bütçesinin içindedir (`js-butcesi.spec.ts`).
+- [x] Seçim listesi 20'şer kayıttır; sayfa en çok 3 veritabanı sorgusu yapar. → Kanıt: liste 1 sorgu, seçilenler 1 sorgu; `tests/db/comparison.test.ts` sayar
+- [x] Yeni sayfalar 170 KB JS bütçesinin içindedir (`js-butcesi.spec.ts`). → Kanıt: üç adımda da 156,9 KB; `js-butcesi.spec.ts` ilk ve son adımı denetler
 
 ### (iii) Kullanıcı Deneyimi (UX)
-- [ ] 360 px'te iki sütun okunur, yatay kaydırma yoktur; klavye ve ekran okuyucu için gerçek tablo başlıkları vardır.
-- [ ] Eksik veri ve karşılaştırmanın sınırı açıkça görünür.
+- [x] 360 px'te iki sütun okunur, yatay kaydırma yoktur; klavye ve ekran okuyucu için gerçek tablo başlıkları vardır. → Kanıt: `expectSoundLayout`; gerçek `<table>`, `columnheader` ve `rowheader`
+- [x] Eksik veri ve karşılaştırmanın sınırı açıkça görünür. → Kanıt: yukarıdaki maddeler
 
 ### (iv) Front-End Tasarım Kalitesi
-- [ ] Var olan token, bileşen ve hareket sınıfları kullanılır; yeni token ve paket yoktur.
+- [x] Var olan token, bileşen ve hareket sınıfları kullanılır; yeni token ve paket yoktur. → Kanıt: yeni token, hareket ve paket yok; keyfi değer taraması 0 satır
 
 **Gizlilik:** Gerçek kullanıcı verisi, parola, API anahtarı veya gizli token'ı kodda, logda veya örnek dosyada tutma.
 
@@ -82,11 +82,20 @@ Faz dosyasındaki “4 Temel İlke Kontrolü” maddelerini (Güvenlik, Performa
 Sonuçta değişen dosyaları, çalıştırılan komutların gerçek çıktılarını, kabul kriterlerine ait kanıtları, her ilke için “karşılandı / kısmen / uygulanmadı + kanıt” içeren 4 ilke raporunu ve açık riskleri raporla. Kanıtlanmayan checkbox'ı işaretleme ve fazı kendiliğinden kapatma.
 ```
 
-## Faz sonu notu
+## Açık riskler
+- Bu sayfada `loading.tsx` yoktur (gerçek 404 için). Veritabanı yavaşsa eski sayfa ekranda kalır; rapor sayfasındaki davranışla aynıdır.
+- Değerlendirilemeyen konular metin olarak eşleştirilir. AI aynı konuyu farklı yazarsa "İkisinde de" yerine ayrı ayrı görünür.
+- Gerçek telefon, Safari ve ekran okuyucuyla denenmedi. LCP/CLS bu sayfa için ayrıca ölçülmedi.
 
-- Tamamlanma tarihi: 
-- Test sonucu: 
+## Faz sonu notu
+- Tamamlanma tarihi: denetim bekliyor (uygulama 29.12.2026, kod `0e1acee`)
+- Yapılanlar: yalnızca karşılaştırma. Topluluk, piyasa ve abonelik ertelendi (K-63). Migration, yeni paket, AI çağrısı ve ayar değişikliği yok. Kurallar: K-64.
+- Test sonucu (29.12.2026, yerel): `lint`, `typecheck`, `format:check` geçti; Vitest 259/259; veritabanı 158/158; Playwright 197 geçti, 3 atlandı.
+- axe-core (geçici test, depoda yok): seçim, ikinci seçim ve karşılaştırma; 360 ve 1280 px, iki tema, 12 taramada 0 ihlal.
 - Claude denetimi: Bekliyor
-- 4 ilke raporu (Güvenlik / Performans / UX / Tasarım): 
-- İlke çatışması ve seçilen çözüm: 
-- Açık riskler:
+- 4 ilke raporu:
+  - Güvenlik: karşılandı. Sahiplik serviste ve RLS'te; başkasının, olmayan ve bozuk kimlik aynı 404.
+  - Performans: kısmen. Sorgu sayısı ve JS ölçüldü; LCP/CLS ölçülmedi.
+  - UX: karşılandı. Boş, hata, bozuk rapor ve sınır durumları testli; axe 0 ihlal.
+  - Tasarım: karşılandı. Var olan token ve bileşenler; 360, 768 ve 1280 px görüntüleri `tests/visual/ekranlar/karsilastirma-*`.
+- İlke çatışması: Gerçek 404 (güvenlik) için yükleniyor ekranı konmadı.

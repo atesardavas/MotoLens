@@ -264,6 +264,19 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 **Risk:** Teslim (5 Ocak 2027) tehlikeye girerse ilk bırakılacak iş budur.
 
+## K-64 — Karşılaştırma ekranının kuralları
+
+**Karar (29.12.2026, FAZ-12):** Kapsamı kullanıcı belirledi (K-63); aşağıdaki ayrıntılar Claude'un seçimidir (K-22).
+
+| Ayrıntı | Neden? |
+|---|---|
+| Seçim iki adımlı bağlantıyla yapılır: `/analizler/karsilastir`, `?ilk=`, `?ilk=&ikinci=` | JavaScript'siz çalışır, geri tuşu önceki adıma döner, seçim liste sayfaları arasında kaybolmaz |
+| Listede her motosiklet bir kez, en son tamamlanan raporuyla vardır | İki motosiklet karşılaştırılır, aynı motosikletin iki raporu değil. Adres elle yazılırsa ikinci seçime dönülür |
+| Puan, kazanan, sıralama ve renkle "daha iyi" vurgusu yoktur | Fotoğraf farkı motosiklet farkı sanılmasın |
+| Tamamlanmamış veya bozuk rapor karşılaştırılmaz | Yarım bilgiyle karşılaştırma yanıltır |
+| Kanıt yetersizse, fotoğraf sayısı veya kanıt kalitesi farklıysa ya da ikisinin de fotoğrafı tam yeterli değilse "Bu karşılaştırma sınırlı" ve nedeni yazar | Az fotoğrafta az bulgu, az sorun demek değildir |
+| Klasörde `loading.tsx` yoktur | Bulunamayan kayıt gerçek 404 dönsün (rapor sayfasıyla aynı) |
+
 ## Bu kararlardan türeyen ayrıntılar
 
 Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.
