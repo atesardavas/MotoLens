@@ -311,6 +311,10 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | Uydurma yorum, sayı ve puan konmaz | Yanıltıcı olur; site okul ödevidir |
 | Tema tercihi çerezde durur | Sayfa ilk açılışta doğru temayla gelir |
 
+## K-68 — Kullanım kılavuzu
+
+**Karar (29.12.2026, kullanıcı):** Hoca kullanım kılavuzu istedi ve deponun genel bağlantısını kullanacak. `KULLANIM_KILAVUZU.md` kök dizinde durur, README'nin başından bağlantı verilir. FAZ-15 beklenmeden, yalnızca belge içeren PR 22 ile `main`'e gönderildi; o sürüm yayındaki eski tasarımı, FAZ-15 sürümü yeni tasarımı anlatır.
+
 ## Bu kararlardan türeyen ayrıntılar
 
 Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.

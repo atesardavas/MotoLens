@@ -1,5 +1,11 @@
 # Değişiklik Kaydı
 
+## 1.16 — 29.12.2026 · FAZ-15: tanıtım içeriği ve zengin tasarım
+- **Yeni sayfalar:** `/ornek-rapor`, `/rehber`, `/hakkinda`. Ana sayfa yeni sahne, çizim ve bölümlerle zenginleşti.
+- **Yeni:** tema düğmesi (`tema` çerezi), üç çizgi menü, boş panelde ve boş motosiklet listesinde ilk adımlar.
+- **Yeni:** `KULLANIM_KILAVUZU.md`.
+- Yeni paket ve migration yok. Kararlar: K-67, K-68.
+
 ## 1.15 — 29.12.2026 · FAZ-14: yönetici paneli
 - **Yeni:** `/yonetim` (sayılar) ve `/yonetim/kullanicilar` (hesap listesi, hesap kapatma ve açma). Yetkisi olmayan herkes 404 görür.
 - Kapatılmış hesapla giriş, yanlış şifreyle aynı yanıtı ve bekleme süresini alır.
