@@ -300,6 +300,17 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | Profil sayfasındaki açıklama "Hesabının bilgileri ve ayarları" oldu | "Yalnızca sen görürsün" artık doğru değildi; yönetici e-postayı görür |
 | Panelde yetki verme ekranı yoktur | Ele geçirilen bir yönetici hesabı yeni yönetici oluşturamasın |
 
+## K-67 — Tanıtım içeriği, tema düğmesi ve üç çizgi menü
+
+**Karar (29.12.2026, kullanıcı):** Site düz ve boş bulundu. Tasarım ve içerik zenginleştirilir; karanlık mod düğmesi ve üç çizgi menü eklenir. K-08'in "uygulama içinde ayrı bir düğme yoktur" ayrıntısının yerini alır.
+
+| Ayrıntı (Claude'un seçimi, K-22) | Neden? |
+|---|---|
+| Örnek rapor, alım rehberi ve hakkında ayrı sayfalardır | Ana sayfa uzamadan incelenecek içerik olur |
+| "Far ışığı" yönü korunur | Kullanıcı seçmişti (K-62); sorun yön değil, içeriğin azlığı |
+| Uydurma yorum, sayı ve puan konmaz | Yanıltıcı olur; site okul ödevidir |
+| Tema tercihi çerezde durur | Sayfa ilk açılışta doğru temayla gelir |
+
 ## Bu kararlardan türeyen ayrıntılar
 
 Bunları FAZ-00 oturumunda Claude önerdi; yukarıdaki kararların uygulanabilmesi için gerekliydi. Kullanıcı T-1 – T-5'i denetim düzeltmesinde onayladı.
