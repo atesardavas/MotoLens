@@ -22,6 +22,7 @@
 
 - Yalnızca **Production** işaretlenir. Preview ve Development boş kalır: deneme yayınları canlı veriye dokunmaz. Yerelde `.env.local` ve yerel Supabase kullanılır.
 - Gizli olanlar "Sensitive" (kaydedince okunamayan) türde girilir. Hiçbir değer sohbete, belgeye veya ekran görüntüsüne konmaz.
+- Kaydedilmiş gizli değeri panelde yeniden kaydetme: tarayıcı kutuyu kendiliğinden doldurmuş olabilir. Şüphe varsa kutuyu boşaltıp anahtarı yeniden yapıştır.
 - Değişiklik, yeniden yayınlayınca (Redeploy) geçerli olur.
 
 ### Supabase paneli
@@ -76,7 +77,7 @@ CANLI_EPOSTA=... CANLI_SIFRE=... npm run test:canli
 ## 5. Hata izleme ve log
 
 - Ek izleme servisi yoktur (K-38). Hatalar Vercel → Logs ekranından okunur.
-- AI servisi hata verirse logda `[analiz] Gemini <durum> <kod>` görünür. `FAILED_PRECONDITION`: konum veya hesap koşulu; `API_KEY_INVALID`: anahtar yanlış. Mesajın kendisi yazılmaz.
+- AI servisi hata verirse logda `[analiz] Gemini <durum> <kod>` görünür. `INVALID_ARGUMENT` veya `401`: önce anahtarı yeniden gir (29.12.2026'da neden buydu), sonra isteği incele; `FAILED_PRECONDITION`: konum veya hesap koşulu olabilir. Mesajın kendisi yazılmaz.
 - Loga e-posta, şifre, fotoğraf bağlantısı veya kayıt kimliği yazılmaz (FAZ-10 taraması, `docs/TEST_RAPORU.md`).
 
 ## 6. Önbellek (cache)

@@ -138,9 +138,7 @@ Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K
 
 ## Yanıt bekleyenler
 
-FAZ-11 kullanıcı adımları: Supabase panel ayarlarının teyidi, yayında oturumlu akış, telefonda kamera denemesi.
-
-**ERTELENDİ, UNUTMA (kullanıcı kararı, 22.12.2026):** Supabase panel ayarları, e-posta şablonları ve Vercel değişkenleri. En geç FAZ-11 başında kullanıcıya hatırlatılır; görev listesi `roadmap/FAZ-11-yayinlama-ve-pwa.md` içindedir. O zamana kadar yayında giriş ve kayıt çalışmaz; yerelde çalışır.
+FAZ-11 kullanıcı adımları: Supabase panel ayarlarının teyidi, telefonda kamera ve ana ekrana ekleme denemesi. Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
 
 Açık kararlar: `docs/ACIK_KARARLAR.md`
 
@@ -151,12 +149,10 @@ Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 ## Açık riskler
 
-- **Yayında analiz çalışmıyor (29.12.2026):** Google `400` döndürüyor; neden araştırılıyor (`roadmap/FAZ-11-yayinlama-ve-pwa.md`).
 - **Kabul edildi (FAZ-07):** Google ücretsiz katmanının saklama süresi ve koşulları doğrulanmadı. Uygulamayı yalnızca kullanıcı, kendi fotoğraflarıyla kullanacak; başkalarına açılmadan önce tamamlanmalı (K-05).
 - JS bütçesinde en dar sayfada (analiz) 2,2 KB pay var (K-20).
-- Yayında giriş ve kayıt, panel ayarları girilene kadar çalışmaz.
 - Teslime 8 gün var (28.12.2026'dan 5 Ocak 2027'ye); FAZ-11 sırada. FAZ-12 teslime girmeyecek (K-38).
 - ESLint 9'un resmi desteği bitti (A-21).
-- Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; özel e-posta servisi FAZ-11'de kurulur (K-15).
+- Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; özel e-posta servisi ödevden sonraya ertelendi (K-15, K-38).
 - Supabase ve Vercel bilgileri resmi sitelerin arama sonuçlarından alındı; sayfalar ilgili fazda açılıp yeniden kontrol edilmeli.
 - Supabase'i kendi bilgisayarında çalıştırmak Docker ister. Kurulu değilse testler GitHub Actions'ta çalışır.
