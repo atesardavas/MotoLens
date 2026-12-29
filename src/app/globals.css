@@ -306,7 +306,7 @@
 
   .night {
     inset: 0;
-    background: color-mix(in oklab, var(--hero) 68%, transparent);
+    background: color-mix(in oklab, var(--hero) 45%, transparent);
   }
 
   .beam {
