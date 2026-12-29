@@ -11,6 +11,12 @@ const menuButton = (page: Page) =>
 const siteMenu = (page: Page) =>
   page.getByRole("navigation", { name: "Site menüsü" });
 
+/** Telefonda tema düğmesi yalnızca üç çizgi menüdedir; menü her genişlikte vardır. */
+async function switchTheme(page: Page, name: string) {
+  if (!(await siteMenu(page).isVisible())) await menuButton(page).click();
+  await siteMenu(page).getByRole("button", { name }).click();
+}
+
 anonymousTest(
   "tema seçimi yenilenince ve başka sayfada korunur, sunucudan doğru gelir",
   async ({ page, context }) => {
@@ -19,7 +25,7 @@ anonymousTest(
     await expect(html(page)).not.toHaveAttribute("data-theme");
     const light = await background(page);
 
-    await page.getByRole("button", { name: "Karanlık temaya geç" }).click();
+    await switchTheme(page, "Karanlık temaya geç");
     await expect(html(page)).toHaveAttribute("data-theme", "karanlik");
     const dark = await background(page);
     expect(dark).not.toBe(light);
@@ -33,7 +39,7 @@ anonymousTest(
     expect(source).toMatch(/<html[^>]*data-theme="karanlik"/);
     expect(source.match(/<meta name="theme-color"/g)).toHaveLength(1);
 
-    await page.getByRole("button", { name: "Açık temaya geç" }).click();
+    await switchTheme(page, "Açık temaya geç");
     await expect(html(page)).toHaveAttribute("data-theme", "acik");
     expect(await background(page)).toBe(light);
     expect(problems).toEqual([]);
@@ -48,7 +54,7 @@ anonymousTest.describe("cihaz karanlık temadayken", () => {
     async ({ page }) => {
       await page.goto("/giris");
       const dark = await background(page);
-      await page.getByRole("button", { name: "Açık temaya geç" }).click();
+      await switchTheme(page, "Açık temaya geç");
       await expect(html(page)).toHaveAttribute("data-theme", "acik");
       expect(await background(page)).not.toBe(dark);
       expect(

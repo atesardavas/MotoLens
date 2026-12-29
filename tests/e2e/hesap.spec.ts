@@ -43,6 +43,15 @@ async function expireSession(context: BrowserContext) {
   );
 }
 
+/** Çıkış telefonda yalnızca üç çizgi menüdedir; menü her genişlikte vardır. */
+async function signOut(page: Page) {
+  await page.getByRole("button", { name: "Menü", exact: true }).click();
+  await page
+    .getByRole("navigation", { name: "Site menüsü" })
+    .getByRole("button", { name: "Çıkış yap" })
+    .click();
+}
+
 test("kayıt, e-posta doğrulama, çıkış ve yeniden giriş", async ({ page }) => {
   const email = uniqueEmail();
   const password = "Deneme-Sifre-1";
@@ -66,7 +75,7 @@ test("kayıt, e-posta doğrulama, çıkış ve yeniden giriş", async ({ page })
   await page.goto(link.path);
   await expect(page).toHaveURL("/panel");
 
-  await page.getByRole("button", { name: "Çıkış yap" }).click();
+  await signOut(page);
   await expect(page.getByText("Çıkış yapıldı")).toBeVisible();
   expect(await sessionCookies(page.context())).toEqual([]);
   await page.goto("/profil");
@@ -150,7 +159,7 @@ test("şifre sıfırlama: yeni şifre çalışır, eski şifre ve bağlantı ça
   await expect(otherPage).toHaveURL(/durum=oturum-bitti/);
   await other.close();
 
-  await page.getByRole("button", { name: "Çıkış yap" }).click();
+  await signOut(page);
   await expect(page.getByText("Çıkış yapıldı")).toBeVisible();
   await page.goto(link.path);
   await expect(page).toHaveURL("/sifremi-unuttum?durum=gecersiz");
