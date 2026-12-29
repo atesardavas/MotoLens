@@ -1,23 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { connection } from "next/server";
 
 import { APP_DESCRIPTION, APP_NAME, BRAND_COLORS } from "@/lib/brand";
 
 import "./globals.css";
 
-// Yol tabelası ve plaka yazılarından esinlenen aile. latin-ext: ğ, ş, İ, ₺.
-const barlow = Barlow({
+// Tek değişken dosya: kalınlık ve genişlik (başlıklar geniş kesim). latin-ext: ğ, ş, İ, ₺.
+const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "600"],
-  variable: "--font-barlow",
-  display: "swap",
-});
-
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin", "latin-ext"],
-  weight: "600",
-  variable: "--font-barlow-condensed",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -42,7 +35,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="tr"
-      className={`${barlow.variable} ${barlowCondensed.variable}`}
+      className={archivo.variable}
+      // Yumuşak kaydırma yalnızca sayfa içi bağlantıda; sayfa değişince Next.js kapatır.
+      data-scroll-behavior="smooth"
     >
       <body>{children}</body>
     </html>

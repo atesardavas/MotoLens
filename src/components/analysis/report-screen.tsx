@@ -78,11 +78,11 @@ export function ReportScreen({
             </h2>
             {findings.length > 0 ? (
               // Mobilde ayrı kartlar, geniş ekranda tek formun satırları
-              <ul className="md:bg-card grid gap-4 md:gap-0 md:divide-y md:rounded-lg md:border">
+              <ul className="md:bg-card grid gap-4 md:gap-0 md:divide-y md:rounded-lg">
                 {findings.map((finding, index) => (
                   <li
                     key={index}
-                    className="max-md:bg-card max-md:rounded-lg max-md:border"
+                    className="max-md:bg-card max-md:overflow-clip max-md:rounded-lg"
                   >
                     <FindingRow
                       id={findingId(index)}
@@ -150,18 +150,19 @@ export function ReportScreen({
 
 type SummaryProps = { report: AnalysisReport; newAnalysisHref: string };
 
-/** Sonuç petrol zeminde; kanıt yetmediyse zemin boş ve çerçeve kesik çizgilidir. */
+/** Sonuç koyu zeminde, üstünden bir kez ışık geçer; kanıt yetmediyse zemin boş ve çerçeve kesik çizgilidir. */
 function Summary({ report, newAnalysisHref }: SummaryProps) {
   const isInsufficient = report.overallRisk === "insufficient_evidence";
   const quiet = isInsufficient ? "text-muted-foreground" : "text-hero-muted";
   return (
     <section
       aria-labelledby="ozet"
-      className={`grid gap-6 rounded-lg p-4 md:p-6 lg:grid-cols-12 lg:gap-8 ${
+      className={`stage grid gap-6 rounded-lg p-4 md:p-6 lg:grid-cols-12 lg:gap-8 ${
         isInsufficient ? "border-input border-2 border-dashed" : "surface-hero"
       }`}
     >
-      <div className="grid content-start gap-4 lg:col-span-7">
+      {isInsufficient ? null : <div aria-hidden className="light-pass" />}
+      <div className="relative grid content-start gap-4 lg:col-span-7">
         <h2 id="ozet" className="text-xl">
           Genel sonuç
         </h2>
@@ -185,7 +186,7 @@ function Summary({ report, newAnalysisHref }: SummaryProps) {
         ) : null}
       </div>
 
-      <div className="grid content-start gap-4 lg:col-span-5">
+      <div className="relative grid content-start gap-4 lg:col-span-5">
         <dl className="grid gap-1">
           <dt className={`text-sm ${quiet}`}>Kanıt kalitesi</dt>
           <dd className="font-semibold">{getEvidenceText(report)}</dd>
@@ -248,7 +249,7 @@ function Photos({ photos, findings }: PhotosProps) {
               key={id}
               id={photoId(index)}
               tabIndex={-1}
-              className="bg-card target:outline-primary grid content-start overflow-hidden rounded-lg border target:outline-2 target:outline-offset-2"
+              className="bg-card target:outline-primary grid content-start overflow-hidden rounded-lg target:outline-2 target:outline-offset-2"
             >
               <PhotoZoom href={fullUrl} title={title}>
                 <span className="bg-muted relative grid aspect-4/3 place-items-center">

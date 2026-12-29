@@ -2,6 +2,7 @@ import { Circle, CircleCheck, CircleX, ScanSearch } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { MotorcycleArrival } from "@/components/layout/motorcycle-drawing";
 import { PageHeader } from "@/components/layout/page-header";
 import { buttonVariants } from "@/components/ui/button";
 import type { AnalysisStatus } from "@/lib/analysis";
@@ -73,6 +74,11 @@ export function StatusScreen({
 
   return (
     <div className="max-w-prose">
+      {status === "failed" ? null : (
+        <div className="surface-hero mb-6 overflow-clip rounded-lg pt-4">
+          <MotorcycleArrival scanning />
+        </div>
+      )}
       <PageHeader
         key={status}
         title={title}
@@ -81,7 +87,7 @@ export function StatusScreen({
       <p className="mb-2 font-semibold wrap-anywhere">{motorcycleName}</p>
       <ol
         aria-live="polite"
-        className="bg-card mb-6 divide-y rounded-lg border px-4 md:px-6"
+        className="bg-card mb-6 divide-y rounded-lg px-4 md:px-6"
       >
         {stepTitles.map((stepTitle, index) => {
           const state = stepStates[status][index];

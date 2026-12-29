@@ -102,7 +102,7 @@ Sıra bir ilkenin “daha az önemli” olduğu anlamına gelmez. Bir fazın kap
 5. **Görsel hiyerarşi:** Her ekranda tek bir ana eylem (birincil buton) bulunur. Başlık hiyerarşisi (`h1 → h2 → h3`) atlanmaz. İlgili öğeler gruplanır, aralar tutarlı bırakılır.
 6. **Bileşen tutarlılığı:** Buton, input, kart, rozet (badge) ve uyarı bileşenlerinin tek kaynağı `src/components/ui` klasörüdür. Varyantlar sınırlıdır (ör. buton: `primary`, `secondary`, `ghost`, `destructive`). Aynı iş için ikinci bir bileşen yazılmaz.
 7. **İkon ve görsel dil:** Tek ikon seti (lucide) kullanılır. İkon boyutları tutarlıdır. Boş durum ekranlarında stok fotoğraf yerine sade ikon ve kısa yönlendirici metin bulunur.
-8. **Hareket (animasyon):** Geçişler 150–250 ms sürer, yalnızca anlam taşıyan geçişlerde kullanılır. `prefers-reduced-motion` tercihine uyulur. Otomatik oynatma yoktur.
+8. **Hareket (animasyon):** Dokunuşa yanıt veren geçişler 150–250 ms sürer. Sahne hareketleri (motosikletin gelişi, ışığın geçişi, sayfa girişi) bir kez oynar, en geç 5 saniyede biter ve metni gizlemez (K-62). `prefers-reduced-motion` tercihine uyulur. Sürekli tekrar eden hareket yoktur.
 9. **Duyarlı (responsive) düzen:** 360, 768 ve 1280 px kırılımlarında düzen bilinçli olarak tasarlanır; masaüstü yalnızca büyütülmüş mobil görünüm olmaz.
 10. **Özgünlük:** Logo, renk paleti, metinler ve düzen Motolens'e özgüdür. Referans sitelerden ekran görüntüsü, ikon veya metin kopyalanmaz.
 
@@ -133,6 +133,7 @@ Sıra bir ilkenin “daha az önemli” olduğu anlamına gelmez. Bir fazın kap
 | 10 Test ve denetim | ● | ● ölçüm | ● a11y | ● görsel regresyon |
 | 11 Yayın ve PWA | ● başlıklar, env | ● cache | ○ kurulum | ○ ikonlar |
 | 12 Gelişmiş özellikler | ● moderasyon | ○ | ○ | ○ |
+| 13 Tasarım ve hareket | ○ CSP | ● JS, LCP | ● hareketi azalt | ● |
 
 Her faz dosyasında **“4 Temel İlke Kontrolü”** bölümü bu matrisin o faza ait ayrıntılı halidir.
 

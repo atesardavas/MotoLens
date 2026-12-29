@@ -9,6 +9,8 @@ import base from "./playwright.config";
 export default defineConfig({
   ...base,
   testDir: "./tests/visual",
+  // Görüntü hareketin ortasına denk gelmesin; hareketin kendisi hareket.spec.ts'te denenir.
+  use: { ...base.use, contextOptions: { reducedMotion: "reduce" } },
   projects: [
     ...[360, 768, 1280].map((width) => ({
       name: String(width),

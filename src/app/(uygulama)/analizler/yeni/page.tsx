@@ -62,6 +62,7 @@ export default async function NewAnalysisPage({
           ) : motorcycles.length === 0 ? (
             <MessagePanel
               icon={Bike}
+              isEmptyState
               title="Kayıtlı motosikletin yok"
               description="Analiz bir motosiklet kaydına bağlanır. Önce marka, model ve yılını eklemen gerekir."
               action={

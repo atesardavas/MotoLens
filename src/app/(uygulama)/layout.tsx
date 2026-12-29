@@ -17,12 +17,12 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <main
         id="icerik"
         tabIndex={-1}
-        className="max-w-page mx-auto min-h-svh w-full grow px-4 pt-4 pb-10 outline-none md:px-6 md:pt-6 md:pb-16"
+        className="stage max-w-page mx-auto min-h-svh w-full grow px-4 pt-4 pb-10 outline-none md:px-6 md:pt-6 md:pb-16"
       >
         {children}
       </main>
       {/* Alt boşluk: mobildeki sabit menü son satırı kapatmasın. */}
-      <SiteFooter className="pb-14 md:pb-0" />
+      <SiteFooter className="pb-15 md:pb-0" />
     </div>
   );
 }

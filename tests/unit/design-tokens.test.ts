@@ -62,6 +62,8 @@ const textPairs = [
   ["primary", "muted"],
   ["hero", "hero-foreground"],
   ["hero", "hero-muted"],
+  ["hero", "lamp"],
+  ["lamp-foreground", "lamp"],
   ["primary-foreground", "primary"],
   ["primary-foreground", "primary-hover"],
   ["primary-foreground", "danger"],

@@ -9,10 +9,17 @@ type PhotoPreviewProps = {
   alt: string;
   /** Küçük kutuda yalnızca ikon görünür; açıklama yanındaki metindedir. */
   compact?: boolean;
+  /** İlk ekrandaki büyük fotoğraf: kaydırmayı beklemeden iner. */
+  eager?: boolean;
 };
 
 /** Özel fotoğrafın küçük önizlemesi. Üst öğe konumlu (relative) ve sabit oranlıdır. */
-export function PhotoPreview({ src, alt, compact = false }: PhotoPreviewProps) {
+export function PhotoPreview({
+  src,
+  alt,
+  compact = false,
+  eager = false,
+}: PhotoPreviewProps) {
   const [brokenSrc, setBrokenSrc] = useState<string>();
   if (src && src !== brokenSrc) {
     return (
@@ -23,7 +30,8 @@ export function PhotoPreview({ src, alt, compact = false }: PhotoPreviewProps) {
         // Özel fotoğraf Next.js önbelleğine girmez; dosya zaten küçüktür (K-06).
         unoptimized
         // Süs niteliğindeki küçük resim, metnin ve kodun inmesini geciktirmez.
-        fetchPriority={compact ? "low" : undefined}
+        fetchPriority={eager ? "high" : compact ? "low" : undefined}
+        loading={eager ? "eager" : "lazy"}
         className="object-cover"
         onError={() => setBrokenSrc(src)}
       />

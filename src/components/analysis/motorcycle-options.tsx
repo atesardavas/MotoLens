@@ -28,7 +28,7 @@ export function MotorcycleOptions({
       {motorcycles.map((motorcycle) => (
         <label
           key={motorcycle.id}
-          className="border-input bg-card has-checked:border-primary has-checked:outline-primary has-disabled:bg-muted flex min-h-11 flex-wrap items-center gap-x-4 gap-y-0.5 rounded-md border p-4 has-checked:outline-2 has-checked:-outline-offset-2"
+          className="border-input bg-background has-checked:border-primary has-checked:bg-card has-checked:outline-primary has-disabled:bg-muted flex min-h-11 flex-wrap items-center gap-x-4 gap-y-0.5 rounded-md border p-4 transition-colors has-checked:outline-2 has-checked:-outline-offset-2"
         >
           <input
             type="radio"

@@ -11,22 +11,25 @@ export function LogoMark({ className }: { className: string }) {
         cy="16"
         r="6.5"
         fill="none"
-        stroke="var(--primary-foreground)"
+        stroke="var(--logo-ground, var(--primary-foreground))"
         strokeWidth="2.75"
       />
       <path
         d="m20.6 20.6 5.2 5.2"
-        stroke="var(--primary-foreground)"
+        stroke="var(--logo-ground, var(--primary-foreground))"
         strokeWidth="2.75"
       />
     </svg>
   );
 }
 
-export function Logo() {
+/** Koyu "hero" zeminde logo beyaza döner. */
+export function Logo({ onHero = false }: { onHero?: boolean }) {
   return (
-    <span className="font-heading inline-flex items-center gap-2 text-xl font-semibold">
-      <LogoMark className="text-primary size-7" />
+    <span className="font-heading inline-flex items-center gap-2 text-lg font-bold tracking-tight">
+      <LogoMark
+        className={`size-7 ${onHero ? "[--logo-ground:var(--hero)]" : "text-primary"}`}
+      />
       Motolens
     </span>
   );

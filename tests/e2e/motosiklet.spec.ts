@@ -278,7 +278,10 @@ signedInTest(
   async ({ page, session }) => {
     await page.goto(`/motosikletler/${session.motorcycleId}`);
     await page.getByRole("link", { name: "Bu motosikleti analiz et" }).click();
-    await expect(page.getByLabel("Örnek Marka N250")).toBeChecked();
+    // Aynı adlı başka kayıt olabilir; seçili olan, gelinen kaydın kendisidir.
+    await expect(
+      page.locator(`input[value="${session.motorcycleId}"]`),
+    ).toBeChecked();
   },
 );
 

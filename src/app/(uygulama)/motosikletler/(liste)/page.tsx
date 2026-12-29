@@ -61,6 +61,7 @@ export default async function MotorcyclesPage({
       ) : isEmpty ? (
         <MessagePanel
           icon={Bike}
+          isEmptyState
           title="Henüz motosikletin yok"
           description="Marka, model ve yıl yeterli. Kilometreyi, fiyatı ve notlarını sonra da ekleyebilirsin."
           action={

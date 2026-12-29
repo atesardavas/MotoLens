@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { MotorcycleArrival } from "@/components/layout/motorcycle-drawing";
 import { PageHeader } from "@/components/layout/page-header";
 import { MotorcycleLoadError } from "@/components/motorcycle/motorcycle-load-error";
 import { Alert } from "@/components/ui/alert";
@@ -57,6 +58,12 @@ export default async function MotorcyclePage({
 
   return (
     <>
+      {/* Yeni kayıt "gelir". Çizim motosiklet olduğu için scooterda gösterilmez. */}
+      {bildirim === "eklendi" && motorcycle.vehicleType === "motorcycle" ? (
+        <div className="surface-hero mb-6 overflow-clip rounded-lg pt-4">
+          <MotorcycleArrival className="mx-auto max-w-xl" />
+        </div>
+      ) : null}
       <PageHeader
         title={name}
         description="Bilgiler senin yazdığın gibidir; Motolens doğruluğunu kontrol etmez."

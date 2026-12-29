@@ -2,7 +2,10 @@ import { CircleCheck, Info } from "lucide-react";
 import Link from "next/link";
 
 import { FindingRow } from "@/components/analysis/finding-row";
-import { MotorcycleDrawing } from "@/components/layout/motorcycle-drawing";
+import {
+  ChainCloseUp,
+  MotorcycleInspection,
+} from "@/components/layout/motorcycle-drawing";
 import { PageTitle } from "@/components/layout/page-title";
 import { Alert } from "@/components/ui/alert";
 import { getAnalysisProvider } from "@/lib/server/ai/provider";
@@ -56,9 +59,9 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           </Alert>
         </div>
       ) : null}
-      <div className="surface-hero">
-        <div className="max-w-page mx-auto grid gap-8 px-4 py-10 md:px-6 md:py-14 xl:grid-cols-12 xl:items-center xl:gap-12">
-          <div className="grid justify-items-start gap-5 xl:col-span-5">
+      <div className="surface-hero overflow-clip">
+        <div className="max-w-page mx-auto grid gap-6 px-4 pt-4 pb-8 md:px-6 md:pt-10 md:pb-14 xl:grid-cols-12 xl:items-center xl:gap-12">
+          <div className="grid gap-5 md:justify-items-start xl:col-span-6">
             <PageTitle className="text-display">
               İlan fotoğrafı neyi gösteriyor, neyi göstermiyor?
             </PageTitle>
@@ -69,14 +72,17 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
             </p>
             <Link
               href="/kayit"
-              className="bg-hero-foreground text-hero hover:bg-hero-muted inline-flex min-h-12 items-center rounded-md px-6 text-lg font-semibold transition-colors motion-reduce:transition-none"
+              className="bg-lamp text-lamp-foreground hover:bg-hero-foreground inline-flex min-h-13 items-center justify-center rounded-md px-8 text-lg font-bold transition-[background-color,translate] active:translate-y-0.5 motion-reduce:transition-none"
             >
               Hesap oluştur
             </Link>
           </div>
 
-          <div className="grid gap-6 xl:col-span-7">
-            <MotorcycleDrawing className="h-auto w-full" />
+          <div className="grid gap-6 xl:col-span-6">
+            {/* Sahne ekranın kenarından başlar; motosiklet dışarıdan gelir. */}
+            <div className="-mx-4 md:mx-0">
+              <MotorcycleInspection />
+            </div>
             <div className="grid gap-6 md:grid-cols-2">
               <section>
                 <h2 className="border-hero-muted mb-2 border-b-2 pb-2 text-lg">
@@ -85,7 +91,9 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
                 <ol className="grid gap-1">
                   {visibleAreas.map((area, index) => (
                     <li key={area} className="flex gap-3">
-                      <span className="w-4 font-semibold">{index + 1}</span>
+                      <span className="text-lamp w-4 font-bold">
+                        {index + 1}
+                      </span>
                       {area}
                     </li>
                   ))}
@@ -98,7 +106,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
                 <ul className="grid gap-1">
                   {unseenAreas.map(({ mark, text }) => (
                     <li key={mark} className="flex gap-3">
-                      <span className="w-4 font-semibold">{mark}</span>
+                      <span className="text-lamp w-4 font-bold">{mark}</span>
                       {text}
                     </li>
                   ))}
@@ -109,10 +117,10 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         </div>
       </div>
 
-      <div className="max-w-page mx-auto grid gap-12 px-4 py-12 md:gap-16 md:px-6 md:py-16">
+      <div className="stage max-w-page mx-auto grid gap-12 px-4 py-12 md:gap-20 md:px-6 md:py-20">
         <section className="grid gap-6 xl:grid-cols-12 xl:gap-12">
           <div className="grid content-start gap-3 xl:col-span-4">
-            <h2 className="text-2xl">Rapordaki bir satır</h2>
+            <h2 className="arrive-scroll text-2xl">Rapordaki bir satır</h2>
             <p className="max-w-prose">
               Her bulguda iki ayrı soru yanıtlanır: sorun gerçekse ne kadar
               ciddi ve fotoğraftan ne kadar emin olunabiliyor. Yanında ustaya ne
@@ -124,21 +132,39 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           </div>
           <div
             data-mock
-            className="bg-card h-fit rounded-lg border xl:col-span-8"
+            className="bg-card h-fit overflow-clip rounded-lg xl:col-span-8"
           >
+            <ChainCloseUp />
             <FindingRow finding={mockFinding} />
           </div>
         </section>
 
-        <section className="grid gap-6">
-          <h2 className="text-2xl">Nasıl çalışır?</h2>
-          <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
+        <section className="grid gap-8">
+          <h2 className="arrive-scroll text-2xl">Nasıl çalışır?</h2>
+          <ol className="grid md:grid-cols-3 md:gap-8">
             {steps.map((step, index) => (
-              <li key={step.title} className="border-primary border-t-2 pt-4">
-                <h3 className="mb-1 text-lg">
-                  {index + 1}. {step.title}
-                </h3>
-                <p>{step.text}</p>
+              <li
+                key={step.title}
+                className="group relative grid grid-cols-[auto_1fr] gap-4 pb-8 md:grid-cols-1 md:pb-0"
+              >
+                {/* Telefonda adımları birbirine bağlayan yol; kaydırdıkça uzar. */}
+                <span
+                  aria-hidden
+                  className="draw-line bg-primary absolute top-10 bottom-0 left-5 w-0.5 group-last:hidden md:hidden"
+                />
+                <span
+                  aria-hidden
+                  className="bg-foreground text-background grid size-10 place-items-center rounded-full text-lg font-bold"
+                >
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className="mb-1 text-lg">
+                    <span className="sr-only">{index + 1}. </span>
+                    {step.title}
+                  </h3>
+                  <p>{step.text}</p>
+                </div>
               </li>
             ))}
           </ol>

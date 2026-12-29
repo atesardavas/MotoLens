@@ -41,7 +41,7 @@ export function PhotoZoom({ href, title, children }: PhotoZoomProps) {
         href={href}
         aria-haspopup="dialog"
         // Kutu taşanı keser; focus çizgisi içeride kalır.
-        className="block focus-visible:-outline-offset-2"
+        className="focus-over block"
         onClick={(event) => {
           // Yeni sekmede açma isteği tarayıcıya kalır.
           if (event.ctrlKey || event.metaKey || event.shiftKey) return;

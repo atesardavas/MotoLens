@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 
 const tones = {
-  info: "border-info bg-info-soft",
-  success: "border-success bg-success-soft",
-  warning: "border-warning bg-warning-soft",
-  danger: "border-danger bg-danger-soft",
+  info: "bg-info-soft",
+  success: "bg-success-soft",
+  warning: "bg-warning-soft",
+  danger: "bg-danger-soft",
 } as const;
 
 const iconColors = {
@@ -34,7 +34,7 @@ export function Alert({
     <div
       data-slot="alert"
       role={live}
-      className={`flex w-fit gap-3 rounded-md border p-4 ${tones[tone]}`}
+      className={`flex w-fit gap-3 rounded-md p-4 ${tones[tone]}`}
     >
       <span aria-hidden className={`mt-0.5 shrink-0 ${iconColors[tone]}`}>
         {icon}

@@ -11,7 +11,7 @@ export function FormSection({
   return (
     <fieldset className="grid gap-3 border-t pt-4">
       {/* float: başlık, tarayıcının çizgi üstündeki yeri yerine grubun içinde durur. */}
-      <legend className="font-heading float-left mb-3 w-full text-xl font-semibold">
+      <legend className="font-heading float-left mb-3 w-full text-xl font-bold tracking-tight">
         {title}
       </legend>
       {children}

@@ -1,140 +1,244 @@
-import type { ReactNode } from "react";
+type Pin = { x: number; y: number; label: string };
 
-function Pin({
-  x,
-  y,
-  children,
-}: {
-  x: number;
-  y: number;
-  children: ReactNode;
-}) {
+const pins: Pin[] = [
+  { x: 428, y: 48, label: "1" },
+  { x: 348, y: 150, label: "2" },
+  { x: 74, y: 232, label: "3" },
+  { x: 206, y: 284, label: "4" },
+  { x: 318, y: 342, label: "5" },
+  { x: 342, y: 238, label: "A" },
+  { x: 516, y: 298, label: "B" },
+  { x: 446, y: 196, label: "C" },
+];
+
+/** İşaretlerin sırası ışığın geçişini izler: soldaki önce çıkar (globals.css, .pin). */
+const orderStyle = (x: number) =>
+  ({ "--x": (x / 660).toFixed(2) }) as React.CSSProperties;
+
+function Wheel({ cx }: { cx: number }) {
   return (
-    <g>
+    <g className="wheel" fill="none" stroke="var(--bike-metal)">
       <circle
-        cx={x}
-        cy={y}
-        r="21"
-        fill="var(--hero-foreground)"
-        stroke="none"
+        cx={cx}
+        cy="298"
+        r="73"
+        stroke="var(--bike-tire)"
+        strokeWidth="22"
       />
-      <text
-        x={x}
-        y={y + 9}
-        textAnchor="middle"
-        fontSize="26"
-        fill="var(--hero)"
-        stroke="none"
-        className="font-sans font-semibold"
-      >
-        {children}
-      </text>
+      <circle cx={cx} cy="298" r="57" strokeWidth="6" />
+      <path
+        strokeWidth="7"
+        d={`M${cx} 298v-56M${cx} 298l53-17M${cx} 298l33 45M${cx} 298l-33 45M${cx} 298l-53-17`}
+      />
+      <circle cx={cx} cy="298" r="15" fill="var(--bike-metal)" stroke="none" />
+    </g>
+  );
+}
+
+function Body() {
+  return (
+    <g
+      className="bike-body"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {/* Salıncak, çatal, ön çamurluk */}
+      <path
+        d="M276 278 142 298"
+        stroke="var(--bike-metal-deep)"
+        strokeWidth="15"
+      />
+      <path d="M516 298 444 120" stroke="var(--bike-metal)" strokeWidth="15" />
+      <path
+        d="M446 226c34-30 92-32 126 6-40-14-84-12-116 12z"
+        fill="var(--bike-paint)"
+      />
+
+      {/* Şasi ve motor */}
+      <path
+        d="M286 200 438 150 420 262 310 292 262 262z"
+        fill="var(--bike-seat)"
+      />
+      <path
+        d="M300 208h88l14 40-22 46-88 4-26-34Z"
+        fill="var(--bike-metal-deep)"
+      />
+      <path
+        d="M312 222h72M308 236h82M306 250h84"
+        stroke="var(--bike-metal)"
+        strokeWidth="5"
+      />
+      <circle cx="342" cy="274" r="17" fill="var(--bike-metal)" />
+
+      {/* Egzoz */}
+      <path
+        d="M402 258c18 38 2 66-36 70"
+        stroke="var(--bike-metal)"
+        strokeWidth="13"
+      />
+      <path
+        d="M372 314h-102l-34 9v20l34 7h102c16 0 16-36 0-36Z"
+        fill="var(--bike-metal)"
+      />
+
+      {/* Sele ve kuyruk */}
+      <path
+        d="M292 166c-34 18-72 8-102-10l-76-30-10 14 72 48 110 8z"
+        fill="var(--bike-seat)"
+      />
+      <path
+        d="m104 140 72 48 110 8 4-12c-60 2-104-14-150-46z"
+        fill="var(--bike-paint-deep)"
+      />
+
+      {/* Depo */}
+      <path
+        d="M430 146c-16-36-88-46-128-8l-24 46 112 16c26 2 50-22 40-54Z"
+        fill="var(--bike-paint)"
+      />
+      <path
+        d="M314 146c26-22 66-22 92-6-32-6-62-2-92 6z"
+        fill="var(--hero-foreground)"
+        opacity="0.35"
+      />
+
+      {/* Gidon, ayna, far */}
+      <path
+        d="M442 122 408 92l-30 4"
+        stroke="var(--bike-metal)"
+        strokeWidth="9"
+      />
+      <path d="m414 92 10-34" stroke="var(--bike-metal)" strokeWidth="5" />
+      <ellipse
+        cx="428"
+        cy="48"
+        rx="21"
+        ry="13"
+        fill="var(--bike-metal)"
+        transform="rotate(-12 428 48)"
+      />
+      <path
+        d="M450 120c24-16 50-6 52 18 0 20-18 30-40 26Z"
+        fill="var(--bike-paint-deep)"
+      />
+      <path d="M486 122c14 4 18 22 6 34-8-10-10-22-6-34z" fill="var(--lamp)" />
+    </g>
+  );
+}
+
+function Bike() {
+  return (
+    <>
+      <Wheel cx={142} />
+      <Wheel cx={516} />
+      <Body />
+    </>
+  );
+}
+
+/** Kesik çizgi: fotoğraftan anlaşılmayan bölgeler (motorun içi, şasi, fren). */
+function UnseenParts() {
+  return (
+    <g
+      fill="none"
+      stroke="var(--hero-muted)"
+      strokeWidth="4"
+      strokeDasharray="4 9"
+      strokeLinecap="round"
+    >
+      <path d="M438 134 286 232l-12 34M438 134l-26 74" />
+      <path d="M316 214h52v44h-52z" />
+      <circle cx="516" cy="298" r="36" />
     </g>
   );
 }
 
 /**
- * Motolens'in ana görseli: düz çizgi fotoğrafta görülebilen, kesik çizgi
- * fotoğraftan anlaşılmayan bölgedir. Bilgi yanındaki listede de yazdığı için
- * çizim ekran okuyucudan gizlenir. Sıfırdan çizilmiştir.
+ * Motolens'in ana görseli, sıfırdan çizilmiştir. Motosiklet gelir, bir ışık üstünden
+ * geçer ve numaralar çıkar: numara fotoğrafta görülebilen, harf ve kesik çizgi
+ * fotoğraftan anlaşılmayan bölgedir. Bilgi yanındaki listede de yazdığı için çizim
+ * ekran okuyucudan gizlenir. Koyu "hero" zeminde kullanılır.
  */
-export function MotorcycleDrawing({ className }: { className: string }) {
+export function MotorcycleInspection() {
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 660 400"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      {/* Zemin */}
-      <path d="M20 382h620" strokeWidth="2" className="text-hero-muted" />
+    <div aria-hidden className="stage">
+      <div className="ride">
+        <svg viewBox="0 0 660 400" className="h-auto w-full">
+          <Bike />
+          <UnseenParts />
+        </svg>
+      </div>
+      <div className="night" />
+      <div className="beam" />
+      <svg viewBox="0 0 660 400" className="absolute inset-0 h-full w-full">
+        {pins.map(({ x, y, label }) => (
+          <g key={label} className="pin" style={orderStyle(x)}>
+            <circle cx={x} cy={y} r="21" fill="var(--lamp)" />
+            <text
+              x={x}
+              y={y + 9}
+              textAnchor="middle"
+              fontSize="25"
+              fill="var(--lamp-foreground)"
+              className="font-bold"
+            >
+              {label}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
 
-      {/* Jant ve lastikler */}
-      {[142, 516].map((cx) => (
-        <g key={cx}>
-          <circle cx={cx} cy="298" r="82" strokeWidth="7" />
-          <circle cx={cx} cy="298" r="60" />
-          <circle cx={cx} cy="298" r="13" />
-          <path
-            strokeWidth="3"
-            d={`M${cx} 285v-47M${cx + 12.4} 294l44.7-14.5M${cx + 7.6} 308.5l27.6 38M${cx - 7.6} 308.5l-27.6 38M${cx - 12.4} 294l-44.7-14.5`}
-          />
+type MotorcycleArrivalProps = {
+  className?: string;
+  /** İnceleme sürerken ışık motosikletin üstünden iki kez geçer. */
+  scanning?: boolean;
+};
+
+/** Küçük sahne: motosiklet gelir, durur ve farını yakar. Sayfada bir kez kullanılır. */
+export function MotorcycleArrival({
+  className = "",
+  scanning = false,
+}: MotorcycleArrivalProps) {
+  return (
+    <div aria-hidden className={`stage ${className}`}>
+      <svg viewBox="0 0 1100 392" className="block h-auto w-full">
+        <defs>
+          <linearGradient id="far-isigi">
+            <stop offset="0" stopColor="var(--lamp)" stopOpacity="0.45" />
+            <stop offset="1" stopColor="var(--lamp)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M494 138 1100 20v360H700Z"
+          fill="url(#far-isigi)"
+          className="headlight"
+        />
+        <path d="M0 384h1100" stroke="var(--hero-muted)" strokeWidth="4" />
+        <g className="ride">
+          <Bike />
         </g>
-      ))}
+      </svg>
+      {scanning ? <div className="beam beam-repeat" /> : null}
+    </div>
+  );
+}
 
-      {/* Çatal, ön çamurluk */}
-      <path d="M509 286 436 122M523 282 452 118" />
-      <path d="M452 232c34-28 82-28 114 2" />
-
-      {/* Gidon, ayna, far, gösterge */}
-      <path d="M440 120 408 92l-30 4" strokeWidth="6" />
-      <path d="m414 92 10-34" strokeWidth="3" />
-      <ellipse
-        cx="428"
-        cy="48"
-        rx="20"
-        ry="12"
-        transform="rotate(-12 428 48)"
-      />
-      <path d="M452 122c22-14 46-6 48 18 0 18-16 28-36 24Z" />
-
-      {/* Depo */}
-      <path d="M428 146c-16-34-84-42-122-8l-24 40 104 14c26 2 48-16 42-46Z" />
-
-      {/* Sele ve kuyruk */}
-      <path d="M288 168c-34 16-70 8-98-10l-68-26-14 12 70 40 104 6" />
-      <path d="m108 144-6 14 28 6" strokeWidth="3" />
-
-      {/* Motor gövdesi */}
-      <path d="M300 208h88l14 40-22 46-88 4-26-34Z" />
-      <path d="m392 214 26 34-16 22" />
-
-      {/* Salıncak ve zincir */}
-      <path d="M270 270 146 288M272 288 150 308" />
-      <circle cx="142" cy="298" r="27" strokeWidth="3" />
-      <circle cx="276" cy="276" r="13" strokeWidth="3" />
-      <path d="m140 271 134-8M144 325l134-36" strokeWidth="3" />
-
-      {/* Egzoz */}
-      <path d="M402 262c14 34 2 62-34 64" />
-      <path d="M370 318h-98l-26 10v14l26 6h98c14 0 14-30 0-30Z" />
-
-      {/* Fotoğraftan anlaşılmayanlar: kesik çizgi */}
-      <g strokeDasharray="3 9" className="text-hero-muted">
-        <path d="M438 134 286 232l-12 34M438 134l-26 74" />
-        <path d="M322 222h40v28h-40zM342 250v22" />
-        <circle cx="342" cy="280" r="9" />
-        <circle cx="516" cy="298" r="36" />
-      </g>
-
-      <Pin x={428} y={48}>
-        1
-      </Pin>
-      <Pin x={348} y={150}>
-        2
-      </Pin>
-      <Pin x={74} y={232}>
-        3
-      </Pin>
-      <Pin x={206} y={284}>
-        4
-      </Pin>
-      <Pin x={318} y={350}>
-        5
-      </Pin>
-      <Pin x={342} y={250}>
-        A
-      </Pin>
-      <Pin x={516} y={298}>
-        B
-      </Pin>
-      <Pin x={446} y={196}>
-        C
-      </Pin>
-    </svg>
+/** Örnek bulgunun resmi: çizimin zincir ve arka tekerlek bölgesi. */
+export function ChainCloseUp() {
+  return (
+    <div aria-hidden className="surface-hero stage aspect-2/1">
+      <svg
+        viewBox="40 200 290 145"
+        preserveAspectRatio="xMidYMid slice"
+        className="h-full w-full"
+      >
+        <Bike />
+      </svg>
+      <div className="light-pass light-pass-scroll" />
+    </div>
   );
 }

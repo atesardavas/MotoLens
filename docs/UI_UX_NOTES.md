@@ -1,18 +1,18 @@
 # UI/UX Notları — Motolens tasarım sistemi
 
-**Sürüm:** FAZ-02 (21.12.2026) · **Token kaynağı:** `src/app/globals.css` · **Bileşen kaynağı:** `src/components/ui`
+**Sürüm:** FAZ-13 (29.12.2026; ilk sürüm FAZ-02) · **Token kaynağı:** `src/app/globals.css` · **Bileşen kaynağı:** `src/components/ui`
 
 ## 1. Görsel yön
 
-Üç anahtar kelime: **güvenilir, sade, teknik** (`docs/EKRANLAR_VE_AKISLAR.md` → Bölüm 4). Fikir: bir ustanın kontrol formu.
+Yön: **"Far ışığı"** (K-62, kullanıcı seçti). Karanlık bir garajda bir ışık motosikletin üstünden geçer; aydınlanan yer görülür, görülemeyen kesik çizgiyle kalır.
 
 | Karar | Neden? |
 |---|---|
-| Ana görsel, sıfırdan çizilmiş motosiklet şemasıdır | Ürünün asıl sorusunu gösterir: fotoğrafta ne görülür, ne görülmez? |
-| **Düz çizgi = görülen, kesik çizgi = görülemeyen veya henüz olmayan** | Tek kural her yerde geçerlidir: çizim, "değerlendirilemeyenler", "yetersiz kanıt" rozeti, boş durumlar |
-| Ana renk petrol mavisi | Risk renkleri yeşil, sarı ve kırmızıdır; marka rengi onlarla karışmamalıdır |
-| Barlow ve Barlow Condensed | Yol tabelası ve plaka yazılarından esinlenir; ç, ğ, ı, İ, ö, ş, ü ve ₺ vardır |
-| Rapor, bölge bölge ilerleyen tek bir formdur | Kart yığını yerine ustaya gösterilebilecek bir liste |
+| Ana görsel, sıfırdan çizilmiş motosiklettir (`motorcycle-drawing.tsx`) | Ürünün asıl sorusunu gösterir: fotoğrafta ne görülür, ne görülmez? |
+| **Düz çizgi = görülen, kesik çizgi = görülemeyen veya henüz olmayan** | Tek kural her yerde geçerlidir: çizim, "değerlendirilemeyenler", "yetersiz kanıt" rozeti |
+| Sahne koyu petrol (`hero`) zemindedir, iki temada da | Işık ancak koyuda görünür; sayfanın kalanı cihazın temasını izler |
+| Ana renk petrol, ışık soluk sarı (`lamp`) | Risk renkleriyle karışmaz; `lamp` durum anlatmaz |
+| Archivo, başlıkta geniş kesim (`wdth` 110) | Tek dosya; ç, ğ, ı, İ, ö, ş, ü ve ₺ vardır |
 | Logo: cıvata başı + mercek | Motosiklete ve incelemeye özgü; `src/components/layout/logo.tsx` |
 
 **AutoLens'ten fark:** Puan, oylama ve piyasa bilgisi yoktur. Renk, logo, çizim, metin ve düzen bu fazda sıfırdan hazırlandı; AutoLens'ten hiçbir öğe alınmadı.
@@ -27,14 +27,16 @@ Hex değerleri açık temaya aittir ve bilgi içindir; kaynak `oklch` değerleri
 
 | Token | Yaklaşık hex | Kullanım |
 |---|---|---|
-| `background` / `foreground` | `#f2f7f8` / `#10252c` | Sayfa zemini / metin |
-| `card` | `#ffffff` | Panel ve form alanı zemini |
-| `muted` / `muted-foreground` | `#e3ebed` / `#485c62` | İkincil zemin / ikincil metin |
+| `background` / `foreground` | `#ffffff` / `#10252c` | Sayfa zemini / metin |
+| `card` | `#eef5f6` | Panel zemini (çerçevesiz). Form alanının zemini `background`'dır |
+| `muted` / `muted-foreground` | `#dfeaed` / `#485c62` | İkincil zemin / ikincil metin |
 | `border` | `#c8d3d6` | Süs çizgisi (tek başına bilgi taşımaz) |
 | `input` | `#6b7e85` | Form alanı ve ikincil buton çerçevesi |
 | `primary` / `primary-hover` | `#005161` / `#003d4b` | Ana renk / üzerine gelince |
 | `primary-foreground` | `#f6fbfc` | Ana renk üzerindeki yazı |
-| `hero` / `hero-foreground` / `hero-muted` | `#005161` / `#f6fbfc` / `#b5d4db` | Ana sayfanın petrol alanı ve rapordaki genel sonuç; karanlık temada da koyu kalır |
+| `hero` / `hero-foreground` / `hero-muted` | `#002730` / `#f6fbfc` / `#aacfd7` | Sahne, öne çıkan rapor, genel sonuç, fotoğraf seçimi; karanlık temada da koyu kalır |
+| `lamp` / `lamp-foreground` | `#fff3cd` / `#0b2027` | Işık, çizimdeki işaretler, ana sayfa düğmesi |
+| `bike-*` | – | Yalnızca motosiklet çizimi |
 | `overlay` | – | İletişim kutusunun arkasındaki karartma |
 | `ring` | `#0074a6` | Focus çizgisi (petrol zeminde beyaza döner) |
 | `success`, `warning`, `danger`, `info` | `#1a613a`, `#794d0b`, `#a92321`, `#185a89` | Uyarı ve durumlar; her birinin `-soft` zemini var |
@@ -42,41 +44,57 @@ Hex değerleri açık temaya aittir ve bilgi içindir; kaynak `oklch` değerleri
 
 ### Kontrast
 
-Hedef: metin ≥ 4,5:1, arayüz parçası ≥ 3:1. 34 çift, iki temada da `tests/unit/design-tokens.test.ts` ile her testte denetlenir. Tablo açık temaya aittir.
+Hedef: metin ≥ 4,5:1, arayüz parçası ≥ 3:1. 36 çift, iki temada da `tests/unit/design-tokens.test.ts` ile her testte denetlenir. Tablo açık temaya aittir.
 
 | Çift | Oran | Çift | Oran |
 |---|---:|---|---:|
-| metin / zemin | 14,7 | risk-low / soft | 6,5 |
-| ikincil metin / zemin | 6,5 | risk-medium / soft | 6,5 |
+| metin / zemin | 15,9 | lamp / hero | 14,2 |
+| ikincil metin / zemin | 7,1 | risk-low / soft | 6,5 |
+| ikincil metin / card | 6,4 | risk-medium / soft | 6,5 |
 | ikincil metin / muted | 5,8 | risk-high / soft | 6,2 |
-| primary / zemin | 8,2 | risk-unknown / soft | 6,9 |
-| beyaz / primary | 8,5 | input çerçevesi / zemin | 3,9 |
-| beyaz / danger | 6,8 | focus çizgisi / zemin | 4,8 |
+| primary / zemin | 8,9 | risk-unknown / soft | 6,9 |
+| primary / card | 8,1 | input çerçevesi / zemin | 4,2 |
+| hero-muted / hero | 9,5 | focus çizgisi / zemin | 5,2 |
 
 ### Yazı
 
 | Token | Boyut / satır | Kullanım |
 |---|---|---|
-| `text-sm` | 14 px / 1,5 | Yardım metni, rozet, tarih |
-| `text-base` | 16 px / 1,55 | Gövde |
-| `text-lg` | 19 px / 1,5 | Giriş paragrafı, küçük başlık |
-| `text-xl` | 24 px / 1,25 | `h2` |
-| `text-2xl` | 34 px / 1,1 | `h1` |
-| `text-display` | 44–64 px / 0,98 | Yalnızca ana sayfa başlığı |
+| `text-xs` | 12 / 16 px | Yalnızca telefondaki alt menü |
+| `text-sm` | 14 / 21 px | Yardım metni, rozet, tarih |
+| `text-base` | 16 / 24 px | Gövde |
+| `text-lg` | 19 / 28 px | Giriş paragrafı, küçük başlık |
+| `text-xl` | 23 / 28 px | `h2` |
+| `text-2xl` | 32 / 36 px | `h1` |
+| `text-display` | 28–52 px / 1,04 | Yalnızca ana sayfa başlığı |
 
-Aileler: Barlow 400 ve 600 (gövde), Barlow Condensed 600 (başlık); `latin` + `latin-ext`.
+Aile: Archivo (değişken; gövde 400 ve 600, başlık 700 ve geniş kesim); `latin` + `latin-ext`. Satır yükseklikleri tam pikseldir (K-62).
 
 ### Boşluk, köşe, gölge, süre
 
 | Grup | Değer |
 |---|---|
 | Boşluk | 4 px'in katları (`--spacing`) |
-| Köşe | `sm` 4 px (rozet), `md` 6 px (buton, alan), `lg` 10 px (panel) |
-| Gölge | Yalnızca `overlay` (iletişim kutusu). Panellerde gölge yok, çizgi var |
-| Süre | 180 ms. İskeletler hareketsizdir; sürekli dönen öğe yok |
+| Köşe | `sm` 7 px (rozet), `md` 12 px (buton, alan), `lg` 20 px (panel) |
+| Gölge | Yalnızca `overlay` (iletişim kutusu). Panellerde gölge ve çerçeve yok, zemin farkı var |
+| Süre | Dokunuşa yanıt 180 ms; sahne süreleri aşağıda. İskeletler hareketsizdir; sürekli dönen öğe yok |
 | Genişlik | `max-w-page` 1152 px, `max-w-form` 432 px, `max-w-2xl` 672 px (iki sütunlu form), `max-w-prose` metin |
 | Sayfa boyu | Kişisel sayfalarda `<main>` en az bir ekran boyudur (`min-h-svh`). Alt bilgi kaydırınca görünür; karşılığında iskeletten içeriğe geçişte sayfa kaymaz |
 | Yükleniyor ekranı | Başlık, açıklama ve sabit bilgi gerçektir; yalnızca verinin yeri iskelettir (K-53) |
+
+### Hareket (K-62)
+
+Hepsi `src/app/globals.css` sonundadır; JavaScript inmez. Hareketsiz hâl varsayılandır, hareket yalnızca `prefers-reduced-motion: no-preference` içinde açılır. `tests/e2e/hareket.spec.ts` denetler.
+
+| Hareket | Nerede? | Süre |
+|---|---|---|
+| Motosiklet gelir, tekerleri döner, fren yapınca öne eğilir (`ride`) | Ana sayfa, hesap sayfaları, boş durumlar, bekleme, yeni motosiklet, 404 | 1,4 sn |
+| Far yanar (`headlight`) | Küçük sahneler | 0,5 sn |
+| Işık tarar, işaretler çıkar (`night`, `beam`, `pin`) | Ana sayfa; bekleme ekranında iki kez geçer | 1,3 sn (geçiş başına) |
+| Sayfa alttan gelir, üstünden ışık geçer (`arrive`, `light-pass`) | Bölüm değişince | 0,42 / 1,1 sn |
+| Satırlar soldan sırayla gelir (`arrive-list`) | Listeler, fotoğraf ızgarası | 0,55 sn |
+| Işık kaydırdıkça fotoğraftan geçer; adımların yolu uzar | Rapor, ana sayfa | Kaydırmaya bağlı |
+| Menüdeki ışık yeni bölüme kayar (`tab-bar`) | Alt ve üst menü | 0,38 sn |
 
 ### Karanlık tema
 
@@ -92,7 +110,7 @@ Var (K-08). Cihazın ayarını izler; uygulama içinde düğme yoktur. Yalnızca
 | `FormSection` | – | Uzun formda başlıklı alan grubu |
 | `Form` | – | İlk hatalı alana gider, hata sayısını duyurur |
 | `ActionForm` | – | Server action sonucu, bekleme ve bağlantı hatası; yazılanlar silinmez |
-| `Card` | `solid`, `unseen` | `unseen` kesik çizgilidir |
+| `Card` | `solid`, `unseen` | `solid` çerçevesizdir, `unseen` kesik çizgilidir |
 | `Badge` | `neutral`, `info`, `success`, `danger`, `risk-*` · `md`, `lg` | İkon zorunludur; `lg` yalnızca raporun genel sonucu |
 | `Alert` | `info`, `success`, `warning`, `danger` | – |
 | `ConfirmDialog` | – | İçine form alanı (şifre) konabilir. İlk focus "Vazgeç"te; Esc ile kapanır. Beklerken düğme metni değişir, hata pencerede yazılır |
@@ -165,3 +183,4 @@ Sade, "sen" dili, abartısız. Butonda ne olacağı yazar ("Gönder" değil, "Pr
 - **FAZ-08 (yapıldı):** Genel sonuç petrol zeminde, yetersiz kanıtta zemin boş ve çerçeve kesik çizgili. Önem rozetle, güven çubukla gösterilir. Bulgu ↔ fotoğraf bağlantısı iki yönlüdür. 1024 px'ten itibaren fotoğraflar bulguların yanındadır; kaydırırken sabitlenmez (K-45). Yeni renk tokenı yok.
 - **FAZ-09 (yapıldı):** Geçmiş mobilde kart, 768 px'ten itibaren tek panel; satırda 64 px önizleme, durum ve risk rozeti, durumun eylemi ve "Sil". Silinince focus başlığa geçer. Yeni token yok; "Taslak" ve "Silme yarım kaldı" rozetleri var olan tonları kullanır.
 - **FAZ-11 (yapıldı):** Uygulama ikonları favicon ile aynı logodan `scripts/ikon-uret.mjs` ile üretilir. Telefonun kırptığı ikonlarda zemin petrol, logo beyazdır. Tema rengi üst menünün (`--card`), açılış ekranı sayfanın zeminidir (`--background`); eşitliği `manifest.test.ts` denetler. Yeni token yok.
+- **FAZ-13 (yapıldı):** "Far ışığı" bütün ekranlara uygulandı. Panelde en yeni kayıt hazır raporsa büyük fotoğrafla öne çıkar. Listelerde satırın tamamı dokunma alanıdır. Yukarıdaki eski faz notlarında geçen kart, çerçeve ve petrol zemin tarifleri o günün görünümüdür.

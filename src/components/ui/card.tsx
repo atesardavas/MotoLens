@@ -3,10 +3,10 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const tones = {
-  /** Beyaz panel */
-  solid: "bg-card border",
+  /** Dolu panel */
+  solid: "bg-card",
   /** Kesik çizgi: fotoğraftan görülemeyen veya henüz olmayan içerik */
-  unseen: "border-input border border-dashed",
+  unseen: "border-input border-2 border-dashed",
 } as const;
 
 type CardProps = ComponentProps<"section"> & { tone?: keyof typeof tones };

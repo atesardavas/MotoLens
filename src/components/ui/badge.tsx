@@ -2,13 +2,13 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 const tones = {
-  neutral: "border-border bg-muted text-foreground",
-  info: "border-info bg-info-soft text-info",
-  success: "border-success bg-success-soft text-success",
-  danger: "border-danger bg-danger-soft text-danger",
-  "risk-low": "border-risk-low bg-risk-low-soft text-risk-low",
-  "risk-medium": "border-risk-medium bg-risk-medium-soft text-risk-medium",
-  "risk-high": "border-risk-high bg-risk-high-soft text-risk-high",
+  neutral: "border-transparent bg-muted text-foreground",
+  info: "border-transparent bg-info-soft text-info",
+  success: "border-transparent bg-success-soft text-success",
+  danger: "border-transparent bg-danger-soft text-danger",
+  "risk-low": "border-transparent bg-risk-low-soft text-risk-low",
+  "risk-medium": "border-transparent bg-risk-medium-soft text-risk-medium",
+  "risk-high": "border-transparent bg-risk-high-soft text-risk-high",
   // Kesik çizgi "görülemedi" demektir (bkz. Card "unseen").
   "risk-unknown":
     "border-risk-unknown border-dashed bg-risk-unknown-soft text-risk-unknown",

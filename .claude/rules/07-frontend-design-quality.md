@@ -51,7 +51,9 @@ Ayrıntı: `docs/DORT_TEMEL_ILKE.md` → Bölüm 5. Tasarım kaynağı: `docs/UI
 ## İkon, görsel dil ve hareket
 - Tek ikon seti: `lucide-react`. Boyutlar tutarlı (16/20/24 px); dekoratif ikonlara `aria-hidden`.
 - Boş durumlarda stok fotoğraf yerine sade ikon + kısa yönlendirici metin.
-- Animasyon süresi 150–250 ms, yalnızca anlam taşıyan geçişlerde (açılma, durum değişimi). `prefers-reduced-motion` desteklenir. Otomatik oynatma, sürekli dönen öğe veya parallax yok.
+- Dokunuşa yanıt veren geçiş 150–250 ms sürer (açılma, durum değişimi).
+- Sahne hareketi serbesttir (K-62): motosikletin gelişi, ışığın geçişi, sayfa ve liste girişi. Yalnızca CSS ile yapılır, bir kez oynar ve en geç 5 saniyede biter; metni gizlemez, kullanıcıyı bekletmez.
+- Sürekli dönen öğe, otomatik oynayan video ve animasyon paketi yok. `prefers-reduced-motion` seçiliyken hiçbir şey oynamaz ve içerik eksiksiz görünür.
 
 ## Özgünlük ve marka
 - Logo, renk paleti, metinler ve düzen Motolens'e özgüdür. AutoLens veya başka bir ürünün ekran görüntüsü, ikon seti, metni ya da düzeni kopyalanmaz.
