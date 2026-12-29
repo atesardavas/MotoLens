@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { FirstSteps } from "@/components/layout/first-steps";
 import { MessagePanel } from "@/components/layout/message-panel";
 import { PageHeader } from "@/components/layout/page-header";
 import { RetryLink } from "@/components/layout/retry-link";
@@ -59,17 +60,20 @@ export default async function MotorcyclesPage({
           action={<RetryLink href="/motosikletler" />}
         />
       ) : isEmpty ? (
-        <MessagePanel
-          icon={Bike}
-          isEmptyState
-          title="Henüz motosikletin yok"
-          description="Marka, model ve yıl yeterli. Kilometreyi, fiyatı ve notlarını sonra da ekleyebilirsin."
-          action={
-            <Link href="/motosikletler/yeni" className={buttonVariants()}>
-              İlk motosikletini ekle
-            </Link>
-          }
-        />
+        <div className="grid gap-3">
+          <MessagePanel
+            icon={Bike}
+            isEmptyState
+            title="Henüz motosikletin yok"
+            description="Marka, model ve yıl yeterli. Kilometreyi, fiyatı ve notlarını sonra da ekleyebilirsin."
+            action={
+              <Link href="/motosikletler/yeni" className={buttonVariants()}>
+                İlk motosikletini ekle
+              </Link>
+            }
+          />
+          <FirstSteps />
+        </div>
       ) : (
         <>
           <MotorcycleList items={data.items} />

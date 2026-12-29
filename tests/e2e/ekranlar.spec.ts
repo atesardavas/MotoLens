@@ -10,6 +10,9 @@ import { collectProblems, expectSoundLayout } from "./layout";
 
 const publicScreens = [
   "/",
+  "/ornek-rapor",
+  "/rehber",
+  "/hakkinda",
   "/gizlilik",
   "/giris",
   "/giris?durum=oturum-bitti",

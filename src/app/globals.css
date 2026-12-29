@@ -2,8 +2,20 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Koyu tema cihazın ayarını izler (K-08); uygulama içinde ayrı bir düğme yoktur. */
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/*
+ * Karanlık tema: seçim varsa <html data-theme> ("acik" | "karanlik"), yoksa cihazın ayarı
+ * (K-67). Renkler aşağıda bir kez yazılır; iki koşulu derleyici çoğaltır.
+ */
+@custom-variant dark {
+  &:is(:root[data-theme="karanlik"], :root[data-theme="karanlik"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:is(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
 
 /*
  * Motolens tasarım tokenları. Anlamları, kullanım yerleri ve kontrast değerleri:
@@ -13,6 +25,14 @@
 :root {
   /* Kaydırma çubuğu ve form öğeleri gibi tarayıcı parçaları da temaya uyar. */
   color-scheme: light dark;
+
+  &[data-theme="acik"] {
+    color-scheme: light;
+  }
+
+  &[data-theme="karanlik"] {
+    color-scheme: dark;
+  }
 
   /* Nötrler: petrol tonuna çok hafif kaçan soğuk griler */
   --background: oklch(1 0 0);
@@ -34,6 +54,8 @@
   --hero: oklch(0.25 0.045 218);
   --hero-foreground: oklch(0.985 0.005 210);
   --hero-muted: oklch(0.83 0.04 212);
+  /* Garajın zemini ve gece yolu: "hero"nun gölgede kalan tonu */
+  --hero-deep: oklch(0.2 0.036 220);
 
   /* Lambanın ışığı: ana sayfa düğmesi, çizimdeki işaretler ve geçen ışık */
   --lamp: oklch(0.963 0.05 92);
@@ -46,6 +68,7 @@
   --bike-metal-deep: oklch(0.56 0.035 217);
   --bike-tire: oklch(0.13 0.015 220);
   --bike-seat: oklch(0.38 0.03 220);
+  --bike-rust: oklch(0.64 0.14 50);
 
   /* İletişim kutusunun arkasını karartan katman */
   --overlay: oklch(0.15 0.02 220);
@@ -72,8 +95,8 @@
   --risk-unknown-soft: oklch(0.935 0.009 210);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root {
+  @variant dark {
     --background: oklch(0.185 0.024 220);
     --foreground: oklch(0.94 0.008 210);
     --card: oklch(0.25 0.031 221);
@@ -92,6 +115,7 @@
     --hero: oklch(0.275 0.05 218);
     --hero-foreground: oklch(0.97 0.006 210);
     --hero-muted: oklch(0.78 0.045 212);
+    --hero-deep: oklch(0.225 0.04 220);
 
     /* Lambanın ışığı: ana sayfa düğmesi, çizimdeki işaretler ve geçen ışık */
     --lamp: oklch(0.963 0.05 92);
@@ -104,6 +128,7 @@
     --bike-metal-deep: oklch(0.56 0.035 217);
     --bike-tire: oklch(0.13 0.015 220);
     --bike-seat: oklch(0.38 0.03 220);
+    --bike-rust: oklch(0.64 0.14 50);
 
     --overlay: oklch(0.1 0.012 220);
 
@@ -204,6 +229,7 @@
   --color-hero: var(--hero);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-muted: var(--hero-muted);
+  --color-hero-deep: var(--hero-deep);
   --color-lamp: var(--lamp);
   --color-lamp-foreground: var(--lamp-foreground);
   --color-overlay: var(--overlay);
@@ -252,6 +278,13 @@
   background-color: var(--hero);
   color: var(--hero-foreground);
   --ring: var(--hero-foreground);
+}
+
+/* Far ışığının vurduğu alan: iki temada da açık zemin, koyu yazı. */
+@utility surface-lamp {
+  background-color: var(--lamp);
+  color: var(--lamp-foreground);
+  --ring: var(--lamp-foreground);
 }
 
 @layer base {
@@ -476,6 +509,14 @@
       animation: dialog-in 0.28s var(--ease-brake);
     }
 
+    .site-menu:popover-open {
+      animation: menu-in 0.24s var(--ease-brake);
+    }
+
+    .site-menu:popover-open::backdrop {
+      animation: light-on 0.24s ease-out;
+    }
+
     dialog[open]::backdrop {
       animation: light-on 0.28s ease-out;
     }
@@ -604,5 +645,11 @@
 @keyframes dialog-in {
   from {
     transform: translateY(1.5rem);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    transform: translateX(100%);
   }
 }

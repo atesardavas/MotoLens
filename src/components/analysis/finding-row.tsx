@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import {
   confidenceLabels,
   type Confidence,
@@ -18,7 +20,12 @@ type FindingRowProps = {
   /** Fotoğraftan bulguya dönen bağlantının hedefi */
   id?: string;
   /** Verilirse bulgu ilgili fotoğrafa bağlanır. */
-  photo?: { href: string; previewUrl: string | null };
+  photo?: {
+    href: string;
+    previewUrl: string | null;
+    /** Örnek raporda fotoğrafın yerine duran çizim */
+    picture?: ReactNode;
+  };
 };
 
 /** Kontrol formunun bir satırı: bölge ve kanıt fotoğrafı, görülen, yapılacak. */
@@ -36,8 +43,12 @@ export function FindingRow({ finding, id, photo }: FindingRowProps) {
           href={photo.href}
           className="text-primary focus-over block self-start text-sm"
         >
-          <span className="bg-muted relative grid aspect-2/1 place-items-center overflow-clip md:aspect-4/3 md:rounded-md">
-            <PhotoPreview src={photo.previewUrl} alt="" compact />
+          <span
+            className={`relative grid aspect-2/1 place-items-center overflow-clip md:aspect-4/3 md:rounded-md ${photo.picture ? "bg-hero" : "bg-muted"}`}
+          >
+            {photo.picture ?? (
+              <PhotoPreview src={photo.previewUrl} alt="" compact />
+            )}
             <span aria-hidden className="light-pass light-pass-scroll" />
           </span>
           <span className="flex min-h-11 items-center px-4 underline underline-offset-4 md:px-2">

@@ -19,6 +19,9 @@ import {
 
 const publicScreens = [
   { name: "ana-sayfa", path: "/" },
+  { name: "ornek-rapor", path: "/ornek-rapor" },
+  { name: "rehber", path: "/rehber" },
+  { name: "hakkinda", path: "/hakkinda" },
   { name: "gizlilik", path: "/gizlilik" },
   { name: "giris", path: "/giris" },
   { name: "kayit", path: "/kayit" },

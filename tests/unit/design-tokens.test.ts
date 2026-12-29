@@ -6,7 +6,7 @@ const css = readFileSync(
   new URL("../../src/app/globals.css", import.meta.url),
   "utf8",
 );
-const [lightCss, darkCss] = css.split("@media (prefers-color-scheme: dark) {");
+const [lightCss, darkCss] = css.split("@variant dark {");
 
 type Theme = Map<string, readonly [number, number, number]>;
 
@@ -63,6 +63,8 @@ const textPairs = [
   ["hero", "hero-foreground"],
   ["hero", "hero-muted"],
   ["hero", "lamp"],
+  ["hero-deep", "hero-foreground"],
+  ["hero-deep", "hero-muted"],
   ["lamp-foreground", "lamp"],
   ["primary-foreground", "primary"],
   ["primary-foreground", "primary-hover"],

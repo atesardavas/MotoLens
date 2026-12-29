@@ -8,7 +8,7 @@ import { BRAND_COLORS } from "@/lib/brand";
 import { isProtectedPath } from "@/lib/auth/routes";
 
 const css = readFileSync("src/app/globals.css", "utf8");
-const [light, dark] = css.split("@media (prefers-color-scheme: dark) {");
+const [light, dark] = css.split("@variant dark {");
 
 /** oklch tokenını tarayıcının göstereceği hex renge çevirir. */
 function tokenHex(source: string, name: string): string {

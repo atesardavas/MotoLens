@@ -10,7 +10,7 @@ Motolens, ikinci el motosiklet veya scooter alırken ilan fotoğraflarını okum
 
 1. [Başlamadan önce](#1-başlamadan-önce)
 2. [Hesap açma ve giriş](#2-hesap-açma-ve-giriş)
-3. [Menüler](#3-menüler)
+3. [Menüler ve tema](#3-menüler-ve-tema)
 4. [Motosiklet ekleme](#4-motosiklet-ekleme)
 5. [Fotoğraf yükleme ve analiz](#5-fotoğraf-yükleme-ve-analiz)
 6. [Raporu okuma](#6-raporu-okuma)
@@ -21,7 +21,7 @@ Motolens, ikinci el motosiklet veya scooter alırken ilan fotoğraflarını okum
 ## 1. Başlamadan önce
 
 - Güncel bir tarayıcı ve internet bağlantısı yeterlidir. Telefonda ve bilgisayarda çalışır; kurulum gerekmez.
-- Hesap açmadan ana sayfayı ve **Gizlilik** sayfasını gezebilirsin.
+- Hesap açmadan **Örnek rapor**, **Alım rehberi**, **Hakkında** ve **Gizlilik** sayfalarını gezebilirsin.
 - Analiz için bir hesap, motosikletin bilgileri ve en az bir fotoğraf gerekir.
 
 ![Ana sayfa](tests/visual/ekranlar/ana-sayfa-1280.png)
@@ -41,9 +41,9 @@ E-posta birkaç dakika içinde gelmezse gereksiz (spam) klasörüne bak.
 ### Giriş, çıkış ve şifre sıfırlama
 - **Giriş:** Üst menüde **Giriş yap**; e-posta ve şifreni yaz.
 - **Şifreni unuttuysan:** Giriş sayfasında **Şifremi unuttum** bağlantısına bas ve e-postanı yaz. Gelen bağlantıyla yeni şifreni belirle.
-- **Çıkış:** Ekranın üstündeki **Çıkış yap** düğmesine bas.
+- **Çıkış:** Üç çizgi menüde **Çıkış yap**. Geniş ekranda düğme üst menüde de vardır.
 
-## 3. Menüler
+## 3. Menüler ve tema
 
 | Bölüm | Ne yapar? |
 |---|---|
@@ -53,7 +53,8 @@ E-posta birkaç dakika içinde gelmezse gereksiz (spam) klasörüne bak.
 | **Profil** | Görünen adın ve hesap silme |
 
 - Telefonda bu dört bölüm ekranın altındadır. Geniş ekranda üsttedir.
-- Uygulama cihazının açık veya karanlık temasına kendiliğinden uyar.
+- **Üç çizgi menüde** tanıtım sayfaları, tema düğmesi ve çıkış bulunur. Esc tuşuyla kapanır.
+- **Karanlık temaya geç / Açık temaya geç** düğmesi görünümü değiştirir. Seçimin hatırlanır; seçim yapmazsan cihazının ayarı geçerlidir.
 
 <img src="tests/visual/ekranlar/panel-360.png" alt="Panel ekranı" width="280">
 
@@ -70,7 +71,7 @@ Kaydı daha sonra **Bilgileri düzenle** ile değiştirebilirsin. Motolens yazd�
 
 ## 5. Fotoğraf yükleme ve analiz
 
-1. Panelde veya **Analizler** bölümünde **Yeni analiz başlat** düğmesine bas.
+1. Panelde veya **Analizler** bölümünde **Yeni analiz başlat** düğmesine bas. İlk analizinde paneldeki düğmenin adı **İlk analizini başlat** olur.
 2. Motosikletini seç, **Devam et** de.
 3. **Fotoğraf seç veya çek** alanına bas ve fotoğraflarını ekle.
 4. Fotoğraflar yüklenince **Analizi başlat** düğmesine bas. Bundan sonra fotoğraflar değiştirilemez.
@@ -99,9 +100,9 @@ Bir kullanıcı günde en fazla 5 analiz başlatabilir. **Tekrar dene** de bu sa
 
 ## 6. Raporu okuma
 
-![Rapor ekranı](tests/visual/ekranlar/rapor-1280.png)
+![Rapor ekranı](tests/visual/ekranlar/ornek-rapor-1280.png)
 
-*Görüntüdeki motosiklet ve değerler örnek veridir.*
+*Görüntü, sitedeki örnek rapordur; içindeki motosiklet ve değerler uydurmadır.*
 
 | Bölüm | Ne anlatır? |
 |---|---|

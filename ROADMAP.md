@@ -21,6 +21,7 @@ Bu dosya fazların sırasını ve bağımlılıklarını gösteren ana dizindir.
 | 12 | `roadmap/FAZ-12-karsilastirma-topluluk-ve-piyasa.md` | Gelişmiş ürün özellikleri | 11 |
 | 13 | `roadmap/FAZ-13-tasarim-ve-hareket.md` | Modern ve hareketli arayüz (kullanıcı isteği, 29.12.2026) | 11 |
 | 14 | `roadmap/FAZ-14-yonetici-paneli.md` | Yönetici paneli (hocanın isteği, 29.12.2026) | 12, 13 |
+| 15 | `roadmap/FAZ-15-tanitim-ve-zengin-tasarim.md` | Tanıtım içeriği ve zengin tasarım (kullanıcı isteği, 29.12.2026) | 13, 14 |
 
 > FAZ-02 ve FAZ-03, FAZ-01'den sonra farklı modüller olarak ilerleyebilir; öğrenme kolaylığı için önce tasarım iskeleti, sonra veritabanı önerilmiştir. Entegrasyon başlamadan ikisinin de tamamlanması gerekir.
 

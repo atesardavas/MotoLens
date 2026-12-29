@@ -97,7 +97,7 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 
 **Karar (21.12.2026, FAZ-02):** Kullanıcı "Karanlık tema olsun" dedi. A-23 kapandı.
 
-**Uygulama ayrıntısı (Claude'un seçimi):** Tema cihazın ayarını izler (`prefers-color-scheme`); tercih bildirmeyen cihazda açık tema görünür. Uygulama içinde ayrı bir düğme yoktur.
+**Uygulama ayrıntısı (Claude'un seçimi):** Tema cihazın ayarını izler (`prefers-color-scheme`); tercih bildirmeyen cihazda açık tema görünür. Uygulama içinde ayrı bir düğme yoktur. *(FAZ-15'te değişti: düğme eklendi, seçim yoksa cihaz ayarı geçerlidir → K-67.)*
 
 **Neden bu yol?** Ek JavaScript, çerez veya kayıt gerekmez; sayfa açılırken yanlış renk parlamaz. Düğme istenirse tercihin saklanması gerekir; bu ayrı bir karardır.
 
@@ -299,6 +299,21 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | Kapatma süresi 10 yıldır | Supabase süresiz seçenek sunmuyor |
 | Profil sayfasındaki açıklama "Hesabının bilgileri ve ayarları" oldu | "Yalnızca sen görürsün" artık doğru değildi; yönetici e-postayı görür |
 | Panelde yetki verme ekranı yoktur | Ele geçirilen bir yönetici hesabı yeni yönetici oluşturamasın |
+
+## K-67 — Tanıtım içeriği, tema düğmesi ve üç çizgi menü
+
+**Karar (29.12.2026, kullanıcı):** Site düz ve boş bulundu. Tasarım ve içerik zenginleştirilir; karanlık mod düğmesi ve üç çizgi menü eklenir. K-08'in "uygulama içinde ayrı bir düğme yoktur" ayrıntısının yerini alır.
+
+| Ayrıntı (Claude'un seçimi, K-22) | Neden? |
+|---|---|
+| Örnek rapor, alım rehberi ve hakkında ayrı sayfalardır | Ana sayfa uzamadan incelenecek içerik olur |
+| "Far ışığı" yönü korunur | Kullanıcı seçmişti (K-62); sorun yön değil, içeriğin azlığı |
+| Uydurma yorum, sayı ve puan konmaz | Yanıltıcı olur; site okul ödevidir |
+| Tema tercihi çerezde durur | Sayfa ilk açılışta doğru temayla gelir |
+
+## K-68 — Kullanım kılavuzu
+
+**Karar (29.12.2026, kullanıcı):** Hoca kullanım kılavuzu istedi ve deponun genel bağlantısını kullanacak. `KULLANIM_KILAVUZU.md` kök dizinde durur, README'nin başından bağlantı verilir. FAZ-15 beklenmeden, yalnızca belge içeren PR 22 ile `main`'e gönderildi; o sürüm yayındaki eski tasarımı, FAZ-15 sürümü yeni tasarımı anlatır.
 
 ## Bu kararlardan türeyen ayrıntılar
 

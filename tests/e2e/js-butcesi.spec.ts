@@ -44,6 +44,9 @@ async function expectWithinBudget(page: Page, paths: string[]) {
 anonymousTest("herkese açık sayfalar JS bütçesini aşmaz", async ({ page }) => {
   await expectWithinBudget(page, [
     "/",
+    "/ornek-rapor",
+    "/rehber",
+    "/hakkinda",
     "/gizlilik",
     "/giris",
     "/kayit",
