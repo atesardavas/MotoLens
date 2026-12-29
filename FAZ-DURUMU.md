@@ -3,9 +3,9 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 29.12.2026  
-**Aktif faz:** Yok; FAZ-11 kapandı. Sıradaki iş önerisi: telefon ve karanlık mod tasarım iyileştirmesi (kullanıcı onayı bekleniyor)  
+**Aktif faz:** FAZ-13 — Tasarım ve hareket (tasarım yönü için kullanıcı kararı bekleniyor)  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `faz-11`
+**Dal:** `faz-13`
 
 **Kapsam:** Ödev teslimi (K-38). Kalan takvim ve ertelenen işler: `docs/ODEV_PLANI.md`
 
@@ -26,6 +26,7 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 10 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`822dedc`) | Test raporu, hız düzeltmesi, tam akış testi: `docs/TEST_RAPORU.md` · PR 12: https://github.com/atesardavas/MotoLens/pull/12 |
 | 11 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`961ad97`) | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 15: https://github.com/atesardavas/MotoLens/pull/15 |
 | 12 | Yapılmayacak | – | – | Teslimde yok (K-38) |
+| 13 | Devam ediyor | 29.12.2026 başladı | – | Modern ve hareketli arayüz; kod değişmeden önce kullanıcı yön seçecek |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -138,7 +139,7 @@ Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K
 
 ## Yanıt bekleyenler
 
-Telefonda karanlık mod ve arayüz iyileştirmesi: kullanıcı hangi ekranların eksik olduğunu gösterecek. Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefonda akış denendi; ana ekrana ekleme denenmedi (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
+FAZ-13 tasarım yönü: kullanıcı üç hareketli önizlemeden (Far ışığı, Yol levhası, Garaj) birini seçecek. Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefonda akış denendi; ana ekrana ekleme denenmedi (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
 
 Açık kararlar: `docs/ACIK_KARARLAR.md`
 
