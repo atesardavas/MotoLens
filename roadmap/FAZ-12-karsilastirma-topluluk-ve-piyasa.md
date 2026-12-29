@@ -1,55 +1,70 @@
 # FAZ-12 — Karşılaştırma, topluluk ve piyasa
 
-**Durum:** Bekliyor  
-**Ön koşul:** FAZ-11  
-**Kapsam:** Yalnızca bu faz. Sonraki faza ait geliştirmeyi başlatma.
+**Durum:** Devam ediyor  
+**Ön koşul:** FAZ-11 (tamamlandı); K-63 gereği FAZ-13'ten sonra  
+**Kapsam:** Yalnızca iki motosikleti karşılaştırma. Topluluk ve piyasa ertelendi (K-63).
 
-> **Ödev kapsamı (K-38):** Bu fazın hangi işlerinin ödevden sonraya kaldığı `docs/ODEV_PLANI.md` içindedir. Ertelenen madde fazın kapanmasını engellemez; faz sonu notuna "ertelendi" yazılır.
+> **Ödev kapsamı (K-38, K-63):** Ertelenen madde fazın kapanmasını engellemez.
 
 ## Amaç
-Bu fazın amacı: karşılaştırma, topluluk ve piyasa adımını kontrollü ve test edilebilir şekilde tamamlamak.
+Kullanıcı, raporu hazır iki motosikletini aynı başlıklar altında yan yana görür. Ekran karar vermez; neyin görüldüğünü, neyin bilinmediğini gösterir.
 
 ## Yapılacaklar
-- [ ] İki analiz edilmiş motosikleti ortak kriterlerle karşılaştırma özelliğini tasarla.
-- [ ] Kriterlerin veri kaynağını ve eksik veri davranışını belirt.
-- [ ] Topluluk odaları, davet, oylama ve moderasyon için tehdit modeli hazırla.
-- [ ] Kullanıcı üretimli içerik için raporlama, engelleme ve kötüye kullanım önlemleri tasarla.
-- [ ] Piyasa eğilimini yalnızca lisanslı/güvenilir ve tarihli veri kaynağı varsa geliştir.
-- [ ] Abonelik/kredi düşünülüyorsa sağlayıcı, maliyet ve tüketici yükümlülüklerini ayrıca analiz et.
-- [ ] Özellikleri ayrı alt fazlara böl; tümünü tek seferde geliştirme.
+- [ ] Karşılaştırılacak iki motosikletin seçimi (JavaScript'siz de çalışır).
+- [ ] Yan yana karşılaştırma: genel risk, kanıt kalitesi, fotoğraf sayısı, motosiklet bilgileri, bulguların önemi ve güveni, değerlendirilemeyen konular.
+- [ ] Kriterlerin veri kaynağı ve eksik veri davranışı (aşağıdaki tablo).
+- [ ] Analizler sayfasında giriş noktası.
 
-## Üretilecek çıktılar
-- Gelişmiş özellikler PRD taslağı
-- Topluluk/moderasyon güvenlik modeli
-- Veri kaynağı ve iş modeli değerlendirmesi
+Ertelendi (K-63), bu fazda yapılmaz:
+- Topluluk odaları, davet, oylama ve moderasyon; tehdit modeli, raporlama ve engelleme.
+- Piyasa eğilimi ve veri kaynağı.
+- Abonelik / kredi.
+
+### Kriterler, kaynak ve eksik veri
+
+Yeni AI çağrısı ve veritabanı değişikliği yoktur; hepsi kayıtlı veridir.
+
+| Kriter | Kaynak | Eksikse |
+|---|---|---|
+| Genel risk | Rapor (`readReport`, K-41 ve K-42 geçerli) | Rapor bozuksa karşılaştırma açılmaz, nedeni yazar |
+| Kanıt kalitesi | Rapor | – (zorunlu alan) |
+| İncelenen fotoğraf sayısı, inceleme tarihi | Analiz kaydı | – |
+| Tür, model yılı | Motosiklet kaydı | – (zorunlu alan) |
+| Kilometre, istenen fiyat | Motosiklet kaydı; kullanıcı yazar, doğrulanmaz | "Bilinmiyor" |
+| Bulgular: bölge, önem, güven | Rapor | "Görünür bulgu yok" + bunun ne anlama gelmediği |
+| Değerlendirilemeyen konular | Rapor | Sabit beş konu her zaman vardır |
 
 ## Kabul kriterleri
-- [ ] Karşılaştırmada veri yoksa yapay puan üretilmez.
-- [ ] Oylama çoğunluğu mekanik güvenlik kanıtı gibi sunulmaz.
-- [ ] Topluluk içeriği raporlama ve moderasyonla desteklenir.
-- [ ] Piyasa tahmini gerçek veri kaynağı ve tarih olmadan yayınlanmaz.
-- [ ] Bu fazın alt özellikleri ayrı kabul kriterleriyle planlanır.
+- [ ] Yapay puan, kazanan veya "bunu al" yoktur; bulgu sayısı sonuç gibi sunulmaz.
+- [ ] Eksik kilometre ve fiyat "Bilinmiyor" yazar.
+- [ ] "Yetersiz kanıt" düşük risk gibi durmaz.
+- [ ] Fotoğraf sayısı veya kanıt kalitesi farklıysa ya da kanıt yetmediyse karşılaştırmanın sınırlı olduğu ve nedeni yazar.
+- [ ] Ekspertiz uyarısı görünür.
+- [ ] Raporu olmayan veya bozuk kayıt karşılaştırılmaz; nedeni ve çıkış yolu yazar.
+- [ ] Karşılaştırılacak ikinci rapor yoksa boş durum ne yapılacağını söyler.
 
 ## 4 Temel İlke Kontrolü (bu faza özel)
 Genel kurallar: `docs/DORT_TEMEL_ILKE.md` ve `.claude/rules/`. Çatışmada öncelik: Güvenlik → Performans → UX → Tasarım.
 
 ### (i) Güvenlik
-- [ ] **Ana odak.** Topluluk özellikleri için tehdit modeli: spam, taciz, kişisel veri paylaşımı, moderasyon ve raporlama.
-- [ ] Kullanıcı üretimli içerik her zaman kaçışlanmış (escaped) düz metin; yetki kontrolleri oda/üyelik bazında.
+- [ ] **Ana odak.** İki kaydın sahipliği de sunucuda denetlenir. Başkasının, olmayan ve biçimi bozuk kimlik aynı 404'ü verir (negatif test).
+- [ ] AI metni ve kullanıcı metni yalnızca düz metin olarak yazılır.
 
 ### (ii) Performans ve Hız
-- [ ] Karşılaştırma ve topluluk listeleri sayfalı; realtime yalnızca gerçekten gerekiyorsa ve ölçüldükten sonra.
+- [ ] Seçim listesi 20'şer kayıttır; sayfa en çok 3 veritabanı sorgusu yapar.
+- [ ] Yeni sayfalar 170 KB JS bütçesinin içindedir (`js-butcesi.spec.ts`).
 
 ### (iii) Kullanıcı Deneyimi (UX)
-- [ ] Oylama sonuçları mekanik güvenlik kanıtı gibi sunulmasın; karşılaştırmada eksik veri açıkça görünsün.
+- [ ] 360 px'te iki sütun okunur, yatay kaydırma yoktur; klavye ve ekran okuyucu için gerçek tablo başlıkları vardır.
+- [ ] Eksik veri ve karşılaştırmanın sınırı açıkça görünür.
 
 ### (iv) Front-End Tasarım Kalitesi
-- [ ] Yeni ekranlar mevcut tasarım sistemiyle üretilsin; yeni token/bileşen dokümana işlenmeden eklenmesin.
+- [ ] Var olan token, bileşen ve hareket sınıfları kullanılır; yeni token ve paket yoktur.
 
 **Gizlilik:** Gerçek kullanıcı verisi, parola, API anahtarı veya gizli token'ı kodda, logda veya örnek dosyada tutma.
 
 ## Kapsam dışı / faza özel uyarı
-Bu fazda hemen tüm özellikleri kodlama. Önce veri kaynağı, moderasyon, maliyet ve hukuki risk analizi yap; özellikleri bağımsız küçük fazlara ayır.
+Topluluk, davet, oylama, piyasa fiyatı ve abonelik kodlanmaz. Teslim (5 Ocak 2027) tehlikeye girerse ilk bırakılacak iş bu fazdır (K-63).
 
 ## Claude Code'a verilecek prompt
 

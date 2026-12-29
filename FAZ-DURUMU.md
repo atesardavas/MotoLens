@@ -3,9 +3,9 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 29.12.2026  
-**Aktif faz:** Yok; FAZ-13 kapandı. Sıradaki: FAZ-12, yalnızca karşılaştırma (K-63)  
+**Aktif faz:** FAZ-12, yalnızca karşılaştırma (K-63)  
 **Teslim tarihi:** 5 Ocak 2027  
-**Dal:** `faz-13`
+**Dal:** `faz-12`
 
 **Kapsam:** Ödev teslimi (K-38). Kalan takvim ve ertelenen işler: `docs/ODEV_PLANI.md`
 
@@ -25,8 +25,8 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 09 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`1f8f2fc`) | Geçmiş, analiz, motosiklet ve hesap silme · PR 11: https://github.com/atesardavas/MotoLens/pull/11 |
 | 10 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`822dedc`) | Test raporu, hız düzeltmesi, tam akış testi: `docs/TEST_RAPORU.md` · PR 12: https://github.com/atesardavas/MotoLens/pull/12 |
 | 11 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`961ad97`) | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 15: https://github.com/atesardavas/MotoLens/pull/15 |
-| 12 | Bekliyor | – | – | Yalnızca karşılaştırma yapılacak, FAZ-13'ten sonra; topluluk ve piyasa ertelendi (K-63) |
-| 13 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`80ee4d7`) | "Far ışığı" tasarımı ve hareketler (K-62) |
+| 12 | Devam ediyor | – | – | Yalnızca karşılaştırma yapılacak, FAZ-13'ten sonra; topluluk ve piyasa ertelendi (K-63) |
+| 13 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`80ee4d7`) | "Far ışığı" tasarımı ve hareketler (K-62) · PR 16: https://github.com/atesardavas/MotoLens/pull/16 |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
