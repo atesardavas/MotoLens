@@ -15,6 +15,8 @@ export const emailMessages = {
 export const newPasswordMessages = {
   valueMissing: "Bir şifre yaz.",
   tooShort: `Şifre kısa. En az ${MIN_PASSWORD_LENGTH} karakter yaz.`,
+  tooCommon:
+    "Bu şifre çok kolay tahmin edilir. Sana özel, daha uzun bir şifre yaz.",
 };
 
 const email = z
