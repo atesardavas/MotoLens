@@ -71,7 +71,7 @@ Kaydı daha sonra **Bilgileri düzenle** ile değiştirebilirsin. Motolens yazd�
 
 ## 5. Fotoğraf yükleme ve analiz
 
-1. Panelde veya **Analizler** bölümünde **Yeni analiz başlat** düğmesine bas.
+1. Panelde veya **Analizler** bölümünde **Yeni analiz başlat** düğmesine bas. İlk analizinde paneldeki düğmenin adı **İlk analizini başlat** olur.
 2. Motosikletini seç, **Devam et** de.
 3. **Fotoğraf seç veya çek** alanına bas ve fotoğraflarını ekle.
 4. Fotoğraflar yüklenince **Analizi başlat** düğmesine bas. Bundan sonra fotoğraflar değiştirilemez.
