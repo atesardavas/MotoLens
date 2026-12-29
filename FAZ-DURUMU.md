@@ -3,7 +3,7 @@
 Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygulama ve denetim oturumunun sonunda güncellenir.
 
 **Son güncelleme:** 29.12.2026  
-**Aktif faz:** FAZ-13 — Tasarım ve hareket (tasarım yönü için kullanıcı kararı bekleniyor)  
+**Aktif faz:** FAZ-13 — Tasarım ve hareket (uygulama bitti, denetimde)  
 **Teslim tarihi:** 5 Ocak 2027  
 **Dal:** `faz-13`
 
@@ -25,8 +25,8 @@ Yeni oturuma eski sohbeti taşımak yerine bu kısa özet kullanılır. Her uygu
 | 09 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`1f8f2fc`) | Geçmiş, analiz, motosiklet ve hesap silme · PR 11: https://github.com/atesardavas/MotoLens/pull/11 |
 | 10 | Tamamlandı | 28.12.2026 | `GEÇİŞE HAZIR` (`822dedc`) | Test raporu, hız düzeltmesi, tam akış testi: `docs/TEST_RAPORU.md` · PR 12: https://github.com/atesardavas/MotoLens/pull/12 |
 | 11 | Tamamlandı | 29.12.2026 | `GEÇİŞE HAZIR` (`961ad97`) | Manifest, ikonlar, gizlilik sayfası, canlı deneme testi: `docs/YAYINLAMA.md` · PR 15: https://github.com/atesardavas/MotoLens/pull/15 |
-| 12 | Yapılmayacak | – | – | Teslimde yok (K-38) |
-| 13 | Devam ediyor | 29.12.2026 başladı | – | Modern ve hareketli arayüz; kod değişmeden önce kullanıcı yön seçecek |
+| 12 | Bekliyor | – | – | Yalnızca karşılaştırma yapılacak, FAZ-13'ten sonra; topluluk ve piyasa ertelendi (K-63) |
+| 13 | Denetimde | 29.12.2026 | Bekliyor | "Far ışığı" tasarımı ve hareketler (K-62) |
 
 Durumlar: `Bekliyor / Devam ediyor / Denetimde / Tamamlandı`
 
@@ -137,9 +137,16 @@ Ayrıntı: `docs/TEST_RAPORU.md`; kararlar K-52 – K-54
 
 Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K-55 – K-61
 
+## FAZ-13'te ne yapıldı?
+
+- Kullanıcının seçtiği "Far ışığı" tasarımı bütün ekranlara uygulandı: yeni yazı tipi, koyu sahne, öne çıkan rapor, yeniden çizilen motosiklet.
+- Motosiklet ekrana gelip durur, farı yanar; sayfalar, listeler ve menü de hareketlidir. Hepsi CSS'tir ve "hareketi azalt" seçiliyken oynamaz.
+
+Ayrıntı: `docs/UI_UX_NOTES.md`, `roadmap/FAZ-13-tasarim-ve-hareket.md`; kararlar K-62, K-63
+
 ## Yanıt bekleyenler
 
-FAZ-13 tasarım yönü: kullanıcı üç hareketli önizlemeden (Far ışığı, Yol levhası, Garaj) birini seçecek. Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefonda akış denendi; ana ekrana ekleme denenmedi (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
+Supabase panel ayarları tamam, e-posta şablonları hariç (kullanıcı bildirdi). Telefonda akış denendi; ana ekrana ekleme denenmedi (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
 
 Açık kararlar: `docs/ACIK_KARARLAR.md`
 
@@ -152,7 +159,7 @@ Açık kararlar: `docs/ACIK_KARARLAR.md`
 
 - **Kabul edildi (FAZ-07):** Google ücretsiz katmanının saklama süresi ve koşulları doğrulanmadı. Uygulamayı yalnızca kullanıcı, kendi fotoğraflarıyla kullanacak; başkalarına açılmadan önce tamamlanmalı (K-05).
 - JS bütçesinde en dar sayfada (analiz) 2,2 KB pay var (K-20).
-- Teslim 5 Ocak 2027. FAZ-12 teslime girmeyecek (K-38).
+- Teslim 5 Ocak 2027. FAZ-12'den yalnızca karşılaştırma yapılacak; süre daralırsa ilk o bırakılır (K-63).
 - ESLint 9'un resmi desteği bitti (A-21).
 - Supabase'in hazır e-posta servisi gerçek kullanıcıya ulaşmaz; özel e-posta servisi ödevden sonraya ertelendi (K-15, K-38).
 - Supabase ve Vercel bilgileri resmi sitelerin arama sonuçlarından alındı; sayfalar ilgili fazda açılıp yeniden kontrol edilmeli.

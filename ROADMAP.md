@@ -23,7 +23,7 @@ Bu dosya fazların sırasını ve bağımlılıklarını gösteren ana dizindir.
 
 > FAZ-02 ve FAZ-03, FAZ-01'den sonra farklı modüller olarak ilerleyebilir; öğrenme kolaylığı için önce tasarım iskeleti, sonra veritabanı önerilmiştir. Entegrasyon başlamadan ikisinin de tamamlanması gerekir.
 
-> **Ödev kapsamı (K-38):** FAZ-12 teslime girmez; FAZ-10 ve FAZ-11 daraltıldı. Takvim ve ertelenen işler: `docs/ODEV_PLANI.md`.
+> **Ödev kapsamı (K-38):** FAZ-12'den yalnızca karşılaştırma teslime girer (K-63); FAZ-10 ve FAZ-11 daraltıldı. Takvim ve ertelenen işler: `docs/ODEV_PLANI.md`.
 
 ## 4 Temel İlke
 
