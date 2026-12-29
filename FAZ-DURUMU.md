@@ -138,7 +138,7 @@ Ayrıntı: `docs/YAYINLAMA.md`, `roadmap/FAZ-11-yayinlama-ve-pwa.md`; kararlar K
 
 ## Yanıt bekleyenler
 
-FAZ-11 kullanıcı adımları: Supabase panel ayarlarının teyidi, telefonda kamera ve ana ekrana ekleme denemesi. Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
+FAZ-11 kullanıcı adımları: Supabase panel ayarlarının teyidi. Telefon denemesi yapılmadı, beklenmiyor (K-60). Yayında giriş ve gerçek analiz çalışıyor (29.12.2026).
 
 Açık kararlar: `docs/ACIK_KARARLAR.md`
 

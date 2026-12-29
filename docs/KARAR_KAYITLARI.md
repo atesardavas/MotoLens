@@ -222,6 +222,12 @@ Bu belge, kabul edilen mimari kararları ve nedenlerini tutar. Karar değişirse
 | K-58 | Yayın denemesi ayrı komuttur (`npm run test:canli`), CI'da çalışmaz; hesap bilgisi yalnızca ortam değişkeninden okunur | Canlı hesap bilgisi depoya veya GitHub'a konmaz; her push AI hakkı harcamaz |
 | K-59 (A-20) | Vercel fonksiyonları İrlanda'da çalışır (`dub1`); kullanıcı 28.12.2026'da onayladı | Veritabanı da İrlanda'da; her sorgu okyanusu geçmez. Ücretsiz planda tek bölge seçilebilir. Ayar `vercel.json` içindedir, `main`'e birleşince geçerli olur |
 
+## K-60 — Telefon denemesi yapılmadan kapanış
+
+**Karar (29.12.2026, kullanıcı):** Gerçek telefonda kamera, galeri ve ana ekrana ekleme denenmedi; kullanıcı bunları beklemeden devam edilmesini istedi. Alan adı sorusunun (A-03) hocaya sorulmasını da gerekli görmedi; teslimde `*.vercel.app` adresi kullanılır.
+
+**Sonuç:** Bu üç deneme "geçti" sayılmaz, "denenmedi" diye yazılır. Fotoğraf seçimi yalnızca telefon boyutunda taklit edilen tarayıcıda (`foto.spec.ts`, 360 px) ve canlıda bilgisayardan denendi. Risk: telefonda kamera sorunu veya hocanın alan adını yetersiz bulması gösterimde ortaya çıkabilir.
+
 **K-17'ye ek:** Analiz silme kullanıcı başına 15 dakikada 30 işlemdir. Motosiklet ekleme, düzenleme ve silme kullanıcı başına 15 dakikada toplam 30 işlemdir.
 
 **K-04'e ek:** Yeni şifre, e-postadaki bağlantı açıldıktan sonra 15 dakika içinde belirlenir ve diğer cihazların oturumu kapanır (Claude'un seçimi).
