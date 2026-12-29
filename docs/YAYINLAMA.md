@@ -1,6 +1,6 @@
 # Yayınlama Talimatı
 
-**Canlı adres:** https://motolens-gilt.vercel.app · Kararlar: `docs/KARAR_KAYITLARI.md` K-55 – K-59
+**Canlı adres:** https://motolens-gilt.vercel.app · Kararlar: `docs/KARAR_KAYITLARI.md` K-55 – K-61
 
 ## 1. Yayın nasıl çalışır?
 
@@ -22,6 +22,7 @@
 
 - Yalnızca **Production** işaretlenir. Preview ve Development boş kalır: deneme yayınları canlı veriye dokunmaz. Yerelde `.env.local` ve yerel Supabase kullanılır.
 - Gizli olanlar "Sensitive" (kaydedince okunamayan) türde girilir. Hiçbir değer sohbete, belgeye veya ekran görüntüsüne konmaz.
+- Kaydedilmiş gizli değeri panelde yeniden kaydetme: tarayıcı kutuyu kendiliğinden doldurmuş olabilir. Şüphe varsa kutuyu boşaltıp anahtarı yeniden yapıştır.
 - Değişiklik, yeniden yayınlayınca (Redeploy) geçerli olur.
 
 ### Supabase paneli
@@ -76,7 +77,7 @@ CANLI_EPOSTA=... CANLI_SIFRE=... npm run test:canli
 ## 5. Hata izleme ve log
 
 - Ek izleme servisi yoktur (K-38). Hatalar Vercel → Logs ekranından okunur.
-- AI servisi hata verirse logda `[analiz] Gemini <durum> <kod>` görünür. `FAILED_PRECONDITION`: konum veya hesap koşulu; `API_KEY_INVALID`: anahtar yanlış. Mesajın kendisi yazılmaz.
+- AI servisi hata verirse logda `[analiz] Gemini <durum> <kod>` görünür. `INVALID_ARGUMENT` veya `401`: önce anahtarı yeniden gir (29.12.2026'da neden buydu), sonra isteği incele; `FAILED_PRECONDITION`: konum veya hesap koşulu olabilir. Mesajın kendisi yazılmaz.
 - Loga e-posta, şifre, fotoğraf bağlantısı veya kayıt kimliği yazılmaz (FAZ-10 taraması, `docs/TEST_RAPORU.md`).
 
 ## 6. Önbellek (cache)
@@ -90,6 +91,8 @@ CANLI_EPOSTA=... CANLI_SIFRE=... npm run test:canli
 ## 7. Bilinen sınırlar
 
 - Özel e-posta servisi (SMTP) yok: Supabase yalnızca proje ekibinin adreslerine e-posta yollar. Yeni kişi yayında kaydını tamamlayamaz; hocaya e-postası doğrulanmış deneme hesabı verilir.
+- Şifre sıfırlama e-postası da canlıda çalışmaz: e-posta şablonları girilmedi, hazır servis yalnızca ekip adreslerine yollar.
+- Vercel, veri merkezinden gelen otomatik tarayıcıları robot sanıp dosyaları 403 ile engelleyebilir (`x-vercel-mitigated: challenge`, 29.12.2026'da görüldü). O durumda `test:canli` kendi bilgisayarından çalıştırılır.
 - Ücretsiz Supabase projesi, 7 günlük düşük kullanımda durdurulabilir. Önce uyarı e-postası gelir; panelden **Resume project** ile açılır, bir yıl içinde açılmalıdır ([kaynak](https://supabase.com/docs/guides/platform/free-project-pausing)). Gösterimden bir gün önce canlı adres denenir.
 - Vercel fonksiyonları ve Supabase İrlanda'dadır (`vercel.json` → `dub1`, K-59). Bölge değişirse `/gizlilik` metni de değişir.
 - Gerçek kullanıcı kabul edilmez; önce KVKK uzman görüşü gerekir (K-05).

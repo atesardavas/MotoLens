@@ -10,7 +10,7 @@ Buradaki hiçbir madde karar değildir. "Öneri" sütunu Claude'un görüşüdü
 |---|---|---|---|---|
 | A-01 | Teslim tarihi nedir? | Kullanıcı | – | **Kapandı → 5 Ocak 2027** (kullanıcı "5 Ocak" dedi) |
 | A-02 | Aylık AI bütçesi en fazla kaç TL/USD? | Kullanıcı | – | **Kapandı → K-39** (0; ücretsiz katman) |
-| A-03 | Okulun "alan adı yönlendirilmiş" şartı için ücretsiz `*.vercel.app` adresi yeterli mi? | Hoca | FAZ-11 öncesi, tercihen hemen | Yetmezse alan adı satın almak gerekir. A-17 (e-posta) kararını da etkiler |
+| A-03 | Okulun "alan adı yönlendirilmiş" şartı için ücretsiz `*.vercel.app` adresi yeterli mi? **Kapandı → K-60:** hocaya sorulmayacak, bu adres kullanılacak | Hoca | FAZ-11 öncesi, tercihen hemen | Yetmezse alan adı satın almak gerekir. A-17 (e-posta) kararını da etkiler |
 
 ## Faz planı
 

@@ -2,9 +2,27 @@
 
 > **Ödev türü:** Yazılım projesi yol haritası ve geliştirme kuralları  
 > **Proje:** Motolens — motosiklet ve scooter satın alma karar destek platformu  
-> **Belge sürümü:** 1.9 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 28.12.2026 (FAZ-11: yayınlama)  
-> **Durum:** Hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş ve silme (FAZ-01 – FAZ-10) tamamlandı. Yayın ayarları (FAZ-11) sürüyor. Güncel durum: `FAZ-DURUMU.md`  
+> **Belge sürümü:** 1.9 · **Hazırlanma tarihi:** 02.11.2026 · **Son güncelleme:** 29.12.2026 (FAZ-11: yayınlama)  
+> **Durum:** Hesap, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş ve silme (FAZ-01 – FAZ-10) tamamlandı. Uygulama yayında (FAZ-11). Güncel durum: `FAZ-DURUMU.md`  
 > **GitHub:** https://github.com/atesardavas/motolens · **Canlı demo:** https://motolens-gilt.vercel.app
+
+## Proje Künyesi
+
+T.C. Bartın Üniversitesi · Bartın Meslek Yüksekokulu · Elektronik ve Otomasyon Bölümü  
+2026 – 2027 Eğitim-Öğretim Yılı · Final Proje Dosyası
+
+| Proje Künye Alanı | Proje Bilgileri |
+|---|---|
+| Projenin Adı | Motolens |
+| Projenin Konusu ve Amacı | İkinci el motosiklet ve scooter fotoğraflarını yapay zekâ ile inceleyip görülebilen olası sorunları, belirsizlikleri ve ustaya kontrol ettirilecek noktaları raporlamak. Karar desteğidir, ekspertiz değildir. |
+| Kullanılan Temel Teknolojiler | Next.js 16, React 19, TypeScript 6, Tailwind CSS 4, Supabase (PostgreSQL, Auth, Storage), Google Gemini, Vercel, Vitest, Playwright, Claude Code |
+| Canlı Sunucu (Demo) URL | https://motolens-gilt.vercel.app |
+| GitHub Kaynak Kod Linki | https://github.com/atesardavas/motolens |
+| Öğrencinin Adı Soyadı | Basılı kapak sayfasında |
+| Öğrenci Numarası / Program | Basılı kapak sayfasında |
+| Dersin Adı ve Kodu | Basılı kapak sayfasında |
+| Danışman Öğretim Elemanı | Öğr. Gör. Celal DEMİR |
+| Teslim Tarihi | 05.01.2027 |
 
 ## 1. Bu paket ne içeriyor?
 
@@ -241,4 +259,4 @@ AutoLens'in resmi sitesi; ilan fotoğraflarından AI analizi, araç karşılaşt
 
 ---
 
-**Teslim notu:** Bu paket öğretmenin istediği yol haritası ve AI kural dosyaları (`CLAUDE.md`, `.claude/rules/`) ödevini karşılamak için hazırlanmıştır. FAZ-01 ile başlangıç uygulama kodu eklendi; çalışan AI entegrasyonu veya canlı servis hesabı içermez. Bunlar sonraki fazlarda geliştirilecektir.
+**Teslim notu:** Uygulama canlıdadır; giriş, motosiklet kaydı, fotoğraf yükleme, yapay zekâ analizi, rapor, geçmiş, analiz silme ve çıkış canlıda denendi. Yeni kayıt, motosiklet silme ve hesap silme yerel testlerde doğrulandı. Yol haritası `roadmap/`, yapay zekâ kuralları `CLAUDE.md` ve `.claude/rules/` içindedir. Teslimde olmayan işler: `docs/ODEV_PLANI.md`.

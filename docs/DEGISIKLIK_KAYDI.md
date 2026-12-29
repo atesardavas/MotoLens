@@ -6,7 +6,10 @@
 - FAZ-10 denetiminin iki P2 bulgusu giderildi: yavaş veritabanı testi `/profil` sayfasını, JS bütçesi testi kalan sayfaları da denetliyor.
 - Denetim düzeltmesi: canlı deneme testi hata olunca şifre ve e-postayı dosyaya yazmıyor; gizlilik metni ve geri alma adımları netleşti.
 - Kullanıcı onayıyla: Vercel bölgesi İrlanda yapıldı (K-59), FAZ-10 migration'ı buluta uygulandı.
-- Yeni paket ve migration yok. Kararlar: K-55 – K-59.
+- Yeni paket ve migration yok. Kararlar: K-55 – K-61.
+
+### FAZ-11 kapanışı (29.12.2026)
+- Ayrı oturumdaki denetim `961ad97` commit'i için `GEÇİŞE HAZIR` kararı verdi. PR 13, 14 ve 15: https://github.com/atesardavas/MotoLens/pull/15
 
 ## 1.13 — 28.12.2026 · FAZ-10: test, performans ve güvenlik denetimi
 - **Yeni:** `docs/TEST_RAPORU.md`, kayıttan hesap silmeye yalnızca klavyeyle tam akış testi.
