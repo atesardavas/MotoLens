@@ -44,7 +44,11 @@ export default function SampleReportPage() {
               2019 model, 24.500 km, 185.000 ₺. Örnek veridir.
             </p>
           </div>
-          <a href="#kontrol-listesi" className={buttonVariants()}>
+          {/* Sayfanın tek birincil düğmesi sondaki "Hesap oluştur"dur. */}
+          <a
+            href="#kontrol-listesi"
+            className={buttonVariants({ variant: "secondary" })}
+          >
             Kontrol listesine git
           </a>
         </div>

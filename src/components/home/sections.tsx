@@ -110,18 +110,19 @@ export function RiskLabels() {
           {riskMeanings.map(({ level, text }) => (
             <div
               key={level}
-              className="group grid grid-cols-3 items-start gap-4 lg:grid-cols-1"
+              className="group grid grid-cols-3 grid-rows-[auto_1fr] items-start gap-x-4 gap-y-2 lg:grid-cols-1 lg:grid-rows-none"
             >
-              {/* Geniş ekranda dört çizim tek şerit olur. */}
-              <div className="overflow-clip max-lg:rounded-md lg:group-first:rounded-l-lg lg:group-last:rounded-r-lg">
-                <TireSample level={level} />
-              </div>
-              <div className="col-span-2 grid gap-2 lg:col-span-1 lg:pr-6">
-                <dt>
+              {/* dl içindeki div yalnızca dt ve dd taşıyabilir; çizim bu yüzden dt'dedir. */}
+              <dt className="contents">
+                {/* Geniş ekranda dört çizim tek şerit olur. */}
+                <span className="row-span-2 block overflow-clip max-lg:rounded-md lg:row-span-1 lg:mb-2 lg:group-first:rounded-l-lg lg:group-last:rounded-r-lg">
+                  <TireSample level={level} />
+                </span>
+                <span className="col-span-2 lg:col-span-1">
                   <RiskBadge level={level} />
-                </dt>
-                <dd>{text}</dd>
-              </div>
+                </span>
+              </dt>
+              <dd className="col-span-2 lg:col-span-1 lg:pr-6">{text}</dd>
             </div>
           ))}
         </dl>
