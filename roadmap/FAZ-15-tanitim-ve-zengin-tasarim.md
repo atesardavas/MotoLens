@@ -87,14 +87,13 @@ Kullanıcı siteyi boş ve düz buldu (29.12.2026): "siteyi tanıtan, insanları
 - Hocanın isteğiyle `KULLANIM_KILAVUZU.md` eklendi (K-68).
 
 ## Açık riskler
-- Ana sayfadaki risk etiketleri listesinde `dt` / `dd`, `dl` içinde iki kat `div` içindedir (`src/components/home/sections.tsx`); axe-core `definition-list` ihlali verir (denetim, P2). Görünüm etkilenmez; sonraki düzeltmede giderilir.
-- `/ornek-rapor` sayfasında birincil görünümlü iki düğme vardır: rapordaki "Kontrol listesine git" ve sondaki "Hesap oluştur" (denetim, P2). İlki, gerçek rapor ekranının parçasıdır.
 - Rehberdeki resmî bilgiler, resmî alan adlarıyla sınırlı aramayla doğrulandı. Siteler geliştirme ortamından açılmadı; sayfaların tam metni okunmadı.
 - Ölçülmeyenler: Lighthouse, gerçek telefon, Safari ve ekran okuyucu.
 - Teslim 5 Ocak 2027. Yetişmezse sıra: menü ve tema, ana sayfa, örnek rapor, rehber, hakkında, uygulama içi ekranlar.
 
 ## Faz sonu notu
 - Tamamlanma tarihi: 29.12.2026 (denetlenen kod `e6e3f2e`) · PR 23: https://github.com/atesardavas/MotoLens/pull/23
-- Claude denetimi (`e6e3f2e`, ayrı oturum): `GEÇİŞE HAZIR`, P0/P1 yok. Dört P2'den ikisi belgelerde düzeltildi, ikisi "Açık riskler"dedir; denetimden sonra uygulama kodu değişmedi.
+- Claude denetimi (`e6e3f2e`, ayrı oturum): `GEÇİŞE HAZIR`, P0/P1 yok. Dört P2'den ikisi belgelerde düzeltildi, ikisi yayından sonra giderildi (aşağıda).
 - Test sonucu (29.12.2026, yerel): `lint`, `format:check`, `tsc`, `build` geçti; `npm audit` 0 bulgu; Vitest 293/293; veritabanı 168/168; Playwright 240 geçti, 3 atlandı; görüntü testi 94/94. Denetim aynı testleri (görüntü testi hariç) yeniden çalıştırdı ve aynı sonucu aldı.
-- 4 ilke: Güvenlik, Performans, UX ve Tasarım karşılandı; istisnalar "Açık riskler"dedir.
+- Yayın sonrası düzeltme (31.12.2026, kullanıcı isteği): denetimin kalan iki P2 bulgusu giderildi. Risk etiketleri listesinin yapısı düzeltildi, `/ornek-rapor` sayfasında tek birincil düğme kaldı. axe-core (WCAG A / AA) dört tanıtım sayfasında, 360 ve 1280 px'te, iki temada 0 ihlal verdi. Liste yapısını `menu-tema.spec.ts` denetler. Bu düzeltme ayrı bir denetim oturumundan geçmedi.
+- 4 ilke: Güvenlik, Performans, UX ve Tasarım karşılandı.
