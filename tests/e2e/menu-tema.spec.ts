@@ -144,6 +144,24 @@ anonymousTest.describe("JavaScript kapalıyken", () => {
   });
 });
 
+anonymousTest(
+  "terim listelerinde dt ve dd yalnızca dl'nin veya onun grubunun içindedir",
+  async ({ page }) => {
+    for (const path of ["/", "/ornek-rapor", "/rehber", "/hakkinda"]) {
+      await page.goto(path);
+      const misplaced = await page.evaluate(() => [
+        ...[...document.querySelectorAll("dt, dd")]
+          .filter((item) => !item.matches("dl > *, dl > div > *"))
+          .map((item) => item.textContent),
+        ...[...document.querySelectorAll("dl > div > :not(dt, dd)")].map(
+          (item) => item.outerHTML.slice(0, 80),
+        ),
+      ]);
+      expect(misplaced, path).toEqual([]);
+    }
+  },
+);
+
 anonymousTest("örnek rapor örnek olduğunu yazar", async ({ page }) => {
   await page.goto("/ornek-rapor");
   await expect(page.getByText("uydurmadır")).toBeVisible();
